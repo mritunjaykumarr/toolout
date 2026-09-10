@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="tGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Rounded Square Container -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="rgba(255, 255, 255, 0.18)" stroke-width="2.5"/>
+  <rect x="5" y="5" width="54" height="54" rx="13" fill="#000000" opacity="0.6"/>
+
+  <!-- Bold Geometric 'T' Emblem -->
+  <!-- Top Bar -->
+  <path d="M14 15h36c1.657 0 3 1.343 3 3v4c0 1.657-1.343 3-3 3H37v22c0 1.657-1.343 3-3 3h-4c-1.657 0-3-1.343-3-3V25H14c-1.657 0-3-1.343-3-3v-4c0-1.657 1.343-3 3-3z" fill="url(#tGrad)"/>
+
+  <!-- Futuristic Cyan Precision Spark / Dot -->
+  <circle cx="48" cy="17" r="3.5" fill="url(#glow)"/>
+  <circle cx="48" cy="17" r="5" fill="#38bdf8" opacity="0.25"/>
+</svg>

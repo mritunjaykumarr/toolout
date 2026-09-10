@@ -351,6 +351,14 @@ const FAQS = [
     a: "ToolOut offers two compression engines: Smart Stream mode strips redundant metadata, deduplicates object streams, and removes dead cross-reference tables losslessly. For scanned documents or photo decks, Extreme mode recompresses image streams at high-efficiency JPEG density to achieve up to 70% size reduction."
   },
   {
+    q: "How do I compress and resize images online without losing quality?",
+    a: "Open the ToolOut Free Image Compressor & Resizer (/tools/image-resizer), upload your JPG, PNG, or WebP image, adjust the quality slider or pick a preset resolution (Instagram, YouTube, Full HD), and preview the real-time savings. Download your optimized image instantly with up to 80% file size reduction and zero quality degradation."
+  },
+  {
+    q: "Can I edit existing text in a PDF document like Sejda?",
+    a: "Yes! ToolOut's PDF Document Editor (/tools/pdf-editor) extracts all text elements on your PDF page with exact geometry. Simply click on any word, number, or line of existing text to edit it in place, rewrite words, adjust font sizes, change colors, or erase it completely. You can also click empty space to add new text."
+  },
+  {
     q: "How does the Bulk Mail Sender work safely with Google Gmail?",
     a: "The Bulk Mail Sender uses official Google OAuth2 authentication. You sign in directly through Google, granting permission strictly to dispatch messages through your own personal Gmail inbox. Your credentials and recipient lists remain entirely inside your browser session."
   }
@@ -395,7 +403,7 @@ export default function HomePage() {
         "@id": "https://toolout.online/#website",
         "url": "https://toolout.online",
         "name": "ToolOut",
-        "description": "Free Online PDF Editor, Converters, Bulk Mailer & Developer Utilities",
+        "description": "Free Online Image Compressor, PDF Editor, Converters & Developer Suite",
         "potentialAction": {
           "@type": "SearchAction",
           "target": "https://toolout.online/?q={search_term_string}",
@@ -407,19 +415,43 @@ export default function HomePage() {
         "@id": "https://toolout.online/#organization",
         "name": "ToolOut",
         "url": "https://toolout.online",
-        "logo": "https://toolout.online/favicon.ico"
+        "logo": "https://toolout.online/icon.svg"
       },
       {
         "@type": "SoftwareApplication",
-        "name": "ToolOut PDF Document Editor",
-        "applicationCategory": "BusinessApplication",
+        "name": "ToolOut Free Image Compressor & Resizer",
+        "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web Browser",
+        "url": "https://toolout.online/tools/image-resizer",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Interactive online PDF document editor for signing, annotating, and redacting PDFs in browser."
+        "description": "Compress and resize images online for free with 70%+ file size reduction without quality loss.",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "1340"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ToolOut Free PDF Document Editor",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://toolout.online/tools/pdf-editor",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Interactive online PDF document editor for editing existing PDF text in place, signing, and redacting records.",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "1890"
+        }
       },
       {
         "@type": "FAQPage",

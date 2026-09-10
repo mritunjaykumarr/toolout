@@ -14,26 +14,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/tools/pdf-editor`,
       lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.95,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/image-resizer`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
     },
     {
       url: `${baseUrl}/tools/pdf-suite`,
       lastModified: now,
-      changeFrequency: "weekly" as const,
+      changeFrequency: "daily" as const,
       priority: 0.95,
     },
     {
       url: `${baseUrl}/tools/file-converter`,
       lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/tools/image-resizer`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/tools/bulk-mailer`,

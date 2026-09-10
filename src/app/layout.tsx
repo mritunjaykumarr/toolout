@@ -16,34 +16,56 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ToolOut — Free Online PDF Editor, Word to PDF, PDF Compressor & Developer Utilities",
+    default: "ToolOut — Free Image Compressor, PDF Editor, Word to PDF & Developer Suite",
     template: "%s | ToolOut"
   },
-  description: "100% free, private, client-side online tools. Edit and sign PDFs in browser, compress PDF sizes by up to 70%, convert Word to PDF, extract PDF to Word, convert JPG/PNG/MP4 to MP3, and send bulk emails via official Gmail API.",
+  description: "100% free, private online tools. Compress and resize images with 70%+ savings, edit existing text and sign PDFs directly in browser, convert Word to PDF, extract PDF to Word, and send bulk emails via official Gmail API. Zero server uploads.",
   keywords: [
+    // Brand keywords
     "ToolOut",
+    "tool out",
+    "toolout online",
+    "toolout.online",
+    "tool out free",
+    // Image Compressor & Resizer top keywords
+    "image compressor",
+    "free image compressor",
+    "compress image online",
+    "image resizer",
+    "resize image online",
+    "compress jpeg online",
+    "compress png online",
+    "reduce image size in kb",
+    "convert to webp online",
+    "tinypng free alternative",
+    // PDF Editor top keywords
+    "pdf editor",
     "free pdf editor",
     "edit pdf online",
-    "sign pdf online",
+    "edit pdf text online",
+    "edit existing text in pdf",
+    "sign pdf online free",
+    "redact pdf online",
+    "sejda pdf editor alternative",
+    "ilovepdf alternative free",
+    "annotate pdf online",
+    // PDF Suite & Converters
     "pdf compressor",
     "compress pdf online",
+    "reduce pdf size online",
     "word to pdf converter",
     "docx to pdf",
-    "pdf to word",
+    "pdf to word converter",
     "pdf to docx",
-    "merge pdf",
-    "split pdf",
-    "watermark pdf",
+    "merge pdf online",
+    "split pdf online",
+    // Media & Outreach
     "mp4 to mp3 converter",
     "jpg to png converter",
-    "bulk email sender",
-    "gmail api campaign",
+    "bulk email sender free",
+    "gmail api cold email tool",
     "recruiter jd matcher",
-    "ats resume checker",
-    "domain whois lookup",
-    "opengraph previewer",
-    "json to typescript",
-    "privacy focused online tools"
+    "ats resume checker free"
   ],
   authors: [{ name: "ToolOut", url: "https://toolout.online" }],
   creator: "ToolOut",
@@ -51,6 +73,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://toolout.online"),
   alternates: {
     canonical: "https://toolout.online",
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg" }
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
   robots: {
     index: true,
@@ -64,17 +94,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "ToolOut — Free Online PDF Editor, Converters & Developer Utilities",
-    description: "Edit PDFs, compress files, convert Word to PDF, convert media, and broadcast bulk emails. 100% in-browser with zero server uploads.",
+    title: "ToolOut — Free Image Compressor, PDF Editor, Word to PDF & Dev Tools",
+    description: "100% client-side free online tools. Compress images, edit existing PDF text, sign documents, and convert files with zero server uploads.",
     url: "https://toolout.online",
     siteName: "ToolOut",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://toolout.online/icon.svg",
+        width: 1200,
+        height: 630,
+        alt: "ToolOut — Free Online Tools & PDF Studio",
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "ToolOut — Free Online PDF Editor & Developer Utilities",
-    description: "Fast, private, client-side online tools with zero uploads.",
+    title: "ToolOut — Free Image Compressor, PDF Editor & Dev Tools",
+    description: "Fast, private, client-side online tools with zero uploads. Edit PDFs, compress images, and convert documents.",
+    images: ["https://toolout.online/icon.svg"],
   },
 };
 
