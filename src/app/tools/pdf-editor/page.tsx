@@ -1,0 +1,1542 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft, Upload, PenTool, Type, Square, Eraser,
+  Download, RefreshCw, ChevronLeft, ChevronRight,
+  CheckCircle2, AlertCircle, Eye, Stamp, Sparkles, Check,
+  Undo2, Trash2, Highlighter, Circle, ArrowRight, Minus,
+  Plus, Calendar, ShieldCheck, Image as ImageIcon,
+  CheckSquare, X, Lock, RotateCw, ZoomIn, ZoomOut
+} from "lucide-react";
+import confetti from "canvas-confetti";
+import {
+  renderPdfPageToCanvas,
+  saveEditedPdf,
+  type ExtractedPdfText,
+  type TextAnnotation,
+  type RedactionBox
+} from "@/lib/pdfEditorCore";
+
+export interface EditedPdfItem {
+  id: string;
+  page: number;
+  originalText: string;
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  fontSize: number;
+  fontFamily: string;
+  textColor: string;
+  bgColor: string;
+  isBold?: boolean;
+  isItalic?: boolean;
+  isDeleted?: boolean;
+  isNew?: boolean;
+}
+
+type EditorTool =
+  | "text"
+  | "highlight"
+  | "sign"
+  | "forms"
+  | "whiteout"
+  | "redact"
+  | "shapes"
+  | "image"
+  | "pen";
+
+type ShapeType = "rectangle" | "circle" | "line" | "arrow";
+type SymbolType = "check" | "cross" | "radio" | "date" | "approved" | "confidential" | "draft";
+
+const FONT_FAMILIES = [
+  { id: "sans", label: "Sans-Serif", css: "system-ui, -apple-system, sans-serif" },
+  { id: "serif", label: "Serif", css: "Georgia, Cambria, serif" },
+  { id: "mono", label: "Monospace", css: "ui-monospace, monospace" },
+  { id: "cursive", label: "Handwriting", css: "'Brush Script MT', 'Caveat', cursive" }
+];
+
+const COLORS = [
+  { name: "Black", value: "#000000" },
+  { name: "Dark Grey", value: "#333333" },
+  { name: "Red", value: "#dc2626" },
+  { name: "Blue", value: "#2563eb" },
+  { name: "Green", value: "#16a34a" },
+  { name: "Purple", value: "#9333ea" },
+  { name: "White", value: "#ffffff" }
+];
+
+const HIGHLIGHT_COLORS = [
+  { name: "Yellow", value: "rgba(250, 204, 21, 0.4)" },
+  { name: "Green", value: "rgba(74, 222, 128, 0.4)" },
+  { name: "Cyan", value: "rgba(34, 211, 238, 0.4)" },
+  { name: "Pink", value: "rgba(244, 114, 182, 0.4)" }
+];
+
+export default function PdfEditorPage() {
+  const [file, setFile] = useState<File | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [zoomScale, setZoomScale] = useState<number>(1.0);
+
+  // Active Ribbon Tool
+  const [activeTool, setActiveTool] = useState<EditorTool>("text");
+
+  // Tool Specific Options
+  // 1. Text Tool Options
+  const [textInput, setTextInput] = useState("Client Signature / Name");
+  const [fontFamily, setFontFamily] = useState("sans");
+  const [fontSize, setFontSize] = useState(18);
+  const [isBold, setIsBold] = useState(true);
+  const [isItalic, setIsItalic] = useState(false);
+  const [textColor, setTextColor] = useState("#000000");
+
+  // 2. Pen & Freehand Options
+  const [penColor, setPenColor] = useState("#2563eb");
+  const [strokeWidth, setStrokeWidth] = useState(3);
+
+  // 3. Highlight Options
+  const [highlightColor, setHighlightColor] = useState(HIGHLIGHT_COLORS[0].value);
+  const [highlightWidth, setHighlightWidth] = useState(20);
+
+  // 4. Shape Options
+  const [activeShape, setActiveShape] = useState<ShapeType>("rectangle");
+  const [shapeColor, setShapeColor] = useState("#dc2626");
+  const [shapeWidth, setShapeWidth] = useState(3);
+  const [fillShape, setFillShape] = useState(false);
+
+  // 5. Forms / Symbols Options
+  const [activeSymbol, setActiveSymbol] = useState<SymbolType>("check");
+
+  // 6. Sign Modal & Active Signature State
+  const [isSignModalOpen, setIsSignModalOpen] = useState(false);
+  const [signMode, setSignMode] = useState<"draw" | "type" | "upload">("draw");
+  const [typedSignName, setTypedSignName] = useState("Mritunjay Kumar");
+  const [savedSignatureUrl, setSavedSignatureUrl] = useState<string | null>(null);
+
+  // 7. Image Stamp State
+  const [stampedImageUrl, setStampedImageUrl] = useState<string | null>(null);
+  const [stampImageObj, setStampImageObj] = useState<HTMLImageElement | null>(null);
+
+  // Overlays stored per page: pageNumber (1-indexed) -> dataURL
+  const pageOverlaysRef = useRef<Map<number, string>>(new Map());
+  // Undo history per page: pageNumber (1-indexed) -> array of dataURL snapshots
+  const historyStackRef = useRef<Map<number, string[]>>(new Map());
+
+  // Sejda-Grade Direct Text Editing State
+  const [extractedTexts, setExtractedTexts] = useState<ExtractedPdfText[]>([]);
+  const [activeEditingItem, setActiveEditingItem] = useState<EditedPdfItem | null>(null);
+  const [showTextOutlines, setShowTextOutlines] = useState(true);
+  const editedTextsMapRef = useRef<Map<number, Map<string, EditedPdfItem>>>(new Map());
+
+  // Canvas DOM refs
+  const pdfCanvasRef = useRef<HTMLCanvasElement>(null);
+  const overlayCanvasRef = useRef<HTMLCanvasElement>(null);
+  const signPadRef = useRef<HTMLCanvasElement>(null);
+
+  // Interaction tracking refs
+  const isInteractingRef = useRef(false);
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
+  const dragSnapshotRef = useRef<ImageData | null>(null);
+  const isSigningPadDrawingRef = useRef(false);
+
+  // Helper to draw a text edit onto a 2D canvas context
+  const applySingleTextEditToContext = (
+    ctx: CanvasRenderingContext2D,
+    edit: EditedPdfItem
+  ) => {
+    // 1. Clean cover box over original text
+    ctx.fillStyle = edit.bgColor || "#ffffff";
+    ctx.fillRect(
+      Math.max(0, edit.x - 2),
+      Math.max(0, edit.y - 2),
+      edit.width + 4,
+      edit.height + 4
+    );
+
+    // 2. Render new text if not deleted
+    if (!edit.isDeleted && edit.text) {
+      const selectedFont =
+        FONT_FAMILIES.find((f) => f.id === edit.fontFamily)?.css || "sans-serif";
+      const fontStyle = `${edit.isItalic ? "italic " : ""}${edit.isBold ? "bold " : ""}${edit.fontSize}px ${selectedFont}`;
+      ctx.font = fontStyle;
+      ctx.fillStyle = edit.textColor || "#000000";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(edit.text, edit.x, edit.y + edit.fontSize * 0.82);
+    }
+  };
+
+  // Commit text edit: cover original text and draw replacement
+  const commitTextEdit = (editItem: EditedPdfItem) => {
+    const overlay = overlayCanvasRef.current;
+    if (!overlay) return;
+    const ctx = overlay.getContext("2d");
+    if (!ctx) return;
+
+    applySingleTextEditToContext(ctx, editItem);
+
+    // Store in page edits map
+    const pageEdits =
+      editedTextsMapRef.current.get(editItem.page) ||
+      new Map<string, EditedPdfItem>();
+    pageEdits.set(editItem.id, editItem);
+    editedTextsMapRef.current.set(editItem.page, pageEdits);
+
+    saveCurrentOverlayState();
+    setActiveEditingItem(null);
+  };
+
+  // Revert an edited text back to original
+  const revertTextEdit = (id: string, pageNum: number) => {
+    const pageEdits = editedTextsMapRef.current.get(pageNum);
+    if (pageEdits) {
+      pageEdits.delete(id);
+    }
+    const overlay = overlayCanvasRef.current;
+    if (overlay) {
+      const ctx = overlay.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, overlay.width, overlay.height);
+        if (pageEdits) {
+          pageEdits.forEach((edit) => {
+            applySingleTextEditToContext(ctx, edit);
+          });
+        }
+        saveCurrentOverlayState();
+      }
+    }
+    setActiveEditingItem(null);
+  };
+
+  // Load and render current page
+  const renderCurrentPage = async (pageToRender: number) => {
+    if (!file || !pdfCanvasRef.current || !overlayCanvasRef.current) return;
+    setLoading(true);
+    setError(null);
+
+    try {
+      const baseScale = 1.35 * zoomScale;
+      const { width, height, totalPages: pages, textItems } = await renderPdfPageToCanvas(
+        file,
+        pageToRender,
+        pdfCanvasRef.current,
+        baseScale
+      );
+
+      setTotalPages(pages);
+      setExtractedTexts(textItems);
+
+      // Sync overlay canvas dimensions
+      const overlay = overlayCanvasRef.current;
+      overlay.width = width;
+      overlay.height = height;
+
+      const overlayCtx = overlay.getContext("2d");
+      if (overlayCtx) {
+        overlayCtx.clearRect(0, 0, width, height);
+
+        // Restore previously drawn annotations for this page if any exist
+        const savedDataUrl = pageOverlaysRef.current.get(pageToRender);
+        if (savedDataUrl) {
+          const img = new Image();
+          img.onload = () => {
+            overlayCtx.drawImage(img, 0, 0);
+          };
+          img.src = savedDataUrl;
+        } else {
+          // If no raster snapshot, redraw stored text edits
+          const pageEdits = editedTextsMapRef.current.get(pageToRender);
+          if (pageEdits) {
+            pageEdits.forEach((edit) => {
+              applySingleTextEditToContext(overlayCtx, edit);
+            });
+          }
+        }
+      }
+    } catch (err: any) {
+      setError(err.message || "Failed to render PDF page. Please ensure file is a valid PDF.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Re-render when page or zoom changes
+  useEffect(() => {
+    if (file) {
+      renderCurrentPage(currentPage);
+    }
+  }, [file, currentPage, zoomScale]);
+
+  // Save overlay state and push to history
+  const saveCurrentOverlayState = () => {
+    if (!overlayCanvasRef.current) return;
+    const dataUrl = overlayCanvasRef.current.toDataURL("image/png");
+    pageOverlaysRef.current.set(currentPage, dataUrl);
+
+    // Push to undo history stack
+    const history = historyStackRef.current.get(currentPage) || [];
+    history.push(dataUrl);
+    // Keep max 20 undo states per page
+    if (history.length > 20) history.shift();
+    historyStackRef.current.set(currentPage, history);
+  };
+
+  // Undo action for current page
+  const handleUndo = () => {
+    const history = historyStackRef.current.get(currentPage) || [];
+    if (history.length === 0) return;
+
+    // Pop the current state
+    history.pop();
+    const overlay = overlayCanvasRef.current;
+    if (!overlay) return;
+    const ctx = overlay.getContext("2d");
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+    if (history.length > 0) {
+      const prevState = history[history.length - 1];
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0);
+        pageOverlaysRef.current.set(currentPage, prevState);
+      };
+      img.src = prevState;
+    } else {
+      pageOverlaysRef.current.delete(currentPage);
+    }
+  };
+
+  // Clear current page
+  const handleClearPage = () => {
+    const overlay = overlayCanvasRef.current;
+    if (!overlay) return;
+    const ctx = overlay.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+    pageOverlaysRef.current.delete(currentPage);
+    historyStackRef.current.delete(currentPage);
+    editedTextsMapRef.current.delete(currentPage);
+    setActiveEditingItem(null);
+  };
+
+  // File selection handler
+  const handleFileSelect = (selectedFile: File) => {
+    setFile(selectedFile);
+    setCurrentPage(1);
+    pageOverlaysRef.current.clear();
+    historyStackRef.current.clear();
+    editedTextsMapRef.current.clear();
+    setExtractedTexts([]);
+    setActiveEditingItem(null);
+    setError(null);
+  };
+
+  // Canvas Drawing & Mouse Events
+  const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!overlayCanvasRef.current) return { x: 0, y: 0 };
+    const rect = overlayCanvasRef.current.getBoundingClientRect();
+    const scaleX = overlayCanvasRef.current.width / rect.width;
+    const scaleY = overlayCanvasRef.current.height / rect.height;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY
+    };
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const coords = getCanvasCoords(e);
+    const overlay = overlayCanvasRef.current;
+    if (!overlay) return;
+    const ctx = overlay.getContext("2d");
+    if (!ctx) return;
+
+    isInteractingRef.current = true;
+    dragStartRef.current = coords;
+
+    if (activeTool === "pen") {
+      ctx.beginPath();
+      ctx.moveTo(coords.x, coords.y);
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = strokeWidth;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    } else if (activeTool === "highlight") {
+      ctx.beginPath();
+      ctx.moveTo(coords.x, coords.y);
+      ctx.strokeStyle = highlightColor;
+      ctx.lineWidth = highlightWidth;
+      ctx.lineCap = "square";
+      ctx.lineJoin = "miter";
+    } else if (activeTool === "text") {
+      if (activeEditingItem) {
+        commitTextEdit(activeEditingItem);
+        return;
+      }
+      setActiveEditingItem({
+        id: `new-txt-${currentPage}-${Date.now()}`,
+        page: currentPage,
+        originalText: "",
+        text: "New Text Here",
+        x: Math.round(coords.x),
+        y: Math.round(coords.y - 12),
+        width: 140,
+        height: 24,
+        fontSize: 18,
+        fontFamily: "sans",
+        textColor: "#000000",
+        bgColor: "#ffffff",
+        isNew: true,
+      });
+      isInteractingRef.current = false;
+      return;
+    } else if (activeTool === "sign") {
+      if (savedSignatureUrl) {
+        const signImg = new Image();
+        signImg.onload = () => {
+          ctx.drawImage(signImg, coords.x - 75, coords.y - 35, 150, 70);
+          saveCurrentOverlayState();
+        };
+        signImg.src = savedSignatureUrl;
+      } else {
+        setIsSignModalOpen(true);
+      }
+      isInteractingRef.current = false;
+    } else if (activeTool === "forms") {
+      renderSymbol(ctx, activeSymbol, coords.x, coords.y);
+      saveCurrentOverlayState();
+      isInteractingRef.current = false;
+    } else if (activeTool === "image") {
+      if (stampImageObj) {
+        ctx.drawImage(stampImageObj, coords.x - 75, coords.y - 50, 150, 100);
+        saveCurrentOverlayState();
+      }
+      isInteractingRef.current = false;
+    } else {
+      // Shapes, Whiteout, Redact: save baseline snapshot for live dragging
+      dragSnapshotRef.current = ctx.getImageData(0, 0, overlay.width, overlay.height);
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!isInteractingRef.current) return;
+    const coords = getCanvasCoords(e);
+    const overlay = overlayCanvasRef.current;
+    if (!overlay) return;
+    const ctx = overlay.getContext("2d");
+    if (!ctx) return;
+
+    if (activeTool === "pen" || activeTool === "highlight") {
+      ctx.lineTo(coords.x, coords.y);
+      ctx.stroke();
+    } else if (dragSnapshotRef.current && dragStartRef.current) {
+      // Restore clean baseline snapshot
+      ctx.putImageData(dragSnapshotRef.current, 0, 0);
+      const start = dragStartRef.current;
+      const w = coords.x - start.x;
+      const h = coords.y - start.y;
+
+      if (activeTool === "whiteout") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(start.x, start.y, w, h);
+      } else if (activeTool === "redact") {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(start.x, start.y, w, h);
+      } else if (activeTool === "shapes") {
+        ctx.strokeStyle = shapeColor;
+        ctx.fillStyle = shapeColor;
+        ctx.lineWidth = shapeWidth;
+
+        if (activeShape === "rectangle") {
+          if (fillShape) ctx.fillRect(start.x, start.y, w, h);
+          else ctx.strokeRect(start.x, start.y, w, h);
+        } else if (activeShape === "circle") {
+          ctx.beginPath();
+          const radiusX = Math.abs(w / 2);
+          const radiusY = Math.abs(h / 2);
+          const centerX = start.x + w / 2;
+          const centerY = start.y + h / 2;
+          ctx.ellipse(centerX, centerY, Math.max(1, radiusX), Math.max(1, radiusY), 0, 0, 2 * Math.PI);
+          if (fillShape) ctx.fill();
+          else ctx.stroke();
+        } else if (activeShape === "line") {
+          ctx.beginPath();
+          ctx.moveTo(start.x, start.y);
+          ctx.lineTo(coords.x, coords.y);
+          ctx.stroke();
+        } else if (activeShape === "arrow") {
+          drawArrow(ctx, start.x, start.y, coords.x, coords.y, 16, shapeColor, shapeWidth);
+        }
+      }
+    }
+  };
+
+  const handleMouseUp = () => {
+    if (!isInteractingRef.current) return;
+    isInteractingRef.current = false;
+    dragStartRef.current = null;
+    dragSnapshotRef.current = null;
+    saveCurrentOverlayState();
+  };
+
+  // Helper: Draw Arrow
+  const drawArrow = (
+    ctx: CanvasRenderingContext2D,
+    fromX: number,
+    fromY: number,
+    toX: number,
+    toY: number,
+    headLength = 16,
+    color = "#ffffff",
+    lineWidth = 3
+  ) => {
+    const dx = toX - fromX;
+    const dy = toY - fromY;
+    const angle = Math.atan2(dy, dx);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(fromX, fromY);
+    ctx.lineTo(toX, toY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(toX, toY);
+    ctx.lineTo(
+      toX - headLength * Math.cos(angle - Math.PI / 6),
+      toY - headLength * Math.sin(angle - Math.PI / 6)
+    );
+    ctx.lineTo(
+      toX - headLength * Math.cos(angle + Math.PI / 6),
+      toY - headLength * Math.sin(angle + Math.PI / 6)
+    );
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
+  // Helper: Render Symbols / Forms
+  const renderSymbol = (
+    ctx: CanvasRenderingContext2D,
+    symbol: SymbolType,
+    x: number,
+    y: number
+  ) => {
+    ctx.save();
+    if (symbol === "check") {
+      ctx.font = "bold 32px system-ui, sans-serif";
+      ctx.fillStyle = "#16a34a";
+      ctx.fillText("✓", x - 10, y + 10);
+    } else if (symbol === "cross") {
+      ctx.font = "bold 32px system-ui, sans-serif";
+      ctx.fillStyle = "#dc2626";
+      ctx.fillText("✗", x - 10, y + 10);
+    } else if (symbol === "radio") {
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#000000";
+      ctx.fill();
+    } else if (symbol === "date") {
+      const today = new Date().toLocaleDateString("en-US", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+      ctx.font = "bold 14px monospace";
+      ctx.fillStyle = "#000000";
+      ctx.fillText(today, x, y);
+    } else if (symbol === "approved" || symbol === "confidential" || symbol === "draft") {
+      const text = symbol.toUpperCase();
+      const color = symbol === "approved" ? "#16a34a" : symbol === "confidential" ? "#dc2626" : "#2563eb";
+      ctx.font = "bold 16px monospace";
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      const textWidth = ctx.measureText(text).width;
+      ctx.strokeRect(x - 6, y - 18, textWidth + 12, 26);
+      ctx.fillText(text, x, y);
+    }
+    ctx.restore();
+  };
+
+  // Signature Pad Handlers
+  const handleSignPadMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const canvas = signPadRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    isSigningPadDrawingRef.current = true;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+  };
+
+  const handleSignPadMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!isSigningPadDrawingRef.current) return;
+    const canvas = signPadRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.stroke();
+  };
+
+  const handleSignPadMouseUp = () => {
+    isSigningPadDrawingRef.current = false;
+  };
+
+  const clearSignPad = () => {
+    const canvas = signPadRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+
+  const saveSignature = () => {
+    if (signMode === "draw") {
+      const canvas = signPadRef.current;
+      if (!canvas) return;
+      const dataUrl = canvas.toDataURL("image/png");
+      setSavedSignatureUrl(dataUrl);
+    } else if (signMode === "type") {
+      // Render typed cursive name to canvas
+      const canvas = document.createElement("canvas");
+      canvas.width = 320;
+      canvas.height = 120;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.font = "40px 'Brush Script MT', 'Caveat', cursive";
+        ctx.fillStyle = "#000000";
+        ctx.fillText(typedSignName, 20, 70);
+        setSavedSignatureUrl(canvas.toDataURL("image/png"));
+      }
+    }
+    setIsSignModalOpen(false);
+    setActiveTool("sign");
+  };
+
+  // Image Upload Stamp handler
+  const handleImageStampUpload = (imgFile: File) => {
+    const url = URL.createObjectURL(imgFile);
+    const img = new Image();
+    img.onload = () => {
+      setStampImageObj(img);
+      setStampedImageUrl(url);
+      setActiveTool("image");
+    };
+    img.src = url;
+  };
+
+  // Export Final Edited PDF
+  const handleSaveAndDownload = async () => {
+    if (!file) return;
+    setSaving(true);
+    setError(null);
+
+    try {
+      const { url } = await saveEditedPdf(file, pageOverlaysRef.current, [], []);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `edited_${file.name}`;
+      link.click();
+
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    } catch (err: any) {
+      setError(err.message || "Failed to export PDF.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
+      
+      {/* Top Header / Breadcrumbs Bar */}
+      <header className="border-b border-white/[0.08] bg-[#070707] py-3 px-4 sm:px-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Link href="/" className="hover:text-white text-zinc-400 text-xs flex items-center gap-1.5 transition-colors">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Back to All Tools</span>
+          </Link>
+          <span className="text-zinc-600">/</span>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
+              <span>PDF Document Studio</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 font-mono">
+                Sejda Grade
+              </span>
+            </h1>
+          </div>
+        </div>
+
+        {/* Action Header */}
+        <div className="flex items-center gap-3">
+          {file && (
+            <div className="flex items-center gap-1 text-xs text-zinc-400 font-mono bg-[#111111] px-3 py-1 rounded-lg border border-white/10">
+              <span className="text-white font-bold">{pageOverlaysRef.current.size}</span>
+              <span>pages edited</span>
+            </div>
+          )}
+
+          <button
+            onClick={handleSaveAndDownload}
+            disabled={saving || !file}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs font-bold shadow-md transition-all"
+          >
+            {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+            <span>Apply Changes &amp; Download</span>
+          </button>
+        </div>
+      </header>
+
+      {/* ========================================================================= */}
+      {/* SEJDA-STYLE FLOATING / STICKY TOOL RIBBON                                  */}
+      {/* ========================================================================= */}
+      <div className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+        
+        {/* Main Ribbon Buttons */}
+        <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between overflow-x-auto gap-2">
+          
+          <div className="flex items-center gap-1.5 shrink-0">
+            {[
+              { id: "text", label: "Text", icon: Type },
+              { id: "highlight", label: "Highlight", icon: Highlighter },
+              { id: "sign", label: "Sign", icon: PenTool },
+              { id: "forms", label: "Forms / Check", icon: CheckSquare },
+              { id: "whiteout", label: "Whiteout", icon: Square },
+              { id: "redact", label: "Redact", icon: ShieldCheck },
+              { id: "shapes", label: "Shapes", icon: Circle },
+              { id: "image", label: "Image Stamp", icon: ImageIcon },
+              { id: "pen", label: "Freehand Pen", icon: Stamp },
+            ].map((tool) => {
+              const Icon = tool.icon;
+              const isActive = activeTool === tool.id;
+              return (
+                <button
+                  key={tool.id}
+                  onClick={() => {
+                    setActiveTool(tool.id as EditorTool);
+                    if (tool.id === "sign" && !savedSignatureUrl) {
+                      setIsSignModalOpen(true);
+                    }
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                    isActive
+                      ? "bg-white text-black shadow font-bold"
+                      : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{tool.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* History Controls (Undo & Clear) */}
+          <div className="flex items-center gap-1.5 shrink-0 border-l border-white/10 pl-3">
+            <button
+              onClick={handleUndo}
+              disabled={!file}
+              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-30 transition-colors"
+              title="Undo last action on this page"
+            >
+              <Undo2 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={handleClearPage}
+              disabled={!file}
+              className="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/[0.06] disabled:opacity-30 transition-colors"
+              title="Clear all edits on current page"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+        </div>
+
+        {/* Secondary Contextual Tool Options Bar */}
+        <div className="bg-[#050505] border-t border-white/[0.06] py-2 px-4 text-xs">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+                     {/* 1. SEJDA-STYLE TEXT CONTROLS */}
+            {activeTool === "text" && (
+              <div className="flex flex-wrap items-center justify-between gap-3 w-full">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-white font-bold flex items-center gap-1.5">
+                    <Type className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Sejda Direct PDF Text Editor:</span>
+                  </span>
+                  <span className="text-xs text-zinc-400 hidden lg:inline">
+                    Click any existing text in the PDF to edit, rewrite, change font, or erase it. Click empty space to add new text.
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">
+                    {extractedTexts.length} editable text blocks
+                  </span>
+
+                  <label className="flex items-center gap-1.5 cursor-pointer text-zinc-300 text-xs">
+                    <input
+                      type="checkbox"
+                      checked={showTextOutlines}
+                      onChange={(e) => setShowTextOutlines(e.target.checked)}
+                      className="rounded accent-blue-500"
+                    />
+                    <span>Highlight Text Boxes</span>
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {/* 2. HIGHLIGHT CONTROLS */}
+            {activeTool === "highlight" && (
+              <div className="flex items-center gap-3">
+                <span className="text-zinc-400 text-xs">Highlighter Color:</span>
+                <div className="flex items-center gap-1.5">
+                  {HIGHLIGHT_COLORS.map((hc) => (
+                    <button
+                      key={hc.name}
+                      onClick={() => setHighlightColor(hc.value)}
+                      style={{ backgroundColor: hc.value }}
+                      className={`w-6 h-6 rounded-full border ${highlightColor === hc.value ? "ring-2 ring-white scale-110" : "border-white/20"}`}
+                      title={hc.name}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 border-l border-white/10 pl-3">
+                  <span className="text-zinc-400 text-xs">Thickness:</span>
+                  <input
+                    type="range"
+                    min={12}
+                    max={36}
+                    value={highlightWidth}
+                    onChange={(e) => setHighlightWidth(parseInt(e.target.value))}
+                    className="w-24 accent-white cursor-pointer"
+                  />
+                  <span className="font-mono text-zinc-400 text-xs">{highlightWidth}px</span>
+                </div>
+              </div>
+            )}
+
+            {/* 3. SIGN CONTROLS */}
+            {activeTool === "sign" && (
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIsSignModalOpen(true)}
+                  className="px-3 py-1 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-medium text-xs flex items-center gap-1.5"
+                >
+                  <PenTool className="w-3.5 h-3.5" />
+                  <span>{savedSignatureUrl ? "Change Signature" : "Create Signature"}</span>
+                </button>
+                {savedSignatureUrl && (
+                  <div className="flex items-center gap-2 text-xs text-zinc-400">
+                    <span className="text-emerald-400">✓ Signature Ready</span>
+                    <span>• Click anywhere on page to place</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 4. FORMS / SYMBOLS CONTROLS */}
+            {activeTool === "forms" && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-zinc-400 text-xs">Select Symbol:</span>
+                {[
+                  { id: "check", label: "✓ Checkmark" },
+                  { id: "cross", label: "✗ Cross" },
+                  { id: "radio", label: "● Bullet" },
+                  { id: "date", label: "📅 Date Stamp" },
+                  { id: "approved", label: "APPROVED" },
+                  { id: "confidential", label: "CONFIDENTIAL" },
+                ].map((sym) => (
+                  <button
+                    key={sym.id}
+                    onClick={() => setActiveSymbol(sym.id as SymbolType)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium border transition-colors ${
+                      activeSymbol === sym.id
+                        ? "bg-white text-black border-white font-semibold"
+                        : "bg-[#111111] border-white/10 text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {sym.label}
+                  </button>
+                ))}
+                <span className="text-zinc-500 text-[11px] hidden md:inline">• Click document to stamp</span>
+              </div>
+            )}
+
+            {/* 5. WHITEOUT & REDACT */}
+            {(activeTool === "whiteout" || activeTool === "redact") && (
+              <div className="flex items-center gap-2 text-xs text-zinc-400">
+                <div className={`w-3.5 h-3.5 rounded ${activeTool === "whiteout" ? "bg-white border border-black" : "bg-black border border-white/30"}`} />
+                <span>
+                  {activeTool === "whiteout"
+                    ? "Whiteout: Click and drag over text or areas to cover with clean white"
+                    : "Redact: Click and drag over confidential records to blackout permanently"}
+                </span>
+              </div>
+            )}
+
+            {/* 6. SHAPES CONTROLS */}
+            {activeTool === "shapes" && (
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-1">
+                  {[
+                    { id: "rectangle", label: "Rectangle" },
+                    { id: "circle", label: "Circle" },
+                    { id: "line", label: "Line" },
+                    { id: "arrow", label: "Arrow" },
+                  ].map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => setActiveShape(s.id as ShapeType)}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                        activeShape === s.id
+                          ? "bg-white text-black border-white font-semibold"
+                          : "bg-[#111111] border-white/10 text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Shape Color */}
+                <div className="flex items-center gap-1 border-l border-white/10 pl-2">
+                  {COLORS.slice(0, 5).map((c) => (
+                    <button
+                      key={c.value}
+                      onClick={() => setShapeColor(c.value)}
+                      style={{ backgroundColor: c.value }}
+                      className={`w-5 h-5 rounded-full border ${shapeColor === c.value ? "ring-2 ring-white scale-110" : "border-white/20"}`}
+                      title={c.name}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 border-l border-white/10 pl-2">
+                  <label className="flex items-center gap-1.5 cursor-pointer text-zinc-400">
+                    <input
+                      type="checkbox"
+                      checked={fillShape}
+                      onChange={(e) => setFillShape(e.target.checked)}
+                      className="rounded accent-white"
+                    />
+                    <span>Fill</span>
+                  </label>
+                </div>
+                <span className="text-zinc-500 text-[11px] hidden md:inline">• Drag on page to draw shape</span>
+              </div>
+            )}
+
+            {/* 7. IMAGE STAMP CONTROLS */}
+            {activeTool === "image" && (
+              <div className="flex items-center gap-3">
+                <label className="px-3 py-1 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-medium text-xs flex items-center gap-1.5 cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Choose Stamp Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const imgF = e.target.files?.[0];
+                      if (imgF) handleImageStampUpload(imgF);
+                    }}
+                    className="hidden"
+                  />
+                </label>
+                {stampedImageUrl && (
+                  <span className="text-emerald-400 text-xs">✓ Image Loaded. Click on page to place.</span>
+                )}
+              </div>
+            )}
+
+            {/* 8. PEN CONTROLS */}
+            {activeTool === "pen" && (
+              <div className="flex items-center gap-3">
+                <span className="text-zinc-400 text-xs">Pen Color:</span>
+                <div className="flex items-center gap-1">
+                  {COLORS.map((c) => (
+                    <button
+                      key={c.value}
+                      onClick={() => setPenColor(c.value)}
+                      style={{ backgroundColor: c.value }}
+                      className={`w-5 h-5 rounded-full border ${penColor === c.value ? "ring-2 ring-white scale-110" : "border-white/20"}`}
+                      title={c.name}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 border-l border-white/10 pl-2">
+                  <span className="text-zinc-400 text-xs">Width:</span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={12}
+                    value={strokeWidth}
+                    onChange={(e) => setStrokeWidth(parseInt(e.target.value))}
+                    className="w-20 accent-white cursor-pointer"
+                  />
+                  <span className="font-mono text-zinc-400 text-xs">{strokeWidth}px</span>
+                </div>
+              </div>
+            )}
+
+          </div>
+        </div>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* MAIN DOCUMENT VIEWPORT & CANVAS WORKSPACE                                 */}
+      {/* ========================================================================= */}
+      <main className="flex-1 flex flex-col items-center justify-start p-4 sm:p-8 bg-[#040404]">
+        
+        {/* Upload State if no file is selected */}
+        {!file && (
+          <div className="max-w-xl w-full my-auto text-center p-10 sm:p-14 rounded-3xl bg-[#0a0a0a] border border-white/10 shadow-2xl space-y-6">
+            <div className="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white mx-auto shadow-inner">
+              <Upload className="w-8 h-8" />
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                Upload PDF to Begin Editing
+              </h2>
+              <p className="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
+                Annotate, digitally sign, blackout records, or insert shapes. 100% processed in your browser with zero server uploads.
+              </p>
+            </div>
+
+            <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm cursor-pointer transition-all shadow-lg">
+              <Upload className="w-4 h-4" />
+              <span>Select PDF Document</span>
+              <input
+                type="file"
+                accept=".pdf"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) handleFileSelect(f);
+                }}
+                className="hidden"
+              />
+            </label>
+          </div>
+        )}
+
+        {/* Document Editing Canvas */}
+        {file && (
+          <div className="w-full max-w-5xl flex flex-col items-center space-y-4">
+            
+            {/* Page Navigation & Zoom Floating Controls */}
+            <div className="flex flex-wrap items-center justify-between w-full max-w-3xl px-4 py-2 rounded-2xl bg-[#0e0e0e] border border-white/10 text-xs font-mono">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage <= 1 || loading}
+                  className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-white transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="text-zinc-300">
+                  Page <strong className="text-white">{currentPage}</strong> of <strong className="text-white">{totalPages}</strong>
+                </span>
+                <button
+                  onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage >= totalPages || loading}
+                  className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-white transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Zoom Controls */}
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => setZoomScale(Math.max(0.7, zoomScale - 0.15))}
+                    className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 text-zinc-400 hover:text-white"
+                    title="Zoom Out"
+                  >
+                    <ZoomOut className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="text-zinc-400 text-[11px] w-12 text-center">
+                    {Math.round(zoomScale * 100)}%
+                  </span>
+                  <button
+                    onClick={() => setZoomScale(Math.min(1.6, zoomScale + 0.15))}
+                    className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 text-zinc-400 hover:text-white"
+                    title="Zoom In"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Canvas Stack (PDF background + Interactive Overlay + Sejda Text Layer) */}
+            <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white">
+              {loading && (
+                <div className="absolute inset-0 z-30 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
+                  <RefreshCw className="w-8 h-8 text-white animate-spin mb-2" />
+                  <span className="text-xs text-zinc-300 font-mono">Rendering Page {currentPage}...</span>
+                </div>
+              )}
+
+              {/* Base Canvas: PDF Page Background */}
+              <canvas ref={pdfCanvasRef} className="block" />
+
+              {/* Overlay Canvas: Captures Drawings, Annotations & Text Cover-Ups */}
+              <canvas
+                ref={overlayCanvasRef}
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUp}
+                className="absolute inset-0 z-20 cursor-crosshair touch-none"
+              />
+
+              {/* Sejda Interactive Text Detection Layer */}
+              {activeTool === "text" && (
+                <div className="absolute inset-0 z-25 pointer-events-none">
+                  {extractedTexts.map((item) => {
+                    const isEdited = editedTextsMapRef.current
+                      .get(currentPage)
+                      ?.has(item.id);
+                    const isCurrentActive = activeEditingItem?.id === item.id;
+
+                    if (isCurrentActive) return null;
+
+                    return (
+                      <div
+                        key={item.id}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const existingEdit = editedTextsMapRef.current
+                            .get(currentPage)
+                            ?.get(item.id);
+
+                          setActiveEditingItem({
+                            id: item.id,
+                            page: currentPage,
+                            originalText: item.str,
+                            text: existingEdit ? existingEdit.text : item.str,
+                            x: item.x,
+                            y: item.y,
+                            width: item.width,
+                            height: item.height,
+                            fontSize: existingEdit ? existingEdit.fontSize : item.fontSize,
+                            fontFamily: existingEdit ? existingEdit.fontFamily : item.fontFamily,
+                            textColor: existingEdit ? existingEdit.textColor : "#000000",
+                            bgColor: existingEdit ? existingEdit.bgColor : "#ffffff",
+                            isBold: existingEdit ? existingEdit.isBold : false,
+                            isItalic: existingEdit ? existingEdit.isItalic : false,
+                            isDeleted: existingEdit ? existingEdit.isDeleted : false,
+                            isNew: false,
+                          });
+                        }}
+                        style={{
+                          position: "absolute",
+                          left: `${item.x}px`,
+                          top: `${item.y}px`,
+                          width: `${item.width}px`,
+                          height: `${item.height}px`,
+                        }}
+                        className={`pointer-events-auto cursor-text transition-all group ${
+                          showTextOutlines
+                            ? isEdited
+                              ? "border-2 border-emerald-500 bg-emerald-500/10 rounded"
+                              : "border border-dashed border-blue-400/60 hover:border-blue-500 hover:bg-blue-500/15 rounded"
+                            : "hover:border hover:border-dashed hover:border-blue-500 hover:bg-blue-500/15 rounded"
+                        }`}
+                        title={`Click to edit text: "${item.str}"`}
+                      >
+                        {isEdited && (
+                          <span className="absolute -top-3.5 right-0 bg-emerald-600 text-white text-[8px] font-bold px-1 rounded shadow pointer-events-none">
+                            Edited
+                          </span>
+                        )}
+                        <span className="hidden group-hover:flex items-center gap-0.5 absolute -top-5 left-0 bg-blue-600 text-white text-[9px] font-medium px-1.5 py-0.5 rounded shadow whitespace-nowrap pointer-events-none z-30">
+                          ✏️ Edit Text
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Sejda Inline Active Text Editor & Floating Ribbon */}
+              {activeEditingItem && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: `${activeEditingItem.x}px`,
+                    top: `${activeEditingItem.y}px`,
+                    zIndex: 50,
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex flex-col items-start"
+                >
+                  {/* Floating Action Ribbon right above text */}
+                  <div className="absolute bottom-full left-0 mb-2 bg-[#141414] border border-white/20 rounded-xl shadow-2xl p-1.5 flex items-center gap-1.5 z-50 whitespace-nowrap text-xs">
+                    {/* Font Family */}
+                    <select
+                      value={activeEditingItem.fontFamily}
+                      onChange={(e) =>
+                        setActiveEditingItem({
+                          ...activeEditingItem,
+                          fontFamily: e.target.value,
+                        })
+                      }
+                      className="bg-[#222222] text-white border border-white/10 rounded-lg px-2 py-1 text-xs outline-none cursor-pointer"
+                    >
+                      <option value="sans">Sans-Serif</option>
+                      <option value="serif">Serif</option>
+                      <option value="mono">Monospace</option>
+                      <option value="cursive">Handwriting</option>
+                    </select>
+
+                    {/* Font Size Stepper */}
+                    <div className="flex items-center gap-1 bg-[#222222] rounded-lg px-1.5 py-0.5 border border-white/10">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveEditingItem({
+                            ...activeEditingItem,
+                            fontSize: Math.max(8, activeEditingItem.fontSize - 1),
+                          })
+                        }
+                        className="text-zinc-400 hover:text-white px-1 font-bold text-xs"
+                      >
+                        -
+                      </button>
+                      <span className="font-mono text-zinc-200 text-xs w-8 text-center">
+                        {activeEditingItem.fontSize}px
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveEditingItem({
+                            ...activeEditingItem,
+                            fontSize: Math.min(72, activeEditingItem.fontSize + 1),
+                          })
+                        }
+                        className="text-zinc-400 hover:text-white px-1 font-bold text-xs"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    {/* Bold & Italic */}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveEditingItem({
+                          ...activeEditingItem,
+                          isBold: !activeEditingItem.isBold,
+                        })
+                      }
+                      className={`px-2 py-1 rounded font-bold transition-colors ${
+                        activeEditingItem.isBold
+                          ? "bg-white text-black"
+                          : "text-zinc-400 hover:text-white bg-white/5"
+                      }`}
+                    >
+                      B
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveEditingItem({
+                          ...activeEditingItem,
+                          isItalic: !activeEditingItem.isItalic,
+                        })
+                      }
+                      className={`px-2 py-1 rounded italic transition-colors ${
+                        activeEditingItem.isItalic
+                          ? "bg-white text-black"
+                          : "text-zinc-400 hover:text-white bg-white/5"
+                      }`}
+                    >
+                      I
+                    </button>
+
+                    {/* Text Color Swatches */}
+                    <div className="flex items-center gap-1 border-l border-white/15 pl-1.5">
+                      {["#000000", "#1e293b", "#dc2626", "#2563eb", "#16a34a", "#ffffff"].map((col) => (
+                        <button
+                          key={col}
+                          type="button"
+                          onClick={() =>
+                            setActiveEditingItem({
+                              ...activeEditingItem,
+                              textColor: col,
+                            })
+                          }
+                          style={{ backgroundColor: col }}
+                          className={`w-4 h-4 rounded-full border ${
+                            activeEditingItem.textColor === col
+                              ? "ring-2 ring-blue-500 scale-110"
+                              : "border-white/20"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Erase / Whiteout Button */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        commitTextEdit({
+                          ...activeEditingItem,
+                          isDeleted: true,
+                          text: "",
+                        });
+                      }}
+                      className="px-2 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs flex items-center gap-1"
+                      title="Cover and erase this text from the PDF"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      <span className="hidden sm:inline">Erase</span>
+                    </button>
+
+                    {/* Revert Button if already edited */}
+                    {!activeEditingItem.isNew && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          revertTextEdit(
+                            activeEditingItem.id,
+                            activeEditingItem.page
+                          )
+                        }
+                        className="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white text-xs"
+                        title="Revert back to original PDF text"
+                      >
+                        Revert
+                      </button>
+                    )}
+
+                    {/* Done Button */}
+                    <button
+                      type="button"
+                      onClick={() => commitTextEdit(activeEditingItem)}
+                      className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center gap-1 shadow"
+                    >
+                      <Check className="w-3 h-3" />
+                      <span>Done</span>
+                    </button>
+
+                    {/* Cancel */}
+                    <button
+                      type="button"
+                      onClick={() => setActiveEditingItem(null)}
+                      className="p-1 text-zinc-400 hover:text-white rounded"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Inline Editable Input Field */}
+                  <input
+                    type="text"
+                    autoFocus
+                    value={activeEditingItem.text}
+                    onChange={(e) =>
+                      setActiveEditingItem({
+                        ...activeEditingItem,
+                        text: e.target.value,
+                      })
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        commitTextEdit(activeEditingItem);
+                      } else if (e.key === "Escape") {
+                        setActiveEditingItem(null);
+                      }
+                    }}
+                    style={{
+                      width: `${Math.max(activeEditingItem.width + 30, 160)}px`,
+                      height: `${Math.max(activeEditingItem.height + 6, 30)}px`,
+                      fontSize: `${activeEditingItem.fontSize}px`,
+                      fontFamily:
+                        FONT_FAMILIES.find((f) => f.id === activeEditingItem.fontFamily)
+                          ?.css || "sans-serif",
+                      color: activeEditingItem.textColor,
+                      fontWeight: activeEditingItem.isBold ? "bold" : "normal",
+                      fontStyle: activeEditingItem.isItalic ? "italic" : "normal",
+                      backgroundColor: activeEditingItem.bgColor || "#ffffff",
+                    }}
+                    className="border-2 border-blue-500 rounded px-1.5 outline-none shadow-2xl text-left"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Bottom Hint */}
+            <div className="text-zinc-500 text-[11px] font-mono flex items-center gap-2">
+              <Lock className="w-3.5 h-3.5 text-zinc-400" />
+              <span>Pure Client-Side Canvas • Changes are saved to memory per page</span>
+            </div>
+
+          </div>
+        )}
+
+      </main>
+
+      {/* ========================================================================= */}
+      {/* SEJDA-STYLE SIGNATURE CREATION MODAL                                      */}
+      {/* ========================================================================= */}
+      {isSignModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-3xl bg-[#0d0d0d] border border-white/15 p-6 space-y-5 shadow-2xl">
+            
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <PenTool className="w-4 h-4 text-zinc-300" />
+                <span>Create Digital Signature</span>
+              </h3>
+              <button
+                onClick={() => setIsSignModalOpen(false)}
+                className="text-zinc-400 hover:text-white"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Mode Tabs: Draw / Type / Upload */}
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { id: "draw", label: "Draw" },
+                { id: "type", label: "Type Name" },
+                { id: "upload", label: "Upload PNG" },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setSignMode(m.id as any)}
+                  className={`py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    signMode === m.id
+                      ? "bg-white text-black border-white shadow"
+                      : "bg-[#111111] border-white/10 text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+
+            {/* TAB 1: DRAW SIGNATURE */}
+            {signMode === "draw" && (
+              <div className="space-y-3">
+                <div className="relative rounded-2xl bg-white border border-white/20 p-2 overflow-hidden">
+                  <canvas
+                    ref={signPadRef}
+                    width={360}
+                    height={140}
+                    onMouseDown={handleSignPadMouseDown}
+                    onMouseMove={handleSignPadMouseMove}
+                    onMouseUp={handleSignPadMouseUp}
+                    className="w-full h-36 bg-white cursor-crosshair touch-none"
+                  />
+                  <button
+                    onClick={clearSignPad}
+                    className="absolute top-3 right-3 px-2 py-1 rounded bg-black/10 hover:bg-black/20 text-[10px] text-zinc-700 font-mono"
+                  >
+                    Clear
+                  </button>
+                </div>
+                <p className="text-[11px] text-zinc-500 text-center">Draw your signature above using mouse or touch</p>
+              </div>
+            )}
+
+            {/* TAB 2: TYPE SIGNATURE */}
+            {signMode === "type" && (
+              <div className="space-y-3">
+                <input
+                  type="text"
+                  value={typedSignName}
+                  onChange={(e) => setTypedSignName(e.target.value)}
+                  placeholder="Enter full name..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-white/15 text-white text-sm focus:outline-none focus:border-white/30"
+                />
+                <div className="h-28 rounded-2xl bg-white flex items-center justify-center p-4">
+                  <span className="text-3xl text-black font-cursive" style={{ fontFamily: "'Brush Script MT', 'Caveat', cursive" }}>
+                    {typedSignName || "Signature Preview"}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: UPLOAD SIGNATURE */}
+            {signMode === "upload" && (
+              <div className="space-y-3">
+                <label className="border border-dashed border-white/20 rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-white/40 transition-colors">
+                  <Upload className="w-8 h-8 text-zinc-400 mb-2" />
+                  <span className="text-xs font-medium text-zinc-200 mb-1">
+                    Upload Signature Photo
+                  </span>
+                  <span className="text-[11px] text-zinc-500 font-mono">
+                    PNG transparent recommended
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/png, image/jpeg"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) {
+                        const url = URL.createObjectURL(f);
+                        setSavedSignatureUrl(url);
+                        setIsSignModalOpen(false);
+                        setActiveTool("sign");
+                      }
+                    }}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            )}
+
+            {/* Footer Buttons */}
+            <div className="pt-2 flex items-center justify-end gap-3">
+              <button
+                onClick={() => setIsSignModalOpen(false)}
+                className="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:text-white"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={saveSignature}
+                className="px-5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors"
+              >
+                Use Signature
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
