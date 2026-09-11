@@ -9,7 +9,7 @@ import {
   Briefcase, Check, Sliders, FileText, PenTool,
   Minimize2, FileEdit, Sparkles, X,
   ShieldCheck, Zap, Lock, ChevronDown, ChevronUp, Layers, HelpCircle, Flame,
-  QrCode, FileJson, KeyRound, SplitSquareVertical, Type, Receipt
+  QrCode, FileJson, KeyRound, SplitSquareVertical, Type, Receipt, Video
 } from "lucide-react";
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
@@ -56,6 +56,31 @@ const TOOLS_DATA: ToolItemData[] = [
       "buider",
       "resum",
       "cv"
+    ],
+    badge: "Trending",
+    isTrending: true
+  },
+  {
+    id: "terabox-downloader",
+    title: "Free TeraBox Downloader & Video Player",
+    category: "media-files",
+    categoryLabel: "Media & Streaming",
+    desc: "Bypass the TeraBox mobile/desktop app requirement. Stream HD videos directly in your browser, generate uncapped direct download links, and accelerate downloads via IDM or cURL.",
+    path: "/tools/terabox-downloader",
+    icon: Video,
+    tags: [
+      "TeraBox Downloader",
+      "TeraBox Direct Link",
+      "TeraBox Video Player",
+      "Download TeraBox Without App",
+      "TeraBox Bypass",
+      "1024Tera Downloader",
+      "TeraShare Downloader",
+      "TeraBox IDM",
+      "terabox",
+      "teraboxx",
+      "1024tera",
+      "terashare"
     ],
     badge: "Trending",
     isTrending: true
@@ -314,7 +339,7 @@ const CATEGORIES: CategoryMeta[] = [
     key: "trending",
     label: "🔥 Trending",
     icon: Flame,
-    desc: "Top viral and most-used tools: QR Code Studio, ATS Resume Builder, PDF Editor, Image Compressor, Word Counter, Invoice Maker.",
+    desc: "Top viral and most-used tools: QR Code Studio, ATS Resume Builder, TeraBox Direct Downloader, PDF Editor, Image Compressor, Word Counter, Invoice Maker.",
     badgeColor: "text-amber-400 bg-amber-500/10",
   },
   {
@@ -490,6 +515,9 @@ function HomeContent() {
         if (word.startsWith("json") || word.startsWith("format")) {
           return tool.id.includes("json");
         }
+        if (word.startsWith("tera") || word.includes("terabox") || word.includes("1024tera") || word.includes("terashare")) {
+          return tool.id.includes("terabox");
+        }
         return false;
       });
 
@@ -604,6 +632,7 @@ function HomeContent() {
             {[
               { label: "ATS Resume Builder", path: "/tools/resume-builder", color: "hover:border-emerald-500/50 hover:text-emerald-300 font-semibold" },
               { label: "QR Code Studio", path: "/tools/qr-code-generator", color: "hover:border-cyan-500/50 hover:text-cyan-300 font-semibold" },
+              { label: "TeraBox Downloader", path: "/tools/terabox-downloader", color: "hover:border-purple-500/50 hover:text-purple-300 font-semibold" },
               { label: "Word Counter", path: "/tools/word-counter", color: "hover:border-emerald-500/50 hover:text-emerald-300" },
               { label: "PDF Editor", path: "/tools/pdf-editor", color: "hover:border-rose-500/50 hover:text-rose-300" },
               { label: "Image Compressor", path: "/tools/image-resizer", color: "hover:border-purple-500/50 hover:text-purple-300" },

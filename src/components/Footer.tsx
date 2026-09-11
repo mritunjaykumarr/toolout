@@ -102,6 +102,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/terabox-downloader" className="hover:text-white transition-colors font-medium text-purple-300">
+                  TeraBox Direct Downloader
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/word-counter" className="hover:text-white transition-colors">
                   Word &amp; Character Counter
                 </Link>
