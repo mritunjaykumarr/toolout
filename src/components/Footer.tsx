@@ -59,15 +59,80 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 1: PDF & Documents */}
+          {/* Column 1: Career & Resume */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-              <span>PDF &amp; Docs</span>
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-emerald-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span>Career &amp; Hiring</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
-                <Link href="/tools/pdf-editor" className="hover:text-white transition-colors">
+                <Link href="/tools/resume-builder" className="hover:text-white transition-colors font-medium text-emerald-300">
+                  Free ATS Resume Builder
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/recruiter-matcher" className="hover:text-white transition-colors">
+                  Recruiter JD Matcher
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/invoice-generator" className="hover:text-white transition-colors">
+                  Invoice &amp; Receipt Maker
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/bulk-mailer" className="hover:text-white transition-colors">
+                  Bulk Mailer (Gmail API)
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 2: Popular Utilities */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-cyan-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+              <span>High-Traffic Tools</span>
+            </h3>
+            <ul className="space-y-2 text-xs text-zinc-400">
+              <li>
+                <Link href="/tools/qr-code-generator" className="hover:text-white transition-colors font-medium text-cyan-300">
+                  Custom QR Code Studio
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/word-counter" className="hover:text-white transition-colors">
+                  Word &amp; Character Counter
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/case-converter" className="hover:text-white transition-colors">
+                  Case Converter Online
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/diff-checker" className="hover:text-white transition-colors">
+                  Diff Checker (Text &amp; Code)
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/password-generator" className="hover:text-white transition-colors">
+                  Secure Password Maker
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: PDF & Documents */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-rose-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+              <span>PDF &amp; Documents</span>
+            </h3>
+            <ul className="space-y-2 text-xs text-zinc-400">
+              <li>
+                <Link href="/tools/pdf-editor" className="hover:text-white transition-colors font-medium text-rose-300">
                   Interactive PDF Editor
                 </Link>
               </li>
@@ -99,16 +164,26 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Media & Converters */}
+          {/* Column 4: Media & Developer */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-              <span>Media &amp; Images</span>
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-indigo-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+              <span>Media &amp; Code</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
                 <Link href="/tools/image-resizer" className="hover:text-white transition-colors">
-                  Image Compressor &amp; Resizer
+                  Image Compressor Studio
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/json-formatter" className="hover:text-white transition-colors">
+                  JSON Formatter &amp; Validator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/json-to-ts" className="hover:text-white transition-colors">
+                  JSON to TypeScript
                 </Link>
               </li>
               <li>
@@ -117,33 +192,23 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/tools/file-converter" className="hover:text-white transition-colors">
-                  MP4 Video to MP3 Audio
+                <Link href="/tools/domain-checker" className="hover:text-white transition-colors">
+                  Domain WHOIS &amp; DNS
                 </Link>
               </li>
               <li>
-                <Link href="/tools/file-converter" className="hover:text-white transition-colors">
-                  JPG to WebP / PNG
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/pdf-suite?tab=images-to-pdf" className="hover:text-white transition-colors">
-                  Images to PDF Album
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/file-converter" className="hover:text-white transition-colors">
-                  CSV to JSON Transcoder
+                <Link href="/tools/irctc" className="hover:text-white transition-colors">
+                  IRCTC Rail Status Radar
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Engineering & Legal */}
+          {/* Column 5: Company & Legal */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
-              <span>Company &amp; Legal</span>
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-zinc-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
+              <span>About &amp; Trust</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
@@ -158,32 +223,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
+                  Privacy Policy (Client-Side)
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="hover:text-white transition-colors">
                   Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/bulk-mailer" className="hover:text-white transition-colors">
-                  Bulk Mailer (Gmail API)
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/resume-builder" className="hover:text-white transition-colors text-emerald-400 font-semibold">
-                  ATS Resume Builder (New)
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/recruiter-matcher" className="hover:text-white transition-colors">
-                  Recruiter ATS Matcher
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/domain-checker" className="hover:text-white transition-colors">
-                  Domain WHOIS &amp; DNS
                 </Link>
               </li>
             </ul>

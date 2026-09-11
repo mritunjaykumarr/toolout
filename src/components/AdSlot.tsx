@@ -3,12 +3,14 @@
 import { useEffect, useRef } from "react";
 
 interface AdSlotProps {
+  id?: string;
   slotId?: string;
   format?: "auto" | "horizontal" | "rectangle";
   className?: string;
 }
 
 export default function AdSlot({
+  id,
   slotId = "1234567890",
   format = "auto",
   className = ""

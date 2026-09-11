@@ -7,7 +7,7 @@ import ToolDemoPreview from "./ToolDemoPreview";
 export interface ToolItemData {
   id: string;
   title: string;
-  category: "media-files" | "email-outreach" | "career-hiring" | "web-domain" | "code-types" | "crypto-utils" | "transit-travel";
+  category: "media-files" | "email-outreach" | "career-hiring" | "web-domain" | "code-types" | "crypto-utils" | "transit-travel" | "text-content" | "business-finance";
   categoryLabel: string;
   desc: string;
   path: string;
@@ -25,6 +25,22 @@ const CATEGORY_STYLES: Record<string, {
   iconBg: string;
   iconColor: string;
 }> = {
+  "text-content": {
+    glowClass: "cat-glow-pdf",
+    badgeBg: "bg-purple-500/10",
+    badgeText: "text-purple-300",
+    badgeBorder: "border-purple-500/20",
+    iconBg: "bg-purple-500/15",
+    iconColor: "text-purple-400",
+  },
+  "business-finance": {
+    glowClass: "cat-glow-career",
+    badgeBg: "bg-amber-500/10",
+    badgeText: "text-amber-300",
+    badgeBorder: "border-amber-500/20",
+    iconBg: "bg-amber-500/15",
+    iconColor: "text-amber-400",
+  },
   "media-files": {
     glowClass: "cat-glow-pdf",
     badgeBg: "bg-rose-500/10",

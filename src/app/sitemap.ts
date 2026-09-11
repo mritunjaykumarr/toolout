@@ -30,6 +30,48 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.99,
     },
     {
+      url: `${baseUrl}/tools/qr-code-generator`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/word-counter`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/case-converter`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/tools/diff-checker`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/tools/password-generator`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/tools/invoice-generator`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/tools/json-formatter`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/tools/pdf-suite`,
       lastModified: now,
       changeFrequency: "daily" as const,

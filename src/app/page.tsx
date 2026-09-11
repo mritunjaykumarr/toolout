@@ -8,7 +8,8 @@ import {
   Play, ArrowRight, Search, Mail,
   Briefcase, Check, Sliders, FileText, PenTool,
   Minimize2, FileEdit, Sparkles, X,
-  ShieldCheck, Zap, Lock, ChevronDown, ChevronUp, Layers, HelpCircle, Flame
+  ShieldCheck, Zap, Lock, ChevronDown, ChevronUp, Layers, HelpCircle, Flame,
+  QrCode, FileJson, KeyRound, SplitSquareVertical, Type, Receipt
 } from "lucide-react";
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
@@ -26,6 +27,8 @@ const TOOLS_DATA: ToolItemData[] = [
       "ATS Resume Builder",
       "Resume Builder",
       "Resume Maker",
+      "Resume Buildrr",
+      "Resume Buildr",
       "CV Builder",
       "CV Maker",
       "Resume Buider",
@@ -35,6 +38,9 @@ const TOOLS_DATA: ToolItemData[] = [
       "Greenhouse ATS",
       "AI Resume Writer",
       "Job Application",
+      "Free Resume Maker Online No Sign Up",
+      "ATS Friendly Resume",
+      "buildrr",
       "buider",
       "resum",
       "cv"
@@ -65,6 +71,87 @@ const TOOLS_DATA: ToolItemData[] = [
     tags: ["Image Compressor", "Image Resizer", "WebP", "Crop Scale"],
     badge: "Popular",
     isTrending: true
+  },
+  {
+    id: "qr-code-generator",
+    title: "Custom QR Code Studio & Vector Maker",
+    category: "media-files",
+    categoryLabel: "Media & Graphics",
+    desc: "Generate high-resolution custom QR codes for websites, Wi-Fi keys, vCards, and emails. Upload logos, customize dot colors, and export crisp SVG or PNG vectors with 0 server uploads.",
+    path: "/tools/qr-code-generator",
+    icon: QrCode,
+    tags: ["QR Code Generator", "QR Maker", "WiFi QR", "vCard QR", "Custom QR", "SVG QR", "QR with logo", "Free QR"],
+    badge: "Trending",
+    isTrending: true
+  },
+  {
+    id: "word-counter",
+    title: "Online Word Counter & Text Studio",
+    category: "text-content",
+    categoryLabel: "Text & Content",
+    desc: "Real-time word count, character count with/without spaces, sentences, reading and speaking duration, and keyword density frequency meter.",
+    path: "/tools/word-counter",
+    icon: Type,
+    tags: ["Word Counter", "Character Counter", "Reading Time", "Keyword Density", "Word Count", "Text Counter"],
+    badge: "Trending",
+    isTrending: true
+  },
+  {
+    id: "invoice-generator",
+    title: "Free Online Invoice & Receipt Generator",
+    category: "business-finance",
+    categoryLabel: "Business & Billing",
+    desc: "Create professional client invoices with itemized billing, multi-currency support, automated tax calculations, and instant vector PDF export.",
+    path: "/tools/invoice-generator",
+    icon: Receipt,
+    tags: ["Invoice Generator", "Free Invoice Maker", "Receipt Generator", "Freelance Invoice", "PDF Invoice", "Billing"],
+    badge: "Featured",
+    isTrending: true
+  },
+  {
+    id: "diff-checker",
+    title: "Online Diff Checker & Text Comparator",
+    category: "code-types",
+    categoryLabel: "Code & Engineering",
+    desc: "Compare two text documents or code files side-by-side. Highlight deletions, additions, and inline differences with zero server uploads.",
+    path: "/tools/diff-checker",
+    icon: SplitSquareVertical,
+    tags: ["Diff Checker", "Text Compare", "Code Diff", "Compare Texts", "LCS Diff", "Merge Compare"],
+    badge: "Popular",
+    isTrending: true
+  },
+  {
+    id: "password-generator",
+    title: "Ultra-Secure Password & Passphrase Generator",
+    category: "crypto-utils",
+    categoryLabel: "Crypto & Utilities",
+    desc: "Generate cryptographically secure passwords and memorable Diceware passphrases with entropy meters and zero network transmission via Web Crypto CSPRNG.",
+    path: "/tools/password-generator",
+    icon: KeyRound,
+    tags: ["Password Generator", "Random Password", "Strong Password", "Passphrase Generator", "Diceware", "Secure Key"],
+    badge: "Featured"
+  },
+  {
+    id: "case-converter",
+    title: "Case Converter & Code Casing Formatter",
+    category: "text-content",
+    categoryLabel: "Text & Content",
+    desc: "Transform text between Sentence case, UPPERCASE, lowercase, Title Case, camelCase, PascalCase, snake_case, and kebab-case with 1-click clipboard export.",
+    path: "/tools/case-converter",
+    icon: Type,
+    tags: ["Case Converter", "Title Case", "Uppercase", "Lowercase", "camelCase", "snake_case", "kebab-case"],
+    badge: "Popular"
+  },
+  {
+    id: "json-formatter",
+    title: "JSON Formatter, Validator & Beautifier",
+    category: "code-types",
+    categoryLabel: "Code & Engineering",
+    desc: "Validate JSON syntax in real-time, pinpoint parse errors with line numbers, format with custom indentation, minify payloads, or explore with a collapsible tree view.",
+    path: "/tools/json-formatter",
+    icon: FileJson,
+    tags: ["JSON Formatter", "JSON Validator", "JSON Beautifier", "Minify JSON", "JSON Tree", "JSON Lint"],
+    badge: "Popular"
   },
   {
     id: "recruiter-matcher",
@@ -227,7 +314,21 @@ const CATEGORIES: CategoryMeta[] = [
     key: "trending",
     label: "🔥 Trending",
     icon: Flame,
-    desc: "Top viral and most-used tools: ATS Resume Builder, PDF Editor, Image Compressor, Recruiter Matcher.",
+    desc: "Top viral and most-used tools: ATS Resume Builder, QR Code Studio, Word Counter, PDF Editor, Image Compressor, Invoice Maker.",
+    badgeColor: "text-amber-400 bg-amber-500/10",
+  },
+  {
+    key: "text-content",
+    label: "Text & Content",
+    icon: Type,
+    desc: "Word & character counter, Case converter, reading speed meters, and keyword frequency analyzer.",
+    badgeColor: "text-purple-400 bg-purple-500/10",
+  },
+  {
+    key: "business-finance",
+    label: "Business & Billing",
+    icon: Receipt,
+    desc: "Professional vector PDF invoices, client billing, itemized receipts, and tax calculations.",
     badgeColor: "text-amber-400 bg-amber-500/10",
   },
   {
@@ -359,17 +460,35 @@ function HomeContent() {
       const matchesTokens = queryWords.some((word) => {
         if (toolSearchString.includes(word)) return true;
         // Typo tolerance: "buider" -> "builder", "resum" -> "resume", "cv" -> "resume"
-        if (word.startsWith("buid") || word.includes("buid") || word.startsWith("build")) {
+        if (word.startsWith("buid") || word.includes("buid") || word.startsWith("build") || word.includes("buildr")) {
           return tool.id.includes("builder");
         }
-        if (word.startsWith("resum") || word.includes("resum") || word === "cv") {
+        if (word.startsWith("resum") || word.includes("resum") || word === "cv" || word === "curriculum") {
           return tool.id.includes("resume") || tool.category === "career-hiring";
         }
-        if (word.startsWith("compres") || word.includes("shrink")) {
+        if (word.startsWith("compres") || word.includes("shrink") || word.includes("resiz")) {
           return tool.id.includes("compress") || tool.id.includes("resizer");
         }
-        if (word.startsWith("edit") || word.includes("annotat")) {
+        if (word.startsWith("edit") || word.includes("annotat") || word.includes("sign")) {
           return tool.id.includes("editor");
+        }
+        if (word.startsWith("qr") || word.includes("barcode")) {
+          return tool.id.includes("qr");
+        }
+        if (word.startsWith("invoic") || word.startsWith("receipt") || word.startsWith("bill")) {
+          return tool.id.includes("invoice");
+        }
+        if (word.startsWith("diff") || word.startsWith("compar")) {
+          return tool.id.includes("diff");
+        }
+        if (word.startsWith("word") || word.startsWith("count")) {
+          return tool.id.includes("word-counter") || tool.id.includes("counter");
+        }
+        if (word.startsWith("pass") || word.startsWith("pwd")) {
+          return tool.id.includes("password");
+        }
+        if (word.startsWith("json") || word.startsWith("format")) {
+          return tool.id.includes("json");
         }
         return false;
       });
@@ -484,11 +603,13 @@ function HomeContent() {
             <span className="text-zinc-500 font-mono text-[11px]">Popular:</span>
             {[
               { label: "ATS Resume Builder", path: "/tools/resume-builder", color: "hover:border-emerald-500/50 hover:text-emerald-300 font-semibold" },
+              { label: "QR Code Studio", path: "/tools/qr-code-generator", color: "hover:border-cyan-500/50 hover:text-cyan-300 font-semibold" },
+              { label: "Word Counter", path: "/tools/word-counter", color: "hover:border-emerald-500/50 hover:text-emerald-300" },
               { label: "PDF Editor", path: "/tools/pdf-editor", color: "hover:border-rose-500/50 hover:text-rose-300" },
               { label: "Image Compressor", path: "/tools/image-resizer", color: "hover:border-purple-500/50 hover:text-purple-300" },
+              { label: "Invoice Maker", path: "/tools/invoice-generator", color: "hover:border-amber-500/50 hover:text-amber-300" },
               { label: "Word to PDF", path: "/tools/pdf-suite?tab=word-to-pdf", color: "hover:border-blue-500/50 hover:text-blue-300" },
-              { label: "Bulk Mailer", path: "/tools/bulk-mailer", color: "hover:border-cyan-500/50 hover:text-cyan-300" },
-              { label: "File Converter", path: "/tools/file-converter", color: "hover:border-sky-500/50 hover:text-sky-300" },
+              { label: "Diff Checker", path: "/tools/diff-checker", color: "hover:border-indigo-500/50 hover:text-indigo-300" },
             ].map((shortcut) => (
               <Link
                 key={shortcut.label}
