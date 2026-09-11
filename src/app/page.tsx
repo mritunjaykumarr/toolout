@@ -8,12 +8,40 @@ import {
   Play, ArrowRight, Search, Mail,
   Briefcase, Check, Sliders, FileText, PenTool,
   Minimize2, FileEdit, Sparkles, X,
-  ShieldCheck, Zap, Lock, ChevronDown, ChevronUp, Layers, HelpCircle
+  ShieldCheck, Zap, Lock, ChevronDown, ChevronUp, Layers, HelpCircle, Flame
 } from "lucide-react";
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
 
 const TOOLS_DATA: ToolItemData[] = [
+  {
+    id: "resume-builder",
+    title: "ATS Friendly Resume Builder",
+    category: "career-hiring",
+    categoryLabel: "Career & Hiring",
+    desc: "Build a job-winning, recruiter-approved resume engineered to pass Workday, Greenhouse, Taleo, and Lever applicant tracking systems. AI bullet generator, live ATS score meter, and clean vector PDF export.",
+    path: "/tools/resume-builder",
+    icon: Sparkles,
+    tags: [
+      "ATS Resume Builder",
+      "Resume Builder",
+      "Resume Maker",
+      "CV Builder",
+      "CV Maker",
+      "Resume Buider",
+      "Harvard Template",
+      "Free PDF Export",
+      "Workday ATS",
+      "Greenhouse ATS",
+      "AI Resume Writer",
+      "Job Application",
+      "buider",
+      "resum",
+      "cv"
+    ],
+    badge: "Trending",
+    isTrending: true
+  },
   {
     id: "pdf-editor",
     title: "Interactive PDF Document Editor",
@@ -23,7 +51,8 @@ const TOOLS_DATA: ToolItemData[] = [
     path: "/tools/pdf-editor",
     icon: PenTool,
     tags: ["PDF Editor", "Sign PDF", "Redact", "Annotate"],
-    badge: "Popular"
+    badge: "Popular",
+    isTrending: true
   },
   {
     id: "image-resizer",
@@ -34,7 +63,20 @@ const TOOLS_DATA: ToolItemData[] = [
     path: "/tools/image-resizer",
     icon: Minimize2,
     tags: ["Image Compressor", "Image Resizer", "WebP", "Crop Scale"],
-    badge: "Popular"
+    badge: "Popular",
+    isTrending: true
+  },
+  {
+    id: "recruiter-matcher",
+    title: "Recruiter JD Matcher & ATS Scorecard",
+    category: "career-hiring",
+    categoryLabel: "Career & Hiring",
+    desc: "Evaluate any tech job description against required technical competencies. Instant ATS score calculation, skill overlap, and pitch generation.",
+    path: "/tools/recruiter-matcher",
+    icon: Briefcase,
+    tags: ["ATS Scorecard", "JD Matcher", "Cover Letter", "Resume Matcher"],
+    badge: "Featured",
+    isTrending: true
   },
   {
     id: "word-to-pdf",
@@ -45,7 +87,8 @@ const TOOLS_DATA: ToolItemData[] = [
     path: "/tools/pdf-suite?tab=word-to-pdf",
     icon: FileText,
     tags: [".docx to .pdf", "Word to PDF", "Document Converter"],
-    badge: "Featured"
+    badge: "Featured",
+    isTrending: true
   },
   {
     id: "pdf-to-word",
@@ -86,7 +129,9 @@ const TOOLS_DATA: ToolItemData[] = [
     desc: "Convert JPG to PNG, PNG to JPG, WEBP, extract MP4 video to MP3 audio, and transform CSV to JSON 100% locally in your browser with zero server uploads.",
     path: "/tools/file-converter",
     icon: Sliders,
-    tags: ["JPG to PNG", "MP4 to MP3", "Audio Extractor", "WEBP"]
+    tags: ["JPG to PNG", "MP4 to MP3", "Audio Extractor", "WEBP"],
+    badge: "Popular",
+    isTrending: true
   },
   {
     id: "bulk-mailer",
@@ -97,28 +142,8 @@ const TOOLS_DATA: ToolItemData[] = [
     path: "/tools/bulk-mailer",
     icon: Mail,
     tags: ["Gmail API", "CSV Automation", "OAuth2"],
-    badge: "Featured"
-  },
-  {
-    id: "resume-builder",
-    title: "ATS Friendly Resume Builder",
-    category: "career-hiring",
-    categoryLabel: "Career & Hiring",
-    desc: "Build a clean, recruiter-approved resume engineered to pass Workday, Greenhouse, Taleo, and Lever applicant tracking systems. Live ATS score meter and instant vector PDF export.",
-    path: "/tools/resume-builder",
-    icon: Sparkles,
-    tags: ["ATS Resume Builder", "Harvard Template", "Resume Maker", "Free PDF Export"],
-    badge: "New"
-  },
-  {
-    id: "recruiter-matcher",
-    title: "Recruiter JD Matcher & ATS Scorecard",
-    category: "career-hiring",
-    categoryLabel: "Career & Hiring",
-    desc: "Evaluate any tech job description against required technical competencies. Instant ATS score calculation, skill overlap, and pitch generation.",
-    path: "/tools/recruiter-matcher",
-    icon: Briefcase,
-    tags: ["ATS Scorecard", "JD Matcher", "Cover Letter"]
+    badge: "Featured",
+    isTrending: true
   },
   {
     id: "domain-checker",
@@ -199,6 +224,20 @@ const CATEGORIES: CategoryMeta[] = [
     badgeColor: "text-white bg-white/10",
   },
   {
+    key: "trending",
+    label: "🔥 Trending",
+    icon: Flame,
+    desc: "Top viral and most-used tools: ATS Resume Builder, PDF Editor, Image Compressor, Recruiter Matcher.",
+    badgeColor: "text-amber-400 bg-amber-500/10",
+  },
+  {
+    key: "career-hiring",
+    label: "Career & Hiring",
+    icon: Briefcase,
+    desc: "AI Resume Builder, Job description matcher, keyword gap analysis, and instant ATS score generator.",
+    badgeColor: "text-emerald-400 bg-emerald-500/10",
+  },
+  {
     key: "media-files",
     label: "PDF & Documents",
     icon: FileText,
@@ -211,13 +250,6 @@ const CATEGORIES: CategoryMeta[] = [
     icon: Mail,
     desc: "Official Gmail API campaign sender, CSV contact automation, and personalized cold outreach.",
     badgeColor: "text-cyan-400 bg-cyan-500/10",
-  },
-  {
-    key: "career-hiring",
-    label: "Career & Hiring",
-    icon: Briefcase,
-    desc: "Job description matcher, keyword gap analysis, and instant ATS score generator.",
-    badgeColor: "text-amber-400 bg-amber-500/10",
   },
   {
     key: "web-domain",
@@ -304,14 +336,45 @@ function HomeContent() {
 
   const filteredTools = useMemo(() => {
     return TOOLS_DATA.filter((tool) => {
-      const matchesCategory = activeCategory === "all" || tool.category === activeCategory;
+      const matchesCategory =
+        activeCategory === "all" ||
+        (activeCategory === "trending" ? !!tool.isTrending : tool.category === activeCategory);
+
       const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        tool.title.toLowerCase().includes(q) ||
-        tool.desc.toLowerCase().includes(q) ||
-        tool.tags.some((t) => t.toLowerCase().includes(q));
-      return matchesCategory && matchesSearch;
+      if (!q) return matchesCategory;
+
+      const toolSearchString = [
+        tool.title,
+        tool.desc,
+        tool.id,
+        tool.categoryLabel,
+        ...(tool.tags || []),
+      ].join(" ").toLowerCase();
+
+      // Direct full string match
+      if (toolSearchString.includes(q)) return matchesCategory;
+
+      // Tokenized word matching with typo resilience
+      const queryWords = q.split(/\s+/).filter((w) => w.length > 1);
+      const matchesTokens = queryWords.some((word) => {
+        if (toolSearchString.includes(word)) return true;
+        // Typo tolerance: "buider" -> "builder", "resum" -> "resume", "cv" -> "resume"
+        if (word.startsWith("buid") || word.includes("buid") || word.startsWith("build")) {
+          return tool.id.includes("builder");
+        }
+        if (word.startsWith("resum") || word.includes("resum") || word === "cv") {
+          return tool.id.includes("resume") || tool.category === "career-hiring";
+        }
+        if (word.startsWith("compres") || word.includes("shrink")) {
+          return tool.id.includes("compress") || tool.id.includes("resizer");
+        }
+        if (word.startsWith("edit") || word.includes("annotat")) {
+          return tool.id.includes("editor");
+        }
+        return false;
+      });
+
+      return matchesCategory && matchesTokens;
     });
   }, [activeCategory, searchQuery]);
 
@@ -399,7 +462,7 @@ function HomeContent() {
               <Search className="w-5 h-5 text-zinc-400 ml-3.5 shrink-0" />
               <input
                 type="text"
-                placeholder="Search tools (e.g. PDF Editor, Word to PDF, Compress Image)..."
+                placeholder="Search tools (e.g. ATS Resume Builder, PDF Editor, Compress Image)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3 py-2.5 bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none font-sans"
@@ -451,7 +514,7 @@ function HomeContent() {
                 <FileText className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-base font-bold text-white font-mono">15+ Tools</div>
+                <div className="text-base font-bold text-white font-mono">16+ Tools</div>
                 <div className="text-[11px] text-zinc-400">Document &amp; Media Suites</div>
               </div>
             </div>
@@ -512,11 +575,16 @@ function HomeContent() {
         </div>
 
         {/* Category Navigation Pills */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-2">
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.key && !searchQuery;
-            const toolCount = cat.key === "all" ? TOOLS_DATA.length : TOOLS_DATA.filter((t) => t.category === cat.key).length;
+            const toolCount =
+              cat.key === "all"
+                ? TOOLS_DATA.length
+                : cat.key === "trending"
+                ? TOOLS_DATA.filter((t) => t.isTrending).length
+                : TOOLS_DATA.filter((t) => t.category === cat.key).length;
             return (
               <button
                 key={cat.key}
@@ -546,17 +614,46 @@ function HomeContent() {
 
         {/* Tools Cards Grid */}
         {filteredTools.length === 0 ? (
-          <div className="py-20 text-center rounded-2xl bg-[#0a0a0c] border border-white/10 space-y-3">
-            <p className="text-zinc-400 text-sm">No utilities found matching "{searchQuery}".</p>
-            <button
-              onClick={() => {
-                setSearchQuery("");
-                setActiveCategory("all");
-              }}
-              className="btn-solid text-xs"
-            >
-              Reset Filters
-            </button>
+          <div className="py-16 px-4 text-center rounded-2xl bg-[#0a0a0c] border border-white/10 space-y-4">
+            <p className="text-zinc-400 text-sm">No utilities found matching &ldquo;{searchQuery}&rdquo;.</p>
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
+              <span className="text-zinc-500 font-mono text-[11px]">Popular Searches:</span>
+              <button
+                onClick={() => setSearchQuery("Resume Builder")}
+                className="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20 font-semibold transition-colors"
+              >
+                ✨ ATS Resume Builder
+              </button>
+              <button
+                onClick={() => setSearchQuery("PDF Editor")}
+                className="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-500/20 hover:bg-rose-500/20 transition-colors"
+              >
+                Interactive PDF Editor
+              </button>
+              <button
+                onClick={() => setSearchQuery("Image Compressor")}
+                className="px-3 py-1.5 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/20 hover:bg-purple-500/20 transition-colors"
+              >
+                Image Compressor
+              </button>
+              <button
+                onClick={() => setSearchQuery("Recruiter Matcher")}
+                className="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
+              >
+                Recruiter Matcher
+              </button>
+            </div>
+            <div>
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveCategory("all");
+                }}
+                className="btn-solid text-xs mt-2"
+              >
+                Reset All Filters
+              </button>
+            </div>
           </div>
         ) : (
           <div id="popular-tools" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

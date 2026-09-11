@@ -13,7 +13,8 @@ export interface ToolItemData {
   path: string;
   icon: any;
   tags: string[];
-  badge?: "Popular" | "New" | "Featured" | "Updated";
+  badge?: "Popular" | "New" | "Featured" | "Updated" | "Trending";
+  isTrending?: boolean;
 }
 
 const CATEGORY_STYLES: Record<string, {
@@ -109,8 +110,14 @@ export default function ToolCard({ tool }: { tool: ToolItemData }) {
           </div>
 
           {tool.badge && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-black shadow-xs">
-              <Sparkles className="w-2.5 h-2.5 fill-black" />
+            <span
+              className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs ${
+                tool.badge === "Trending"
+                  ? "bg-gradient-to-r from-amber-400 via-rose-400 to-emerald-400 text-black shadow-amber-500/20 font-black"
+                  : "bg-white text-black"
+              }`}
+            >
+              <Sparkles className="w-2.5 h-2.5 fill-current" />
               {tool.badge}
             </span>
           )}

@@ -127,6 +127,43 @@ const DEFAULT_RESUME: ResumeData = {
   ]
 };
 
+const BLANK_RESUME: ResumeData = {
+  fullName: "",
+  title: "",
+  email: "",
+  phone: "",
+  location: "",
+  website: "",
+  linkedin: "",
+  github: "",
+  summary: "",
+  skills: "",
+  experiences: [
+    {
+      id: "exp-1",
+      role: "",
+      company: "",
+      location: "",
+      startDate: "",
+      endDate: "",
+      isCurrent: true,
+      bullets: [""]
+    }
+  ],
+  educations: [
+    {
+      id: "edu-1",
+      degree: "",
+      school: "",
+      location: "",
+      year: "",
+      gpa: ""
+    }
+  ],
+  projects: [],
+  certifications: []
+};
+
 export default function ResumeBuilderPage() {
   const [resume, setResume] = useState<ResumeData>(DEFAULT_RESUME);
   const [template, setTemplate] = useState<"ivy" | "modern" | "minimal">("ivy");
@@ -581,12 +618,56 @@ export default function ResumeBuilderPage() {
           </button>
 
           <button
-            onClick={() => setResume(DEFAULT_RESUME)}
+            onClick={() => {
+              if (confirm("Clear form and start with a blank canvas?")) {
+                setResume(BLANK_RESUME);
+                showToast("✨ Started fresh with a blank resume canvas!");
+              }
+            }}
+            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-xs border border-white/5 transition-colors"
+            title="Start from a blank canvas"
+          >
+            Clear / Blank
+          </button>
+
+          <button
+            onClick={() => {
+              setResume(DEFAULT_RESUME);
+              showToast("Loaded sample Harvard engineering resume!");
+            }}
             className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white text-xs border border-white/5 transition-colors"
             title="Reset to default sample"
           >
-            Reset
+            Sample Data
           </button>
+        </div>
+      </div>
+
+      {/* 3-Step Guided Workflow Banner */}
+      <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/20 via-[#0a0a0c] to-cyan-950/20 border border-emerald-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-[11px] border border-emerald-500/30">1</span>
+            <span className="text-zinc-200 font-medium">Fill in Your Details</span>
+            <span className="text-zinc-500 hidden sm:inline">(or click AI buttons to polish)</span>
+          </div>
+          <span className="text-zinc-600 hidden md:inline">→</span>
+          <div className="flex items-center gap-2">
+            <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-[11px] border border-cyan-500/30">2</span>
+            <span className="text-zinc-200 font-medium">Check Live ATS Meter</span>
+            <span className="text-zinc-500 hidden sm:inline">(aim for 90%+)</span>
+          </div>
+          <span className="text-zinc-600 hidden md:inline">→</span>
+          <div className="flex items-center gap-2">
+            <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-[11px] border border-purple-500/30">3</span>
+            <span className="text-zinc-200 font-medium">Click Download Clean PDF</span>
+            <span className="text-zinc-500 hidden sm:inline">(Select &ldquo;Save as PDF&rdquo;)</span>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 self-end md:self-auto">
+          <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5" /> 100% Client-Side Vector PDF
+          </span>
         </div>
       </div>
 
