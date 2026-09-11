@@ -117,6 +117,39 @@ export const metadata: Metadata = {
   },
 };
 
+const globalJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://toolout.online/#website",
+      "url": "https://toolout.online",
+      "name": "ToolOut",
+      "description":
+        "100% free, private online tools. Compress images, edit existing PDF text, convert files, send bulk emails, and build AI-powered ATS resumes.",
+      "publisher": {
+        "@id": "https://toolout.online/#organization",
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://toolout.online/?search={search_term_string}",
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://toolout.online/#organization",
+      "name": "ToolOut",
+      "url": "https://toolout.online",
+      "logo": "https://toolout.online/icon.svg",
+      "sameAs": ["https://twitter.com/toolout_online"],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -129,6 +162,10 @@ export default function RootLayout({
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7211021479773356"
           crossOrigin="anonymous"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
       </head>
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-[#050505] text-white min-h-screen flex flex-col selection:bg-white/20 selection:text-white`}>

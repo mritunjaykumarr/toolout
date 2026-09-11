@@ -100,6 +100,17 @@ const TOOLS_DATA: ToolItemData[] = [
     badge: "Featured"
   },
   {
+    id: "resume-builder",
+    title: "ATS Friendly Resume Builder",
+    category: "career-hiring",
+    categoryLabel: "Career & Hiring",
+    desc: "Build a clean, recruiter-approved resume engineered to pass Workday, Greenhouse, Taleo, and Lever applicant tracking systems. Live ATS score meter and instant vector PDF export.",
+    path: "/tools/resume-builder",
+    icon: Sparkles,
+    tags: ["ATS Resume Builder", "Harvard Template", "Resume Maker", "Free PDF Export"],
+    badge: "New"
+  },
+  {
     id: "recruiter-matcher",
     title: "Recruiter JD Matcher & ATS Scorecard",
     category: "career-hiring",
@@ -409,6 +420,7 @@ function HomeContent() {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs">
             <span className="text-zinc-500 font-mono text-[11px]">Popular:</span>
             {[
+              { label: "ATS Resume Builder", path: "/tools/resume-builder", color: "hover:border-emerald-500/50 hover:text-emerald-300 font-semibold" },
               { label: "PDF Editor", path: "/tools/pdf-editor", color: "hover:border-rose-500/50 hover:text-rose-300" },
               { label: "Image Compressor", path: "/tools/image-resizer", color: "hover:border-purple-500/50 hover:text-purple-300" },
               { label: "Word to PDF", path: "/tools/pdf-suite?tab=word-to-pdf", color: "hover:border-blue-500/50 hover:text-blue-300" },

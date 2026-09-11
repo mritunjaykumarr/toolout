@@ -28,9 +28,26 @@ export interface TrendingToolSlide {
 
 export const TRENDING_TOOLS: TrendingToolSlide[] = [
   {
-    id: "pdf-editor",
-    rank: "🔥 #1 TRENDING TODAY",
+    id: "resume-builder",
+    rank: "⭐ #1 CAREER ESSENTIAL",
     rankNum: "01",
+    title: "ATS Friendly Resume Builder",
+    tagline: "99% Workday & Greenhouse Parser Pass Rate",
+    desc: "Build a job-winning, recruiter-approved resume formatted to pass Workday, Greenhouse, Taleo, and Lever ATS parsers. Live optimization meter and instant clean PDF download.",
+    category: "Career & Resume",
+    accentGradient: "from-emerald-400 via-teal-500 to-cyan-500",
+    borderColor: "border-emerald-500/40",
+    badgeBg: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+    glowColor: "rgba(16, 185, 129, 0.35)",
+    image: "/banners/trending-resume.jpg",
+    path: "/tools/resume-builder",
+    highlights: ["99% Parser Pass Rate", "Real-Time ATS Meter", "Clean Harvard Format"],
+    stats: "99% Pass Rate • 100% Free"
+  },
+  {
+    id: "pdf-editor",
+    rank: "🔥 #2 TRENDING TODAY",
+    rankNum: "02",
     title: "Interactive PDF Editor & Digital Signer",
     tagline: "The Complete Client-Side PDF Workspace",
     desc: "Edit existing PDF text directly in your browser, draw signatures, blackout sensitive data, and export signed PDFs with zero server uploads.",
@@ -46,8 +63,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
   },
   {
     id: "image-resizer",
-    rank: "⚡ #2 MOST POPULAR UTILITY",
-    rankNum: "02",
+    rank: "⚡ #3 MOST POPULAR UTILITY",
+    rankNum: "03",
     title: "Image Compressor & Resizer Studio",
     tagline: "Up to 80% Reduction With Zero Quality Loss",
     desc: "Shrink JPEG, PNG & WebP images by up to 80% with real-time compression slider preview, dimension scaling, and zero upload limits.",
@@ -62,9 +79,26 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     stats: "80% Size Reduction • Real-time Slider"
   },
   {
+    id: "recruiter-matcher",
+    rank: "🎯 #4 AI CAREER TOOL",
+    rankNum: "04",
+    title: "Recruiter ATS Matcher & Resume Scorer",
+    tagline: "Intelligent Job Description Fit Analysis",
+    desc: "AI-powered keyword matching against modern ATS algorithms. Discover matched skills, identify missing requirements, and generate tailored elevator pitches.",
+    category: "AI & Career",
+    accentGradient: "from-amber-500 via-orange-500 to-rose-500",
+    borderColor: "border-amber-500/40",
+    badgeBg: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    glowColor: "rgba(245, 158, 11, 0.35)",
+    image: "/banners/trending-ats.jpg",
+    path: "/tools/recruiter-matcher",
+    highlights: ["98% Score Accuracy", "ATS Keyword Audit", "Custom Elevator Pitch"],
+    stats: "Live Compatibility Gauge • Instant Report"
+  },
+  {
     id: "file-converter",
-    rank: "🚀 #3 ULTRA-FAST CONVERSION",
-    rankNum: "03",
+    rank: "🚀 #5 ULTRA-FAST CONVERSION",
+    rankNum: "05",
     title: "Word (.docx) & Document Converter",
     tagline: "Instant Client-Side Document Transformation",
     desc: "Convert Microsoft Word documents (.docx) to PDF with clean layout or extract PDF to Word without needing MS Office installed.",
@@ -80,8 +114,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
   },
   {
     id: "bulk-mailer",
-    rank: "📬 #4 EMAIL AUTOMATION",
-    rankNum: "04",
+    rank: "📬 #6 EMAIL AUTOMATION",
+    rankNum: "06",
     title: "Bulk Email Sender (Official Gmail API)",
     tagline: "High-Delivery Cold Mail Campaign Dispatcher",
     desc: "Direct Gmail API integration with official Google OAuth2. Send personalized cold email batches with custom variables and 0% tracking risk.",
@@ -94,23 +128,6 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     path: "/tools/bulk-mailer",
     highlights: ["Official Gmail OAuth2", "Custom CSV Variables", "Delivery Telemetry"],
     stats: "10,000+ Sent • OAuth2 Verified"
-  },
-  {
-    id: "recruiter-matcher",
-    rank: "🎯 #5 AI CAREER TOOL",
-    rankNum: "05",
-    title: "Recruiter ATS Matcher & Resume Scorer",
-    tagline: "Intelligent Job Description Fit Analysis",
-    desc: "AI-powered keyword matching against modern ATS algorithms. Discover matched skills, identify missing requirements, and generate tailored elevator pitches.",
-    category: "AI & Career",
-    accentGradient: "from-amber-500 via-orange-500 to-rose-500",
-    borderColor: "border-amber-500/40",
-    badgeBg: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    glowColor: "rgba(245, 158, 11, 0.35)",
-    image: "/banners/trending-ats.jpg",
-    path: "/tools/recruiter-matcher",
-    highlights: ["98% Score Accuracy", "ATS Keyword Audit", "Custom Elevator Pitch"],
-    stats: "Live Compatibility Gauge • Instant Report"
   }
 ];
 
@@ -388,7 +405,7 @@ export default function TrendingBanner() {
             </div>
 
             {/* Quick Switcher Thumbnails */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
               {TRENDING_TOOLS.map((t, idx) => {
                 const isActive = currentIndex === idx;
                 return (

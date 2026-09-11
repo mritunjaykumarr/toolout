@@ -353,7 +353,49 @@ export default function ToolDemoPreview({ toolId }: ToolDemoPreviewProps) {
       );
 
     /* ------------------------------------------------------------- */
-    /* 9. RECRUITER JD MATCHER & ATS                                 */
+    /* 8.5 ATS RESUME BUILDER                                        */
+    /* ------------------------------------------------------------- */
+    case "resume-builder":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-emerald-400" />
+              ATS Resume Builder
+            </span>
+            <span className="text-emerald-300 font-bold font-mono">99% ATS Pass</span>
+          </div>
+
+          {/* Mini Resume Canvas Sheet */}
+          <div className="bg-white/95 text-zinc-900 rounded-lg p-2.5 shadow-md my-auto space-y-1.5">
+            <div className="flex items-center justify-between border-b border-zinc-200 pb-1">
+              <div className="space-y-0.5">
+                <div className="h-2 w-24 bg-zinc-900 rounded-sm font-bold" />
+                <div className="h-1.5 w-16 bg-zinc-400 rounded-sm" />
+              </div>
+              <span className="px-1 py-0.5 rounded bg-emerald-500/10 text-emerald-700 font-mono font-bold text-[8px]">
+                Harvard Standard
+              </span>
+            </div>
+            <div className="space-y-1 pt-0.5">
+              <div className="h-1.5 w-full bg-zinc-200 rounded-sm" />
+              <div className="h-1.5 w-4/5 bg-zinc-200 rounded-sm" />
+              <div className="flex items-center gap-1.5 pt-0.5">
+                <span className="h-1 w-1 rounded-full bg-zinc-700" />
+                <div className="h-1.5 w-2/3 bg-zinc-300 rounded-sm" />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>Clean Vector PDF</span>
+            <span className="text-emerald-400 font-semibold">100% Free &amp; Private</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 9. RECRUITER & ATS MATCHER                                    */
     /* ------------------------------------------------------------- */
     case "recruiter-matcher":
       return (

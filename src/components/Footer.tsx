@@ -167,6 +167,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/resume-builder" className="hover:text-white transition-colors text-emerald-400 font-semibold">
+                  ATS Resume Builder (New)
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/recruiter-matcher" className="hover:text-white transition-colors">
                   Recruiter ATS Matcher
                 </Link>
