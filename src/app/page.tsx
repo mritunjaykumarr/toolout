@@ -16,6 +16,18 @@ import AdSlot from "@/components/AdSlot";
 
 const TOOLS_DATA: ToolItemData[] = [
   {
+    id: "qr-code-generator",
+    title: "Custom QR Code Studio & Vector Maker",
+    category: "media-files",
+    categoryLabel: "Media & Graphics",
+    desc: "Generate high-resolution custom QR codes for websites, Wi-Fi keys, vCards, and emails. Upload logos, customize dot colors, and export crisp SVG or PNG vectors with 0 server uploads.",
+    path: "/tools/qr-code-generator",
+    icon: QrCode,
+    tags: ["QR Code Generator", "QR Maker", "WiFi QR", "vCard QR", "Custom QR", "SVG QR", "QR with logo", "Free QR"],
+    badge: "Trending",
+    isTrending: true
+  },
+  {
     id: "resume-builder",
     title: "ATS Friendly Resume Builder",
     category: "career-hiring",
@@ -70,18 +82,6 @@ const TOOLS_DATA: ToolItemData[] = [
     icon: Minimize2,
     tags: ["Image Compressor", "Image Resizer", "WebP", "Crop Scale"],
     badge: "Popular",
-    isTrending: true
-  },
-  {
-    id: "qr-code-generator",
-    title: "Custom QR Code Studio & Vector Maker",
-    category: "media-files",
-    categoryLabel: "Media & Graphics",
-    desc: "Generate high-resolution custom QR codes for websites, Wi-Fi keys, vCards, and emails. Upload logos, customize dot colors, and export crisp SVG or PNG vectors with 0 server uploads.",
-    path: "/tools/qr-code-generator",
-    icon: QrCode,
-    tags: ["QR Code Generator", "QR Maker", "WiFi QR", "vCard QR", "Custom QR", "SVG QR", "QR with logo", "Free QR"],
-    badge: "Trending",
     isTrending: true
   },
   {
@@ -314,7 +314,7 @@ const CATEGORIES: CategoryMeta[] = [
     key: "trending",
     label: "🔥 Trending",
     icon: Flame,
-    desc: "Top viral and most-used tools: ATS Resume Builder, QR Code Studio, Word Counter, PDF Editor, Image Compressor, Invoice Maker.",
+    desc: "Top viral and most-used tools: QR Code Studio, ATS Resume Builder, PDF Editor, Image Compressor, Word Counter, Invoice Maker.",
     badgeColor: "text-amber-400 bg-amber-500/10",
   },
   {

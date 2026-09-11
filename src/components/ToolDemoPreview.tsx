@@ -3,7 +3,8 @@
 import {
   FileText, PenTool, Minimize2, Sliders, Mail, Briefcase,
   Globe, Code2, Play, Terminal, Train, ArrowRight, ShieldCheck,
-  Check, Lock, CheckCircle2, Zap, Sparkles, Hash, Layers
+  Check, Lock, CheckCircle2, Zap, Sparkles, Hash, Layers,
+  QrCode, Receipt, Type, SplitSquareVertical, KeyRound, FileJson, Clock, BarChart2
 } from "lucide-react";
 
 interface ToolDemoPreviewProps {
@@ -628,6 +629,302 @@ export default function ToolDemoPreview({ toolId }: ToolDemoPreviewProps) {
           <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
             <span>PNR Confirmation Radar</span>
             <span className="text-orange-400">Official API</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 16. CUSTOM QR CODE GENERATOR                                  */
+    /* ------------------------------------------------------------- */
+    case "qr-code-generator":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-cyan-400 font-semibold flex items-center gap-1">
+              <QrCode className="w-3 h-3" />
+              Vector QR Studio
+            </span>
+            <span className="text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 font-mono text-[9px]">
+              SVG &amp; PNG Export
+            </span>
+          </div>
+
+          {/* Stylized QR Matrix Canvas */}
+          <div className="flex items-center justify-center gap-4 my-auto">
+            <div className="w-16 h-16 bg-white rounded-lg p-1.5 shadow-md flex flex-col justify-between relative">
+              {/* Corner Eye 1 (Top-Left) */}
+              <div className="flex justify-between">
+                <div className="w-4 h-4 border-2 border-black rounded-xs flex items-center justify-center">
+                  <div className="w-2 h-2 bg-black rounded-xs" />
+                </div>
+                <div className="w-4 h-4 border-2 border-black rounded-xs flex items-center justify-center">
+                  <div className="w-2 h-2 bg-black rounded-xs" />
+                </div>
+              </div>
+
+              {/* Center Dot Pattern & Center Badge */}
+              <div className="flex justify-between items-center px-0.5">
+                <div className="w-1.5 h-1.5 bg-black rounded-full" />
+                <div className="w-4 h-4 rounded-xs bg-cyan-500 flex items-center justify-center text-[7px] text-black font-black">
+                  T
+                </div>
+                <div className="w-1.5 h-1.5 bg-black rounded-full" />
+              </div>
+
+              {/* Corner Eye 3 (Bottom-Left) */}
+              <div className="flex justify-between">
+                <div className="w-4 h-4 border-2 border-black rounded-xs flex items-center justify-center">
+                  <div className="w-2 h-2 bg-black rounded-xs" />
+                </div>
+                <div className="flex flex-col gap-0.5 justify-end">
+                  <div className="w-2 h-1 bg-black rounded-xs" />
+                  <div className="w-1 h-2 bg-black rounded-xs" />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1 text-[9px] font-mono text-zinc-400">
+              <div className="flex items-center gap-1.5 text-zinc-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                <span>Wi-Fi, URL, vCard, Email</span>
+              </div>
+              <div className="text-[8px] text-zinc-500">Logo Overlay Ready</div>
+              <div className="text-[8px] text-emerald-400 font-semibold">High Error Correction (H)</div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>Permanent Code Matrix</span>
+            <span className="text-cyan-400 font-semibold">Zero Expiration</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 17. WORD COUNTER & TEXT STUDIO                                */
+    /* ------------------------------------------------------------- */
+    case "word-counter":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-purple-400 font-semibold flex items-center gap-1">
+              <Type className="w-3 h-3" />
+              Live Text Analyzer
+            </span>
+            <span className="text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20 font-mono text-[9px] flex items-center gap-1">
+              <Clock className="w-2.5 h-2.5" />
+              @ 200 WPM
+            </span>
+          </div>
+
+          {/* Metrics Pill Grid */}
+          <div className="grid grid-cols-3 gap-1.5 my-auto">
+            <div className="p-1.5 rounded-lg bg-white/[0.03] border border-white/10 text-center">
+              <span className="text-[8px] font-mono text-zinc-500 block uppercase">Words</span>
+              <span className="text-sm font-mono font-bold text-white tracking-tight">1,420</span>
+            </div>
+            <div className="p-1.5 rounded-lg bg-white/[0.03] border border-white/10 text-center">
+              <span className="text-[8px] font-mono text-zinc-500 block uppercase">Chars</span>
+              <span className="text-sm font-mono font-bold text-emerald-400 tracking-tight">8,940</span>
+            </div>
+            <div className="p-1.5 rounded-lg bg-white/[0.03] border border-white/10 text-center">
+              <span className="text-[8px] font-mono text-zinc-500 block uppercase">Reading</span>
+              <span className="text-sm font-mono font-bold text-amber-400 tracking-tight">7 min</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>Keyword Density Frequency</span>
+            <span className="text-purple-400 font-semibold">100% Client-Side</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 18. FREE INVOICE & RECEIPT GENERATOR                          */
+    /* ------------------------------------------------------------- */
+    case "invoice-generator":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-amber-400 font-semibold flex items-center gap-1">
+              <Receipt className="w-3 h-3" />
+              Invoice Vector PDF
+            </span>
+            <span className="text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 font-mono text-[9px]">
+              Print-to-PDF
+            </span>
+          </div>
+
+          {/* Mini Invoice Slip */}
+          <div className="p-2 rounded-lg bg-black/60 border border-white/10 font-mono text-[9px] my-auto space-y-1">
+            <div className="flex items-center justify-between text-zinc-300">
+              <span className="font-bold text-white"># INV-2026-001</span>
+              <span className="text-zinc-500">Due: 14 Days</span>
+            </div>
+            <div className="flex items-center justify-between text-zinc-400 text-[8px] border-b border-white/5 pb-1">
+              <span className="truncate max-w-[140px]">Software Engineering &amp; UI</span>
+              <span className="text-zinc-200 font-bold">$2,500.00</span>
+            </div>
+            <div className="flex items-center justify-between text-amber-400 font-bold text-[10px] pt-0.5">
+              <span>Total Due:</span>
+              <span>$2,700.00 USD</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>Multi-Currency ($ € £ ₹)</span>
+            <span className="text-amber-400 font-semibold">Zero Watermarks</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 19. ONLINE DIFF CHECKER                                       */
+    /* ------------------------------------------------------------- */
+    case "diff-checker":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-indigo-400 font-semibold flex items-center gap-1">
+              <SplitSquareVertical className="w-3 h-3" />
+              LCS Code Diff
+            </span>
+            <div className="flex items-center gap-1.5 font-mono text-[9px]">
+              <span className="text-emerald-400">+8</span>
+              <span className="text-rose-400">-3</span>
+            </div>
+          </div>
+
+          {/* Mini Code Diff Snippet */}
+          <div className="p-1.5 rounded-lg bg-black/70 border border-white/10 font-mono text-[8px] my-auto space-y-0.5 overflow-hidden">
+            <div className="flex items-center gap-1.5 bg-rose-950/40 text-rose-300 px-1 py-0.5 rounded-xs">
+              <span className="text-rose-500 font-bold">-</span>
+              <span className="truncate">const tax = basePrice * 0.05;</span>
+            </div>
+            <div className="flex items-center gap-1.5 bg-emerald-950/40 text-emerald-300 px-1 py-0.5 rounded-xs">
+              <span className="text-emerald-500 font-bold">+</span>
+              <span className="truncate">const tax = calculateTax(subtotal);</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-zinc-400 px-1">
+              <span className="text-zinc-600"> </span>
+              <span className="truncate">return subtotal + tax;</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>Split &amp; Unified Views</span>
+            <span className="text-indigo-400 font-semibold">In-Browser RAM</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 20. PASSWORD GENERATOR                                        */
+    /* ------------------------------------------------------------- */
+    case "password-generator":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-emerald-400 font-semibold flex items-center gap-1">
+              <KeyRound className="w-3 h-3" />
+              CSPRNG Security
+            </span>
+            <span className="text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 font-mono text-[9px]">
+              92 Bits Entropy
+            </span>
+          </div>
+
+          {/* Mini Password Generator Display */}
+          <div className="p-2 rounded-lg bg-black/60 border border-white/10 font-mono text-[9px] my-auto space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-emerald-300 font-bold tracking-wider text-[11px] select-all">
+                k9#Xm$8Q!vL2*pZ
+              </span>
+              <span className="text-[8px] px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">
+                Strong
+              </span>
+            </div>
+            <div className="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+              <div className="w-full h-full bg-emerald-400 rounded-full" />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>Diceware Passphrase Mode</span>
+            <span className="text-emerald-400 font-semibold">Zero Cloud Logs</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 21. CASE CONVERTER                                            */
+    /* ------------------------------------------------------------- */
+    case "case-converter":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-purple-400 font-semibold flex items-center gap-1">
+              <Type className="w-3 h-3" />
+              Typography &amp; Code Case
+            </span>
+            <span className="text-zinc-400 font-mono text-[9px]">12 Formats</span>
+          </div>
+
+          {/* Transformation demo pills */}
+          <div className="grid grid-cols-2 gap-1.5 my-auto text-[8px] font-mono">
+            <div className="p-1 rounded bg-white/[0.03] border border-white/10 text-cyan-300 truncate">
+              camelCaseCode
+            </div>
+            <div className="p-1 rounded bg-white/[0.03] border border-white/10 text-indigo-300 truncate">
+              PascalCaseCode
+            </div>
+            <div className="p-1 rounded bg-white/[0.03] border border-white/10 text-emerald-300 truncate">
+              kebab-case-slug
+            </div>
+            <div className="p-1 rounded bg-white/[0.03] border border-white/10 text-amber-300 truncate">
+              TITLE CASE TEXT
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>1-Click Clipboard Export</span>
+            <span className="text-purple-400 font-semibold">Instant Format</span>
+          </div>
+        </div>
+      );
+
+    /* ------------------------------------------------------------- */
+    /* 22. JSON FORMATTER & VALIDATOR                                */
+    /* ------------------------------------------------------------- */
+    case "json-formatter":
+      return (
+        <div className="w-full h-36 rounded-xl bg-gradient-to-b from-[#141416] to-[#0c0c0e] border border-white/[0.08] p-3 relative overflow-hidden flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 pb-1 border-b border-white/[0.08]">
+            <span className="text-indigo-400 font-semibold flex items-center gap-1">
+              <FileJson className="w-3 h-3" />
+              Syntax &amp; Tree View
+            </span>
+            <span className="text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 font-mono text-[9px] flex items-center gap-1">
+              <CheckCircle2 className="w-2.5 h-2.5" />
+              Valid JSON
+            </span>
+          </div>
+
+          {/* Syntax Highlighted JSON Preview */}
+          <div className="p-1.5 rounded-lg bg-black/70 border border-white/10 font-mono text-[8px] my-auto space-y-0.5 text-zinc-300">
+            <span className="text-zinc-500">&#123;</span>
+            <div className="pl-2">
+              <span className="text-indigo-300">&quot;status&quot;</span>: <span className="text-emerald-400">200</span>,
+              <br />
+              <span className="text-indigo-300">&quot;mode&quot;</span>: <span className="text-cyan-300">&quot;client-side&quot;</span>
+            </div>
+            <span className="text-zinc-500">&#125;</span>
+          </div>
+
+          <div className="flex items-center justify-between text-[9px] font-mono text-zinc-500">
+            <span>2/4 Spaces &amp; Minify</span>
+            <span className="text-indigo-400 font-semibold">Interactive Tree</span>
           </div>
         </div>
       );
