@@ -129,7 +129,7 @@ export default function PdfEditorPage() {
   // Undo history per page: pageNumber (1-indexed) -> array of dataURL snapshots
   const historyStackRef = useRef<Map<number, string[]>>(new Map());
 
-  // Sejda-Grade Direct Text Editing State
+  // Direct In-Place PDF Text Editing State
   const [extractedTexts, setExtractedTexts] = useState<ExtractedPdfText[]>([]);
   const [activeEditingItem, setActiveEditingItem] = useState<EditedPdfItem | null>(null);
   const [showTextOutlines, setShowTextOutlines] = useState(true);
@@ -675,7 +675,7 @@ export default function PdfEditorPage() {
     <div className="min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
       
       {/* Top Header / Breadcrumbs Bar */}
-      <header className="border-b border-white/[0.08] bg-[#070707] py-3 px-4 sm:px-6 flex items-center justify-between">
+      <header className="border-b border-white/[0.08] bg-[#070707] py-3 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link href="/" className="hover:text-white text-zinc-400 text-xs flex items-center gap-1.5 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -686,39 +686,39 @@ export default function PdfEditorPage() {
             <h1 className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
               <span>PDF Document Studio</span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 font-mono">
-                Sejda Grade
+                Pro Studio
               </span>
             </h1>
           </div>
         </div>
 
         {/* Action Header */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {file && (
-            <div className="flex items-center gap-1 text-xs text-zinc-400 font-mono bg-[#111111] px-3 py-1 rounded-lg border border-white/10">
+            <div className="flex items-center gap-1 text-xs text-zinc-400 font-mono bg-[#111111] px-2.5 sm:px-3 py-1 rounded-lg border border-white/10">
               <span className="text-white font-bold">{pageOverlaysRef.current.size}</span>
-              <span>pages edited</span>
+              <span className="hidden xs:inline">pages</span>
             </div>
           )}
 
           <button
             onClick={handleSaveAndDownload}
             disabled={saving || !file}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs font-bold shadow-md transition-all"
+            className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs font-bold shadow-md transition-all"
           >
             {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-            <span>Apply Changes &amp; Download</span>
+            <span>Download PDF</span>
           </button>
         </div>
       </header>
 
       {/* ========================================================================= */}
-      {/* SEJDA-STYLE FLOATING / STICKY TOOL RIBBON                                  */}
+      {/* INTERACTIVE FLOATING / STICKY TOOL RIBBON                                 */}
       {/* ========================================================================= */}
       <div className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
         
         {/* Main Ribbon Buttons */}
-        <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between overflow-x-auto gap-2">
+        <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between horizontal-scroll-touch gap-2">
           
           <div className="flex items-center gap-1.5 shrink-0">
             {[
@@ -781,13 +781,13 @@ export default function PdfEditorPage() {
         {/* Secondary Contextual Tool Options Bar */}
         <div className="bg-[#050505] border-t border-white/[0.06] py-2 px-4 text-xs">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                     {/* 1. SEJDA-STYLE TEXT CONTROLS */}
+                     {/* 1. DIRECT IN-PLACE TEXT CONTROLS */}
             {activeTool === "text" && (
               <div className="flex flex-wrap items-center justify-between gap-3 w-full">
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-white font-bold flex items-center gap-1.5">
                     <Type className="w-3.5 h-3.5 text-blue-400" />
-                    <span>Sejda Direct PDF Text Editor:</span>
+                    <span>Direct In-Place PDF Text Editor:</span>
                   </span>
                   <span className="text-xs text-zinc-400 hidden lg:inline">
                     Click any existing text in the PDF to edit, rewrite, change font, or erase it. Click empty space to add new text.
@@ -1096,8 +1096,9 @@ export default function PdfEditorPage() {
               </div>
             </div>
 
-            {/* Canvas Stack (PDF background + Interactive Overlay + Sejda Text Layer) */}
-            <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white">
+            {/* Canvas Stack (PDF background + Interactive Overlay + Text Layer) */}
+            <div className="w-full max-w-full overflow-x-auto flex justify-center p-2 rounded-2xl bg-[#09090b] border border-white/10 touch-pan-x">
+              <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white shrink-0">
               {loading && (
                 <div className="absolute inset-0 z-30 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
                   <RefreshCw className="w-8 h-8 text-white animate-spin mb-2" />
@@ -1117,7 +1118,7 @@ export default function PdfEditorPage() {
                 className="absolute inset-0 z-20 cursor-crosshair touch-none"
               />
 
-              {/* Sejda Interactive Text Detection Layer */}
+              {/* Interactive Text Detection Layer */}
               {activeTool === "text" && (
                 <div className="absolute inset-0 z-25 pointer-events-none">
                   {extractedTexts.map((item) => {
@@ -1186,7 +1187,7 @@ export default function PdfEditorPage() {
                 </div>
               )}
 
-              {/* Sejda Inline Active Text Editor & Floating Ribbon */}
+              {/* Inline Active Text Editor & Floating Ribbon */}
               {activeEditingItem && (
                 <div
                   style={{
@@ -1392,6 +1393,7 @@ export default function PdfEditorPage() {
                   />
                 </div>
               )}
+              </div>
             </div>
 
             {/* Bottom Hint */}
@@ -1406,7 +1408,7 @@ export default function PdfEditorPage() {
       </main>
 
       {/* ========================================================================= */}
-      {/* SEJDA-STYLE SIGNATURE CREATION MODAL                                      */}
+      {/* DIGITAL SIGNATURE CREATION MODAL                                         */}
       {/* ========================================================================= */}
       {isSignModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">

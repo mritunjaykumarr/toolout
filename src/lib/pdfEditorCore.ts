@@ -83,7 +83,7 @@ export async function renderPdfPageToCanvas(
 
   await page.render(renderContext as any).promise;
 
-  // Extract text items for Sejda-style in-place text editing
+  // Extract text items for in-place text editing
   const textItems: ExtractedPdfText[] = [];
   try {
     const textContent = await page.getTextContent();

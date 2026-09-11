@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Play, Cpu, Code2, Copy, Check } from "lucide-react";
+import { ArrowLeft, Play, Cpu, Code2, Copy, Check, Sparkles, RefreshCw } from "lucide-react";
+import AdSlot from "@/components/AdSlot";
 
-export default function PlaygroundPage() {
-  const [htmlCode, setHtmlCode] = useState(`<!DOCTYPE html>
+const PRESETS = [
+  {
+    name: "Minimal Card",
+    code: `<!DOCTYPE html>
 <html>
 <head>
   <style>
@@ -75,8 +78,97 @@ export default function PlaygroundPage() {
     <button onclick="alert('Component rendered successfully in ToolOut Sandbox!')">Run Interactive Action</button>
   </div>
 </body>
-</html>`);
+</html>`
+  },
+  {
+    name: "Glassmorphism",
+    code: `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top left, #3b82f6 0%, #09090b 60%);
+      font-family: system-ui, sans-serif;
+      color: white;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      max-width: 320px;
+      text-align: center;
+    }
+    .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #93c5fd;
+      font-weight: bold;
+    }
+    h2 { margin: 12px 0 8px; font-size: 20px; }
+    p { font-size: 13px; color: #d1d5db; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="glass">
+    <div class="tag">Next-Gen CSS</div>
+    <h2>Glassmorphism UI</h2>
+    <p>Frosted glass effect with high-performance CSS backdrop-filters.</p>
+  </div>
+</body>
+</html>`
+  },
+  {
+    name: "Neon Glow",
+    code: `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050505;
+      font-family: monospace;
+    }
+    .neon-box {
+      border: 2px solid #10b981;
+      padding: 24px 36px;
+      border-radius: 12px;
+      color: #10b981;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.4), inset 0 0 15px rgba(16, 185, 129, 0.2);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(16, 185, 129, 0.8), inset 0 0 10px rgba(16, 185, 129, 0.3); }
+    }
+    h3 { margin: 0; font-size: 18px; letter-spacing: 2px; }
+  </style>
+</head>
+<body>
+  <div class="neon-box">
+    <h3>CYBERPUNK ENGINE</h3>
+    <p style="margin: 8px 0 0; font-size: 12px; color: #6ee7b7;">ACTIVE & SECURE</p>
+  </div>
+</body>
+</html>`
+  }
+];
 
+export default function PlaygroundPage() {
+  const [htmlCode, setHtmlCode] = useState(PRESETS[0].code);
   const [copied, setCopied] = useState(false);
 
   return (
@@ -92,27 +184,45 @@ export default function PlaygroundPage() {
         <span className="text-zinc-200">Code Playground</span>
       </div>
 
-      <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] text-zinc-300 text-xs font-medium mb-3 border border-white/10">
-          <Cpu className="w-3.5 h-3.5 text-zinc-400" />
-          <span>Frontend Sandbox Runner</span>
+      <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-500/10 text-blue-400 text-xs font-medium mb-3 border border-blue-500/20">
+            <Cpu className="w-3.5 h-3.5" />
+            <span>Frontend Sandbox Runner</span>
+          </div>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
+            Interactive Code Playground &amp; Sandbox
+          </h1>
+          <p className="text-zinc-400 text-xs md:text-sm max-w-2xl">
+            Prototype UI components, test modern CSS styles, and test frontend interactions in real-time with zero latency.
+          </p>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
-          Interactive Code Playground &amp; Sandbox
-        </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
-          Prototype UI components, test modern CSS styles, and test frontend interactions in real-time.
-        </p>
+
+        {/* Preset Selector */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs text-zinc-500 mr-1 flex items-center gap-1">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Presets:
+          </span>
+          {PRESETS.map((p) => (
+            <button
+              key={p.name}
+              onClick={() => setHtmlCode(p.code)}
+              className="px-2.5 py-1 text-xs rounded-md bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 transition-colors"
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Editor Pane */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-5">
+          <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-4 md:p-5">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
-                <Code2 className="w-4 h-4 text-zinc-400" />
+                <Code2 className="w-4 h-4 text-emerald-400" />
                 <span>Source Code (HTML/CSS/JS)</span>
               </span>
               <button
@@ -123,7 +233,7 @@ export default function PlaygroundPage() {
                 }}
                 className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-zinc-200" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? "Copied!" : "Copy Code"}</span>
               </button>
             </div>
@@ -132,7 +242,7 @@ export default function PlaygroundPage() {
               rows={22}
               value={htmlCode}
               onChange={e => setHtmlCode(e.target.value)}
-              className="w-full p-4 rounded-xl bg-[#111111] border border-white/10 font-mono text-xs text-zinc-200 focus:outline-none focus:border-white/30 leading-relaxed"
+              className="w-full p-4 rounded-xl bg-[#111111] border border-white/10 font-mono text-xs text-zinc-200 focus:outline-none focus:border-blue-500/40 leading-relaxed min-h-[300px] md:min-h-[440px]"
               spellCheck={false}
             />
           </div>
@@ -140,27 +250,33 @@ export default function PlaygroundPage() {
 
         {/* Live Preview Canvas */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-5 h-full flex flex-col">
+          <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-4 md:p-5 h-full flex flex-col">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
-                <Play className="w-3.5 h-3.5 text-zinc-400" />
+                <Play className="w-3.5 h-3.5 text-blue-400" />
                 <span>Live Rendering Sandbox</span>
               </span>
-              <span className="text-[11px] font-mono text-zinc-500">Auto-Refreshed</span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                Auto-Refreshed
+              </span>
             </div>
 
-            <div className="flex-1 min-h-[460px] rounded-xl overflow-hidden border border-white/10 bg-black">
+            <div className="flex-1 min-h-[320px] md:min-h-[440px] rounded-xl overflow-hidden border border-white/10 bg-black">
               <iframe
                 title="Live Sandbox"
                 srcDoc={htmlCode}
                 sandbox="allow-scripts"
-                className="w-full h-full min-h-[460px] border-none"
+                className="w-full h-full min-h-[320px] md:min-h-[440px] border-none"
               />
             </div>
           </div>
         </div>
 
       </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

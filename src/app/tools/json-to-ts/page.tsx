@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Copy, Check, Code2, FileCode2 } from "lucide-react";
+import AdSlot from "@/components/AdSlot";
 
 export default function JsonToTsPage() {
   const [rootName, setRootName] = useState("UserResponse");
@@ -106,23 +107,23 @@ export default function JsonToTsPage() {
         {/* Left Input Pane */}
         <div className="lg:col-span-6 space-y-4">
           <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-6">
-            <div className="flex items-center justify-between gap-4 mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-2">
                 <FileCode2 className="w-4 h-4 text-zinc-400" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">JSON Input Payload</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
                 <input
                   type="text"
                   value={rootName}
                   onChange={e => setRootName(e.target.value)}
                   placeholder="RootInterface"
-                  className="px-2.5 py-1 rounded-lg bg-[#111111] border border-white/10 text-xs text-white focus:outline-none focus:border-white/30"
+                  className="px-2.5 py-1 rounded-lg bg-[#111111] border border-white/10 text-xs text-white focus:outline-none focus:border-white/30 flex-1 sm:w-36"
                   title="Root Interface Name"
                 />
                 <button
                   onClick={convertJson}
-                  className="px-3 py-1 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-medium transition-colors"
+                  className="px-3 py-1 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold transition-colors shrink-0"
                 >
                   Generate
                 </button>
@@ -130,17 +131,17 @@ export default function JsonToTsPage() {
             </div>
 
             <textarea
-              rows={16}
+              rows={14}
               value={jsonInput}
               onChange={e => {
                 setJsonInput(e.target.value);
               }}
-              className="w-full p-4 rounded-xl bg-[#111111] border border-white/10 font-mono text-xs text-zinc-200 focus:outline-none focus:border-white/30 leading-relaxed"
+              className="w-full max-w-full p-4 rounded-xl bg-[#111111] border border-white/10 font-mono text-xs text-zinc-200 focus:outline-none focus:border-white/30 leading-relaxed"
               placeholder="Paste raw JSON here..."
             />
 
             {error && (
-              <p className="text-xs text-rose-400 mt-2">
+              <p className="text-xs text-rose-400 mt-2 font-mono">
                 ⚠ Syntax Error: {error}
               </p>
             )}
@@ -150,7 +151,7 @@ export default function JsonToTsPage() {
         {/* Right Output Pane */}
         <div className="lg:col-span-6 space-y-4">
           <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-6">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">TypeScript Model Output</span>
               <button
                 onClick={copyOutput}
@@ -158,17 +159,20 @@ export default function JsonToTsPage() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-medium transition-colors"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? "Copied to Clipboard!" : "Copy Interface"}</span>
+                <span>{copied ? "Copied!" : "Copy Interface"}</span>
               </button>
             </div>
 
-            <pre className="p-4 rounded-xl bg-[#0e0e0e] border border-white/10 text-xs font-mono text-zinc-200 overflow-x-auto min-h-[380px] leading-relaxed">
+            <pre className="p-4 rounded-xl bg-[#0e0e0e] border border-white/10 text-xs font-mono text-zinc-200 overflow-x-auto max-w-full min-h-[340px] leading-relaxed">
               <code>{tsOutput}</code>
             </pre>
           </div>
         </div>
 
       </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

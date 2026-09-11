@@ -1,36 +1,36 @@
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Zap, Lock, Heart } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Zap, Lock, Sparkles, Heart } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-white/[0.08] bg-black text-zinc-400 text-sm">
-      {/* Top Stats Banner */}
-      <div className="border-b border-white/[0.06] py-4 px-6 bg-[#060606]">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-zinc-400">
+    <footer className="mt-auto border-t border-white/[0.08] bg-[#070708] text-zinc-400 text-sm">
+      {/* Top Status & Telemetry Banner */}
+      <div className="border-b border-white/[0.06] py-3.5 px-4 sm:px-6 bg-[#040405]">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-zinc-400">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-zinc-300 font-semibold">ALL SYSTEMS OPERATIONAL</span>
+            <span className="text-zinc-200 font-semibold">ALL ENGINES ONLINE</span>
             <span className="text-zinc-600 hidden sm:inline">•</span>
-            <span className="text-zinc-500 hidden sm:inline">100% Client-Side Engine</span>
+            <span className="text-zinc-500 hidden sm:inline">100% Client-Side Computing</span>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-[11px]">
-            <span className="text-zinc-400"><strong className="text-white">8</strong> Modules Active</span>
+            <span className="text-zinc-400"><strong className="text-white">12</strong> Specialized Suites</span>
             <span className="text-zinc-600">•</span>
-            <span className="text-zinc-400"><strong className="text-white">25+</strong> Production Features</span>
+            <span className="text-zinc-400"><strong className="text-white">25+</strong> Tools</span>
             <span className="text-zinc-600">•</span>
-            <span className="text-emerald-400 font-semibold">0 MB Server Telemetry</span>
+            <span className="text-emerald-400 font-semibold">Zero Server Storage</span>
           </div>
         </div>
       </div>
 
       {/* Main Multi-Column Footer */}
-      <div className="max-w-6xl mx-auto py-14 px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           
           {/* Brand & Mission Column */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5 group focus:outline-none">
-              <div className="w-7 h-7 rounded-lg bg-white text-black flex items-center justify-center font-bold text-xs tracking-tight transition-transform group-hover:scale-105">
+              <div className="w-8 h-8 rounded-xl bg-white text-black flex items-center justify-center font-black text-sm tracking-tight shadow-md transition-transform group-hover:scale-105">
                 T
               </div>
               <div className="flex items-baseline gap-1">
@@ -44,25 +44,26 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              The high-velocity, zero-upload online utility suite. Edit PDFs, compress documents, convert images, transcode media, and automate cold outreach with absolute client-side data privacy.
+              The modern, private online tools suite. Edit PDFs in-browser, compress and resize images, transcode multimedia, and automate cold outreach with absolute client-side data privacy.
             </p>
 
             <div className="pt-2 flex flex-col gap-2 text-xs text-zinc-500 font-mono">
               <div className="flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Zero Server File Retention</span>
+                <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Zero Server File Retention • 100% Local CPU</span>
               </div>
               <div className="flex items-center gap-2">
-                <Zap className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Sub-Second Local CPU Processing</span>
+                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <span>Sub-Second Processing with WebAssembly</span>
               </div>
             </div>
           </div>
 
-          {/* Column 1: PDF & Document Suite */}
+          {/* Column 1: PDF & Documents */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white">
-              PDF &amp; Documents
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+              <span>PDF &amp; Docs</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
@@ -72,7 +73,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/tools/pdf-suite?tab=compress" className="hover:text-white transition-colors">
-                  PDF Compressor &amp; Optimizer
+                  PDF Compressor (-70%)
                 </Link>
               </li>
               <li>
@@ -87,30 +88,26 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/tools/pdf-suite?tab=merge" className="hover:text-white transition-colors">
-                  Merge PDF Documents
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/pdf-suite?tab=split" className="hover:text-white transition-colors">
-                  Split &amp; Extract Pages
+                  Merge Multiple PDFs
                 </Link>
               </li>
               <li>
                 <Link href="/tools/pdf-suite" className="hover:text-white transition-colors font-medium text-zinc-300">
-                  All-in-One PDF Suite →
+                  All PDF Tools →
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 2: Media & Graphics */}
+          {/* Column 2: Media & Converters */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white">
-              Media &amp; Graphics
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+              <span>Media &amp; Images</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
-                <Link href="/tools/image-resizer" className="hover:text-white transition-colors text-white font-medium">
+                <Link href="/tools/image-resizer" className="hover:text-white transition-colors">
                   Image Compressor &amp; Resizer
                 </Link>
               </li>
@@ -121,12 +118,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/tools/file-converter" className="hover:text-white transition-colors">
-                  Video to MP3 Extractor
+                  MP4 Video to MP3 Audio
                 </Link>
               </li>
               <li>
                 <Link href="/tools/file-converter" className="hover:text-white transition-colors">
-                  JPG to PNG / WEBP
+                  JPG to WebP / PNG
                 </Link>
               </li>
               <li>
@@ -142,50 +139,41 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Engineering & Intelligence */}
+          {/* Column 3: Engineering & Legal */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white">
-              Engineering &amp; Career
+            <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-white flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
+              <span>Company &amp; Legal</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  About ToolOut
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-white transition-colors">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
                 <Link href="/tools/bulk-mailer" className="hover:text-white transition-colors">
-                  Bulk Mail Campaigner (Gmail)
+                  Bulk Mailer (Gmail API)
                 </Link>
               </li>
               <li>
                 <Link href="/tools/recruiter-matcher" className="hover:text-white transition-colors">
-                  Recruiter JD Matcher (ATS)
+                  Recruiter ATS Matcher
                 </Link>
               </li>
               <li>
                 <Link href="/tools/domain-checker" className="hover:text-white transition-colors">
                   Domain WHOIS &amp; DNS
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/og-preview" className="hover:text-white transition-colors">
-                  OpenGraph Card Studio
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/json-to-ts" className="hover:text-white transition-colors">
-                  JSON to TypeScript
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/playground" className="hover:text-white transition-colors">
-                  Code Prototyping Sandbox
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/dev-utils" className="hover:text-white transition-colors">
-                  UUID &amp; Cryptographic Hash
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools/irctc" className="hover:text-white transition-colors">
-                  IRCTC Rail Status Radar
                 </Link>
               </li>
             </ul>
@@ -194,12 +182,24 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="mt-12 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <div>
-            &copy; {new Date().getFullYear()} ToolOut Platform. Built with pure client-side privacy architecture.
+            &copy; {new Date().getFullYear()} ToolOut Platform. Built with privacy-first client-side computing architecture.
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-zinc-400">
+            <Link
+              href="/privacy"
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-white transition-colors"
+            >
+              Terms
+            </Link>
             <Link
               href="https://mritify.online"
               target="_blank"

@@ -8,6 +8,7 @@ import {
   Sliders, Zap, AlertCircle, ArrowRight, Eye, Play, Sparkles, FileText
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import AdSlot from "@/components/AdSlot";
 import {
   detectCategory,
   SUPPORTED_TARGETS,
@@ -444,6 +445,69 @@ export default function FileConverterPage() {
 
         </div>
 
+      </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
+
+      {/* Related Tools */}
+      <div className="pt-8 border-t border-white/[0.08] space-y-4">
+        <h2 className="text-lg font-bold text-white">Related Media &amp; Document Converters</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Link
+            href="/tools/image-resizer"
+            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white mb-1 group-hover:text-purple-300 transition-colors">
+                Image Compressor &amp; Resizer
+              </div>
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
+                Resize exact dimensions and compress JPG, PNG, and WebP with 80% size savings.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-purple-400 mt-3 inline-flex items-center gap-1">
+              <span>Open Resizer</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/tools/pdf-suite?tab=word-to-pdf"
+            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white mb-1 group-hover:text-blue-300 transition-colors">
+                Word to PDF (.docx)
+              </div>
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
+                Convert Word documents into clean, standardized A4 PDF files with zero formatting loss.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-blue-400 mt-3 inline-flex items-center gap-1">
+              <span>Convert Word</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/tools/pdf-editor"
+            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white mb-1 group-hover:text-rose-300 transition-colors">
+                Interactive PDF Document Editor
+              </div>
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
+                Edit existing text, draw signatures, blackout records, and export signed PDFs.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-rose-400 mt-3 inline-flex items-center gap-1">
+              <span>Open Editor</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        </div>
       </div>
 
     </div>

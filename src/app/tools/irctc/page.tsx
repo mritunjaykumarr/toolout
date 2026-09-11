@@ -4,12 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, Train, Search, Clock, Calendar, CheckCircle2,
-  RefreshCw, MapPin, User
+  RefreshCw, MapPin, User, Sparkles
 } from "lucide-react";
 import {
   checkPnrStatus, getLiveTrainStatus, POPULAR_TRAINS,
   type PnrData, type LiveTrainStatusData
 } from "@/lib/irctcService";
+import AdSlot from "@/components/AdSlot";
 
 export default function IrctcPage() {
   const [activeTab, setActiveTab] = useState<"train" | "pnr">("train");
@@ -65,25 +66,25 @@ export default function IrctcPage() {
       </div>
 
       <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] text-zinc-300 text-xs font-medium mb-3 border border-white/10">
-          <Train className="w-3.5 h-3.5 text-zinc-400" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-500/10 text-amber-400 text-xs font-medium mb-3 border border-amber-500/20">
+          <Train className="w-3.5 h-3.5" />
           <span>Indian Railway Protocol</span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
           IRCTC Live Train &amp; PNR Status
         </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
+        <p className="text-zinc-400 text-xs md:text-sm max-w-2xl">
           Search train schedules, live transit running status, station halts, and verified PNR journey confirmations.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-white/10 pb-4 mb-8">
+      <div className="flex gap-2 border-b border-white/10 pb-3 mb-8 overflow-x-auto no-scrollbar touch-pan-x">
         <button
           onClick={() => setActiveTab("train")}
-          className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+          className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
             activeTab === "train"
-              ? "bg-white text-black font-semibold"
+              ? "bg-white text-black font-semibold shadow-sm"
               : "bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -91,9 +92,9 @@ export default function IrctcPage() {
         </button>
         <button
           onClick={() => setActiveTab("pnr")}
-          className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+          className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
             activeTab === "pnr"
-              ? "bg-white text-black font-semibold"
+              ? "bg-white text-black font-semibold shadow-sm"
               : "bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/5"
           }`}
         >
@@ -271,6 +272,9 @@ export default function IrctcPage() {
           )}
         </div>
       )}
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

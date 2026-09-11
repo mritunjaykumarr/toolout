@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Copy, Check, Globe, RefreshCw, Eye, Sparkles } from "lucide-react";
+import AdSlot from "@/components/AdSlot";
 
 export default function OgPreviewPage() {
   const [title, setTitle] = useState("ToolOut — Next-Gen Developer Utilities Suite");
@@ -237,6 +238,9 @@ export default function OgPreviewPage() {
         </div>
 
       </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

@@ -3,11 +3,12 @@
 import { useState, useRef, useEffect, useId } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Upload, Download, RefreshCw, Image as ImageIcon,
+  ArrowLeft, ArrowRight, Upload, Download, RefreshCw, Image as ImageIcon,
   Minimize2, Maximize2, Sliders, CheckCircle2, AlertCircle,
   Sparkles, Lock, Unlock, Zap, Eye, RotateCw, Trash2, Check
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import AdSlot from "@/components/AdSlot";
 
 interface DimensionPreset {
   label: string;
@@ -539,6 +540,69 @@ export default function ImageResizerPage() {
 
         </div>
 
+      </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
+
+      {/* Related Tools */}
+      <div className="pt-8 border-t border-white/[0.08] space-y-4">
+        <h2 className="text-lg font-bold text-white">Related Media &amp; Graphic Utilities</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Link
+            href="/tools/file-converter"
+            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white mb-1 group-hover:text-sky-300 transition-colors">
+                Universal File Converter
+              </div>
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
+                Transcode video to MP3, JPG to PNG, and CSV to JSON with instant local processing.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-sky-400 mt-3 inline-flex items-center gap-1">
+              <span>Open Converter</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/tools/pdf-suite?tab=images-to-pdf"
+            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white mb-1 group-hover:text-rose-300 transition-colors">
+                Images to PDF Album
+              </div>
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
+                Convert multiple JPG and PNG images into a clean multi-page PDF presentation.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-rose-400 mt-3 inline-flex items-center gap-1">
+              <span>Create PDF</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          <Link
+            href="/tools/og-preview"
+            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
+          >
+            <div>
+              <div className="text-xs font-semibold text-white mb-1 group-hover:text-emerald-300 transition-colors">
+                OpenGraph Social Card Studio
+              </div>
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
+                Preview how images and meta titles appear across Twitter, Discord, and Google.
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-emerald-400 mt-3 inline-flex items-center gap-1">
+              <span>Preview Card</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        </div>
       </div>
 
       {/* Hidden processing canvas */}

@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, Copy, Check, Terminal, RefreshCw } from "lucide-react";
+import { ArrowLeft, Copy, Check, Terminal, RefreshCw, Sparkles } from "lucide-react";
+import AdSlot from "@/components/AdSlot";
 
 export default function DevUtilsPage() {
   const [activeTab, setActiveTab] = useState<"uuid" | "base64" | "hash">("uuid");
@@ -79,20 +80,20 @@ export default function DevUtilsPage() {
       </div>
 
       <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] text-zinc-300 text-xs font-medium mb-3 border border-white/10">
-          <Terminal className="w-3.5 h-3.5 text-zinc-400" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium mb-3 border border-emerald-500/20">
+          <Terminal className="w-3.5 h-3.5" />
           <span>Core Engineering Micro-Tools</span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
           Developer Micro-Utilities Suite
         </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
+        <p className="text-zinc-400 text-xs md:text-sm max-w-2xl">
           High-performance batch UUID v4 generation, Base64 encoding/decoding, and cryptographic SHA-256 hash calculations.
         </p>
       </div>
 
       {/* Tabs Row */}
-      <div className="flex gap-2 border-b border-white/10 pb-4 mb-8">
+      <div className="flex gap-2 border-b border-white/10 pb-3 mb-8 overflow-x-auto no-scrollbar touch-pan-x">
         {[
           { id: "uuid", label: "UUID v4 Generator" },
           { id: "base64", label: "Base64 Encoder / Decoder" },
@@ -101,9 +102,9 @@ export default function DevUtilsPage() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
-            className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+            className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
               activeTab === tab.id
-                ? "bg-white text-black font-semibold"
+                ? "bg-white text-black font-semibold shadow-sm"
                 : "bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/5"
             }`}
           >
@@ -278,6 +279,9 @@ export default function DevUtilsPage() {
           </div>
         </div>
       )}
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

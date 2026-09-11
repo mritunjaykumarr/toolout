@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ToolOut — Free Image Compressor, PDF Editor, Word to PDF & Developer Suite",
+    default: "ToolOut — Free Online PDF, Image & Dev Tools",
     template: "%s | ToolOut"
   },
   description: "100% free, private online tools. Compress and resize images with 70%+ savings, edit existing text and sign PDFs directly in browser, convert Word to PDF, extract PDF to Word, and send bulk emails via official Gmail API. Zero server uploads.",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "edit existing text in pdf",
     "sign pdf online free",
     "redact pdf online",
-    "sejda pdf editor alternative",
+    "free pdf tools online",
     "ilovepdf alternative free",
     "annotate pdf online",
     // PDF Suite & Converters
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "ToolOut — Free Image Compressor, PDF Editor, Word to PDF & Dev Tools",
+    title: "ToolOut — Free Online PDF, Image & Dev Tools",
     description: "100% client-side free online tools. Compress images, edit existing PDF text, sign documents, and convert files with zero server uploads.",
     url: "https://toolout.online",
     siteName: "ToolOut",
@@ -102,18 +102,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://toolout.online/icon.svg",
+        url: "https://toolout.online/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ToolOut — Free Online Tools & PDF Studio",
+        alt: "ToolOut — Free Online PDF, Image & Developer Tools",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "ToolOut — Free Image Compressor, PDF Editor & Dev Tools",
+    title: "ToolOut — Free Online PDF, Image & Dev Tools",
     description: "Fast, private, client-side online tools with zero uploads. Edit PDFs, compress images, and convert documents.",
-    images: ["https://toolout.online/icon.svg"],
+    images: ["https://toolout.online/og-image.png"],
   },
 };
 
@@ -124,7 +124,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-black text-white min-h-screen flex flex-col selection:bg-white/20 selection:text-white`}>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7211021479773356"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-[#050505] text-white min-h-screen flex flex-col selection:bg-white/20 selection:text-white`}>
         <Header />
         <main className="flex-1">
           {children}

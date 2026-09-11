@@ -6,6 +6,7 @@ import {
   ArrowLeft, CheckCircle2, Copy, Check, Briefcase, Sparkles,
   Zap, Award, RefreshCw, FileText, ChevronRight, ExternalLink
 } from "lucide-react";
+import AdSlot from "@/components/AdSlot";
 
 interface MatchedProject {
   title: string;
@@ -353,6 +354,9 @@ ${result.pitch}`;
         </div>
 
       </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

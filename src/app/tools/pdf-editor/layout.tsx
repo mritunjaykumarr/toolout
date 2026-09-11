@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "edit pdf online",
     "edit pdf text online",
     "edit existing text in pdf",
-    "sejda pdf editor alternative",
+    "pdf editor online free",
     "sign pdf online free",
     "redact pdf online",
     "whiteout pdf",

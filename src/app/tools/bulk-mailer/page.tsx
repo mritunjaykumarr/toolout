@@ -8,6 +8,7 @@ import {
   Download, Eye, Sliders, ShieldCheck, Zap, ExternalLink
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import AdSlot from "@/components/AdSlot";
 import {
   signInWithGoogleForGmail,
   logoutFirebase,
@@ -667,6 +668,9 @@ Lead Architect · https://mritify.online`);
         </div>
 
       </div>
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );

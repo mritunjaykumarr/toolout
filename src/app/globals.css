@@ -1,19 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #000000;
-  --bg-subtle: #050505;
-  --card: #0a0a0a;
-  --card-hover: #121212;
-  --card-inner: #111111;
-  --border: rgba(255, 255, 255, 0.1);
+  --bg: #050505;
+  --bg-subtle: #0a0a0a;
+  --card: #0d0d0f;
+  --card-hover: #141418;
+  --card-inner: #121215;
+  --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.22);
-  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.05);
   --text: #ffffff;
   --text-secondary: #d4d4d8;
   --text-muted: #9a9a9a;
   --accent: #ffffff;
   --accent-foreground: #000000;
+
+  /* Vibrant Category Accent Colors */
+  --cat-pdf: #f43f5e;
+  --cat-pdf-subtle: rgba(244, 63, 94, 0.12);
+  --cat-media: #a855f7;
+  --cat-media-subtle: rgba(168, 85, 247, 0.12);
+  --cat-email: #06b6d4;
+  --cat-email-subtle: rgba(6, 182, 212, 0.12);
+  --cat-career: #f59e0b;
+  --cat-career-subtle: rgba(245, 158, 11, 0.12);
+  --cat-web: #10b981;
+  --cat-web-subtle: rgba(16, 185, 129, 0.12);
+  --cat-code: #6366f1;
+  --cat-code-subtle: rgba(99, 102, 241, 0.12);
+  --cat-crypto: #0ea5e9;
+  --cat-crypto-subtle: rgba(14, 165, 233, 0.12);
+  --cat-transit: #f97316;
+  --cat-transit-subtle: rgba(249, 115, 22, 0.12);
 }
 
 html, body {
@@ -23,8 +41,15 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 /* Custom Minimalist Scrollbar */
@@ -33,30 +58,109 @@ html, body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.3);
 }
 
-/* Portfolio-Style Card Styles */
+/* Safe Fluid Container */
+.safe-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+}
+
+/* Horizontal Touch Scroll Container (Mobile Friendly) */
+.horizontal-scroll-touch {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+}
+
+.horizontal-scroll-touch::-webkit-scrollbar {
+  height: 4px;
+}
+.horizontal-scroll-touch::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+/* Modern Card Hover Effects */
 .tool-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.tool-card:hover {
-  background: var(--card-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
+  border-radius: 16px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.22s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Badge Pill */
+.tool-card:hover {
+  background: var(--card-hover);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Subtle Ambient Gradient Card Highlights */
+.tool-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  pointer-events: none;
+}
+
+/* Category-specific top border subtle glow */
+.cat-glow-pdf:hover {
+  border-color: rgba(244, 63, 94, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(244, 63, 94, 0.18);
+}
+.cat-glow-media:hover {
+  border-color: rgba(168, 85, 247, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(168, 85, 247, 0.18);
+}
+.cat-glow-email:hover {
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(6, 182, 212, 0.18);
+}
+.cat-glow-career:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(245, 158, 11, 0.18);
+}
+.cat-glow-web:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.18);
+}
+.cat-glow-code:hover {
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(99, 102, 241, 0.18);
+}
+.cat-glow-crypto:hover {
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(14, 165, 233, 0.18);
+}
+.cat-glow-transit:hover {
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(249, 115, 22, 0.18);
+}
+
+/* Badge Pills */
 .tag-pill {
   display: inline-flex;
   align-items: center;
@@ -64,7 +168,6 @@ html, body {
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -72,7 +175,7 @@ html, body {
   border-radius: 6px;
 }
 
-/* Solid & Ghost Buttons (Portfolio Aesthetic) */
+/* Action Buttons */
 .btn-solid {
   display: inline-flex;
   align-items: center;
@@ -81,16 +184,22 @@ html, body {
   background: #ffffff;
   color: #000000;
   font-size: 0.85rem;
-  font-weight: 500;
-  padding: 8px 16px;
-  border-radius: 8px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 10px;
   text-decoration: none;
   border: 1px solid #ffffff;
-  transition: all 0.18s ease;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  min-height: 42px;
 }
 .btn-solid:hover {
-  background: #e4e4e7;
-  border-color: #e4e4e7;
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+  transform: translateY(-1px);
+}
+.btn-solid:active {
+  transform: translateY(0);
 }
 
 .btn-ghost {
@@ -102,14 +211,43 @@ html, body {
   color: var(--text);
   font-size: 0.85rem;
   font-weight: 500;
-  padding: 8px 16px;
-  border-radius: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
   text-decoration: none;
   border: 1px solid var(--border);
   transition: all 0.18s ease;
+  cursor: pointer;
+  min-height: 42px;
 }
 .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.08);
   border-color: var(--border-strong);
   color: #ffffff;
+}
+
+/* AdSlot styling */
+.ad-slot-container {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin-block: 2rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

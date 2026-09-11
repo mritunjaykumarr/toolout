@@ -7,6 +7,7 @@ import {
   AlertCircle, Check, Copy, RefreshCw, Zap
 } from "lucide-react";
 import type { DomainLookupResult } from "@/lib/domainLookupCore";
+import AdSlot from "@/components/AdSlot";
 
 export default function DomainCheckerPage() {
   const [domainInput, setDomainInput] = useState("");
@@ -238,6 +239,9 @@ export default function DomainCheckerPage() {
           )}
         </div>
       )}
+
+      {/* AdSense Placement */}
+      <AdSlot format="horizontal" />
 
     </div>
   );
