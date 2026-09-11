@@ -71,7 +71,7 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-white">4. Contact &amp; Questions</h2>
           <p>
-            If you have questions about our zero-upload privacy architecture or terms, contact us at <a href="mailto:support@toolout.online" className="text-white underline">support@toolout.online</a> or reach out through <a href="https://mritify.online" target="_blank" rel="noopener noreferrer" className="text-white underline">mritify.online</a>.
+            If you have questions about our zero-upload privacy architecture or terms, contact us at <a href="mailto:support@toolout.online" className="text-white underline">support@toolout.online</a>, submit an inquiry on our <Link href="/contact" className="text-white underline">Contact Page</Link>, or reach out through <a href="https://mritify.online" target="_blank" rel="noopener noreferrer" className="text-white underline">mritify.online</a>.
           </p>
         </section>
       </div>

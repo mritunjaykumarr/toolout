@@ -64,6 +64,13 @@ export default function TermsPage() {
             You agree not to use ToolOut to process or distribute harmful software, malicious payloads, or unlawful materials. Misuse of APIs or deliberate denial-of-service attempts will result in immediate termination of access.
           </p>
         </section>
+
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-white">5. Inquiries &amp; Notices</h2>
+          <p>
+            For legal notices, terms clarification, or DMCA communications, please submit an inquiry via our <Link href="/contact" className="text-white underline">Contact Us page</Link> or email <a href="mailto:support@toolout.online" className="text-white underline">support@toolout.online</a>.
+          </p>
+        </section>
       </div>
     </div>
   );

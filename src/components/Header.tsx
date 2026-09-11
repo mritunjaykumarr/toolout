@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, Flame } from "lucide-react";
+import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, Flame, MessageSquare } from "lucide-react";
 import TrendingBanner from "./TrendingBanner";
 
 export default function Header() {
@@ -98,6 +98,12 @@ export default function Header() {
               className="hover:text-white transition-colors py-1"
             >
               About
+            </Link>
+            <Link 
+              href="/contact" 
+              className="hover:text-white transition-colors py-1"
+            >
+              Contact
             </Link>
           </nav>
 
@@ -211,6 +217,15 @@ export default function Header() {
               >
                 <span>About ToolOut</span>
                 <ShieldCheck className="w-4 h-4 text-zinc-500" />
+              </Link>
+
+              <Link
+                href="/contact"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
+              >
+                <span>Contact Us</span>
+                <MessageSquare className="w-4 h-4 text-blue-400" />
               </Link>
 
               <Link

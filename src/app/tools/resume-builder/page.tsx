@@ -9,6 +9,7 @@ import {
   ExternalLink, Sliders, Loader2, Wand2, Zap, Bot
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import { generateAtsPdf } from "@/lib/resumePdfGenerator";
 
 interface ExperienceItem {
   id: string;
@@ -378,9 +379,57 @@ export default function ResumeBuilderPage() {
     showToast(`+ Added "${skill}" to skills`);
   };
 
-  // Form Handlers
+  // Form Handlers & PDF Engine
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  const cleanName = useMemo(() => {
+    return (resume.fullName || "my")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "") || "candidate";
+  }, [resume.fullName]);
+
+  // Direct client-side PDF file download
+  const handleDownloadPdf = async () => {
+    setDownloadingPdf(true);
+    try {
+      const blob = await generateAtsPdf(resume, template);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `toolout_${cleanName}_resume.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`✅ Downloaded toolout_${cleanName}_resume.pdf!`);
+    } catch (err) {
+      console.error("PDF direct export failed:", err);
+      showToast("Direct download issue. Opening print / PDF dialog...");
+      handlePrint();
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
+
+  // Browser Print / Save as PDF Dialog
   const handlePrint = () => {
-    window.print();
+    // 1. Force preview mode on mobile/tablet viewports so the resume element is active in DOM
+    setMobileTab("preview");
+
+    // 2. Set document.title to toolout_${cleanName}_resume so browser's "Save as PDF" dialog defaults to this exact filename
+    const originalTitle = document.title;
+    document.title = `toolout_${cleanName}_resume`;
+
+    // 3. Trigger print with small delay to let DOM & layout settle
+    setTimeout(() => {
+      window.print();
+      // Restore title after dialog closes
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 1500);
+    }, 150);
   };
 
   const handleExportJson = () => {
@@ -388,8 +437,10 @@ export default function ResumeBuilderPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${resume.fullName.toLowerCase().replace(/\s+/g, "_")}_ats_resume.json`;
+    a.download = `toolout_${cleanName}_resume_backup.json`;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
 
@@ -528,31 +579,51 @@ export default function ResumeBuilderPage() {
   const fontClass = fontSize === "compact" ? "text-[12px] leading-[1.4]" : fontSize === "spacious" ? "text-[14px] leading-[1.6]" : "text-[13px] leading-[1.5]";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
+    <div className="resume-root max-w-7xl mx-auto px-4 md:px-8 py-10 print:p-0 print:m-0 print:max-w-none print:w-full">
       
-      {/* Printable CSS Hook for 100% clean PDF output */}
+      {/* Printable CSS Hook for 100% clean, non-blank PDF output */}
       <style jsx global>{`
         @media print {
-          body {
+          @page {
+            size: letter portrait;
+            margin: 10mm 12mm 10mm 12mm;
+          }
+          html, body {
             background: #ffffff !important;
             color: #000000 !important;
+            overflow: visible !important;
+            height: auto !important;
+            min-height: auto !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
           }
           header, footer, nav, aside, button, .no-print {
             display: none !important;
           }
-          .print-area {
+          main, .resume-root, .resume-grid, .resume-column {
             display: block !important;
             width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            border: none !important;
+            background: #ffffff !important;
+            box-shadow: none !important;
+          }
+          .print-area {
+            display: block !important;
+            visibility: visible !important;
+            width: 100% !important;
+            max-width: 100% !important;
             margin: 0 !important;
             padding: 0 !important;
             box-shadow: none !important;
             border: none !important;
             background: #ffffff !important;
             color: #000000 !important;
-          }
-          @page {
-            size: auto;
-            margin: 12mm 15mm 12mm 15mm;
+            min-height: auto !important;
           }
         }
       `}</style>
@@ -585,11 +656,26 @@ export default function ResumeBuilderPage() {
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2">
           <button
+            onClick={handleDownloadPdf}
+            disabled={downloadingPdf}
+            className="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-xs flex items-center gap-1.5 shadow-lg transition-all disabled:opacity-50"
+            title={`Directly download toolout_${cleanName}_resume.pdf`}
+          >
+            {downloadingPdf ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Download className="w-3.5 h-3.5" />
+            )}
+            <span>{downloadingPdf ? "Generating PDF..." : "Download PDF (ToolOut)"}</span>
+          </button>
+
+          <button
             onClick={handlePrint}
-            className="px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs flex items-center gap-1.5 shadow-lg transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-1.5 shadow-md transition-colors"
+            title="Open browser print / Save as PDF preview"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Download Clean PDF</span>
+            <span>Print / Save as PDF</span>
           </button>
 
           <button
@@ -660,8 +746,8 @@ export default function ResumeBuilderPage() {
           <span className="text-zinc-600 hidden md:inline">→</span>
           <div className="flex items-center gap-2">
             <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-[11px] border border-purple-500/30">3</span>
-            <span className="text-zinc-200 font-medium">Click Download Clean PDF</span>
-            <span className="text-zinc-500 hidden sm:inline">(Select &ldquo;Save as PDF&rdquo;)</span>
+            <span className="text-zinc-200 font-medium">Click &ldquo;Download PDF (ToolOut)&rdquo;</span>
+            <span className="text-zinc-500 hidden sm:inline">(Instant vector download or Print preview)</span>
           </div>
         </div>
         <div className="flex items-center gap-2 self-end md:self-auto">
@@ -749,12 +835,12 @@ export default function ResumeBuilderPage() {
       </div>
 
       {/* Main Split Layout: Editor Form & Live Canvas Preview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="resume-grid grid grid-cols-1 lg:grid-cols-12 gap-8 print:block print:w-full print:m-0 print:p-0">
         
         {/* ========================================================================= */}
         {/* LEFT PANE: FORM EDITOR                                                    */}
         {/* ========================================================================= */}
-        <div className={`lg:col-span-6 space-y-6 no-print ${mobileTab === "preview" ? "hidden lg:block" : "block"}`}>
+        <div className={`lg:col-span-6 space-y-6 no-print print:hidden ${mobileTab === "preview" ? "hidden lg:block" : "block"}`}>
           
           {/* Live ATS Score Gauge Card */}
           <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/10 space-y-3">
@@ -1258,20 +1344,37 @@ export default function ResumeBuilderPage() {
         {/* ========================================================================= */}
         {/* RIGHT PANE: LIVE RESUME CANVAS PREVIEW (PRINTS EXACTLY AS SHOWN)         */}
         {/* ========================================================================= */}
-        <div className={`lg:col-span-6 space-y-4 ${mobileTab === "edit" ? "hidden lg:block" : "block"}`}>
+        <div className={`resume-column lg:col-span-6 space-y-4 print:block print:w-full print:m-0 print:p-0 ${mobileTab === "edit" ? "hidden lg:block" : "block"}`}>
           
           <div className="flex items-center justify-between no-print px-1">
             <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
               <Eye className="w-3.5 h-3.5 text-cyan-400" />
               <span>Live ATS Document Preview</span>
             </span>
-            <button
-              onClick={handlePrint}
-              className="text-xs font-bold text-white hover:text-emerald-400 flex items-center gap-1 transition-colors"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleDownloadPdf}
+                disabled={downloadingPdf}
+                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors disabled:opacity-50"
+                title={`Direct download toolout_${cleanName}_resume.pdf`}
+              >
+                {downloadingPdf ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Download className="w-3.5 h-3.5" />
+                )}
+                <span>{downloadingPdf ? "Exporting..." : "Download PDF"}</span>
+              </button>
+              <span className="text-zinc-600">•</span>
+              <button
+                onClick={handlePrint}
+                className="text-xs font-bold text-white hover:text-emerald-400 flex items-center gap-1 transition-colors"
+                title="Print or Save via Browser"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print / Save</span>
+              </button>
+            </div>
           </div>
 
           {/* The Actual White Document Sheet */}

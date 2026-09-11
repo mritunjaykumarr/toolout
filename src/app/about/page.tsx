@@ -83,6 +83,12 @@ export default function AboutPage() {
             >
               Explore All Online Tools
             </Link>
+            <Link
+              href="/contact"
+              className="btn-ghost text-white"
+            >
+              Contact &amp; Partnerships
+            </Link>
             <a
               href="https://github.com/mritunjaykumarr"
               target="_blank"
