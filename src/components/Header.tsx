@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck } from "lucide-react";
+import { useRouter, usePathname } from "next/navigation";
+import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, Flame } from "lucide-react";
+import TrendingBanner from "./TrendingBanner";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   // Close mobile menu on ESC key
   useEffect(() => {
@@ -38,57 +41,65 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-white/[0.08] transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        
-        {/* Left: ToolOut Logo */}
-        <Link 
-          href="/" 
-          className="inline-flex items-center gap-2.5 group text-decoration-none focus:outline-none shrink-0"
-          aria-label="ToolOut Home"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-white via-zinc-100 to-zinc-300 text-black flex items-center justify-center font-black text-sm tracking-tight shadow-md transition-transform group-hover:scale-105">
-            T
-          </div>
-          <div className="flex items-baseline gap-1">
-            <span className="font-bold text-lg tracking-tight text-white group-hover:text-zinc-200 transition-colors">
-              TOOLOUT
-            </span>
-            <span className="text-xs text-zinc-500 font-medium">
-              .online
-            </span>
-          </div>
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-white/[0.08] transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          
+          {/* Left: ToolOut Logo */}
+          <Link 
+            href="/" 
+            className="inline-flex items-center gap-2.5 group text-decoration-none focus:outline-none shrink-0"
+            aria-label="ToolOut Home"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-white via-zinc-100 to-zinc-300 text-black flex items-center justify-center font-black text-sm tracking-tight shadow-md transition-transform group-hover:scale-105">
+              T
+            </div>
+            <div className="flex items-baseline gap-1">
+              <span className="font-bold text-lg tracking-tight text-white group-hover:text-zinc-200 transition-colors">
+                TOOLOUT
+              </span>
+              <span className="text-xs text-zinc-500 font-medium">
+                .online
+              </span>
+            </div>
+          </Link>
 
-        {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
-          <Link 
-            href="/#tools-directory" 
-            className="hover:text-white transition-colors py-1"
-          >
-            Tools
-          </Link>
-          <Link 
-            href="/#categories" 
-            className="hover:text-white transition-colors py-1"
-          >
-            Categories
-          </Link>
-          <Link 
-            href="/#popular-tools" 
-            className="hover:text-white transition-colors py-1 flex items-center gap-1"
-          >
-            <span>Popular</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-          </Link>
-          <Link 
-            href="/about" 
-            className="hover:text-white transition-colors py-1"
-          >
-            About
-          </Link>
-        </nav>
+          {/* Center: Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
+            <Link 
+              href="/#trending-banner" 
+              className="hover:text-white transition-colors py-1 flex items-center gap-1.5 text-amber-400 font-semibold"
+            >
+              <Flame className="w-3.5 h-3.5 animate-pulse text-amber-400" />
+              <span>Trending</span>
+            </Link>
+            <Link 
+              href="/#tools-directory" 
+              className="hover:text-white transition-colors py-1"
+            >
+              Tools
+            </Link>
+            <Link 
+              href="/#categories" 
+              className="hover:text-white transition-colors py-1"
+            >
+              Categories
+            </Link>
+            <Link 
+              href="/#popular-tools" 
+              className="hover:text-white transition-colors py-1 flex items-center gap-1"
+            >
+              <span>Popular</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+            </Link>
+            <Link 
+              href="/about" 
+              className="hover:text-white transition-colors py-1"
+            >
+              About
+            </Link>
+          </nav>
 
         {/* Right: Search & Action CTA (Desktop) */}
         <div className="hidden md:flex items-center gap-3">
@@ -150,6 +161,19 @@ export default function Header() {
 
             {/* Navigation Links */}
             <nav className="flex flex-col space-y-1">
+              <Link
+                href="/#trending-banner"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-amber-400 animate-pulse" />
+                  <span>Trending Tools Billboard</span>
+                  <span className="px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-300 text-[10px] font-mono font-bold">TOP 5</span>
+                </div>
+                <ArrowRight className="w-4 h-4 text-amber-400" />
+              </Link>
+
               <Link
                 href="/#tools-directory"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -217,5 +241,9 @@ export default function Header() {
         </div>
       )}
     </header>
+
+    {/* Movie-Style Trending Tools Billboard Carousel */}
+    {isHome && <TrendingBanner />}
+  </>
   );
 }
