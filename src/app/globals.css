@@ -155,6 +155,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .search-panel button:hover { background: rgba(255, 255, 255, .15); }
 
 .hero-workflow-card { position: relative; border: 1px solid rgba(156, 207, 255, .19); border-radius: 1.15rem; background: linear-gradient(145deg, rgba(22, 44, 73, .9), rgba(10, 23, 40, .9)); box-shadow: 0 28px 70px -36px #000; padding: clamp(1.25rem, 3vw, 1.75rem); }
+.hero-art { position: relative; height: 11.5rem; overflow: hidden; border: 1px solid rgba(166, 209, 248, .16); border-radius: .8rem; background: #0a1829; margin-bottom: 1.35rem; }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .92; }
+.hero-art::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(5, 16, 29, .9)); content: ""; }
+.hero-art__caption { position: absolute; z-index: 1; inset-inline: .85rem; bottom: .7rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: #e6f4ff; font-size: .66rem; font-weight: 650; }
+.hero-art__caption span:last-child { border: 1px solid rgba(177, 230, 255, .2); border-radius: 999px; background: rgba(6, 21, 38, .62); color: #b9e6ff; padding: .22rem .5rem; white-space: nowrap; }
 .quick-start-card { display: grid; grid-template-columns: 2.25rem 1fr auto; align-items: center; gap: .75rem; min-height: 3.5rem; border: 1px solid rgba(177, 207, 240, .14); border-radius: .75rem; background: rgba(1, 9, 20, .24); color: #e8f2fc; padding: .55rem .65rem; text-align: left; transition: background .16s ease, border-color .16s ease, transform .16s ease; }
 .quick-start-card > span:first-child { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: .55rem; background: rgba(79, 171, 249, .14); color: #9bd6ff; }
 .quick-start-card > span:nth-child(2) { font-size: .87rem; font-weight: 650; }
@@ -202,6 +207,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .tool-screen table { min-width: 36rem; }
 
 .ad-slot-container { display: flex; min-height: 5.5rem; width: 100%; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed rgba(166, 198, 232, .2); border-radius: .85rem; background: rgba(255, 255, 255, .018); margin-block: 2rem; padding: 1rem; }
+
+/* Every existing utility now sits in the same product surface, including
+   older tool pages whose component markup predates the directory redesign. */
+.tool-product-shell { min-height: 100%; background: var(--canvas); color: var(--text); }
+.tool-product-shell > [class*="min-h-screen"] { background-color: var(--canvas) !important; }
+.tool-product-shell .tool-screen { max-width: 78rem; }
+.tool-product-shell :is([class*="bg-[#0a0a0a]"], [class*="bg-[#0a0a0c]"], [class*="bg-[#0c0c0e]"], [class*="bg-[#0c0c0f]"], [class*="bg-[#111111]"], [class*="bg-[#141418]"], [class*="bg-[#141416]"]) { background-color: #0d1b2f !important; }
+.tool-product-shell :is([class*="bg-[#050505]"], [class*="bg-[#070707]"], [class*="bg-black"]) { background-color: #08111f !important; }
+.tool-product-shell [class*="border-white"] { border-color: rgba(157, 193, 231, .16) !important; }
+.tool-product-shell [class*="rounded-2xl"][class*="border"], .tool-product-shell [class*="rounded-xl"][class*="border"] { border-radius: .9rem; box-shadow: 0 12px 30px -28px rgba(0, 0, 0, .95); }
+.tool-product-shell :is(input, textarea, select) { border-color: rgba(164, 200, 235, .23); background-color: rgba(255, 255, 255, .055); }
+.tool-product-shell :is(input, textarea, select):focus { border-color: #76c0fa; box-shadow: 0 0 0 3px rgba(81, 167, 240, .15); outline: 0; }
+.tool-product-shell [class*="sticky"] { border-color: rgba(157, 193, 231, .16); }
+.tool-product-shell .pdf-editor-page > .sticky { top: 4.25rem !important; background-color: rgba(8, 17, 31, .94) !important; }
+.tool-product-shell .resume-root > .mb-8:first-of-type { padding-bottom: 1.25rem; border-bottom: 1px solid rgba(157, 193, 231, .16); }
 
 @media (min-width: 700px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.trust-panel { grid-template-columns: .85fr 1.5fr; align-items: center; }.trust-panel > a { grid-column: 1 / -1; } }
 @media (min-width: 1024px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.category-card { min-height: 5.8rem; } }

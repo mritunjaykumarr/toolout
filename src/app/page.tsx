@@ -112,6 +112,10 @@ function HomeContent() {
           </div>
 
           <div className="hero-workflow-card">
+            <div className="hero-art" aria-hidden="true">
+              <img src="/images/toolout-hero-v3.png" alt="" />
+              <div className="hero-art__caption"><span>One calm place for useful work</span><span>Private by design</span></div>
+            </div>
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">Start here</p><h2 className="mt-1 text-xl font-semibold text-white">Choose your next task</h2></div>
               <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">No account needed</span>

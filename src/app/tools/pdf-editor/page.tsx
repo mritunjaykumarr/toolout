@@ -672,7 +672,7 @@ export default function PdfEditorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
+    <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
       
       {/* Top Header / Breadcrumbs Bar */}
       <header className="border-b border-white/[0.08] bg-[#070707] py-3 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
