@@ -1,238 +1,77 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, MessageSquare } from "lucide-react";
+import { ArrowRight, Menu, Search, ShieldCheck, X } from "lucide-react";
+
+const links = [
+  { href: "/#tool-directory", label: "All tools" },
+  { href: "/#browse-heading", label: "Browse" },
+  { href: "/#popular-tools", label: "Popular" },
+  { href: "/about", label: "About" },
+];
 
 export default function Header() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
-  // Close mobile menu on ESC key
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    const escape = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
   }, []);
 
-  // Prevent background scroll when mobile menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-  }, [isMobileMenuOpen]);
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
-    setIsMobileMenuOpen(false);
-    router.push(`/?q=${encodeURIComponent(searchQuery.trim())}#tools-directory`);
+  const submitSearch = (event: React.FormEvent) => {
+    event.preventDefault();
+    const term = query.trim();
+    if (!term) return;
+    setMenuOpen(false);
+    router.push(`/?q=${encodeURIComponent(term)}#tool-directory`);
   };
 
   return (
-    <>
-      <header className="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-md border-b border-white/[0.08] transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          
-          {/* Left: ToolOut Logo */}
-          <Link 
-            href="/" 
-            className="inline-flex items-center gap-2.5 group text-decoration-none focus:outline-none shrink-0"
-            aria-label="ToolOut Home"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-white via-zinc-100 to-zinc-300 text-black flex items-center justify-center font-black text-sm tracking-tight shadow-md transition-transform group-hover:scale-105">
-              T
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-bold text-lg tracking-tight text-white group-hover:text-zinc-200 transition-colors">
-                TOOLOUT
-              </span>
-              <span className="text-xs text-zinc-500 font-medium">
-                .online
-              </span>
-            </div>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-slate-700/60 bg-[#07101c]/90 backdrop-blur-xl">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-sky-200 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950">Skip to content</a>
+      <div className="safe-container flex h-[4.25rem] items-center justify-between gap-3">
+        <Link href="/" className="group inline-flex shrink-0 items-center gap-2.5" aria-label="ToolOut home" onClick={() => setMenuOpen(false)}>
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-sky-200 to-sky-400 text-sm font-black tracking-tight text-slate-950 shadow-[0_5px_18px_-8px_rgba(115,202,255,.95)]">T</span>
+          <span className="leading-none"><strong className="block text-[.95rem] font-bold tracking-[-.04em] text-white">ToolOut</strong><small className="mt-1 block text-[.58rem] font-semibold uppercase tracking-[.16em] text-slate-400">simple online tools</small></span>
+        </Link>
 
-          {/* Center: Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
-            <Link 
-              href="/#tools-directory" 
-              className="hover:text-white transition-colors py-1"
-            >
-              Tools
-            </Link>
-            <Link 
-              href="/#categories" 
-              className="hover:text-white transition-colors py-1"
-            >
-              Categories
-            </Link>
-            <Link 
-              href="/#popular-tools" 
-              className="hover:text-white transition-colors py-1"
-            >
-              Popular
-            </Link>
-            <Link 
-              href="/about" 
-              className="hover:text-white transition-colors py-1"
-            >
-              About
-            </Link>
-            <Link 
-              href="/contact" 
-              className="hover:text-white transition-colors py-1"
-            >
-              Contact
-            </Link>
-          </nav>
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
+          {links.map((link) => <Link key={link.label} href={link.href} className="text-[.78rem] font-medium text-slate-300 transition-colors hover:text-sky-200">{link.label}</Link>)}
+        </nav>
 
-        {/* Right: Search & Action CTA (Desktop) */}
-        <div className="hidden md:flex items-center gap-3">
-          <form onSubmit={handleSearchSubmit} className="relative">
-            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Search 15+ tools..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-48 lg:w-56 pl-8 pr-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:bg-white/[0.08] transition-all font-sans"
-            />
+        <div className="hidden items-center gap-2 md:flex">
+          <form onSubmit={submitSearch} className="flex h-9 w-48 items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 transition-colors focus-within:border-sky-400 lg:w-56">
+            <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search tools" placeholder="Search tools" className="min-w-0 flex-1 bg-transparent text-xs text-white outline-none placeholder:text-slate-500" />
           </form>
-
-          <Link
-            href="/#tools-directory"
-            className="btn-solid text-xs py-1.5 px-3.5 min-h-0"
-          >
-            <span>Explore Tools</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <Link href="/#tool-directory" className="btn-solid min-h-9 px-3 py-1.5 text-xs">Explore <ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
 
-        {/* Mobile: Hamburger Button */}
-        <div className="flex md:hidden items-center gap-2">
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-xl bg-white/[0.05] border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 transition-colors focus:outline-none"
-            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isMobileMenuOpen}
-          >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-
+        <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      {isMobileMenuOpen && (
-        <div 
-          className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-black/95 backdrop-blur-xl border-b border-white/10 flex flex-col justify-between overflow-y-auto p-5 animate-in fade-in slide-in-from-top-4 duration-200"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-        >
-          <div className="space-y-6">
-            {/* Mobile Search Input */}
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                placeholder="Search PDF, images, tools..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30"
-                autoFocus
-              />
-            </form>
-
-            {/* Navigation Links */}
-            <nav className="flex flex-col space-y-1">
-              <Link
-                href="/#tools-directory"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
-              >
-                <span>Tools Directory</span>
-                <ArrowRight className="w-4 h-4 text-zinc-500" />
-              </Link>
-
-              <Link
-                href="/#categories"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
-              >
-                <span>Tool Categories</span>
-                <Layers className="w-4 h-4 text-zinc-500" />
-              </Link>
-
-              <Link
-                href="/#popular-tools"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <span>Popular Tools</span>
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-mono font-bold">HOT</span>
-                </div>
-                <Sparkles className="w-4 h-4 text-zinc-500" />
-              </Link>
-
-              <Link
-                href="/about"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
-              >
-                <span>About ToolOut</span>
-                <ShieldCheck className="w-4 h-4 text-zinc-500" />
-              </Link>
-
-              <Link
-                href="/contact"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
-              >
-                <span>Contact Us</span>
-                <MessageSquare className="w-4 h-4 text-blue-400" />
-              </Link>
-
-              <Link
-                href="/privacy"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors"
-              >
-                <span>Privacy Architecture</span>
-                <span className="text-xs text-emerald-400 font-mono">0% Uploads</span>
-              </Link>
-            </nav>
-          </div>
-
-          {/* Mobile Footer CTA */}
-          <div className="pt-6 border-t border-white/10 space-y-3">
-            <Link
-              href="/#tools-directory"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="w-full py-3.5 rounded-xl bg-white text-black font-bold text-sm flex items-center justify-center gap-2 shadow-lg"
-            >
-              <span>Explore All Tools</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <div className="text-center text-[11px] font-mono text-zinc-500">
-              100% Client-Side Engine • No Account Required
-            </div>
-          </div>
+      {menuOpen && (
+        <div id="mobile-navigation" className="fixed inset-x-0 bottom-0 top-[4.3rem] border-t border-slate-700/70 bg-[#07111f]/[.98] px-5 py-6 backdrop-blur-xl md:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
+          <form onSubmit={submitSearch} className="flex h-12 items-center gap-2 rounded-xl border border-slate-600 bg-slate-900 px-3 focus-within:border-sky-400">
+            <Search className="h-4 w-4 text-sky-300" /><input value={query} onChange={(event) => setQuery(event.target.value)} autoFocus placeholder="Search a tool or task" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
+          </form>
+          <nav className="mt-6 space-y-1" aria-label="Mobile navigation">
+            {links.map((link) => <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800">{link.label}<ArrowRight className="h-4 w-4 text-slate-500" /></Link>)}
+            <Link href="/contact" onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800">Contact<ArrowRight className="h-4 w-4 text-slate-500" /></Link>
+          </nav>
+          <div className="mt-8 rounded-xl border border-sky-300/15 bg-sky-400/10 p-4"><div className="flex items-center gap-2 text-sm font-semibold text-sky-100"><ShieldCheck className="h-4 w-4 text-sky-300" />Your work stays yours</div><p className="mt-1 text-xs leading-5 text-slate-300">Most file processing happens directly in your browser.</p></div>
         </div>
       )}
     </header>
-
-  </>
   );
 }

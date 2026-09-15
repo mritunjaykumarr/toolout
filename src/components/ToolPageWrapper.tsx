@@ -2,35 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft, ShieldCheck, Zap, Lock, ChevronDown, ChevronUp,
-  HelpCircle, Sparkles, ArrowRight, CheckCircle2, type LucideIcon
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, ChevronUp, HelpCircle, Lock, ShieldCheck, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import AdSlot from "./AdSlot";
 
-export interface ToolStep {
-  step: number;
-  title: string;
-  desc: string;
-}
-
-export interface ToolFeature {
-  icon?: LucideIcon;
-  title: string;
-  desc: string;
-}
-
-export interface ToolFaq {
-  q: string;
-  a: string;
-}
-
-export interface RelatedTool {
-  title: string;
-  desc: string;
-  path: string;
-  badge?: string;
-}
+export interface ToolStep { step: number; title: string; desc: string; }
+export interface ToolFeature { icon?: LucideIcon; title: string; desc: string; }
+export interface ToolFaq { q: string; a: string; }
+export interface RelatedTool { title: string; desc: string; path: string; badge?: string; }
 
 interface ToolPageWrapperProps {
   toolName: string;
@@ -46,246 +24,43 @@ interface ToolPageWrapperProps {
   faqs?: ToolFaq[];
 }
 
-export default function ToolPageWrapper({
-  toolName,
-  categoryName,
-  tagline,
-  description,
-  privacyNote = "100% Client-Side Engine • Zero Server Uploads • Complete Data Privacy",
-  children,
-  steps,
-  features,
-  relatedTools,
-  faqs,
-}: ToolPageWrapperProps) {
+export default function ToolPageWrapper({ toolName, categoryName, tagline, description, privacyNote = "Your work stays in your browser whenever this tool supports local processing.", children, steps, features, relatedTools, faqs }: ToolPageWrapperProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  // Schema.org FAQ JSON-LD for rich snippets
-  const faqSchema = faqs && faqs.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((f) => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": f.a,
-      }
-    }))
-  } : null;
+  const faqSchema = faqs?.length ? { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((faq) => ({ "@type": "Question", "name": faq.q, "acceptedAnswer": { "@type": "Answer", "text": faq.a } })) } : null;
 
   return (
-    <div className="tool-screen space-y-10">
-      {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
-
-      {/* 1. Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Home</span>
-        </Link>
-        <span className="text-zinc-600">/</span>
-        <Link href="/#categories" className="hover:text-white transition-colors">
-          {categoryName}
-        </Link>
-        <span className="text-zinc-600">/</span>
-        <span className="text-zinc-200 font-medium">{toolName}</span>
+    <div className="tool-screen">
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+        <Link href="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-200"><ArrowLeft className="h-3.5 w-3.5" />All tools</Link><span className="text-slate-600">/</span><Link href="/#tool-directory" className="transition-colors hover:text-sky-200">{categoryName}</Link><span className="text-slate-600">/</span><span className="font-medium text-slate-200">{toolName}</span>
       </nav>
 
-      {/* 2. Tool Title & Explanation Header */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] text-zinc-300 text-xs font-mono border border-white/10">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>{tagline}</span>
-          </span>
-          <span className="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
-            Private by default
-          </span>
+      <section className="mt-7 grid gap-6 border-b border-slate-700/70 pb-9 lg:grid-cols-[1fr_17rem] lg:items-end">
+        <div className="max-w-3xl">
+          <div className="eyebrow"><Sparkles className="h-3.5 w-3.5" />{tagline}</div>
+          <h1 className="mt-4 text-3xl font-semibold tracking-[-.045em] text-white sm:text-4xl">{toolName}</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-[.95rem]">{description}</p>
         </div>
+        <div className="rounded-xl border border-sky-300/15 bg-sky-400/[.07] p-4"><div className="flex items-center gap-2 text-sm font-semibold text-sky-100"><ShieldCheck className="h-4 w-4 text-sky-300" />Use with confidence</div><p className="mt-1.5 text-xs leading-5 text-slate-300">No account required to get started.</p></div>
+      </section>
 
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
-          {toolName}
-        </h1>
-
-        <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-3xl">
-          {description}
-        </p>
-      </div>
-
-      {/* 3. The Functional Tool Interface (Workspace) */}
-      <section aria-label="Tool Workspace" className="w-full max-w-full">
+      <section aria-label={`${toolName} workspace`} className="mt-8">
+        <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold text-white">Workspace</h2><span className="hidden text-xs text-slate-500 sm:inline">Complete the task below, then export your result.</span></div>
         {children}
       </section>
 
-      {/* Privacy Guarantee Banner */}
-      <div className="p-4 rounded-xl bg-white/[0.025] border border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-400">
-        <div className="flex items-center gap-2 text-emerald-400">
-          <Lock className="w-4 h-4 shrink-0" />
-          <span className="text-zinc-300 font-semibold">{privacyNote}</span>
-        </div>
-        <div className="text-[11px] text-zinc-500">
-          Powered by local WebAssembly &amp; Canvas API
-        </div>
-      </div>
+      <aside className="mt-6 flex flex-col gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-2 text-slate-300"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" /><span>{privacyNote}</span></div><span className="shrink-0 font-medium text-sky-200">Private by default</span></aside>
 
-      {/* 4. How It Works Steps */}
-      {steps && steps.length > 0 && (
-        <section className="pt-8 border-t border-white/[0.08] space-y-6">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/[0.04] text-zinc-400 text-xs font-medium mb-2 border border-white/10">
-              <Zap className="w-3 h-3 text-amber-400" />
-              <span>Step-by-Step Guide</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              How to Use {toolName}
-            </h2>
-          </div>
+      {steps?.length ? <section className="mt-12 border-t border-slate-700/70 pt-10"><div><p className="section-kicker">How it works</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Complete your task in a few steps.</h2></div><ol className="mt-6 grid gap-4 md:grid-cols-3">{steps.map((step) => <li key={step.step} className="rounded-xl border border-slate-700/70 bg-slate-900/45 p-5"><span className="grid h-7 w-7 place-items-center rounded-full bg-sky-200 text-[11px] font-bold text-slate-950">{step.step}</span><h3 className="mt-4 text-sm font-semibold text-white">{step.title}</h3><p className="mt-1.5 text-xs leading-5 text-slate-400">{step.desc}</p></li>)}</ol></section> : null}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {steps.map((step) => (
-              <div key={step.step} className="p-5 rounded-2xl bg-[#0a0a0c] border border-white/10 space-y-2 relative">
-                <div className="w-8 h-8 rounded-xl bg-white text-black font-black text-xs flex items-center justify-center font-mono shadow-sm">
-                  0{step.step}
-                </div>
-                <h3 className="text-sm font-bold text-white pt-1">{step.title}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {features?.length ? <section className="mt-12 border-t border-slate-700/70 pt-10"><div><p className="section-kicker">What you can do</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Useful details, without the clutter.</h2></div><div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{features.map((feature, index) => { const Icon = feature.icon ?? CheckCircle2; return <article key={`${feature.title}-${index}`} className="rounded-xl border border-slate-700/70 bg-slate-900/45 p-4"><Icon className="h-4 w-4 text-sky-300" /><h3 className="mt-3 text-sm font-semibold text-white">{feature.title}</h3><p className="mt-1.5 text-xs leading-5 text-slate-400">{feature.desc}</p></article>; })}</div></section> : null}
 
-      {/* 5. Key Features Grid */}
-      {features && features.length > 0 && (
-        <section className="pt-8 border-t border-white/[0.08] space-y-6">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/[0.04] text-zinc-400 text-xs font-medium mb-2 border border-white/10">
-              <Sparkles className="w-3 h-3 text-purple-400" />
-              <span>Core Capabilities</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Key Features &amp; Performance Highlights
-            </h2>
-          </div>
+      {relatedTools?.length ? <section className="mt-12 border-t border-slate-700/70 pt-10"><div className="flex items-end justify-between gap-4"><div><p className="section-kicker">Keep going</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Related tools</h2></div><Link href="/#tool-directory" className="hidden items-center gap-1 text-xs font-semibold text-sky-200 hover:text-sky-100 sm:inline-flex">View all <ArrowRight className="h-3.5 w-3.5" /></Link></div><div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{relatedTools.map((tool) => <Link key={tool.path} href={tool.path} className="group rounded-xl border border-slate-700/70 bg-slate-900/45 p-4 transition-colors hover:border-sky-300/40 hover:bg-slate-800"><div className="flex items-start justify-between gap-2"><h3 className="text-sm font-semibold text-white">{tool.title}</h3>{tool.badge && <span className="rounded-full bg-slate-700 px-2 py-0.5 text-[9px] font-medium text-slate-200">{tool.badge}</span>}</div><p className="mt-2 text-xs leading-5 text-slate-400">{tool.desc}</p><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-sky-200 transition-transform group-hover:translate-x-0.5">Open tool <ArrowRight className="h-3.5 w-3.5" /></span></Link>)}</div></section> : null}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {features.map((feat, i) => (
-              <div key={i} className="p-4 rounded-xl bg-[#0c0c0e] border border-white/[0.08] space-y-1.5">
-                <div className="flex items-center gap-2 text-white font-semibold text-xs">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>{feat.title}</span>
-                </div>
-                <p className="text-xs text-zinc-400 leading-relaxed pl-6">
-                  {feat.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      {faqs?.length ? <section className="mt-12 border-t border-slate-700/70 pt-10"><div className="max-w-2xl"><p className="section-kicker"><HelpCircle className="h-3.5 w-3.5" />Helpful answers</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Questions about {toolName}</h2></div><div className="mt-6 max-w-3xl divide-y divide-slate-700/70 overflow-hidden rounded-xl border border-slate-700/70 bg-slate-900/45">{faqs.map((faq, index) => { const open = index === openFaq; return <div key={faq.q}><button type="button" onClick={() => setOpenFaq(open ? null : index)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-slate-100 hover:bg-white/[.025]" aria-expanded={open}>{faq.q}{open ? <ChevronUp className="h-4 w-4 shrink-0 text-sky-300" /> : <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" />}</button>{open && <p className="px-5 pb-5 text-xs leading-5 text-slate-400">{faq.a}</p>}</div>; })}</div></section> : null}
 
-      {/* 6. Sponsored Advertisement Area */}
-      <AdSlot format="horizontal" />
-
-      {/* 7. Related Tools (Internal Links for SEO) */}
-      {relatedTools && relatedTools.length > 0 && (
-        <section className="pt-8 border-t border-white/[0.08] space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-bold tracking-tight text-white">
-                Related Online Utilities
-              </h2>
-              <p className="text-xs text-zinc-400">
-                Explore companion tools in the ToolOut privacy suite.
-              </p>
-            </div>
-            <Link href="/#tools-directory" className="text-xs font-semibold text-white hover:underline hidden sm:inline">
-              View all tools →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {relatedTools.map((rel, idx) => (
-              <Link
-                key={idx}
-                href={rel.path}
-                className="p-4 rounded-2xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 hover:bg-[#121215] transition-all flex flex-col justify-between group text-decoration-none"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-sm font-semibold text-white group-hover:text-zinc-100 transition-colors">
-                      {rel.title}
-                    </h3>
-                    {rel.badge && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white border border-white/10">
-                        {rel.badge}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed mb-4">
-                    {rel.desc}
-                  </p>
-                </div>
-                <div className="inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:translate-x-1 transition-transform">
-                  <span>Open Tool</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 8. FAQ Section */}
-      {faqs && faqs.length > 0 && (
-        <section className="pt-8 border-t border-white/[0.08] space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] text-xs font-mono text-zinc-400 border border-white/10">
-              <HelpCircle className="w-3.5 h-3.5 text-zinc-300" />
-              <span>FREQUENTLY ASKED QUESTIONS</span>
-            </div>
-            <h2 className="text-2xl font-bold tracking-tight text-white">
-              Questions &amp; Answers About {toolName}
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3">
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div
-                  key={index}
-                  className="rounded-xl bg-[#0a0a0c] border border-white/10 overflow-hidden transition-colors"
-                >
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white hover:text-zinc-200 transition-colors"
-                    aria-expanded={isOpen}
-                  >
-                    <span>{faq.q}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-zinc-400 shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-zinc-400 shrink-0" />
-                    )}
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-xs text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      <div className="mt-12"><AdSlot format="horizontal" /></div>
+      <section className="mt-8 flex items-center gap-3 rounded-xl border border-slate-700/60 bg-slate-900/30 p-4 text-xs text-slate-400"><Zap className="h-4 w-4 shrink-0 text-sky-300" /><span>Need something else? Browse the directory for another focused workspace.</span><Link href="/#tool-directory" className="ml-auto shrink-0 font-semibold text-sky-200 hover:text-white">Browse tools</Link></section>
     </div>
   );
 }
