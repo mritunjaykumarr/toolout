@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, Suspense, startTransition } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  ArrowRight, Briefcase, CheckCircle2, Code2, FileJson, FileText, Globe,
+  ArrowRight, Briefcase, CheckCircle2, Code2, FileCheck, FileJson, FileText, Globe,
   KeyRound, Layers, Lock, Mail, Minimize2, PenTool, Play, QrCode, Receipt,
   Search, ShieldCheck, Sliders, Sparkles, SplitSquareVertical, Terminal,
   Train, Type, Video, X, Zap, type LucideIcon,
@@ -12,6 +12,7 @@ import {
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 
 const TOOLS: ToolItemData[] = [
+  { id: "ats-checker", title: "AI ATS Resume Checker", category: "career-hiring", categoryLabel: "Career", desc: "Upload your resume (PDF/Word) to audit ATS compatibility, keyword match, and formatting.", path: "/tools/ats-checker", icon: FileCheck, tags: ["ATS", "Resume", "Scanner"], badge: "Trending", isTrending: true },
   { id: "resume-builder", title: "ATS Resume Builder", category: "career-hiring", categoryLabel: "Career", desc: "Build a polished, ATS-friendly resume with live editing and PDF export.", path: "/tools/resume-builder", icon: Sparkles, tags: ["Resume", "ATS"], badge: "Trending", isTrending: true },
   { id: "pdf-editor", title: "PDF Editor", category: "media-files", categoryLabel: "PDF & Files", desc: "Annotate, sign, redact, and add text to PDF documents in your browser.", path: "/tools/pdf-editor", icon: PenTool, tags: ["PDF", "Sign"], badge: "Popular", isTrending: true },
   { id: "qr-code-generator", title: "QR Code Studio", category: "media-files", categoryLabel: "PDF & Files", desc: "Create clear, branded QR codes for links, Wi-Fi, contacts, and more.", path: "/tools/qr-code-generator", icon: QrCode, tags: ["QR", "SVG"], badge: "Trending", isTrending: true },

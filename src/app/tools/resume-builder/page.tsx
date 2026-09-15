@@ -6,10 +6,26 @@ import {
   ArrowLeft, Download, Eye, FileText, Plus, Trash2, CheckCircle2,
   Sparkles, RefreshCw, Copy, Check, Printer, FileDown, Upload,
   AlertCircle, ShieldCheck, ChevronDown, ChevronUp, Layers, HelpCircle,
-  ExternalLink, Sliders, Loader2, Wand2, Zap, Bot
+  ExternalLink, Sliders, Loader2, Wand2, Zap, Bot, X, Target, TrendingUp,
+  Award, Search, AlertTriangle
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
 import { generateAtsPdf } from "@/lib/resumePdfGenerator";
+
+export interface AtsAuditReport {
+  score: number;
+  rating: string;
+  summary: string;
+  breakdown: {
+    keywords: { score: number; found: string[]; missing: string[] };
+    impact: { score: number; feedback: string; bulletsNeedingMetrics?: string[] };
+    actionVerbs: { score: number; strong: string[]; weak: string[] };
+    formatting: { score: number; feedback: string };
+  };
+  criticalIssues: string[];
+  improvements: string[];
+  strengths: string[];
+}
 
 interface ExperienceItem {
   id: string;
@@ -179,6 +195,14 @@ export default function ResumeBuilderPage() {
   const [aiToast, setAiToast] = useState<string | null>(null);
   const [suggestedSkills, setSuggestedSkills] = useState<string[]>([]);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  // AI ATS Checker & Audit States
+  const [showAtsCheckerModal, setShowAtsCheckerModal] = useState(false);
+  const [atsChecking, setAtsChecking] = useState(false);
+  const [atsReport, setAtsReport] = useState<AtsAuditReport | null>(null);
+  const [targetJobDescription, setTargetJobDescription] = useState("");
+  const [showJdInput, setShowJdInput] = useState(false);
+  const [auditTab, setAuditTab] = useState<"overview" | "keywords" | "impact" | "fixes">("overview");
 
   const showToast = (msg: string) => {
     setAiToast(msg);
@@ -377,6 +401,35 @@ export default function ResumeBuilderPage() {
     });
     setSuggestedSkills(prev => prev.filter(s => s !== skill));
     showToast(`+ Added "${skill}" to skills`);
+  };
+
+  const handleRunAtsCheck = async (customJd?: string) => {
+    setAtsChecking(true);
+    setShowAtsCheckerModal(true);
+    try {
+      const res = await fetch("/api/ai-resume", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "ats_check",
+          payload: {
+            resume,
+            targetJobDescription: customJd !== undefined ? customJd : targetJobDescription,
+          },
+        }),
+      });
+      const data = await res.json();
+      if (data.result) {
+        setAtsReport(data.result);
+        showToast(`🎯 ATS Audit Completed: ${data.result.score}% Score`);
+      } else {
+        showToast("Could not complete ATS check.");
+      }
+    } catch {
+      showToast("ATS check error. Please try again.");
+    } finally {
+      setAtsChecking(false);
+    }
   };
 
   // Form Handlers & PDF Engine
@@ -655,6 +708,13 @@ export default function ResumeBuilderPage() {
 
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/tools/ats-checker"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-500/30 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-all shadow-xs"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Upload & Check ATS Score</span>
+          </Link>
           <button
             onClick={handleDownloadPdf}
             disabled={downloadingPdf}
@@ -843,13 +903,29 @@ export default function ResumeBuilderPage() {
         <div className={`lg:col-span-6 space-y-6 no-print print:hidden ${mobileTab === "preview" ? "hidden lg:block" : "block"}`}>
           
           {/* Live ATS Score Gauge Card */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Live ATS Optimization Meter</span>
               </div>
-              <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">{atsScore.score}%</span>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleRunAtsCheck()}
+                  disabled={atsChecking}
+                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all disabled:opacity-50"
+                  title="Run comprehensive AI ATS scanner against Workday, Taleo, and Greenhouse criteria"
+                >
+                  {atsChecking ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Bot className="w-3.5 h-3.5" />
+                  )}
+                  <span>{atsChecking ? "Analyzing ATS..." : "🤖 Run AI ATS Deep Scan"}</span>
+                </button>
+                <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">{atsScore.score}%</span>
+              </div>
             </div>
 
             {/* Progress Bar */}
@@ -1801,6 +1877,338 @@ export default function ResumeBuilderPage() {
       <div className="no-print mt-12">
         <AdSlot format="horizontal" />
       </div>
+
+      {/* ========================================================================= */}
+      {/* AI ATS RESUME AUDIT & SCANNER MODAL                                       */}
+      {/* ========================================================================= */}
+      {showAtsCheckerModal && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto no-print"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowAtsCheckerModal(false);
+          }}
+        >
+          <div className="relative w-full max-w-3xl bg-white dark:bg-[#0c0c0e] border border-slate-200 dark:border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl p-5 sm:p-7 space-y-6 my-auto max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
+            
+            {/* Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 text-[11px] font-bold border border-emerald-200 dark:border-emerald-500/25 mb-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Workday, Taleo &amp; Greenhouse Parser Engine</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Bot className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  <span>AI ATS Resume Audit &amp; Scanner</span>
+                </h2>
+                <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
+                  Real-time diagnostic simulating Enterprise applicant tracking systems &amp; recruiter scoring.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowAtsCheckerModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors"
+                aria-label="Close ATS Checker"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Loading / Scanning Animation */}
+            {atsChecking && (
+              <div className="py-12 flex flex-col items-center justify-center space-y-4 text-center">
+                <div className="relative">
+                  <div className="w-16 h-16 rounded-full border-4 border-emerald-500/20 border-t-emerald-500 animate-spin" />
+                  <Bot className="w-7 h-7 text-emerald-500 absolute inset-0 m-auto animate-pulse" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    Auditing Resume Against Tier-1 ATS Rules...
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-sm mx-auto">
+                    Checking Google XYZ impact metrics, industry keywords, single-column parsing tokens, and recruiter filters.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Results Display */}
+            {!atsChecking && atsReport && (
+              <div className="space-y-6">
+                
+                {/* Hero ATS Score Banner */}
+                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 dark:bg-[#111111] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-5">
+                  <div className="flex items-center gap-4 text-center sm:text-left">
+                    <div className="w-20 h-20 shrink-0 rounded-2xl bg-white dark:bg-[#161616] border border-slate-200 dark:border-white/10 flex flex-col items-center justify-center shadow-sm">
+                      <span className={`text-3xl font-black font-mono ${
+                        atsReport.score >= 90
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : atsReport.score >= 80
+                          ? "text-sky-600 dark:text-cyan-400"
+                          : atsReport.score >= 65
+                          ? "text-amber-600 dark:text-amber-400"
+                          : "text-rose-600 dark:text-rose-400"
+                      }`}>
+                        {atsReport.score}%
+                      </span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        ATS Score
+                      </span>
+                    </div>
+                    <div>
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        atsReport.score >= 90
+                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                          : atsReport.score >= 80
+                          ? "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-cyan-300"
+                          : "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
+                      }`}>
+                        <Award className="w-3.5 h-3.5" />
+                        {atsReport.rating}
+                      </span>
+                      <p className="text-xs text-slate-700 dark:text-zinc-300 mt-2 leading-relaxed">
+                        {atsReport.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => handleRunAtsCheck()}
+                    disabled={atsChecking}
+                    className="shrink-0 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Re-Audit</span>
+                  </button>
+                </div>
+
+                {/* Sub-Metric 4-Card Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#111111] dark:border-white/10 text-center">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 block">Keywords &amp; Skills</span>
+                    <span className="text-lg font-bold text-sky-600 dark:text-cyan-400 font-mono mt-0.5 block">{atsReport.breakdown.keywords.score}%</span>
+                    <span className="text-[10px] text-slate-500 dark:text-zinc-500">{atsReport.breakdown.keywords.found.length} detected</span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#111111] dark:border-white/10 text-center">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 block">Quantified Impact</span>
+                    <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5 block">{atsReport.breakdown.impact.score}%</span>
+                    <span className="text-[10px] text-slate-500 dark:text-zinc-500">Google XYZ scale</span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#111111] dark:border-white/10 text-center">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 block">Action Verbs</span>
+                    <span className="text-lg font-bold text-purple-600 dark:text-purple-400 font-mono mt-0.5 block">{atsReport.breakdown.actionVerbs.score}%</span>
+                    <span className="text-[10px] text-slate-500 dark:text-zinc-500">{atsReport.breakdown.actionVerbs.strong.length} strong verbs</span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#111111] dark:border-white/10 text-center">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 block">ATS Layout</span>
+                    <span className="text-lg font-bold text-teal-600 dark:text-teal-400 font-mono mt-0.5 block">{atsReport.breakdown.formatting.score}%</span>
+                    <span className="text-[10px] text-slate-500 dark:text-zinc-500">1-col Harvard</span>
+                  </div>
+                </div>
+
+                {/* Optional Target Job Description Matcher Bar */}
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 dark:bg-[#111111] dark:border-white/10 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setShowJdInput(!showJdInput)}
+                      className="text-xs font-bold text-slate-800 dark:text-zinc-200 hover:text-emerald-600 dark:hover:text-emerald-400 flex items-center gap-1.5 transition-colors"
+                    >
+                      <Target className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>{showJdInput ? "Hide Job Description Matcher" : "🎯 Match Against Specific Job Description (Optional)"}</span>
+                    </button>
+                    <span className="text-[10px] font-mono text-slate-500 dark:text-zinc-500">Find JD Missing Keywords</span>
+                  </div>
+
+                  {showJdInput && (
+                    <div className="space-y-2 pt-1">
+                      <textarea
+                        rows={3}
+                        value={targetJobDescription}
+                        onChange={(e) => setTargetJobDescription(e.target.value)}
+                        placeholder="Paste the job posting requirements or job description text here to scan for missing keywords..."
+                        className="w-full p-2.5 rounded-lg bg-white dark:bg-[#161616] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-zinc-200 focus:outline-none focus:border-emerald-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRunAtsCheck(targetJobDescription)}
+                        disabled={atsChecking || !targetJobDescription.trim()}
+                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors disabled:opacity-50"
+                      >
+                        Run Job Match Scan
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Audit Tabs */}
+                <div className="space-y-4">
+                  <div className="flex border-b border-slate-200 dark:border-white/10 gap-2 text-xs font-semibold">
+                    {[
+                      { id: "overview", label: "Overview & Strengths" },
+                      { id: "keywords", label: `Missing Keywords (${atsReport.breakdown.keywords.missing.length})` },
+                      { id: "impact", label: "Metrics & Impact" },
+                      { id: "fixes", label: `Critical Fixes (${atsReport.criticalIssues.length})` }
+                    ].map(t => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setAuditTab(t.id as any)}
+                        className={`pb-2 px-1 border-b-2 transition-colors ${
+                          auditTab === t.id
+                            ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold"
+                            : "border-transparent text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Tab 1: Overview */}
+                  {auditTab === "overview" && (
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <h4 className="font-bold text-slate-900 dark:text-zinc-200 mb-2 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <span>Parser Strengths Detected</span>
+                        </h4>
+                        <ul className="space-y-1.5 pl-2 text-slate-700 dark:text-zinc-300">
+                          {atsReport.strengths.map((s, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <span className="text-emerald-500 mt-0.5">•</span>
+                              <span>{s}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="pt-2 border-t border-slate-100 dark:border-white/5">
+                        <h4 className="font-bold text-slate-900 dark:text-zinc-200 mb-2 flex items-center gap-1.5">
+                          <TrendingUp className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400" />
+                          <span>High-Impact Recommendations</span>
+                        </h4>
+                        <ul className="space-y-1.5 pl-2 text-slate-700 dark:text-zinc-300">
+                          {atsReport.improvements.map((imp, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <span className="text-sky-500 mt-0.5">→</span>
+                              <span>{imp}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Tab 2: Missing Keywords */}
+                  {auditTab === "keywords" && (
+                    <div className="space-y-3.5 text-xs">
+                      <p className="text-slate-600 dark:text-zinc-400">
+                        Top applicant tracking systems look for specific domain keywords. Click any skill chip below to instantly add it to your resume skills list:
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {atsReport.breakdown.keywords.missing.map((kw, kIdx) => (
+                          <button
+                            key={kIdx}
+                            type="button"
+                            onClick={() => handleAddSkill(kw)}
+                            className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/25 font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+                            title={`Click to add "${kw}" to your skills`}
+                          >
+                            <Plus className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                            <span>+ {kw}</span>
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-100 dark:border-white/5">
+                        <span className="font-bold text-slate-800 dark:text-zinc-300 block mb-1.5">Already Detected Keywords in Your Resume:</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {atsReport.breakdown.keywords.found.map((fKw, fIdx) => (
+                            <span
+                              key={fIdx}
+                              className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 font-mono text-[11px]"
+                            >
+                              ✓ {fKw}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Tab 3: Impact & Metrics */}
+                  {auditTab === "impact" && (
+                    <div className="space-y-3 text-xs">
+                      <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#161616] border border-slate-200 dark:border-white/10">
+                        <span className="font-bold text-slate-900 dark:text-white block mb-1">Impact Analysis:</span>
+                        <p className="text-slate-700 dark:text-zinc-300">{atsReport.breakdown.impact.feedback}</p>
+                      </div>
+
+                      {atsReport.breakdown.impact.bulletsNeedingMetrics && atsReport.breakdown.impact.bulletsNeedingMetrics.length > 0 && (
+                        <div className="space-y-2">
+                          <span className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1">
+                            <AlertCircle className="w-3.5 h-3.5" />
+                            <span>Bullets Lacking Measurable Metrics (% or $):</span>
+                          </span>
+                          {atsReport.breakdown.impact.bulletsNeedingMetrics.map((b, bIdx) => (
+                            <div key={bIdx} className="p-2.5 rounded-lg bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/20 text-slate-800 dark:text-zinc-300 italic">
+                              &ldquo;{b}&rdquo;
+                            </div>
+                          ))}
+                          <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                            Tip: Use the &ldquo;XYZ Rewrite&rdquo; button next to any experience bullet in the form editor to add verified metrics!
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Tab 4: Critical Fixes */}
+                  {auditTab === "fixes" && (
+                    <div className="space-y-3 text-xs">
+                      {atsReport.criticalIssues.length > 0 ? (
+                        <div className="space-y-2">
+                          <span className="font-bold text-rose-700 dark:text-rose-400 flex items-center gap-1">
+                            <AlertTriangle className="w-3.5 h-3.5" />
+                            <span>Items Requiring Attention to Pass Top Scanners:</span>
+                          </span>
+                          {atsReport.criticalIssues.map((issue, iIdx) => (
+                            <div key={iIdx} className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-500/20 text-rose-900 dark:text-rose-200 font-medium">
+                              ⚠️ {issue}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/20 text-emerald-900 dark:text-emerald-200 font-medium flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                          <span>No critical blocking issues found! Your resume passes the high-priority ATS checklist.</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+              </div>
+            )}
+
+            {/* Modal Footer */}
+            <div className="flex items-center justify-between border-t border-slate-200 dark:border-white/10 pt-4">
+              <span className="text-[11px] text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>100% Private Client-Side Inspection</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowAtsCheckerModal(false)}
+                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black text-xs font-bold transition-colors"
+              >
+                Close &amp; Continue Editing
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
 
     </div>
   );

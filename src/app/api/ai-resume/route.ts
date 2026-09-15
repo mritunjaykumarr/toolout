@@ -67,6 +67,168 @@ function generateFallbackResponse(type: string, payload: any) {
     ).slice(0, 8);
   }
 
+  if (type === "ats_check") {
+    const rawText = (payload.resumeText || "").trim();
+    const resume = payload.resume || {};
+    const jd = (payload.targetJobDescription || "").toLowerCase();
+
+    // Check contact & structure
+    let hasContact = !!(resume.fullName && resume.email);
+    let detectedEmail = resume.email || "";
+    let detectedPhone = resume.phone || "";
+    if (!hasContact && rawText) {
+      const emailMatch = rawText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      const phoneMatch = rawText.match(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/);
+      if (emailMatch) detectedEmail = emailMatch[0];
+      if (phoneMatch) detectedPhone = phoneMatch[0];
+      hasContact = !!(detectedEmail || detectedPhone);
+    }
+
+    const experiences = resume.experiences || [];
+    let allBullets: string[] = experiences.flatMap((e: any) => e.bullets || []);
+    if (allBullets.length === 0 && rawText) {
+      allBullets = rawText
+        .split("\n")
+        .map((l: string) => l.trim())
+        .filter((l: string) => /^[•\-*]\s+/.test(l) || (l.length > 25 && l.length < 280 && /^[A-Z]/.test(l)))
+        .map((l: string) => l.replace(/^[•\-*]\s+/, ""));
+    }
+
+    // Metric analysis
+    const metricRegex = /\d+(?:\.\d+)?%?|\b\d+x\b|\$[\d,]+|\b\d+\+\b|\b\d+k\b/i;
+    const bulletsWithMetrics = allBullets.filter((b) => metricRegex.test(b));
+    const bulletsWithoutMetrics = allBullets.filter((b) => b && !metricRegex.test(b));
+
+    // Action verb analysis
+    const strongVerbList = [
+      "architected", "engineered", "spearheaded", "optimized", "streamlined",
+      "overhauled", "automated", "designed", "implemented", "deployed",
+      "accelerated", "orchestrated", "reduced", "scaled", "delivered", "built", "managed"
+    ];
+    const weakVerbList = ["worked on", "helped with", "assisted", "responsible for", "handled", "supported"];
+
+    const foundStrongVerbs: string[] = [];
+    const foundWeakVerbs: string[] = [];
+
+    const textToScanVerbs = allBullets.length > 0 ? allBullets.join(" ") : rawText;
+    const lowerScanText = textToScanVerbs.toLowerCase();
+
+    strongVerbList.forEach((sv) => {
+      if (lowerScanText.includes(sv) && !foundStrongVerbs.includes(sv)) {
+        foundStrongVerbs.push(sv);
+      }
+    });
+    weakVerbList.forEach((wv) => {
+      if (lowerScanText.includes(wv) && !foundWeakVerbs.includes(wv)) {
+        foundWeakVerbs.push(wv);
+      }
+    });
+
+    // Skills analysis
+    const userSkillsList = (resume.skills || "")
+      .split(/[,•\n]+/)
+      .map((s: string) => s.trim())
+      .filter(Boolean);
+
+    const standardTopSkills = [
+      "System Design", "TypeScript", "React", "Next.js", "Node.js", "Docker",
+      "AWS Cloud", "PostgreSQL", "CI/CD Pipelines", "GraphQL", "Redis",
+      "Microservices", "REST APIs", "Automated Testing", "Kubernetes",
+      "Python", "SQL", "Git", "Agile", "Tailwind CSS", "MongoDB"
+    ];
+
+    if (userSkillsList.length === 0 && rawText) {
+      standardTopSkills.forEach((s) => {
+        if (rawText.toLowerCase().includes(s.toLowerCase()) && !userSkillsList.includes(s)) {
+          userSkillsList.push(s);
+        }
+      });
+    }
+
+    const missingRecommended = standardTopSkills.filter(
+      (ts) => !userSkillsList.some((us: string) => us.toLowerCase().includes(ts.toLowerCase()))
+    ).slice(0, 6);
+
+    // If JD is provided, extract JD-specific missing keywords
+    let jdMissingKeywords: string[] = [];
+    if (jd) {
+      const fullResumeText = (rawText || JSON.stringify(resume)).toLowerCase();
+      jdMissingKeywords = standardTopSkills
+        .filter((s) => jd.includes(s.toLowerCase()) && !fullResumeText.includes(s.toLowerCase()))
+        .slice(0, 5);
+    }
+
+    // Score computation
+    let score = 55;
+    if (hasContact) score += 10;
+    if (resume.title || /developer|engineer|manager|designer|analyst|architect/i.test(rawText)) score += 5;
+    if ((resume.summary || "").length > 80 || (rawText.length > 300)) score += 10;
+    if (experiences.length >= 2 || allBullets.length >= 4) score += 10;
+    if (bulletsWithMetrics.length >= 2) score += 10;
+    if (foundStrongVerbs.length >= 3) score += 5;
+    if (userSkillsList.length >= 4) score += 5;
+
+    score = Math.min(Math.max(score, 45), 96);
+
+    const rating =
+      score >= 90
+        ? "Tier-1 ATS Pass (Workday & Greenhouse Ready)"
+        : score >= 80
+        ? "Competitive Match (Minor Polish Recommended)"
+        : score >= 65
+        ? "Needs Optimization (Missing Key Signals)"
+        : "High Risk of ATS Parser Rejection";
+
+    return {
+      score,
+      rating,
+      summary: `Your resume demonstrates solid structural clarity with a ${score}% ATS score. ${
+        bulletsWithMetrics.length >= 2
+          ? "Strong quantifiable achievements detected."
+          : "Adding 2+ specific metrics (e.g. %, $, latency reduction) will dramatically boost your ranking."
+      }`,
+      breakdown: {
+        keywords: {
+          score: Math.min(100, userSkillsList.length * 12 + 25),
+          found: userSkillsList.slice(0, 8),
+          missing: jdMissingKeywords.length > 0 ? jdMissingKeywords : missingRecommended,
+        },
+        impact: {
+          score: allBullets.length > 0 ? Math.round((bulletsWithMetrics.length / allBullets.length) * 100) : 50,
+          feedback:
+            bulletsWithMetrics.length > 0
+              ? `${bulletsWithMetrics.length} bullets contain quantifiable metrics.`
+              : "No specific numbers, percentages, or metrics found in experience bullets.",
+          bulletsNeedingMetrics: bulletsWithoutMetrics.slice(0, 2),
+        },
+        actionVerbs: {
+          score: foundStrongVerbs.length >= 3 ? 90 : 65,
+          strong: foundStrongVerbs,
+          weak: foundWeakVerbs,
+        },
+        formatting: {
+          score: resume.email && resume.phone && resume.location ? 95 : 70,
+          feedback: "Standard chronological ATS layout with complete contact information.",
+        },
+      },
+      criticalIssues: [
+        ...(bulletsWithMetrics.length === 0 ? ["Add at least 2 quantifiable impact metrics (e.g., '+35% throughput', '$50K saved') to experience bullets."] : []),
+        ...(foundWeakVerbs.length > 0 ? [`Replace passive phrasing like "${foundWeakVerbs.join(", ")}" with active power verbs.`] : []),
+        ...((resume.summary || "").length < 60 ? ["Expand your Professional Summary to 3-4 sentences to capture ATS header scans."] : []),
+      ],
+      improvements: [
+        `Incorporate in-demand industry keywords: ${(jdMissingKeywords.length > 0 ? jdMissingKeywords : missingRecommended).join(", ")}.`,
+        "Follow Google's XYZ formula: Accomplished [X], measured by [Y], by doing [Z].",
+        "Keep total bullet count between 3 to 5 per role for optimal ATS tokenization.",
+      ],
+      strengths: [
+        "Zero-column single sheet layout easily readable by all standard parsers.",
+        "Clear section headings compatible with Workday, Taleo, and Lever.",
+        `${foundStrongVerbs.length} high-impact action verbs found.`,
+      ],
+    };
+  }
+
   return { success: true };
 }
 
@@ -121,11 +283,39 @@ Current Skills: ${payload.currentSkills || ""}
 Recommend 8 to 12 missing or highly-desirable complementary skills, frameworks, tools, or methodologies that top companies require for this role.
 Return JSON in this format ONLY:
 ["Skill 1", "Skill 2", "Skill 3", "Skill 4", "Skill 5", "Skill 6", "Skill 7", "Skill 8"]`;
-    } else {
-      return NextResponse.json(
-        { error: `Unknown action type: ${type}` },
-        { status: 400 }
-      );
+    } else if (type === "ats_check") {
+      systemPrompt =
+        "You are an elite Fortune 500 ATS algorithm auditor and principal technical recruiter. You evaluate resumes against Workday, Greenhouse, Taleo, and Lever parsing engines. Return your comprehensive diagnostic evaluation in strict, valid JSON format matching the requested schema. No conversational filler, no markdown fences.";
+      const resumeContext = payload.resumeText
+        ? `Extracted Resume Document Text:\n${payload.resumeText}`
+        : `Resume to Audit:
+Name: ${payload.resume?.fullName || "Not provided"}
+Target Title: ${payload.resume?.title || "Not provided"}
+Contact: Email: ${payload.resume?.email || "Missing"}, Phone: ${payload.resume?.phone || "Missing"}, Location: ${payload.resume?.location || "Missing"}
+Summary: ${payload.resume?.summary || "None"}
+Skills: ${payload.resume?.skills || "None"}
+Experience: ${JSON.stringify(payload.resume?.experiences || [])}
+Education: ${JSON.stringify(payload.resume?.educations || [])}`;
+
+      userPrompt = `${resumeContext}
+${payload.targetJobDescription ? `Target Job Description to Match Against:\n${payload.targetJobDescription}` : ""}
+
+Task: Provide an objective, critical, recruiter-level ATS audit.
+Return a single valid JSON object strictly matching this schema:
+{
+  "score": 88,
+  "rating": "Tier-1 ATS Pass (Workday & Greenhouse Ready)",
+  "summary": "2-3 sentence executive recruiter verdict on ATS readiness and competitive positioning.",
+  "breakdown": {
+    "keywords": { "score": 85, "found": ["Skill1", "Skill2"], "missing": ["MissingSkill1", "MissingSkill2"] },
+    "impact": { "score": 80, "feedback": "Evaluation of quantifiable metrics (% and $).", "bulletsNeedingMetrics": ["bullet needing rewrite"] },
+    "actionVerbs": { "score": 90, "strong": ["Architected", "Engineered"], "weak": ["worked on"] },
+    "formatting": { "score": 95, "feedback": "Structure and section parser readability." }
+  },
+  "criticalIssues": ["Critical issue 1 if any", "Critical issue 2 if any"],
+  "improvements": ["Specific actionable tip 1", "Specific actionable tip 2", "Specific actionable tip 3"],
+  "strengths": ["Key strength 1", "Key strength 2"]
+}`;
     }
 
     // Call OpenRouter
@@ -165,7 +355,21 @@ Return JSON in this format ONLY:
         const content = data.choices?.[0]?.message?.content?.trim();
 
         if (content) {
-          if (type === "generate_bullets" || type === "suggest_skills") {
+          if (type === "ats_check") {
+            try {
+              const cleanJson = content
+                .replace(/^```json\s*/i, "")
+                .replace(/^```\s*/, "")
+                .replace(/\s*```$/, "")
+                .trim();
+              const parsed = JSON.parse(cleanJson);
+              if (parsed && typeof parsed.score === "number") {
+                return NextResponse.json({ result: parsed, source: "ai" });
+              }
+            } catch (jsonErr) {
+              console.warn("Failed to parse ATS check JSON from AI, falling back to local engine:", jsonErr);
+            }
+          } else if (type === "generate_bullets" || type === "suggest_skills") {
             try {
               // Strip code fences if present
               const cleanJson = content

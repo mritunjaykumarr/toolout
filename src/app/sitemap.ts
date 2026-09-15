@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/tools/ats-checker`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 1.0,
+    },
+    {
       url: `${baseUrl}/tools/pdf-editor`,
       lastModified: now,
       changeFrequency: "daily" as const,
