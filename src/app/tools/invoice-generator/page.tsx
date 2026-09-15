@@ -574,6 +574,16 @@ export default function InvoiceGeneratorPage() {
             <p className="text-[11px] text-zinc-500 text-center mt-3">
               Standard A4 • Clean vector layout • Zero watermarks
             </p>
+
+            <div className="mt-4 pt-3 border-t border-white/5 text-center">
+              <Link
+                href="/tools/pdf-editor"
+                className="text-xs text-zinc-400 hover:text-amber-400 transition-colors inline-flex items-center gap-1"
+              >
+                <span>Need to sign or annotate this invoice?</span>
+                <span className="underline font-medium">Open in Free PDF Editor &rarr;</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -1778,6 +1778,23 @@ export default function ResumeBuilderPage() {
           </div>
         </div>
 
+        {/* Internal Linking: PDF Editor & Signer */}
+        <div className="rounded-2xl bg-[#0a0a0a] border border-white/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="space-y-1 text-center sm:text-left">
+            <h3 className="text-sm font-bold text-white">Need to sign or edit an existing PDF document?</h3>
+            <p className="text-xs text-zinc-400">
+              Use our free in-browser PDF editor to add digital signatures, whiteout outdated text, or annotate documents with zero server uploads.
+            </p>
+          </div>
+          <Link
+            href="/tools/pdf-editor"
+            className="shrink-0 px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>Open Free PDF Editor</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
       </div>
 
       {/* AdSense Placement */}
