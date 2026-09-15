@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Menu, Search, ShieldCheck, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/#tool-directory", label: "All tools" },
@@ -54,10 +55,14 @@ export default function Header() {
             <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
             <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search tools" placeholder="Search tools" className="min-w-0 flex-1 bg-transparent text-xs text-white outline-none placeholder:text-slate-500" />
           </form>
+          <ThemeToggle />
           <Link href="/#tool-directory" className="btn-solid min-h-9 px-3 py-1.5 text-xs">Explore <ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
 
-        <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        </div>
       </div>
 
       {menuOpen && (
@@ -68,6 +73,10 @@ export default function Header() {
           <nav className="mt-6 space-y-1" aria-label="Mobile navigation">
             {links.map((link) => <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800">{link.label}<ArrowRight className="h-4 w-4 text-slate-500" /></Link>)}
             <Link href="/contact" onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800">Contact<ArrowRight className="h-4 w-4 text-slate-500" /></Link>
+            <div className="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium">
+              <span className="text-slate-300">Theme</span>
+              <ThemeToggle showLabel />
+            </div>
           </nav>
           <div className="mt-8 rounded-xl border border-sky-300/15 bg-sky-400/10 p-4"><div className="flex items-center gap-2 text-sm font-semibold text-sky-100"><ShieldCheck className="h-4 w-4 text-sky-300" />Your work stays yours</div><p className="mt-1 text-xs leading-5 text-slate-300">Most file processing happens directly in your browser.</p></div>
         </div>
