@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root, html.dark {
   --canvas: #08111f;
@@ -423,13 +424,34 @@ html.light .empty-directory {
 }
 html.light .empty-directory h3 { color: #0f172a; }
 html.light .empty-directory p { color: #64748b; }
+html.light .section-title { color: #0f172a !important; }
+html.light .eyebrow, html.light .section-kicker { color: #0284c7 !important; }
+
+/* Home Tool Directory Count Pill */
+html.light #tool-directory .border-slate-700 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #475569 !important;
+}
+html.light #tool-directory .border-slate-700 strong {
+  color: #0f172a !important;
+}
+
+/* Home Trust Panel */
 html.light .trust-panel {
   border: 1px solid #e2e8f0;
   background: linear-gradient(125deg, #f0f7ff, #ffffff 58%, #f8fafc);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
 }
+html.light .trust-panel h2 { color: #0f172a !important; }
 html.light .trust-panel h3 { color: #0f172a; }
 html.light .trust-panel p { color: #475569; }
+html.light .trust-panel p.text-sky-200 { color: #0284c7 !important; }
+html.light .trust-panel .text-sky-300 { color: #0284c7 !important; }
+html.light .trust-panel a { color: #0284c7 !important; }
+html.light .trust-panel a:hover { color: #0369a1 !important; }
+
+/* Home Tool Cards */
 html.light .tool-card {
   border: 1px solid #e2e8f0;
   background: #ffffff;
@@ -447,15 +469,35 @@ html.light .tool-card p { color: #475569 !important; }
 html.light .tool-card .border-slate-700\/60 { border-color: #e2e8f0 !important; }
 html.light .tool-card span.bg-slate-800 {
   background-color: #f1f5f9 !important;
-  color: #475569 !important;
+  color: #334155 !important;
+  border: 1px solid #e2e8f0 !important;
 }
 html.light .tool-card span.text-sky-200 { color: #0284c7 !important; }
+
+/* Tool Demo Preview Overlay - Title must stay white on dark image preview */
 html.light .tool-demo-preview {
   border-color: #e2e8f0 !important;
-  background-color: #f1f5f9 !important;
+  background-color: #0f172a !important;
+}
+html.light .tool-demo-preview p,
+html.light .tool-card .tool-demo-preview p {
+  color: #ffffff !important;
 }
 html.light .tool-demo-preview div.bg-gradient-to-t {
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.1) 60%, transparent 100%) !important;
+  background: linear-gradient(to top, rgba(7, 19, 33, 0.95) 0%, rgba(7, 19, 33, 0.18) 60%, transparent 100%) !important;
+}
+
+/* Global Light Mode Hover & Contrast Safety */
+html.light :is([class*="hover:text-white"]):hover {
+  color: #0f172a !important;
+}
+html.light :is([class*="hover:text-zinc-100"]):hover,
+html.light :is([class*="hover:text-zinc-200"]):hover,
+html.light :is([class*="hover:text-zinc-300"]):hover {
+  color: #0f172a !important;
+}
+html.light :is([class*="hover:bg-white/5"]:hover, [class*="hover:bg-white/10"]:hover, [class*="hover:bg-white/15"]:hover, [class*="hover:bg-white/[0.06]"]:hover) {
+  background-color: #e2e8f0 !important;
 }
 
 /* Light Mode: All Tool Workspaces & Components (.tool-product-shell) */
@@ -467,9 +509,30 @@ html.light .tool-product-shell > [class*="min-h-screen"] {
   background-color: #f8fafc !important;
   color: #0f172a !important;
 }
-html.light .tool-product-shell :is([class*="bg-[#0a0a0a]"], [class*="bg-[#0a0a0c]"], [class*="bg-[#0c0c0e]"], [class*="bg-[#0c0c0f]"], [class*="bg-[#111111]"], [class*="bg-[#141418]"], [class*="bg-[#141416]"], [class*="bg-[#0d1b2f]"], [class*="bg-[#0d0d0f]"], [class*="bg-zinc-900"], [class*="bg-slate-900"]) {
+html.light .tool-product-shell :is([class*="bg-[#0a0a0a]"], [class*="bg-[#0a0a0c]"], [class*="bg-[#0c0c0e]"], [class*="bg-[#0c0c0f]"], [class*="bg-[#141418]"], [class*="bg-[#141416]"], [class*="bg-[#0d1b2f]"], [class*="bg-[#0d0d0f]"], [class*="bg-zinc-900"], [class*="bg-slate-900"]) {
   background-color: #ffffff !important;
 }
+html.light .tool-product-shell div[class*="bg-[#111111]"] {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .tool-product-shell div[class*="bg-[#111111]"][class*="p-1"] {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .tool-product-shell div[class*="bg-[#111111]"][class*="p-1"] button[class*="text-zinc-400"] {
+  color: #475569 !important;
+}
+html.light .tool-product-shell div[class*="bg-[#111111]"][class*="p-1"] button[class*="text-zinc-400"]:hover {
+  color: #0f172a !important;
+}
+html.light .tool-product-shell div[class*="bg-[#111111]"][class*="p-1"] button[class*="bg-white"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
 html.light .tool-product-shell :is([class*="bg-[#050505]"], [class*="bg-[#070707]"], [class*="bg-black"], [class*="bg-[#040404]"], [class*="bg-[#08111f]"], [class*="bg-zinc-950"], [class*="bg-slate-950"]) {
   background-color: #f8fafc !important;
 }
@@ -503,7 +566,8 @@ html.light .tool-product-shell [class*="text-zinc-100"],
 html.light .tool-product-shell [class*="text-slate-100"] {
   color: #0f172a !important;
 }
-html.light .tool-product-shell :is(input, textarea, select) {
+html.light .tool-product-shell :is(input, textarea, select),
+html.light .tool-product-shell :is([class*="bg-[#161616]"], [class*="bg-[#18181b]"], [class*="bg-[#1c1c1f]"]) {
   border-color: #cbd5e1 !important;
   background-color: #ffffff !important;
   color: #0f172a !important;

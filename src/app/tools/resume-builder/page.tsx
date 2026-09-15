@@ -629,26 +629,26 @@ export default function ResumeBuilderPage() {
       `}</style>
 
       {/* Breadcrumb Navigation */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400 no-print">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
+      <div className="mb-6 flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400 no-print">
+        <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1">
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to All Tools</span>
         </Link>
         <span>/</span>
-        <span className="text-zinc-200">ATS Friendly Resume Builder</span>
+        <span className="text-slate-800 dark:text-zinc-200 font-medium">ATS Friendly Resume Builder</span>
       </div>
 
       {/* Header Banner */}
       <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 no-print">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium mb-3 border border-emerald-500/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 text-xs font-semibold mb-3 border border-emerald-200 dark:border-emerald-500/20">
             <Sparkles className="w-3.5 h-3.5" />
             <span>99% ATS Parser Pass Rate • Harvard Standard</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
             Free ATS Friendly Resume Builder
           </h1>
-          <p className="text-zinc-400 text-xs md:text-sm max-w-2xl">
+          <p className="text-slate-600 dark:text-zinc-400 text-xs md:text-sm max-w-2xl">
             Build a clean, recruiter-approved resume engineered to pass Workday, Greenhouse, Taleo, and Lever applicant tracking systems. 100% private, zero server uploads.
           </p>
         </div>
@@ -658,7 +658,7 @@ export default function ResumeBuilderPage() {
           <button
             onClick={handleDownloadPdf}
             disabled={downloadingPdf}
-            className="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black font-bold text-xs flex items-center gap-1.5 shadow-lg transition-all disabled:opacity-50"
+            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50"
             title={`Directly download toolout_${cleanName}_resume.pdf`}
           >
             {downloadingPdf ? (
@@ -671,7 +671,7 @@ export default function ResumeBuilderPage() {
 
           <button
             onClick={handlePrint}
-            className="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-1.5 shadow-md transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-slate-950 border border-slate-200 dark:bg-[#111111] dark:hover:bg-white/10 dark:text-zinc-200 dark:hover:text-white dark:border-white/10 font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors"
             title="Open browser print / Save as PDF preview"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -680,7 +680,7 @@ export default function ResumeBuilderPage() {
 
           <button
             onClick={handleExportJson}
-            className="px-3 py-2 rounded-xl bg-[#111111] hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 text-xs font-medium flex items-center gap-1.5 transition-colors"
+            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 border border-slate-200 dark:bg-[#111111] dark:hover:bg-white/10 dark:text-zinc-300 dark:hover:text-white dark:border-white/10 text-xs font-medium flex items-center gap-1.5 transition-colors"
             title="Save JSON backup"
           >
             <FileDown className="w-3.5 h-3.5" />
@@ -696,7 +696,7 @@ export default function ResumeBuilderPage() {
           />
           <button
             onClick={() => fileImportRef.current?.click()}
-            className="px-3 py-2 rounded-xl bg-[#111111] hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 text-xs font-medium flex items-center gap-1.5 transition-colors"
+            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 border border-slate-200 dark:bg-[#111111] dark:hover:bg-white/10 dark:text-zinc-300 dark:hover:text-white dark:border-white/10 text-xs font-medium flex items-center gap-1.5 transition-colors"
             title="Load JSON backup"
           >
             <Upload className="w-3.5 h-3.5" />
@@ -710,7 +710,7 @@ export default function ResumeBuilderPage() {
                 showToast("✨ Started fresh with a blank resume canvas!");
               }
             }}
-            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-xs border border-white/5 transition-colors"
+            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 dark:bg-white/5 dark:hover:bg-rose-500/20 dark:text-zinc-400 dark:hover:text-rose-300 text-xs dark:border-white/5 transition-colors"
             title="Start from a blank canvas"
           >
             Clear / Blank
@@ -721,7 +721,7 @@ export default function ResumeBuilderPage() {
               setResume(DEFAULT_RESUME);
               showToast("Loaded sample Harvard engineering resume!");
             }}
-            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white text-xs border border-white/5 transition-colors"
+            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 border border-slate-200 dark:bg-white/5 dark:hover:bg-white/10 dark:text-zinc-400 dark:hover:text-white text-xs dark:border-white/5 transition-colors"
             title="Reset to default sample"
           >
             Sample Data
@@ -730,42 +730,42 @@ export default function ResumeBuilderPage() {
       </div>
 
       {/* 3-Step Guided Workflow Banner */}
-      <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/20 via-[#0a0a0c] to-cyan-950/20 border border-emerald-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
+      <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 border-emerald-200 dark:bg-gradient-to-r dark:from-emerald-950/20 dark:via-[#0a0a0c] dark:to-cyan-950/20 dark:border-emerald-500/20 border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-[11px] border border-emerald-500/30">1</span>
-            <span className="text-zinc-200 font-medium">Fill in Your Details</span>
-            <span className="text-zinc-500 hidden sm:inline">(or click AI buttons to polish)</span>
+            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30 font-bold flex items-center justify-center text-[11px] border">1</span>
+            <span className="text-slate-900 dark:text-zinc-100 font-semibold">Fill in Your Details</span>
+            <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(or click AI buttons to polish)</span>
           </div>
-          <span className="text-zinc-600 hidden md:inline">→</span>
+          <span className="text-slate-400 dark:text-zinc-500 hidden md:inline">→</span>
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-[11px] border border-cyan-500/30">2</span>
-            <span className="text-zinc-200 font-medium">Check Live ATS Meter</span>
-            <span className="text-zinc-500 hidden sm:inline">(aim for 90%+)</span>
+            <span className="w-5 h-5 rounded-full bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border-cyan-500/30 font-bold flex items-center justify-center text-[11px] border">2</span>
+            <span className="text-slate-900 dark:text-zinc-100 font-semibold">Check Live ATS Meter</span>
+            <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(aim for 90%+)</span>
           </div>
-          <span className="text-zinc-600 hidden md:inline">→</span>
+          <span className="text-slate-400 dark:text-zinc-500 hidden md:inline">→</span>
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-[11px] border border-purple-500/30">3</span>
-            <span className="text-zinc-200 font-medium">Click &ldquo;Download PDF (ToolOut)&rdquo;</span>
-            <span className="text-zinc-500 hidden sm:inline">(Instant vector download or Print preview)</span>
+            <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-500/20 dark:text-purple-400 dark:border-purple-500/30 font-bold flex items-center justify-center text-[11px] border">3</span>
+            <span className="text-slate-900 dark:text-zinc-100 font-semibold">Click &ldquo;Download PDF (ToolOut)&rdquo;</span>
+            <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(Instant vector download or Print preview)</span>
           </div>
         </div>
         <div className="flex items-center gap-2 self-end md:self-auto">
-          <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5" /> 100% Client-Side Vector PDF
+          <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono flex items-center gap-1 font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> 100% Client-Side Vector PDF
           </span>
         </div>
       </div>
 
       {/* Top Bar: Template, Font Controls & Mobile Switcher */}
-      <div className="mb-6 p-4 rounded-2xl bg-[#0a0a0a] border border-white/10 flex flex-wrap items-center justify-between gap-4 no-print">
+      <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
         
         {/* Template Style Selector */}
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-zinc-400 flex items-center gap-1">
-            <Sliders className="w-3.5 h-3.5 text-emerald-400" /> Template:
+          <span className="text-xs font-mono text-slate-600 dark:text-zinc-400 flex items-center gap-1 font-medium">
+            <Sliders className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Template:
           </span>
-          <div className="flex bg-[#111111] p-1 rounded-xl border border-white/10">
+          <div className="flex bg-slate-100 border border-slate-200/80 dark:bg-[#111111] dark:border-white/10 p-1 rounded-xl">
             {[
               { id: "ivy", label: "Ivy Classic" },
               { id: "modern", label: "Modern Tech" },
@@ -776,8 +776,8 @@ export default function ResumeBuilderPage() {
                 onClick={() => setTemplate(t.id as any)}
                 className={`px-3 py-1 text-xs rounded-lg font-medium transition-all ${
                   template === t.id
-                    ? "bg-white text-black font-semibold shadow-sm"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-white text-slate-950 font-bold shadow-sm border border-slate-200/80 dark:border-transparent dark:text-black dark:font-semibold"
+                    : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
                 }`}
               >
                 {t.label}
@@ -788,8 +788,8 @@ export default function ResumeBuilderPage() {
 
         {/* Font Density Controls */}
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-zinc-400">Spacing:</span>
-          <div className="flex bg-[#111111] p-1 rounded-xl border border-white/10">
+          <span className="text-xs font-mono text-slate-600 dark:text-zinc-400 font-medium">Spacing:</span>
+          <div className="flex bg-slate-100 border border-slate-200/80 dark:bg-[#111111] dark:border-white/10 p-1 rounded-xl">
             {[
               { id: "compact", label: "Tight" },
               { id: "normal", label: "Standard" },
@@ -800,8 +800,8 @@ export default function ResumeBuilderPage() {
                 onClick={() => setFontSize(f.id as any)}
                 className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
                   fontSize === f.id
-                    ? "bg-white text-black font-semibold shadow-sm"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-white text-slate-950 font-bold shadow-sm border border-slate-200/80 dark:border-transparent dark:text-black dark:font-semibold"
+                    : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
                 }`}
               >
                 {f.label}
@@ -811,12 +811,12 @@ export default function ResumeBuilderPage() {
         </div>
 
         {/* Mobile View Toggle */}
-        <div className="flex md:hidden w-full pt-2 border-t border-white/[0.08]">
+        <div className="flex md:hidden w-full pt-2 border-t border-slate-200 dark:border-white/[0.08]">
           <div className="grid grid-cols-2 w-full gap-2">
             <button
               onClick={() => setMobileTab("edit")}
               className={`py-2 text-xs font-bold rounded-xl transition-all ${
-                mobileTab === "edit" ? "bg-white text-black" : "bg-white/5 text-zinc-400"
+                mobileTab === "edit" ? "bg-slate-900 text-white dark:bg-white dark:text-black" : "bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-zinc-400"
               }`}
             >
               Edit Content
@@ -824,7 +824,7 @@ export default function ResumeBuilderPage() {
             <button
               onClick={() => setMobileTab("preview")}
               className={`py-2 text-xs font-bold rounded-xl transition-all ${
-                mobileTab === "preview" ? "bg-white text-black" : "bg-white/5 text-zinc-400"
+                mobileTab === "preview" ? "bg-slate-900 text-white dark:bg-white dark:text-black" : "bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-zinc-400"
               }`}
             >
               Preview Document ({atsScore.score}%)
@@ -843,19 +843,19 @@ export default function ResumeBuilderPage() {
         <div className={`lg:col-span-6 space-y-6 no-print print:hidden ${mobileTab === "preview" ? "hidden lg:block" : "block"}`}>
           
           {/* Live ATS Score Gauge Card */}
-          <div className="p-5 rounded-2xl bg-[#0a0a0a] border border-white/10 space-y-3">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-bold uppercase tracking-wider text-white">Live ATS Optimization Meter</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Live ATS Optimization Meter</span>
               </div>
-              <span className="text-xl font-black font-mono text-emerald-400">{atsScore.score}%</span>
+              <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">{atsScore.score}%</span>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all duration-500"
                 style={{ width: `${atsScore.score}%` }}
               />
             </div>
@@ -863,9 +863,9 @@ export default function ResumeBuilderPage() {
             {/* Micro Checklist */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px]">
               {atsScore.checks.map((chk, i) => (
-                <div key={i} className="flex items-center gap-1.5 text-zinc-300">
-                  <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${chk.pass ? "text-emerald-400" : "text-zinc-600"}`} />
-                  <span className={chk.pass ? "text-zinc-200" : "text-zinc-500"}>{chk.label}</span>
+                <div key={i} className="flex items-center gap-1.5 text-slate-700 dark:text-zinc-300">
+                  <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${chk.pass ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400 dark:text-zinc-600"}`} />
+                  <span className={chk.pass ? "text-slate-800 dark:text-zinc-200 font-medium" : "text-slate-500 dark:text-zinc-500"}>{chk.label}</span>
                 </div>
               ))}
             </div>
@@ -973,17 +973,17 @@ export default function ResumeBuilderPage() {
                   type="button"
                   onClick={handleAiEnhanceSummary}
                   disabled={aiLoading === "summary"}
-                  className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50 shadow-sm"
+                  className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-gradient-to-r dark:from-emerald-500/20 dark:to-teal-500/20 dark:hover:from-emerald-500/30 dark:hover:to-teal-500/30 dark:text-emerald-300 dark:border-emerald-500/30 border text-[11px] font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50 shadow-sm"
                   title="Enhance summary using Harvard ATS standard"
                 >
                   {aiLoading === "summary" ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
                   ) : (
-                    <Sparkles className="w-3 h-3 text-emerald-400" />
+                    <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   )}
                   <span>{aiLoading === "summary" ? "AI Optimizing..." : "✨ AI Enhance"}</span>
                 </button>
-                <span className="text-[11px] font-mono text-zinc-500">{resume.summary.length} chars</span>
+                <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-500">{resume.summary.length} chars</span>
               </div>
             </div>
             <textarea
@@ -1005,13 +1005,13 @@ export default function ResumeBuilderPage() {
                 type="button"
                 onClick={handleAiSuggestSkills}
                 disabled={aiLoading === "skills"}
-                className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 text-cyan-300 border border-cyan-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50 shadow-sm"
+                className="px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-gradient-to-r dark:from-cyan-500/20 dark:to-blue-500/20 dark:hover:from-cyan-500/30 dark:hover:to-blue-500/30 dark:text-cyan-300 dark:border-cyan-500/30 border text-[11px] font-semibold flex items-center gap-1.5 transition-all disabled:opacity-50 shadow-sm"
                 title="Suggest missing skills matching your role"
               >
                 {aiLoading === "skills" ? (
                   <Loader2 className="w-3 h-3 animate-spin" />
                 ) : (
-                  <Zap className="w-3 h-3 text-cyan-400" />
+                  <Zap className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
                 )}
                 <span>{aiLoading === "skills" ? "Analyzing ATS..." : "✨ AI Suggest Keywords"}</span>
               </button>
@@ -1019,12 +1019,12 @@ export default function ResumeBuilderPage() {
 
             {/* Suggested Skill Chips */}
             {suggestedSkills.length > 0 && (
-              <div className="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/30 space-y-2">
+              <div className="p-3 rounded-xl bg-cyan-50 border border-cyan-200 dark:bg-cyan-950/30 dark:border-cyan-500/30 space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-cyan-300 font-medium">Click to add in-demand ATS skills for &ldquo;{resume.title || "your role"}&rdquo;:</span>
+                  <span className="text-cyan-800 dark:text-cyan-300 font-medium">Click to add in-demand ATS skills for &ldquo;{resume.title || "your role"}&rdquo;:</span>
                   <button
                     onClick={() => setSuggestedSkills([])}
-                    className="text-zinc-500 hover:text-zinc-300 text-[10px]"
+                    className="text-slate-500 hover:text-slate-700 dark:text-zinc-500 dark:hover:text-zinc-300 text-[10px]"
                   >
                     Dismiss
                   </button>
@@ -1035,7 +1035,7 @@ export default function ResumeBuilderPage() {
                       key={sIdx}
                       type="button"
                       onClick={() => handleAddSkill(skill)}
-                      className="px-2 py-1 rounded-md bg-cyan-500/10 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/25 text-[11px] font-mono flex items-center gap-1 transition-colors"
+                      className="px-2 py-1 rounded-md bg-cyan-100 hover:bg-cyan-200 text-cyan-800 border border-cyan-300 dark:bg-cyan-500/10 dark:hover:bg-cyan-500/25 dark:text-cyan-200 dark:border-cyan-500/25 text-[11px] font-mono flex items-center gap-1 transition-colors"
                     >
                       <Plus className="w-2.5 h-2.5" />
                       <span>{skill}</span>
@@ -1144,13 +1144,13 @@ export default function ResumeBuilderPage() {
                         type="button"
                         onClick={() => handleAiGenerateBullets(exp.id)}
                         disabled={aiLoading === `gen-bullets-${exp.id}`}
-                        className="text-[11px] text-teal-300 hover:text-teal-200 font-medium inline-flex items-center gap-1 transition-colors disabled:opacity-50"
+                        className="text-[11px] text-teal-700 hover:text-teal-800 dark:text-teal-300 dark:hover:text-teal-200 font-semibold inline-flex items-center gap-1 transition-colors disabled:opacity-50"
                         title="AI generate 4 role-specific achievement bullets"
                       >
                         {aiLoading === `gen-bullets-${exp.id}` ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
                         ) : (
-                          <Sparkles className="w-3 h-3 text-teal-400" />
+                          <Sparkles className="w-3 h-3 text-teal-600 dark:text-teal-400" />
                         )}
                         <span>{aiLoading === `gen-bullets-${exp.id}` ? "Generating..." : "✨ AI Generate Bullets"}</span>
                       </button>
@@ -1159,7 +1159,7 @@ export default function ResumeBuilderPage() {
                     {exp.bullets.map((b, bIdx) => (
                       <div key={bIdx} className="space-y-1">
                         <div className="flex items-start gap-2">
-                          <span className="text-zinc-500 mt-2 text-xs">•</span>
+                          <span className="text-slate-400 dark:text-zinc-500 mt-2 text-xs">•</span>
                           <textarea
                             rows={2}
                             value={b}
@@ -1171,19 +1171,19 @@ export default function ResumeBuilderPage() {
                               type="button"
                               onClick={() => handleAiEnhanceBullet(exp.id, bIdx)}
                               disabled={aiLoading === `bullet-${exp.id}-${bIdx}`}
-                              className="px-2 py-1 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 text-[10px] font-semibold flex items-center gap-1 transition-all disabled:opacity-50 shadow-sm"
+                              className="px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/20 border text-[10px] font-semibold flex items-center gap-1 transition-all disabled:opacity-50 shadow-sm"
                               title="Rewrite bullet with Google XYZ formula (Action Verb + Metric + Method)"
                             >
                               {aiLoading === `bullet-${exp.id}-${bIdx}` ? (
                                 <Loader2 className="w-3 h-3 animate-spin" />
                               ) : (
-                                <Wand2 className="w-3 h-3 text-emerald-400" />
+                                <Wand2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                               )}
                               <span className="hidden sm:inline">XYZ Rewrite</span>
                             </button>
                             <button
                               onClick={() => removeExpBullet(exp.id, bIdx)}
-                              className="text-zinc-600 hover:text-rose-400 p-1 self-center"
+                              className="text-slate-400 hover:text-rose-600 dark:text-zinc-600 dark:hover:text-rose-400 p-1 self-center"
                               title="Remove bullet"
                             >
                               <Trash2 className="w-3 h-3" />
@@ -1194,7 +1194,7 @@ export default function ResumeBuilderPage() {
                     ))}
                     <button
                       onClick={() => addExpBullet(exp.id)}
-                      className="text-xs text-emerald-400 hover:text-emerald-300 font-medium inline-flex items-center gap-1 pt-1"
+                      className="text-xs text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 font-semibold inline-flex items-center gap-1 pt-1"
                     >
                       <Plus className="w-3 h-3" />
                       <span>Add Achievement Bullet</span>
@@ -1347,15 +1347,15 @@ export default function ResumeBuilderPage() {
         <div className={`resume-column lg:col-span-6 space-y-4 print:block print:w-full print:m-0 print:p-0 ${mobileTab === "edit" ? "hidden lg:block" : "block"}`}>
           
           <div className="flex items-center justify-between no-print px-1">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400 flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="text-xs font-mono uppercase tracking-widest text-slate-600 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+              <Eye className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400" />
               <span>Live ATS Document Preview</span>
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleDownloadPdf}
                 disabled={downloadingPdf}
-                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors disabled:opacity-50"
+                className="text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 flex items-center gap-1 transition-colors disabled:opacity-50"
                 title={`Direct download toolout_${cleanName}_resume.pdf`}
               >
                 {downloadingPdf ? (
@@ -1365,10 +1365,10 @@ export default function ResumeBuilderPage() {
                 )}
                 <span>{downloadingPdf ? "Exporting..." : "Download PDF"}</span>
               </button>
-              <span className="text-zinc-600">•</span>
+              <span className="text-slate-400 dark:text-zinc-600">•</span>
               <button
                 onClick={handlePrint}
-                className="text-xs font-bold text-white hover:text-emerald-400 flex items-center gap-1 transition-colors"
+                className="text-xs font-bold text-slate-700 hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400 flex items-center gap-1 transition-colors"
                 title="Print or Save via Browser"
               >
                 <Printer className="w-3.5 h-3.5" />
