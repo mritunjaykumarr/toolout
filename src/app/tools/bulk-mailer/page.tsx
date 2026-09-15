@@ -232,7 +232,7 @@ Lead Architect · https://mritify.online`);
   const previewBody = interpolateTemplate(body, sampleRecipient);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
+    <div className="tool-screen">
       
       {/* Breadcrumb Navigation */}
       <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">

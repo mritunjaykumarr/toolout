@@ -579,7 +579,7 @@ export default function ResumeBuilderPage() {
   const fontClass = fontSize === "compact" ? "text-[12px] leading-[1.4]" : fontSize === "spacious" ? "text-[14px] leading-[1.6]" : "text-[13px] leading-[1.5]";
 
   return (
-    <div className="resume-root max-w-7xl mx-auto px-4 md:px-8 py-10 print:p-0 print:m-0 print:max-w-none print:w-full">
+    <div className="resume-root tool-screen print:p-0 print:m-0 print:max-w-none print:w-full">
       
       {/* Printable CSS Hook for 100% clean, non-blank PDF output */}
       <style jsx global>{`

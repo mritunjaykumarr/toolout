@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, ShieldCheck, Zap, Lock, ChevronDown, ChevronUp,
-  HelpCircle, Sparkles, ArrowRight, CheckCircle2
+  HelpCircle, Sparkles, ArrowRight, CheckCircle2, type LucideIcon
 } from "lucide-react";
 import AdSlot from "./AdSlot";
 
@@ -15,7 +15,7 @@ export interface ToolStep {
 }
 
 export interface ToolFeature {
-  icon?: any;
+  icon?: LucideIcon;
   title: string;
   desc: string;
 }
@@ -75,7 +75,7 @@ export default function ToolPageWrapper({
   } : null;
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+    <div className="tool-screen space-y-10">
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -104,8 +104,8 @@ export default function ToolPageWrapper({
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>{tagline}</span>
           </span>
-          <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
-            Free &amp; Private
+          <span className="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
+            Private by default
           </span>
         </div>
 
@@ -124,7 +124,7 @@ export default function ToolPageWrapper({
       </section>
 
       {/* Privacy Guarantee Banner */}
-      <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 font-mono">
+      <div className="p-4 rounded-xl bg-white/[0.025] border border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-400">
         <div className="flex items-center gap-2 text-emerald-400">
           <Lock className="w-4 h-4 shrink-0" />
           <span className="text-zinc-300 font-semibold">{privacyNote}</span>

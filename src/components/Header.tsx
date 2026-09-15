@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, Flame, MessageSquare } from "lucide-react";
+import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, MessageSquare } from "lucide-react";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -156,19 +156,6 @@ export default function Header() {
 
             {/* Navigation Links */}
             <nav className="flex flex-col space-y-1">
-              <Link
-                href="/#trending-banner"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/20 hover:bg-amber-500/20 transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-amber-400 animate-pulse" />
-                  <span>Trending Tools Billboard</span>
-                  <span className="px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-300 text-[10px] font-mono font-bold">TOP 5</span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-amber-400" />
-              </Link>
-
               <Link
                 href="/#tools-directory"
                 onClick={() => setIsMobileMenuOpen(false)}
