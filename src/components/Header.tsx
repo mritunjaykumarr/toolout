@@ -2,16 +2,13 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Search, Menu, X, ArrowRight, Sparkles, Layers, ShieldCheck, Flame, MessageSquare } from "lucide-react";
-import TrendingBanner from "./TrendingBanner";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
-  const pathname = usePathname();
-  const isHome = pathname === "/";
 
   // Close mobile menu on ESC key
   useEffect(() => {
@@ -68,13 +65,6 @@ export default function Header() {
           {/* Center: Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
             <Link 
-              href="/#trending-banner" 
-              className="hover:text-white transition-colors py-1 flex items-center gap-1.5 text-amber-400 font-semibold"
-            >
-              <Flame className="w-3.5 h-3.5 animate-pulse text-amber-400" />
-              <span>Trending</span>
-            </Link>
-            <Link 
               href="/#tools-directory" 
               className="hover:text-white transition-colors py-1"
             >
@@ -88,10 +78,9 @@ export default function Header() {
             </Link>
             <Link 
               href="/#popular-tools" 
-              className="hover:text-white transition-colors py-1 flex items-center gap-1"
+              className="hover:text-white transition-colors py-1"
             >
-              <span>Popular</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+              Popular
             </Link>
             <Link 
               href="/about" 
@@ -257,8 +246,6 @@ export default function Header() {
       )}
     </header>
 
-    {/* Movie-Style Trending Tools Billboard Carousel */}
-    {isHome && <TrendingBanner />}
   </>
   );
 }

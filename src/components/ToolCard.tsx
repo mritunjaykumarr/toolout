@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, type LucideIcon } from "lucide-react";
 import ToolDemoPreview from "./ToolDemoPreview";
 
 export interface ToolItemData {
@@ -11,7 +11,7 @@ export interface ToolItemData {
   categoryLabel: string;
   desc: string;
   path: string;
-  icon: any;
+  icon: LucideIcon;
   tags: string[];
   badge?: "Popular" | "New" | "Featured" | "Updated" | "Trending";
   isTrending?: boolean;
@@ -120,7 +120,7 @@ export default function ToolCard({ tool }: { tool: ToolItemData }) {
             <div className={`w-7 h-7 rounded-lg ${style.iconBg} flex items-center justify-center ${style.iconColor} shrink-0`}>
               <Icon className="w-3.5 h-3.5" />
             </div>
-            <span className={`text-[11px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-full border ${style.badgeBg} ${style.badgeText} ${style.badgeBorder}`}>
+            <span className={`text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md border ${style.badgeBg} ${style.badgeText} ${style.badgeBorder}`}>
               {tool.categoryLabel}
             </span>
           </div>
@@ -129,7 +129,7 @@ export default function ToolCard({ tool }: { tool: ToolItemData }) {
             <span
               className={`inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs ${
                 tool.badge === "Trending"
-                  ? "bg-gradient-to-r from-amber-400 via-rose-400 to-emerald-400 text-black shadow-amber-500/20 font-black"
+                  ? "bg-amber-400/15 text-amber-300 border border-amber-400/20"
                   : "bg-white text-black"
               }`}
             >

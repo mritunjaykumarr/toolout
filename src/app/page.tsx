@@ -1,15 +1,15 @@
 "use client";
 
-import { useState, useMemo, useEffect, Suspense } from "react";
+import { useState, useMemo, useEffect, Suspense, startTransition } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Globe, Code2, Terminal, Train,
-  Play, ArrowRight, Search, Mail,
+  Play, Search, Mail,
   Briefcase, Check, Sliders, FileText, PenTool,
   Minimize2, FileEdit, Sparkles, X,
   ShieldCheck, Zap, Lock, ChevronDown, ChevronUp, Layers, HelpCircle, Flame,
-  QrCode, FileJson, KeyRound, SplitSquareVertical, Type, Receipt, Video
+  QrCode, FileJson, KeyRound, SplitSquareVertical, Type, Receipt, Video, type LucideIcon
 } from "lucide-react";
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
@@ -322,7 +322,7 @@ const TOOLS_DATA: ToolItemData[] = [
 interface CategoryMeta {
   key: string;
   label: string;
-  icon: any;
+  icon: LucideIcon;
   desc: string;
   badgeColor: string;
 }
@@ -452,7 +452,7 @@ function HomeContent() {
   useEffect(() => {
     const q = searchParams.get("q");
     if (q) {
-      setSearchQuery(q);
+      startTransition(() => setSearchQuery(q));
       const element = document.getElementById("tools-directory");
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
@@ -569,38 +569,28 @@ function HomeContent() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ========================================================================= */}
-      {/* 1. VIBRANT HERO SECTION                                                   */}
-      {/* ========================================================================= */}
-      <section className="relative pt-12 sm:pt-16 pb-16 px-4 sm:px-6 lg:px-8 border-b border-white/[0.08] overflow-hidden">
-        {/* Soft Colorful Ambient Mesh Background */}
+      <section className="relative pt-12 sm:pt-16 pb-14 px-4 sm:px-6 lg:px-8 border-b border-white/[0.08] overflow-hidden">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-40 left-1/4 w-[600px] h-[500px] bg-gradient-to-br from-rose-500/15 via-purple-500/10 to-transparent blur-3xl opacity-70" />
-          <div className="absolute top-10 right-1/4 w-[500px] h-[450px] bg-gradient-to-bl from-cyan-500/15 via-blue-500/10 to-transparent blur-3xl opacity-60" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_transparent_30%,_#050505_85%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.06),_transparent_58%)]" />
         </div>
 
         <div className="max-w-5xl mx-auto relative z-10 text-center space-y-6">
           
           {/* Top Pill / Trust Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-zinc-300 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-white">100% Client-Side Engine</span>
-            <span className="text-zinc-600">•</span>
-            <span className="text-zinc-400">Zero Server Uploads</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs text-zinc-300">
+            <Lock className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="font-medium text-white">Private by default</span>
+            <span className="text-zinc-500">Files stay in your browser</span>
           </div>
 
           {/* Requested Hero Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
-            All the tools you need. <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-rose-400 via-purple-300 to-cyan-400 bg-clip-text text-transparent">
-              In one place.
-            </span>
+            Finish everyday file and text tasks.
           </h1>
 
           {/* Supporting Text */}
           <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Convert, edit, compress, generate, analyze, and manage files online. High-velocity browser tools engineered with absolute data privacy and zero server latency.
+            Practical browser tools for documents, images, text, code, and career work. Choose a task and get a clean result without an account.
           </p>
 
           {/* Central Hero Search Bar */}
@@ -626,9 +616,9 @@ function HomeContent() {
             </div>
           </div>
 
-          {/* Popular Shortcuts Chips */}
+          {/* Common task shortcuts */}
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="text-zinc-500 font-mono text-[11px]">Popular:</span>
+            <span className="text-zinc-500 text-[11px]">Start with:</span>
             {[
               { label: "ATS Resume Builder", path: "/tools/resume-builder", color: "hover:border-emerald-500/50 hover:text-emerald-300 font-semibold" },
               { label: "QR Code Studio", path: "/tools/qr-code-generator", color: "hover:border-cyan-500/50 hover:text-cyan-300 font-semibold" },
