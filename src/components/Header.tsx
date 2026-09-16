@@ -38,9 +38,16 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-700/60 bg-[#07101c]/90 backdrop-blur-xl">
+    <header
+      className={`border-b border-slate-700/60 transition-colors ${
+        menuOpen
+          ? "fixed inset-0 z-[100] flex flex-col bg-[#07101c] overflow-hidden md:sticky md:inset-auto md:top-0 md:z-50 md:h-auto md:block md:bg-[#07101c]/90 md:backdrop-blur-xl"
+          : "sticky top-0 z-50 bg-[#07101c]/90 backdrop-blur-xl"
+      }`}
+      style={menuOpen ? { backgroundColor: "#07101c" } : undefined}
+    >
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-sky-200 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950">Skip to content</a>
-      <div className="safe-container flex h-[4.25rem] items-center justify-between gap-3">
+      <div className="safe-container flex h-[4.25rem] shrink-0 items-center justify-between gap-3">
         <Link href="/" className="group inline-flex shrink-0 items-center gap-2.5" aria-label="ToolOut home" onClick={() => setMenuOpen(false)}>
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-sky-200 to-sky-400 text-sm font-black tracking-tight text-slate-950 shadow-[0_5px_18px_-8px_rgba(115,202,255,.95)]">T</span>
           <span className="leading-none"><strong className="block text-[.95rem] font-bold tracking-[-.04em] text-white">ToolOut</strong><small className="mt-1 block text-[.58rem] font-semibold uppercase tracking-[.16em] text-slate-400">simple online tools</small></span>
@@ -77,7 +84,7 @@ export default function Header() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="fixed inset-x-0 bottom-0 top-[4.25rem] z-50 overflow-y-auto overscroll-contain border-t border-slate-700/70 bg-[#07101c] px-5 py-6 shadow-2xl md:hidden"
+          className="flex-1 overflow-y-auto overscroll-contain border-t border-slate-700/70 bg-[#07101c] px-5 py-6 md:hidden"
           style={{ backgroundColor: "#07101c" }}
           role="dialog"
           aria-modal="true"
