@@ -210,7 +210,7 @@ export default function RootLayout({
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen flex flex-col`}>
         <ThemeProvider>
           <Header />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 w-full max-w-full overflow-x-hidden">
             {children}
           </main>
           <Footer />

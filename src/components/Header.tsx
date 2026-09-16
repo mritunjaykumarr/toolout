@@ -61,24 +61,71 @@ export default function Header() {
 
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
-          <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+          <button
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white shrink-0 active:scale-95"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div id="mobile-navigation" className="fixed inset-x-0 bottom-0 top-[4.3rem] border-t border-slate-700/70 bg-[#07111f]/[.98] px-5 py-6 backdrop-blur-xl md:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
+        <div
+          id="mobile-navigation"
+          className="fixed inset-x-0 bottom-0 top-[4.25rem] z-50 overflow-y-auto overscroll-contain border-t border-slate-700/70 bg-[#07101c] px-5 py-6 shadow-2xl md:hidden"
+          style={{ backgroundColor: "#07101c" }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+        >
           <form onSubmit={submitSearch} className="flex h-12 items-center gap-2 rounded-xl border border-slate-600 bg-slate-900 px-3 focus-within:border-sky-400">
-            <Search className="h-4 w-4 text-sky-300" /><input value={query} onChange={(event) => setQuery(event.target.value)} autoFocus placeholder="Search a tool or task" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
+            <Search className="h-4 w-4 text-sky-300" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search a tool or task"
+              className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
+            />
           </form>
           <nav className="mt-6 space-y-1" aria-label="Mobile navigation">
-            {links.map((link) => <Link key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800">{link.label}<ArrowRight className="h-4 w-4 text-slate-500" /></Link>)}
-            <Link href="/contact" onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800">Contact<ArrowRight className="h-4 w-4 text-slate-500" /></Link>
+            {links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800"
+              >
+                {link.label}
+                <ArrowRight className="h-4 w-4 text-slate-500" />
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between rounded-lg px-4 py-3.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-800"
+            >
+              Contact
+              <ArrowRight className="h-4 w-4 text-slate-500" />
+            </Link>
             <div className="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium">
               <span className="text-slate-300">Theme</span>
               <ThemeToggle showLabel />
             </div>
           </nav>
-          <div className="mt-8 rounded-xl border border-sky-300/15 bg-sky-400/10 p-4"><div className="flex items-center gap-2 text-sm font-semibold text-sky-100"><ShieldCheck className="h-4 w-4 text-sky-300" />Your work stays yours</div><p className="mt-1 text-xs leading-5 text-slate-300">Most file processing happens directly in your browser.</p></div>
+          <div className="mt-8 rounded-xl border border-sky-300/15 bg-sky-400/10 p-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-sky-100">
+              <ShieldCheck className="h-4 w-4 text-sky-300" />
+              Your work stays yours
+            </div>
+            <p className="mt-1 text-xs leading-5 text-slate-300">
+              Most file processing happens directly in your browser.
+            </p>
+          </div>
         </div>
       )}
     </header>

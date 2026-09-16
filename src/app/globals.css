@@ -32,11 +32,14 @@ html.light {
 html {
   background: var(--canvas-deep);
   scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  max-width: 100vw;
   overflow-x: hidden;
   background: var(--canvas);
   color: var(--text);
@@ -218,10 +221,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .tool-screen input:not([type="checkbox"]):not([type="radio"]), .tool-screen textarea, .tool-screen select { min-height: 2.75rem; border-color: rgba(163, 195, 229, .23); border-radius: .65rem; background: rgba(255, 255, 255, .055); transition: border-color .16s ease, box-shadow .16s ease, background .16s ease; }
 .tool-screen input:not([type="checkbox"]):not([type="radio"]):focus, .tool-screen textarea:focus, .tool-screen select:focus { border-color: #76c0fa; background: rgba(255, 255, 255, .075); box-shadow: 0 0 0 3px rgba(81, 167, 240, .15); outline: 0; }
 .tool-screen button { min-height: 2.5rem; }
-.tool-screen .sticky { top: 5.5rem; }
-.tool-screen table { min-width: 36rem; }
+.tool-screen table { max-width: 100%; }
+@media (min-width: 640px) {
+  .tool-screen table { min-width: 36rem; }
+}
 
-.ad-slot-container { display: flex; min-height: 5.5rem; width: 100%; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed rgba(166, 198, 232, .2); border-radius: .85rem; background: rgba(255, 255, 255, .018); margin-block: 2rem; padding: 1rem; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
 
 /* Every existing utility now sits in the same product surface, including
    older tool pages whose component markup predates the directory redesign. */

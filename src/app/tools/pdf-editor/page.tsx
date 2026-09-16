@@ -674,7 +674,7 @@ export default function PdfEditorPage() {
   };
 
   return (
-    <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col">
+    <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col w-full max-w-full overflow-x-hidden">
       
       {/* Top Header / Breadcrumbs Bar */}
       <header className="border-b border-white/[0.08] bg-[#070707] py-3 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
@@ -697,30 +697,33 @@ export default function PdfEditorPage() {
         {/* Action Header */}
         <div className="flex items-center gap-2 sm:gap-3">
           {file && (
-            <div className="flex items-center gap-1 text-xs text-zinc-400 font-mono bg-[#111111] px-2.5 sm:px-3 py-1 rounded-lg border border-white/10">
-              <span className="text-white font-bold">{pageOverlaysRef.current.size}</span>
-              <span className="hidden xs:inline">pages</span>
-            </div>
-          )}
+            <>
+              <div className="flex items-center gap-1 text-xs text-zinc-400 font-mono bg-[#111111] px-2.5 sm:px-3 py-1 rounded-lg border border-white/10">
+                <span className="text-white font-bold">{pageOverlaysRef.current.size}</span>
+                <span className="hidden xs:inline">pages</span>
+              </div>
 
-          <button
-            onClick={handleSaveAndDownload}
-            disabled={saving || !file}
-            className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs font-bold shadow-md transition-all"
-          >
-            {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-            <span>Download PDF</span>
-          </button>
+              <button
+                onClick={handleSaveAndDownload}
+                disabled={saving || !file}
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs font-bold shadow-md transition-all"
+              >
+                {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                <span>Download PDF</span>
+              </button>
+            </>
+          )}
         </div>
       </header>
 
       {/* ========================================================================= */}
       {/* INTERACTIVE FLOATING / STICKY TOOL RIBBON                                 */}
       {/* ========================================================================= */}
-      <div className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
-        
-        {/* Main Ribbon Buttons */}
-        <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between horizontal-scroll-touch gap-2">
+      {file && (
+        <div className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10 shadow-lg w-full max-w-full">
+          
+          {/* Main Ribbon Buttons */}
+          <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar w-full">
           
           <div className="flex items-center gap-1.5 shrink-0">
             {[
@@ -781,8 +784,8 @@ export default function PdfEditorPage() {
         </div>
 
         {/* Secondary Contextual Tool Options Bar */}
-        <div className="bg-[#050505] border-t border-white/[0.06] py-2 px-4 text-xs">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#050505] border-t border-white/[0.06] py-2 px-4 text-xs overflow-x-auto w-full max-w-full no-scrollbar">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 min-w-0">
                      {/* 1. DIRECT IN-PLACE TEXT CONTROLS */}
             {activeTool === "text" && (
               <div className="flex flex-wrap items-center justify-between gap-3 w-full">
@@ -1010,6 +1013,7 @@ export default function PdfEditorPage() {
           </div>
         </div>
       </div>
+      )}
 
       {/* ========================================================================= */}
       {/* MAIN DOCUMENT VIEWPORT & CANVAS WORKSPACE                                 */}

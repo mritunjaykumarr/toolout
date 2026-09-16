@@ -790,27 +790,27 @@ export default function ResumeBuilderPage() {
       </div>
 
       {/* 3-Step Guided Workflow Banner */}
-      <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 border-emerald-200 dark:bg-gradient-to-r dark:from-emerald-950/20 dark:via-[#0a0a0c] dark:to-cyan-950/20 dark:border-emerald-500/20 border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
-        <div className="flex flex-wrap items-center gap-4">
+      <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 border-emerald-200 dark:bg-gradient-to-r dark:from-emerald-950/30 dark:to-cyan-950/30 dark:border-emerald-500/20 border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30 font-bold flex items-center justify-center text-[11px] border">1</span>
+            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30 font-bold flex items-center justify-center text-[11px] border shrink-0">1</span>
             <span className="text-slate-900 dark:text-zinc-100 font-semibold">Fill in Your Details</span>
             <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(or click AI buttons to polish)</span>
           </div>
           <span className="text-slate-400 dark:text-zinc-500 hidden md:inline">→</span>
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border-cyan-500/30 font-bold flex items-center justify-center text-[11px] border">2</span>
+            <span className="w-5 h-5 rounded-full bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border-cyan-500/30 font-bold flex items-center justify-center text-[11px] border shrink-0">2</span>
             <span className="text-slate-900 dark:text-zinc-100 font-semibold">Check Live ATS Meter</span>
             <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(aim for 90%+)</span>
           </div>
           <span className="text-slate-400 dark:text-zinc-500 hidden md:inline">→</span>
           <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-500/20 dark:text-purple-400 dark:border-purple-500/30 font-bold flex items-center justify-center text-[11px] border">3</span>
+            <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-500/20 dark:text-purple-400 dark:border-purple-500/30 font-bold flex items-center justify-center text-[11px] border shrink-0">3</span>
             <span className="text-slate-900 dark:text-zinc-100 font-semibold">Click &ldquo;Download PDF (ToolOut)&rdquo;</span>
             <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(Instant vector download or Print preview)</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 self-end md:self-auto">
+        <div className="flex items-center gap-2 pt-2 border-t border-emerald-500/10 md:border-0 md:pt-0 self-start md:self-auto">
           <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono flex items-center gap-1 font-semibold">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> 100% Client-Side Vector PDF
           </span>
@@ -818,55 +818,57 @@ export default function ResumeBuilderPage() {
       </div>
 
       {/* Top Bar: Template, Font Controls & Mobile Switcher */}
-      <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
+      <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-4 no-print">
         
-        {/* Template Style Selector */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-600 dark:text-zinc-400 flex items-center gap-1 font-medium">
-            <Sliders className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Template:
-          </span>
-          <div className="flex bg-slate-100 border border-slate-200/80 dark:bg-[#111111] dark:border-white/10 p-1 rounded-xl">
-            {[
-              { id: "ivy", label: "Ivy Classic" },
-              { id: "modern", label: "Modern Tech" },
-              { id: "minimal", label: "Minimalist" }
-            ].map(t => (
-              <button
-                key={t.id}
-                onClick={() => setTemplate(t.id as any)}
-                className={`px-3 py-1 text-xs rounded-lg font-medium transition-all ${
-                  template === t.id
-                    ? "bg-white text-slate-950 font-bold shadow-sm border border-slate-200/80 dark:border-transparent dark:text-black dark:font-semibold"
-                    : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 w-full md:w-auto">
+          {/* Template Style Selector */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+            <span className="text-xs font-mono text-slate-600 dark:text-zinc-400 flex items-center gap-1 font-medium shrink-0">
+              <Sliders className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Template:
+            </span>
+            <div className="grid grid-cols-3 bg-slate-100 border border-slate-200/80 dark:bg-[#111111] dark:border-white/10 p-1 rounded-xl w-full sm:w-auto sm:flex">
+              {[
+                { id: "ivy", label: "Ivy Classic" },
+                { id: "modern", label: "Modern Tech" },
+                { id: "minimal", label: "Minimalist" }
+              ].map(t => (
+                <button
+                  key={t.id}
+                  onClick={() => setTemplate(t.id as any)}
+                  className={`px-2.5 sm:px-3 py-1.5 sm:py-1 text-xs text-center rounded-lg font-medium transition-all ${
+                    template === t.id
+                      ? "bg-white text-slate-950 font-bold shadow-sm border border-slate-200/80 dark:border-transparent dark:text-black dark:font-semibold"
+                      : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Font Density Controls */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-600 dark:text-zinc-400 font-medium">Spacing:</span>
-          <div className="flex bg-slate-100 border border-slate-200/80 dark:bg-[#111111] dark:border-white/10 p-1 rounded-xl">
-            {[
-              { id: "compact", label: "Tight" },
-              { id: "normal", label: "Standard" },
-              { id: "spacious", label: "Spacious" }
-            ].map(f => (
-              <button
-                key={f.id}
-                onClick={() => setFontSize(f.id as any)}
-                className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-all ${
-                  fontSize === f.id
-                    ? "bg-white text-slate-950 font-bold shadow-sm border border-slate-200/80 dark:border-transparent dark:text-black dark:font-semibold"
-                    : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
+          {/* Font Density Controls */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+            <span className="text-xs font-mono text-slate-600 dark:text-zinc-400 font-medium shrink-0">Spacing:</span>
+            <div className="grid grid-cols-3 bg-slate-100 border border-slate-200/80 dark:bg-[#111111] dark:border-white/10 p-1 rounded-xl w-full sm:w-auto sm:flex">
+              {[
+                { id: "compact", label: "Tight" },
+                { id: "normal", label: "Standard" },
+                { id: "spacious", label: "Spacious" }
+              ].map(f => (
+                <button
+                  key={f.id}
+                  onClick={() => setFontSize(f.id as any)}
+                  className={`px-2 sm:px-2.5 py-1.5 sm:py-1 text-xs text-center rounded-lg font-medium transition-all ${
+                    fontSize === f.id
+                      ? "bg-white text-slate-950 font-bold shadow-sm border border-slate-200/80 dark:border-transparent dark:text-black dark:font-semibold"
+                      : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -876,7 +878,7 @@ export default function ResumeBuilderPage() {
             <button
               onClick={() => setMobileTab("edit")}
               className={`py-2 text-xs font-bold rounded-xl transition-all ${
-                mobileTab === "edit" ? "bg-slate-900 text-white dark:bg-white dark:text-black" : "bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-zinc-400"
+                mobileTab === "edit" ? "bg-slate-900 text-white dark:bg-white dark:text-black shadow-sm" : "bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-zinc-400"
               }`}
             >
               Edit Content
@@ -884,7 +886,7 @@ export default function ResumeBuilderPage() {
             <button
               onClick={() => setMobileTab("preview")}
               className={`py-2 text-xs font-bold rounded-xl transition-all ${
-                mobileTab === "preview" ? "bg-slate-900 text-white dark:bg-white dark:text-black" : "bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-zinc-400"
+                mobileTab === "preview" ? "bg-slate-900 text-white dark:bg-white dark:text-black shadow-sm" : "bg-slate-100 text-slate-700 dark:bg-white/5 dark:text-zinc-400"
               }`}
             >
               Preview Document ({atsScore.score}%)
@@ -903,13 +905,13 @@ export default function ResumeBuilderPage() {
         <div className={`lg:col-span-6 space-y-6 no-print print:hidden ${mobileTab === "preview" ? "hidden lg:block" : "block"}`}>
           
           {/* Live ATS Score Gauge Card */}
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm space-y-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 dark:bg-[#0a0a0a] dark:border-white/10 shadow-sm space-y-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Live ATS Optimization Meter</span>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => handleRunAtsCheck()}
@@ -922,7 +924,7 @@ export default function ResumeBuilderPage() {
                   ) : (
                     <Bot className="w-3.5 h-3.5" />
                   )}
-                  <span>{atsChecking ? "Analyzing ATS..." : "🤖 Run AI ATS Deep Scan"}</span>
+                  <span>{atsChecking ? "Analyzing ATS..." : "Run AI ATS Deep Scan"}</span>
                 </button>
                 <span className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400">{atsScore.score}%</span>
               </div>
@@ -1454,9 +1456,10 @@ export default function ResumeBuilderPage() {
           </div>
 
           {/* The Actual White Document Sheet */}
-          <div
-            ref={printAreaRef}
-            className={`print-area w-full bg-white text-black rounded-xl p-8 sm:p-10 shadow-2xl transition-all duration-300 ${fontClass} ${
+          <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-xl">
+            <div
+              ref={printAreaRef}
+              className={`print-area w-full bg-white text-black rounded-xl p-6 sm:p-8 md:p-10 shadow-2xl transition-all duration-300 min-w-[280px] ${fontClass} ${
               template === "ivy"
                 ? "font-serif"
                 : template === "modern"
@@ -1624,6 +1627,7 @@ export default function ResumeBuilderPage() {
               </div>
             )}
 
+            </div>
           </div>
 
           {/* Tips Card below preview */}
