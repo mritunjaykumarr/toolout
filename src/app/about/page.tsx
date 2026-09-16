@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://toolout.online/about",
   },
+  openGraph: {
+    title: "About ToolOut — Private Client-Side Tools Platform",
+    description: "Learn about ToolOut's mission: providing 100% free, client-side, zero-upload online productivity and developer utilities.",
+    url: "https://toolout.online/about",
+    siteName: "ToolOut",
+    type: "website",
+    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About ToolOut — Private Online Tools Platform",
+    description: "100% free, private online tools with zero server data retention.",
+    images: ["https://toolout.online/og-image.png"],
+  },
 };
 
 export default function AboutPage() {

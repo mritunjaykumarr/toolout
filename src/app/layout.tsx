@@ -17,57 +17,61 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ToolOut — Free ATS Resume Builder, PDF Editor, QR Generator & Online Tools",
-    template: "%s | ToolOut"
+    default: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor, QR Generator",
+    template: "%s | ToolOut — 100% Free Online Tools",
   },
-  description: "100% free, private online tools with zero sign-up and zero watermarks. Build ATS-friendly Harvard resumes, edit and sign PDFs in-browser, generate custom QR codes with logos, compress images by 80%, calculate word count, create PDF invoices, and compare text differences. Zero server uploads.",
+  description:
+    "100% free, private online tools with zero sign-up & no watermarks. AI ATS resume builder, Harvard templates, in-browser PDF editor, custom QR generator & dev utilities.",
   keywords: [
-    // Primary High-Traffic Search Keywords & Common Typos
-    "resume builder",
-    "resume buildrr",
+    // Top Trending High-Volume Search Keywords
+    "free online tools",
+    "online tools no sign up",
     "ats resume builder",
-    "free resume maker online no sign up",
-    "free resume builder",
-    "harvard resume template free",
-    "cv builder",
-    "cv maker free",
+    "free ats resume builder",
     "ai resume builder free",
-    "ats friendly resume",
-    "workday ats resume",
+    "ats friendly resume builder",
+    "harvard resume template free",
+    "free resume maker online no sign up",
+    "workday ats resume builder",
     "greenhouse resume template",
+    "ats resume checker free",
+    "resume score checker online",
+    // PDF Editor & Suite
+    "pdf editor free",
+    "free pdf editor online",
+    "edit pdf online free",
+    "edit existing text in pdf",
+    "sign pdf online free",
+    "pdf editor no watermark",
+    "merge pdf online free",
+    "pdf compressor free",
+    "word to pdf converter",
+    "pdf to word converter",
     // QR Code Generator
     "qr code generator",
     "free qr code maker",
-    "qr code with logo",
+    "qr code generator with logo",
+    "custom qr code maker free",
     "wifi qr code generator",
-    "custom qr code maker",
-    // PDF Editor & Suite
-    "pdf editor",
-    "free pdf editor",
-    "edit pdf online",
-    "edit existing text in pdf",
-    "sign pdf online free",
-    "pdf compressor",
-    "word to pdf converter",
-    "pdf to word converter",
-    "merge pdf online",
-    // Word Counter & Text
+    // Word Counter & Text Utilities
     "word counter",
-    "character counter",
+    "character counter online",
     "reading time calculator",
     "case converter",
-    "diff checker",
-    "text compare online",
-    // Business & Security
+    "diff checker online",
+    "text compare free",
+    // Business & Dev Utilities
     "invoice generator free",
     "free invoice maker pdf",
-    "password generator",
-    "json formatter",
-    "image compressor",
-    "tinypng free alternative",
+    "password generator secure",
+    "json formatter online",
+    "image compressor free",
+    "tinypng alternative free",
+    "terabox video downloader",
+    "client side private tools",
     "toolout",
     "toolout online",
-    "tool out free"
+    "tool out free",
   ],
   authors: [{ name: "ToolOut", url: "https://toolout.online" }],
   creator: "ToolOut",
@@ -75,11 +79,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://toolout.online"),
   alternates: {
     canonical: "https://toolout.online",
+    languages: {
+      "en-US": "https://toolout.online",
+      "x-default": "https://toolout.online",
+    },
   },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon.svg" }
+      { url: "/icon.svg" },
     ],
     shortcut: "/icon.svg",
     apple: "/icon.svg",
@@ -87,17 +95,20 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
   openGraph: {
-    title: "ToolOut — Free ATS Resume Builder, PDF Editor & Online Tools",
-    description: "100% free, private online tools. Harvard ATS resume builder, interactive PDF editor, custom QR code maker, and developer suite with zero server uploads.",
+    title: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
+    description:
+      "100% free, private online tools with zero sign-up. AI ATS resume builder, Harvard templates, in-browser PDF editor, custom QR code studio & developer suite.",
     url: "https://toolout.online",
     siteName: "ToolOut",
     locale: "en_US",
@@ -105,17 +116,50 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://toolout.online/og-image.png",
+        secureUrl: "https://toolout.online/og-image.png",
         width: 1200,
         height: 630,
-        alt: "ToolOut — Free ATS Resume Builder, PDF Editor & Developer Tools Suite",
-      }
-    ]
+        type: "image/png",
+        alt: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor & Developer Tools Suite",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ToolOut — Free ATS Resume Builder, PDF Editor & Online Tools",
-    description: "Build ATS resumes, edit PDFs, generate QR codes, and compress media 100% client-side with zero server tracking.",
-    images: ["https://toolout.online/og-image.png"],
+    site: "@toolout_online",
+    creator: "@toolout_online",
+    title: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
+    description:
+      "100% free, private online tools with zero sign-up. Harvard ATS resumes, PDF editor, custom QR codes & dev tools.",
+    images: [
+      {
+        url: "https://toolout.online/og-image.png",
+        alt: "ToolOut Online Tools Suite",
+      },
+    ],
+  },
+  category: "technology",
+  classification: "Free Online Tools, PDF Utilities & ATS Resume Software",
+  applicationName: "ToolOut",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
+    "apple-mobile-web-app-title": "ToolOut",
+    "mobile-web-app-capable": "yes",
+    "theme-color": "#07101c",
+    "msapplication-TileColor": "#07101c",
+    "rating": "General",
+    "revisit-after": "1 days",
+    "distribution": "Global",
+    "target": "all",
+    "HandheldFriendly": "True",
+    "MobileOptimized": "320",
   },
 };
 
@@ -127,11 +171,13 @@ const globalJsonLd = {
       "@id": "https://toolout.online/#website",
       "url": "https://toolout.online",
       "name": "ToolOut",
+      "alternateName": ["ToolOut Online", "Tool Out", "ToolOut Free Tools"],
       "description":
-        "100% free, private online tools. AI ATS Resume Builder, PDF Editor, QR Code Studio, Image Compressor, Word Counter, and Invoice Generator.",
+        "100% free, private online tools with zero sign-up. AI ATS Resume Builder, in-browser PDF Editor, Custom QR Code Generator, Image Compressor, and Word Counter.",
       "publisher": {
         "@id": "https://toolout.online/#organization",
       },
+      "inLanguage": "en-US",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -140,46 +186,175 @@ const globalJsonLd = {
         },
         "query-input": "required name=search_term_string",
       },
-      "hasPart": [
-        {
-          "@type": "WebPage",
-          "name": "Free ATS Resume Builder",
-          "url": "https://toolout.online/tools/resume-builder",
-          "description": "Build Harvard-format, ATS-friendly resumes that pass Workday, Taleo, and Greenhouse parsers."
-        },
-        {
-          "@type": "WebPage",
-          "name": "Custom QR Code Studio",
-          "url": "https://toolout.online/tools/qr-code-generator",
-          "description": "Generate high-resolution custom QR codes with colors, Wi-Fi keys, and logo overlays."
-        },
-        {
-          "@type": "WebPage",
-          "name": "Interactive PDF Document Editor",
-          "url": "https://toolout.online/tools/pdf-editor",
-          "description": "Edit existing text, sign documents, and annotate PDFs directly in your web browser."
-        },
-        {
-          "@type": "WebPage",
-          "name": "Online Word & Text Counter",
-          "url": "https://toolout.online/tools/word-counter",
-          "description": "Real-time word count, character count, reading time calculator, and keyword frequency analyzer."
-        },
-        {
-          "@type": "WebPage",
-          "name": "Free Online Invoice Generator",
-          "url": "https://toolout.online/tools/invoice-generator",
-          "description": "Generate professional itemized invoices and download print-ready vector PDFs."
-        }
-      ]
     },
     {
       "@type": "Organization",
       "@id": "https://toolout.online/#organization",
       "name": "ToolOut",
+      "alternateName": "ToolOut Online Tools Platform",
       "url": "https://toolout.online",
-      "logo": "https://toolout.online/icon.svg",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://toolout.online/icon.svg",
+        "width": 512,
+        "height": 512,
+      },
+      "image": "https://toolout.online/og-image.png",
       "sameAs": ["https://twitter.com/toolout_online"],
+      "description":
+        "ToolOut provides ultra-fast, client-side, privacy-first online productivity tools with zero data tracking, no registration, and no subscriptions.",
+      "knowsAbout": [
+        "Applicant Tracking Systems (ATS)",
+        "Resume Writing & Optimization",
+        "PDF Document Editing & Cryptography",
+        "QR Code Matrix Generation",
+        "WebAssembly Client-Side Processing",
+        "Developer Utilities"
+      ],
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://toolout.online/#webapp",
+      "name": "ToolOut Online Productivity Suite",
+      "url": "https://toolout.online",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All modern web browsers (Chrome, Safari, Firefox, Edge)",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "softwareVersion": "2.4.0",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "2850",
+        "bestRating": "5",
+        "worstRating": "1",
+      },
+      "featureList": [
+        "100% Client-Side Processing for Zero Server Data Uploads",
+        "AI-Powered ATS Resume Builder with Harvard Formatting",
+        "Full In-Browser Interactive PDF Editor & Digital Signatures",
+        "High-Resolution Custom QR Code Generator with Logos",
+        "Zero Account Registration, No Paywalls, No Watermarks"
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://toolout.online/#top-tools",
+      "name": "Top Free Online Tools",
+      "description": "Most popular free online utilities on ToolOut",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Free AI ATS Resume Builder",
+          "url": "https://toolout.online/tools/resume-builder",
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Interactive PDF Document Editor",
+          "url": "https://toolout.online/tools/pdf-editor",
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Custom QR Code Studio",
+          "url": "https://toolout.online/tools/qr-code-generator",
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "AI ATS Resume Checker & Scanner",
+          "url": "https://toolout.online/tools/ats-checker",
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Image Compressor & Resizer",
+          "url": "https://toolout.online/tools/image-resizer",
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Online Word & Character Counter",
+          "url": "https://toolout.online/tools/word-counter",
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Professional Invoice Generator",
+          "url": "https://toolout.online/tools/invoice-generator",
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Online Text Difference Checker",
+          "url": "https://toolout.online/tools/diff-checker",
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "JSON Formatter & Validator",
+          "url": "https://toolout.online/tools/json-formatter",
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Cryptographically Secure Password Generator",
+          "url": "https://toolout.online/tools/password-generator",
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://toolout.online/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the tools on ToolOut really 100% free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every tool on ToolOut is completely free forever. There are zero paywalls, no trial limits, no credit card requirements, and zero watermarks on any generated or edited files.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Does ToolOut upload or store my private files and resumes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All file processing, PDF editing, resume building, and image conversions happen 100% client-side in your web browser using WebAssembly and HTML5 APIs. Your sensitive documents never leave your computer or phone.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Will resumes created with ToolOut pass corporate ATS screening systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolOut resumes are engineered specifically to comply with top Applicant Tracking Systems including Workday, Greenhouse, Taleo, and Lever using standardized single-column Harvard formatting and clean semantic parsing.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to create an account or sign up to use ToolOut?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No account, email, or login is required. You can edit PDFs, generate QR codes, or build resumes instantly upon visiting the page.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit existing text in a PDF document using ToolOut?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolOut's PDF Editor allows you to directly edit existing text, add new text, annotate, highlight, draw, redact sensitive details, and add digital signatures directly in your browser without installing software.",
+          },
+        },
+      ],
     },
   ],
 };

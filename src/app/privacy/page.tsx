@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://toolout.online/privacy",
   },
+  openGraph: {
+    title: "Privacy Policy — ToolOut Platform",
+    description: "ToolOut's commitment to privacy: zero server file uploads, no account tracking, and 100% in-browser processing.",
+    url: "https://toolout.online/privacy",
+    siteName: "ToolOut",
+    type: "website",
+    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy — ToolOut Platform",
+    description: "100% private, client-side tools with zero data collection.",
+    images: ["https://toolout.online/og-image.png"],
+  },
 };
 
 export default function PrivacyPage() {

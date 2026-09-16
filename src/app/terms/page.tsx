@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://toolout.online/terms",
   },
+  openGraph: {
+    title: "Terms of Service — ToolOut Platform",
+    description: "Terms of service and usage guidelines for the ToolOut online utility suite.",
+    url: "https://toolout.online/terms",
+    siteName: "ToolOut",
+    type: "website",
+    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service — ToolOut Platform",
+    description: "Terms of service and usage guidelines for ToolOut.",
+    images: ["https://toolout.online/og-image.png"],
+  },
 };
 
 export default function TermsPage() {

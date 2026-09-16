@@ -142,10 +142,10 @@ function HomeContent() {
           <div className="max-w-2xl relative z-20">
             <div className="eyebrow"><ShieldCheck className="h-3.5 w-3.5" /> Private tools. Clear results.</div>
             <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.04]">
-              Everyday online tools, made beautifully simple.
+              Free online tools, <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">made beautifully simple.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
-              Edit files, prepare applications, format text, and solve small work tasks with calm, focused tools that respect your time and privacy.
+              Build ATS resumes, edit &amp; sign PDFs, create custom QR codes, and solve daily work tasks with fast, 100% private in-browser tools with zero sign-up.
             </p>
 
             {/* Interactive Search Panel with Live Floating Suggestions */}
@@ -321,7 +321,7 @@ function HomeContent() {
 
           <div className="hero-workflow-card">
             <div className="hero-art" aria-hidden="true">
-              <img src="/images/toolout-hero-v3.png" alt="" />
+              <img src="/images/toolout-hero-v3.png" alt="ToolOut Online Productivity Workspace Preview" />
               <div className="hero-art__caption"><span>One calm place for useful work</span><span>Private by design</span></div>
             </div>
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
