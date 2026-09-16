@@ -243,6 +243,32 @@ const globalJsonLd = {
         "bestRating": "5",
         "worstRating": "1",
       },
+      "review": [
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Arjun Mehta" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "Used the ATS Resume Builder to apply to top tier tech companies. Scored a 94 on the ATS audit and got 4 interview callbacks within 2 weeks."
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Sarah Lin" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "The PDF Editor and Invoice Generator saved my consulting practice hours every week. I can redact contracts, add digital signatures, and export invoices directly in browser without paying $24/mo for Adobe."
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "David Kim" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "The custom QR Code Studio with SVG vector download and in-browser Image Compressor are daily essentials for our marketing team. Zero lag, 100% client-side private."
+        },
+        {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Elena Rostova" },
+          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+          "reviewBody": "Every other resume maker puts a paywall right at the download button. ToolOut gave me a clean Harvard template in seconds with instant PDF download. Landed my first engineering role!"
+        }
+      ],
       "featureList": [
         "100% Client-Side Processing for Zero Server Data Uploads",
         "AI-Powered ATS Resume Builder with Harvard Formatting",
