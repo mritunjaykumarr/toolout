@@ -169,5 +169,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return routes;
+  return routes.map((route) => ({
+    ...route,
+    images: [`${baseUrl}/og-image.png`],
+  }));
 }
+

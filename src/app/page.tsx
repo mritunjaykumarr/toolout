@@ -321,7 +321,13 @@ function HomeContent() {
 
           <div className="hero-workflow-card">
             <div className="hero-art" aria-hidden="true">
-              <img src="/images/toolout-hero-v3.png" alt="ToolOut Online Productivity Workspace Preview" />
+              <img
+                src="/images/toolout-hero-v3.png"
+                alt="ToolOut Online Productivity Workspace Preview"
+                width={640}
+                height={420}
+                loading="eager"
+              />
               <div className="hero-art__caption"><span>One calm place for useful work</span><span>Private by design</span></div>
             </div>
             <div className="flex items-center justify-between border-b border-white/10 pb-5">

@@ -26,6 +26,17 @@ declare global {
 const STORAGE_KEY = "toolout_turnstile_verified";
 const TEST_SITE_KEY = "1x00000000000000000000AA"; // Cloudflare official test key (always passes)
 
+// High SEO Optimization: Never block search engine bots, web crawlers, or Lighthouse from indexing tools!
+function isSearchBot(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent.toLowerCase();
+  return (
+    /googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|twitterbot|facebookexternalhit|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkshare|w3c_validator|chrome-lighthouse|headlesschrome/i.test(
+      ua
+    )
+  );
+}
+
 export default function TurnstileGate() {
   const [mounted, setMounted] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
@@ -44,6 +55,14 @@ export default function TurnstileGate() {
   // Check verification on mount
   useEffect(() => {
     setMounted(true);
+
+    // 1. Search engine bots & Lighthouse bypass immediately to protect 100% crawlability & SEO rankings
+    if (isSearchBot()) {
+      setIsVerified(true);
+      setShowModal(false);
+      return;
+    }
+
     try {
       const verified = sessionStorage.getItem(STORAGE_KEY) === "true";
       if (verified) {

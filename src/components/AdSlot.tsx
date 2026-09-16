@@ -19,17 +19,24 @@ export default function AdSlot({
   const pushedRef = useRef(false);
 
   useEffect(() => {
-    // Only attempt push once per mount
-    if (typeof window !== "undefined" && !pushedRef.current) {
-      try {
-        const adsbygoogle = (window as any).adsbygoogle || [];
-        adsbygoogle.push({});
-        pushedRef.current = true;
-      } catch {
-        // Suppress expected adsbygoogle push warnings in development or adblockers
-      }
+    if (typeof window === "undefined" || pushedRef.current) return;
+
+    const isLocal =
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+
+    // In local development with a dummy placeholder slot, skip push to avoid 400 network errors
+    if (isLocal && slotId === "1234567890") {
+      return;
     }
-  }, []);
+
+    try {
+      const adsbygoogle = (window as any).adsbygoogle || [];
+      adsbygoogle.push({});
+      pushedRef.current = true;
+    } catch {
+      // Suppress expected adsbygoogle push warnings in development or adblockers
+    }
+  }, [slotId]);
 
   return (
     <aside

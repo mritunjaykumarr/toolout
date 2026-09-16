@@ -14,12 +14,31 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
       {
+        userAgent: "Googlebot-Image",
+        allow: "/",
+      },
+      {
         userAgent: "Bingbot",
         allow: "/",
         disallow: ["/api/"],
       },
       {
         userAgent: "Applebot",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "GPTBot",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "PerplexityBot",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "ClaudeBot",
         allow: "/",
         disallow: ["/api/"],
       },
