@@ -105,7 +105,7 @@ function HomeContent() {
   }, [searchQuery]);
 
   const popularTools = useMemo(() => {
-    return TOOLS.filter((t) => t.isTrending || t.badge === "Popular" || t.badge === "Trending").slice(0, 5);
+    return TOOLS.filter((t) => t.isTrending || t.badge === "Popular" || t.badge === "Trending").slice(0, 4);
   }, []);
 
   const filteredTools = useMemo(() => {
@@ -149,110 +149,131 @@ function HomeContent() {
             </p>
 
             {/* Interactive Search Panel with Live Floating Suggestions */}
-            <div ref={searchContainerRef} className="mt-8 max-w-xl relative">
-              <form onSubmit={handleSearchSubmit}>
-                <label className="search-panel cursor-text" htmlFor="tool-search">
-                  <Search className="h-5 w-5 text-sky-300 shrink-0" />
-                  <input
-                    id="tool-search"
-                    value={searchQuery}
-                    onChange={(event) => {
-                      setSearchQuery(event.target.value);
-                      setIsFocused(true);
-                    }}
-                    onFocus={() => setIsFocused(true)}
-                    placeholder="What do you need to do?"
-                    autoComplete="off"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery("");
+            <div ref={searchContainerRef} className="mt-8 max-w-xl">
+              <div className="relative">
+                <form onSubmit={handleSearchSubmit}>
+                  <label className="search-panel cursor-text" htmlFor="tool-search">
+                    <Search className="h-5 w-5 text-sky-300 shrink-0" />
+                    <input
+                      id="tool-search"
+                      value={searchQuery}
+                      onChange={(event) => {
+                        setSearchQuery(event.target.value);
                         setIsFocused(true);
                       }}
-                      aria-label="Clear search"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  )}
-                </label>
-              </form>
+                      onFocus={() => setIsFocused(true)}
+                      placeholder="What do you need to do?"
+                      autoComplete="off"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery("");
+                          setIsFocused(true);
+                        }}
+                        aria-label="Clear search"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </label>
+                </form>
 
-              {/* Live Search Suggestions Dropdown */}
-              {isFocused && (
-                <div
-                  className="absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl bg-[#081324] border border-sky-400/25 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150"
-                  style={{ backgroundColor: "#081324" }}
-                >
-                  {searchQuery.trim().length > 0 ? (
-                    liveSuggestions.length > 0 ? (
-                      <div className="p-2 space-y-1">
-                        <div className="flex items-center justify-between px-3 py-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800/80">
-                          <span>Matching Tools ({liveSuggestions.length})</span>
-                          <span className="text-[10px] text-sky-300 font-normal">Press Enter to open</span>
-                        </div>
-                        <div className="max-h-[300px] overflow-y-auto space-y-1 overscroll-contain no-scrollbar">
-                          {liveSuggestions.slice(0, 5).map((tool) => {
-                            const Icon = tool.icon;
-                            return (
-                              <Link
-                                key={tool.id}
-                                href={tool.path}
-                                onClick={() => setIsFocused(false)}
-                                className="flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-sky-500/10 transition-colors group text-left"
-                              >
-                                <div className="flex items-center gap-3 min-w-0">
-                                  <span className="w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                                    <Icon className="w-4 h-4" />
-                                  </span>
-                                  <div className="min-w-0">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-xs font-semibold text-white group-hover:text-sky-200 transition-colors truncate">
-                                        {tool.title}
-                                      </span>
-                                      {tool.badge && (
-                                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-medium shrink-0">
-                                          {tool.badge}
+                {/* Live Search Suggestions Dropdown */}
+                {isFocused && (
+                  <div className="hero-search-dropdown animate-in fade-in slide-in-from-top-2 duration-150">
+                    {searchQuery.trim().length > 0 ? (
+                      liveSuggestions.length > 0 ? (
+                        <div className="p-2 space-y-1">
+                          <div className="search-drop-border search-drop-muted flex items-center justify-between px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider border-b border-slate-800/80">
+                            <span>Matching Tools ({liveSuggestions.length})</span>
+                            <span className="text-[10px] text-sky-400 font-normal">Press Enter to open</span>
+                          </div>
+                          <div className="max-h-[280px] overflow-y-auto space-y-1 overscroll-contain no-scrollbar">
+                            {liveSuggestions.slice(0, 5).map((tool) => {
+                              const Icon = tool.icon;
+                              return (
+                                <Link
+                                  key={tool.id}
+                                  href={tool.path}
+                                  onClick={() => setIsFocused(false)}
+                                  className="search-drop-hover flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-sky-500/10 transition-colors group text-left"
+                                >
+                                  <div className="flex items-center gap-3 min-w-0">
+                                    <span className="search-drop-icon w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                      <Icon className="w-4 h-4" />
+                                    </span>
+                                    <div className="min-w-0">
+                                      <div className="flex items-center gap-2">
+                                        <span className="search-drop-title text-xs font-semibold text-white group-hover:text-sky-300 transition-colors truncate">
+                                          {tool.title}
                                         </span>
-                                      )}
-                                      <span className="text-[10px] text-slate-400 hidden sm:inline truncate">
-                                        • {tool.categoryLabel}
-                                      </span>
+                                        {tool.badge && (
+                                          <span className="search-drop-badge text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-medium shrink-0">
+                                            {tool.badge}
+                                          </span>
+                                        )}
+                                        <span className="search-drop-muted text-[10px] text-slate-400 hidden sm:inline truncate">
+                                          • {tool.categoryLabel}
+                                        </span>
+                                      </div>
+                                      <p className="search-drop-muted text-[11px] text-slate-400 truncate max-w-md">{tool.desc}</p>
                                     </div>
-                                    <p className="text-[11px] text-slate-400 truncate max-w-md">{tool.desc}</p>
                                   </div>
-                                </div>
-                                <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-300 group-hover:translate-x-0.5 transition-all shrink-0" />
-                              </Link>
-                            );
-                          })}
+                                  <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-300 group-hover:translate-x-0.5 transition-all shrink-0" />
+                                </Link>
+                              );
+                            })}
+                          </div>
+                          <div className="search-drop-border border-t border-slate-800/80 pt-2 pb-1 px-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsFocused(false);
+                                document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth" });
+                              }}
+                              className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs text-sky-400 hover:text-sky-300 font-medium transition-colors"
+                            >
+                              <span>View all {liveSuggestions.length} matching tools in directory</span>
+                              <ArrowRight className="w-3 h-3 rotate-90" />
+                            </button>
+                          </div>
                         </div>
-                        <div className="border-t border-slate-800/80 pt-2 pb-1 px-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setIsFocused(false);
-                              document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth" });
-                            }}
-                            className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs text-sky-300 hover:text-sky-200 font-medium transition-colors"
-                          >
-                            <span>View all {liveSuggestions.length} matching tools in directory</span>
-                            <ArrowRight className="w-3 h-3 rotate-90" />
-                          </button>
+                      ) : (
+                        <div className="p-4 text-center space-y-3">
+                          <div>
+                            <p className="search-drop-title text-xs text-slate-300 font-medium">
+                              No tools found matching &ldquo;<span className="text-sky-300 font-semibold">{searchQuery}</span>&rdquo;
+                            </p>
+                            <p className="search-drop-muted mt-1 text-[11px] text-slate-400">
+                              Try checking for common terms or jump directly into popular tools:
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            {popularTools.map((tool) => {
+                              const Icon = tool.icon;
+                              return (
+                                <Link
+                                  key={tool.id}
+                                  href={tool.path}
+                                  onClick={() => setIsFocused(false)}
+                                  className="search-drop-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900/90 hover:border-sky-400/50 hover:bg-sky-500/10 text-xs text-slate-200 hover:text-sky-200 transition-colors shadow-sm"
+                                >
+                                  <Icon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                                  <span>{tool.title}</span>
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
+                      )
                     ) : (
-                      <div className="p-4 text-center space-y-3">
-                        <div>
-                          <p className="text-xs text-slate-300 font-medium">
-                            No tools found matching &ldquo;<span className="text-white font-semibold">{searchQuery}</span>&rdquo;
-                          </p>
-                          <p className="mt-1 text-[11px] text-slate-400">
-                            Try checking for common terms or jump directly into popular tools:
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <div className="p-3">
+                        <p className="search-drop-border search-drop-muted px-2 pb-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800/80">
+                          Popular Tools
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2">
                           {popularTools.map((tool) => {
                             const Icon = tool.icon;
                             return (
@@ -260,45 +281,23 @@ function HomeContent() {
                                 key={tool.id}
                                 href={tool.path}
                                 onClick={() => setIsFocused(false)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900/90 hover:border-sky-400/50 hover:bg-sky-500/10 text-xs text-slate-200 hover:text-sky-200 transition-colors shadow-sm"
+                                className="search-drop-hover flex items-center gap-2.5 p-2 rounded-xl hover:bg-sky-500/10 transition-colors group text-left"
                               >
-                                <Icon className="w-3.5 h-3.5 text-sky-300" />
-                                <span>{tool.title}</span>
+                                <span className="search-drop-icon w-7 h-7 rounded-lg bg-sky-400/10 border border-sky-400/20 text-sky-300 flex items-center justify-center shrink-0">
+                                  <Icon className="w-3.5 h-3.5" />
+                                </span>
+                                <span className="search-drop-title text-xs font-medium text-slate-200 group-hover:text-white truncate">
+                                  {tool.title}
+                                </span>
                               </Link>
                             );
                           })}
                         </div>
                       </div>
-                    )
-                  ) : (
-                    <div className="p-3">
-                      <p className="px-2 pb-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800/80">
-                        Popular Tools
-                      </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2">
-                        {popularTools.map((tool) => {
-                          const Icon = tool.icon;
-                          return (
-                            <Link
-                              key={tool.id}
-                              href={tool.path}
-                              onClick={() => setIsFocused(false)}
-                              className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-sky-500/10 transition-colors group text-left"
-                            >
-                              <span className="w-7 h-7 rounded-lg bg-sky-400/10 border border-sky-400/20 text-sky-300 flex items-center justify-center shrink-0">
-                                <Icon className="w-3.5 h-3.5" />
-                              </span>
-                              <span className="text-xs font-medium text-slate-200 group-hover:text-white truncate">
-                                {tool.title}
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                    )}
+                  </div>
+                )}
+              </div>
 
               {/* Quick Suggestion Chips */}
               <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
