@@ -120,6 +120,7 @@ export default function PdfEditorPage() {
   const [error, setError] = useState<string | null>(null);
   const [zoomScale, setZoomScale] = useState<number>(1.0);
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   // Active Ribbon Tool
   const [activeTool, setActiveTool] = useState<EditorTool>("text");
@@ -441,6 +442,51 @@ export default function PdfEditorPage() {
       scrollViewportRef.current.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [currentPage]);
+
+  // Global Drag-and-drop handlers for PDF files
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isDragging) setIsDragging(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(false);
+
+    const droppedFile = e.dataTransfer.files?.[0];
+    if (droppedFile) {
+      const isPdf =
+        droppedFile.type === "application/pdf" ||
+        droppedFile.name.toLowerCase().endsWith(".pdf");
+      if (isPdf) {
+        handleFileSelect(droppedFile);
+      } else {
+        setError("Please drop a valid PDF document (.pdf).");
+      }
+    }
+  };
+
+  // Prevent browser from opening dropped PDF in a new tab if dropped outside specific zone
+  useEffect(() => {
+    const preventWindowDrop = (e: DragEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener("dragover", preventWindowDrop);
+    window.addEventListener("drop", preventWindowDrop);
+    return () => {
+      window.removeEventListener("dragover", preventWindowDrop);
+      window.removeEventListener("drop", preventWindowDrop);
+    };
+  }, []);
 
   // Canvas Drawing & Mouse Events
   const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -1463,17 +1509,35 @@ export default function PdfEditorPage() {
               </p>
             </div>
 
-            <div className="max-w-xl w-full text-center p-8 sm:p-12 rounded-3xl bg-[#0a0a0a] border border-white/10 shadow-2xl space-y-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white mx-auto shadow-inner">
-                <Upload className="w-8 h-8" />
+            <div
+              onDragOver={handleDragOver}
+              onDragEnter={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`max-w-xl w-full text-center p-8 sm:p-12 rounded-3xl transition-all duration-200 border space-y-6 ${
+                isDragging
+                  ? "border-sky-400 bg-sky-500/15 shadow-[0_0_40px_rgba(56,189,248,0.35)] scale-[1.02] ring-2 ring-sky-400/50"
+                  : "bg-[#0a0a0a] border-white/10 shadow-2xl hover:border-white/20"
+              }`}
+            >
+              <div
+                className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto shadow-inner transition-all ${
+                  isDragging
+                    ? "bg-sky-500/20 text-sky-300 border border-sky-400/40 scale-110"
+                    : "bg-white/[0.06] border border-white/10 text-white"
+                }`}
+              >
+                <Upload className={`w-8 h-8 ${isDragging ? "animate-bounce text-sky-300" : ""}`} />
               </div>
 
               <div className="space-y-2">
                 <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                  Upload PDF to Begin Editing
+                  {isDragging ? "Drop your PDF right here!" : "Upload PDF to Begin Editing"}
                 </h2>
                 <p className="text-xs text-zinc-400 leading-relaxed max-w-sm mx-auto">
-                  Drag and drop your document here, or click to browse. Processing is 100% private and runs locally in your browser memory.
+                  {isDragging
+                    ? "Release mouse button to immediately load and edit your document."
+                    : "Drag and drop your document here, or click to browse. Processing is 100% private and runs locally in your browser memory."}
                 </p>
               </div>
 
@@ -1486,6 +1550,7 @@ export default function PdfEditorPage() {
                   onChange={(e) => {
                     const f = e.target.files?.[0];
                     if (f) handleFileSelect(f);
+                    e.target.value = "";
                   }}
                   className="hidden"
                 />
@@ -1565,16 +1630,26 @@ export default function PdfEditorPage() {
 
             {/* Canvas Stack (PDF background + Interactive Overlay + Text Layer) */}
             <div
-              className="w-full max-w-5xl rounded-2xl bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                const droppedFile = e.dataTransfer.files?.[0];
-                if (droppedFile && droppedFile.type === "application/pdf") {
-                  handleFileSelect(droppedFile);
-                }
-              }}
+              onDragOver={handleDragOver}
+              onDragEnter={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+              className={`relative w-full max-w-5xl rounded-2xl transition-all duration-200 overflow-hidden flex flex-col ${
+                isDragging
+                  ? "border-sky-400 bg-sky-500/10 ring-4 ring-sky-500/30 shadow-[0_0_50px_rgba(56,189,248,0.3)]"
+                  : "bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)]"
+              }`}
             >
+              {/* Drag over visual overlay when dragging a new file over the active editor */}
+              {isDragging && (
+                <div className="absolute inset-0 z-50 bg-[#071224]/92 backdrop-blur-sm border-2 border-dashed border-sky-400 rounded-2xl flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+                  <div className="w-16 h-16 rounded-2xl bg-sky-500/20 text-sky-300 border border-sky-400/40 flex items-center justify-center mb-3 shadow-lg shadow-sky-500/20 animate-bounce">
+                    <Upload className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white tracking-tight">Drop New PDF to Replace Document</h3>
+                  <p className="text-xs text-sky-300 font-mono mt-1">Release mouse button to open and edit this document</p>
+                </div>
+              )}
               {/* Dedicated Viewport with custom smooth scrolling */}
               <div
                 ref={scrollViewportRef}
