@@ -78,6 +78,40 @@ const HIGHLIGHT_COLORS = [
   { name: "Pink", value: "rgba(244, 114, 182, 0.4)" }
 ];
 
+const TOOL_GROUPS: {
+  id: string;
+  name: string;
+  tools: { id: EditorTool; label: string; icon: any }[];
+}[] = [
+  {
+    id: "annotate",
+    name: "Annotate & Edit",
+    tools: [
+      { id: "text", label: "Direct Text Edit", icon: Type },
+      { id: "highlight", label: "Highlighter", icon: Highlighter },
+    ],
+  },
+  {
+    id: "security",
+    name: "Security & Forms",
+    tools: [
+      { id: "sign", label: "Digital Signature", icon: PenTool },
+      { id: "forms", label: "Check & Symbols", icon: CheckSquare },
+      { id: "whiteout", label: "Whiteout", icon: Square },
+      { id: "redact", label: "Blackout Redact", icon: ShieldCheck },
+    ],
+  },
+  {
+    id: "draw",
+    name: "Drawing & Media",
+    tools: [
+      { id: "shapes", label: "Geometric Shapes", icon: Circle },
+      { id: "image", label: "Stamp Image", icon: ImageIcon },
+      { id: "pen", label: "Freehand Pen", icon: Stamp },
+    ],
+  },
+];
+
 export default function PdfEditorPage() {
   const [file, setFile] = useState<File | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -717,308 +751,369 @@ export default function PdfEditorPage() {
       </header>
 
       {/* ========================================================================= */}
-      {/* INTERACTIVE FLOATING / STICKY TOOL RIBBON                                 */}
+      {/* INTERACTIVE FLOATING HUD TOOLBAR                                          */}
       {/* ========================================================================= */}
       {file && (
-        <div className="sticky top-0 z-40 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10 shadow-lg w-full max-w-full">
-          
-          {/* Main Ribbon Buttons */}
-          <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar w-full">
-          
-          <div className="flex items-center gap-1.5 shrink-0">
-            {[
-              { id: "text", label: "Text", icon: Type },
-              { id: "highlight", label: "Highlight", icon: Highlighter },
-              { id: "sign", label: "Sign", icon: PenTool },
-              { id: "forms", label: "Forms / Check", icon: CheckSquare },
-              { id: "whiteout", label: "Whiteout", icon: Square },
-              { id: "redact", label: "Redact", icon: ShieldCheck },
-              { id: "shapes", label: "Shapes", icon: Circle },
-              { id: "image", label: "Image Stamp", icon: ImageIcon },
-              { id: "pen", label: "Freehand Pen", icon: Stamp },
-            ].map((tool) => {
-              const Icon = tool.icon;
-              const isActive = activeTool === tool.id;
-              return (
-                <button
-                  key={tool.id}
-                  onClick={() => {
-                    setActiveTool(tool.id as EditorTool);
-                    if (tool.id === "sign" && !savedSignatureUrl) {
-                      setIsSignModalOpen(true);
-                    }
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-                    isActive
-                      ? "bg-white text-black shadow font-bold"
-                      : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tool.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="sticky top-3 z-40 w-full max-w-5xl mx-auto px-3 sm:px-6 my-2 transition-all">
+          <div className="relative rounded-2xl bg-[#071224]/85 backdrop-blur-xl border border-sky-500/25 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.7),0_0_20px_rgba(56,189,248,0.15)] overflow-hidden">
+            
+            {/* Subtle Futuristic Grid Background Texture */}
+            <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#38bdf815_1px,transparent_1px),linear-gradient(to_bottom,#38bdf815_1px,transparent_1px)] bg-[size:16px_16px]" />
+            
+            {/* Top Hairline Cyan Glow Gradient */}
+            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent pointer-events-none" />
 
-          {/* History Controls (Undo & Clear) */}
-          <div className="flex items-center gap-1.5 shrink-0 border-l border-white/10 pl-3">
-            <button
-              onClick={handleUndo}
-              disabled={!file}
-              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-30 transition-colors"
-              title="Undo last action on this page"
-            >
-              <Undo2 className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={handleClearPage}
-              disabled={!file}
-              className="p-2 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-white/[0.06] disabled:opacity-30 transition-colors"
-              title="Clear all edits on current page"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
+            {/* Main Ribbon Buttons */}
+            <div className="relative px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar w-full">
+              
+              {/* Grouped Tool Buttons with Illuminated Gradient Dividers */}
+              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                {TOOL_GROUPS.map((group, groupIdx) => (
+                  <div key={group.id} className="flex items-center gap-1 sm:gap-1.5">
+                    {groupIdx > 0 && (
+                      <div
+                        className="w-[1px] h-6 bg-gradient-to-b from-transparent via-sky-400/50 to-transparent shrink-0 mx-1 sm:mx-2"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {group.tools.map((tool) => {
+                      const Icon = tool.icon;
+                      const isActive = activeTool === tool.id;
+                      return (
+                        <div key={tool.id} className="relative group">
+                          <button
+                            onClick={() => {
+                              setActiveTool(tool.id as EditorTool);
+                              if (tool.id === "sign" && !savedSignatureUrl) {
+                                setIsSignModalOpen(true);
+                              }
+                            }}
+                            className={`relative inline-flex items-center justify-center p-2 sm:p-2.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer ${
+                              isActive
+                                ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_16px_rgba(56,189,248,0.65)] ring-1 ring-sky-300/60 scale-105"
+                                : "text-slate-400 bg-slate-900/50 border border-white/5 hover:text-sky-200 hover:bg-sky-500/15 hover:border-sky-400/40 hover:scale-105 hover:shadow-[0_0_12px_rgba(56,189,248,0.25)]"
+                            }`}
+                            aria-label={tool.label}
+                          >
+                            <Icon className="w-[18px] h-[18px]" />
+                          </button>
 
-        </div>
+                          {/* Futuristic HUD Floating Tooltip */}
+                          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50 whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-950/95 border border-sky-500/30 text-[10px] font-mono text-sky-300 shadow-lg backdrop-blur-md">
+                            {tool.label}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
 
-        {/* Secondary Contextual Tool Options Bar */}
-        <div className="bg-[#050505] border-t border-white/[0.06] py-2 px-4 text-xs overflow-x-auto w-full max-w-full no-scrollbar">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 min-w-0">
-                     {/* 1. DIRECT IN-PLACE TEXT CONTROLS */}
-            {activeTool === "text" && (
-              <div className="flex flex-wrap items-center justify-between gap-3 w-full">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-white font-bold flex items-center gap-1.5">
-                    <Type className="w-3.5 h-3.5 text-blue-400" />
-                    <span>Direct In-Place PDF Text Editor:</span>
-                  </span>
-                  <span className="text-xs text-zinc-400 hidden lg:inline">
-                    Click any existing text in the PDF to edit, rewrite, change font, or erase it. Click empty space to add new text.
-                  </span>
+              {/* History Controls (Undo & Clear) with Illuminated Gradient Divider */}
+              <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 pl-1">
+                <div
+                  className="w-[1px] h-6 bg-gradient-to-b from-transparent via-sky-400/50 to-transparent shrink-0 mx-1 sm:mx-2"
+                  aria-hidden="true"
+                />
+                
+                <div className="relative group">
+                  <button
+                    onClick={handleUndo}
+                    disabled={!file}
+                    className="p-2 sm:p-2.5 rounded-xl text-slate-400 bg-slate-900/50 border border-white/5 hover:text-sky-200 hover:bg-sky-500/15 hover:border-sky-400/40 hover:scale-105 hover:shadow-[0_0_12px_rgba(56,189,248,0.25)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:shadow-none transition-all duration-200 cursor-pointer"
+                    aria-label="Undo last action"
+                  >
+                    <Undo2 className="w-[18px] h-[18px]" />
+                  </button>
+                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50 whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-950/95 border border-sky-500/30 text-[10px] font-mono text-sky-300 shadow-lg backdrop-blur-md">
+                    Undo Action
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">
-                    {extractedTexts.length} editable text blocks
-                  </span>
-
-                  <label className="flex items-center gap-1.5 cursor-pointer text-zinc-300 text-xs">
-                    <input
-                      type="checkbox"
-                      checked={showTextOutlines}
-                      onChange={(e) => setShowTextOutlines(e.target.checked)}
-                      className="rounded accent-blue-500"
-                    />
-                    <span>Highlight Text Boxes</span>
-                  </label>
+                <div className="relative group">
+                  <button
+                    onClick={handleClearPage}
+                    disabled={!file}
+                    className="p-2 sm:p-2.5 rounded-xl text-slate-400 bg-slate-900/50 border border-white/5 hover:text-rose-300 hover:bg-rose-500/15 hover:border-rose-400/40 hover:scale-105 hover:shadow-[0_0_12px_rgba(244,63,94,0.25)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:shadow-none transition-all duration-200 cursor-pointer"
+                    aria-label="Clear all edits on current page"
+                  >
+                    <Trash2 className="w-[18px] h-[18px]" />
+                  </button>
+                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50 whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-950/95 border border-rose-500/30 text-[10px] font-mono text-rose-300 shadow-lg backdrop-blur-md">
+                    Clear Page Edits
+                  </div>
                 </div>
               </div>
-            )}
 
-            {/* 2. HIGHLIGHT CONTROLS */}
-            {activeTool === "highlight" && (
-              <div className="flex items-center gap-3">
-                <span className="text-zinc-400 text-xs">Highlighter Color:</span>
-                <div className="flex items-center gap-1.5">
-                  {HIGHLIGHT_COLORS.map((hc) => (
-                    <button
-                      key={hc.name}
-                      onClick={() => setHighlightColor(hc.value)}
-                      style={{ backgroundColor: hc.value }}
-                      className={`w-6 h-6 rounded-full border ${highlightColor === hc.value ? "ring-2 ring-white scale-110" : "border-white/20"}`}
-                      title={hc.name}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center gap-2 border-l border-white/10 pl-3">
-                  <span className="text-zinc-400 text-xs">Thickness:</span>
-                  <input
-                    type="range"
-                    min={12}
-                    max={36}
-                    value={highlightWidth}
-                    onChange={(e) => setHighlightWidth(parseInt(e.target.value))}
-                    className="w-24 accent-white cursor-pointer"
-                  />
-                  <span className="font-mono text-zinc-400 text-xs">{highlightWidth}px</span>
-                </div>
-              </div>
-            )}
+            </div>
 
-            {/* 3. SIGN CONTROLS */}
-            {activeTool === "sign" && (
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => setIsSignModalOpen(true)}
-                  className="px-3 py-1 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-medium text-xs flex items-center gap-1.5"
-                >
-                  <PenTool className="w-3.5 h-3.5" />
-                  <span>{savedSignatureUrl ? "Change Signature" : "Create Signature"}</span>
-                </button>
-                {savedSignatureUrl && (
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <span className="text-emerald-400">✓ Signature Ready</span>
-                    <span>• Click anywhere on page to place</span>
+            {/* Secondary Contextual Tool Options Bar */}
+            <div className="relative bg-[#050c18]/90 border-t border-sky-500/15 py-2 px-3 sm:px-4 text-xs overflow-x-auto w-full max-w-full no-scrollbar">
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 min-w-0">
+                
+                {/* 1. DIRECT IN-PLACE TEXT CONTROLS */}
+                {activeTool === "text" && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 w-full">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-sky-200 font-bold flex items-center gap-1.5">
+                        <Type className="w-3.5 h-3.5 text-sky-400" />
+                        <span>Direct In-Place PDF Text Editor:</span>
+                      </span>
+                      <span className="text-xs text-slate-400 hidden lg:inline">
+                        Click any existing text in the PDF to edit, rewrite, change font, or erase it. Click empty space to add new text.
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+                        </span>
+                        <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono">
+                          {extractedTexts.length} editable text blocks active
+                        </span>
+                      </div>
+
+                      <label className="flex items-center gap-1.5 cursor-pointer text-slate-300 text-xs hover:text-sky-300 transition-colors">
+                        <input
+                          type="checkbox"
+                          checked={showTextOutlines}
+                          onChange={(e) => setShowTextOutlines(e.target.checked)}
+                          className="rounded accent-sky-400"
+                        />
+                        <span>Highlight Text Boxes</span>
+                      </label>
+                    </div>
                   </div>
                 )}
-              </div>
-            )}
 
-            {/* 4. FORMS / SYMBOLS CONTROLS */}
-            {activeTool === "forms" && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-zinc-400 text-xs">Select Symbol:</span>
-                {[
-                  { id: "check", label: "✓ Checkmark" },
-                  { id: "cross", label: "✗ Cross" },
-                  { id: "radio", label: "● Bullet" },
-                  { id: "date", label: "📅 Date Stamp" },
-                  { id: "approved", label: "APPROVED" },
-                  { id: "confidential", label: "CONFIDENTIAL" },
-                ].map((sym) => (
-                  <button
-                    key={sym.id}
-                    onClick={() => setActiveSymbol(sym.id as SymbolType)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium border transition-colors ${
-                      activeSymbol === sym.id
-                        ? "bg-white text-black border-white font-semibold"
-                        : "bg-[#111111] border-white/10 text-zinc-400 hover:text-white"
-                    }`}
-                  >
-                    {sym.label}
-                  </button>
-                ))}
-                <span className="text-zinc-500 text-[11px] hidden md:inline">• Click document to stamp</span>
-              </div>
-            )}
-
-            {/* 5. WHITEOUT & REDACT */}
-            {(activeTool === "whiteout" || activeTool === "redact") && (
-              <div className="flex items-center gap-2 text-xs text-zinc-400">
-                <div className={`w-3.5 h-3.5 rounded ${activeTool === "whiteout" ? "bg-white border border-black" : "bg-black border border-white/30"}`} />
-                <span>
-                  {activeTool === "whiteout"
-                    ? "Whiteout: Click and drag over text or areas to cover with clean white"
-                    : "Redact: Click and drag over confidential records to blackout permanently"}
-                </span>
-              </div>
-            )}
-
-            {/* 6. SHAPES CONTROLS */}
-            {activeTool === "shapes" && (
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1">
-                  {[
-                    { id: "rectangle", label: "Rectangle" },
-                    { id: "circle", label: "Circle" },
-                    { id: "line", label: "Line" },
-                    { id: "arrow", label: "Arrow" },
-                  ].map((s) => (
-                    <button
-                      key={s.id}
-                      onClick={() => setActiveShape(s.id as ShapeType)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
-                        activeShape === s.id
-                          ? "bg-white text-black border-white font-semibold"
-                          : "bg-[#111111] border-white/10 text-zinc-400 hover:text-white"
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Shape Color */}
-                <div className="flex items-center gap-1 border-l border-white/10 pl-2">
-                  {COLORS.slice(0, 5).map((c) => (
-                    <button
-                      key={c.value}
-                      onClick={() => setShapeColor(c.value)}
-                      style={{ backgroundColor: c.value }}
-                      className={`w-5 h-5 rounded-full border ${shapeColor === c.value ? "ring-2 ring-white scale-110" : "border-white/20"}`}
-                      title={c.name}
-                    />
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-2 border-l border-white/10 pl-2">
-                  <label className="flex items-center gap-1.5 cursor-pointer text-zinc-400">
-                    <input
-                      type="checkbox"
-                      checked={fillShape}
-                      onChange={(e) => setFillShape(e.target.checked)}
-                      className="rounded accent-white"
-                    />
-                    <span>Fill</span>
-                  </label>
-                </div>
-                <span className="text-zinc-500 text-[11px] hidden md:inline">• Drag on page to draw shape</span>
-              </div>
-            )}
-
-            {/* 7. IMAGE STAMP CONTROLS */}
-            {activeTool === "image" && (
-              <div className="flex items-center gap-3">
-                <label className="px-3 py-1 rounded-lg bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-medium text-xs flex items-center gap-1.5 cursor-pointer">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Choose Stamp Image</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const imgF = e.target.files?.[0];
-                      if (imgF) handleImageStampUpload(imgF);
-                    }}
-                    className="hidden"
-                  />
-                </label>
-                {stampedImageUrl && (
-                  <span className="text-emerald-400 text-xs">✓ Image Loaded. Click on page to place.</span>
+                {/* 2. HIGHLIGHT CONTROLS */}
+                {activeTool === "highlight" && (
+                  <div className="flex items-center gap-3">
+                    <span className="text-slate-400 text-xs">Highlighter Color:</span>
+                    <div className="flex items-center gap-1.5">
+                      {HIGHLIGHT_COLORS.map((hc) => (
+                        <button
+                          key={hc.name}
+                          onClick={() => setHighlightColor(hc.value)}
+                          style={{ backgroundColor: hc.value }}
+                          className={`w-6 h-6 rounded-full border transition-all ${
+                            highlightColor === hc.value
+                              ? "ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 scale-110 shadow-[0_0_10px_rgba(56,189,248,0.5)]"
+                              : "border-white/20 hover:scale-105"
+                          }`}
+                          title={hc.name}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-2 border-l border-sky-500/20 pl-3">
+                      <span className="text-slate-400 text-xs">Thickness:</span>
+                      <input
+                        type="range"
+                        min={12}
+                        max={36}
+                        value={highlightWidth}
+                        onChange={(e) => setHighlightWidth(parseInt(e.target.value))}
+                        className="w-24 accent-sky-400 cursor-pointer"
+                      />
+                      <span className="font-mono text-sky-300 text-xs">{highlightWidth}px</span>
+                    </div>
+                  </div>
                 )}
-              </div>
-            )}
 
-            {/* 8. PEN CONTROLS */}
-            {activeTool === "pen" && (
-              <div className="flex items-center gap-3">
-                <span className="text-zinc-400 text-xs">Pen Color:</span>
-                <div className="flex items-center gap-1">
-                  {COLORS.map((c) => (
+                {/* 3. SIGN CONTROLS */}
+                {activeTool === "sign" && (
+                  <div className="flex items-center gap-3">
                     <button
-                      key={c.value}
-                      onClick={() => setPenColor(c.value)}
-                      style={{ backgroundColor: c.value }}
-                      className={`w-5 h-5 rounded-full border ${penColor === c.value ? "ring-2 ring-white scale-110" : "border-white/20"}`}
-                      title={c.name}
-                    />
-                  ))}
-                </div>
-                <div className="flex items-center gap-2 border-l border-white/10 pl-2">
-                  <span className="text-zinc-400 text-xs">Width:</span>
-                  <input
-                    type="range"
-                    min={1}
-                    max={12}
-                    value={strokeWidth}
-                    onChange={(e) => setStrokeWidth(parseInt(e.target.value))}
-                    className="w-20 accent-white cursor-pointer"
-                  />
-                  <span className="font-mono text-zinc-400 text-xs">{strokeWidth}px</span>
-                </div>
-              </div>
-            )}
+                      onClick={() => setIsSignModalOpen(true)}
+                      className="px-3 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 hover:text-white font-medium text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                    >
+                      <PenTool className="w-3.5 h-3.5 text-sky-400" />
+                      <span>{savedSignatureUrl ? "Change Signature" : "Create Signature"}</span>
+                    </button>
+                    {savedSignatureUrl && (
+                      <div className="flex items-center gap-2 text-xs text-slate-300">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                        </span>
+                        <span className="text-emerald-400 font-medium">Signature Armed</span>
+                        <span className="text-slate-400 text-[11px]">• Click anywhere on page to place</span>
+                      </div>
+                    )}
+                  </div>
+                )}
 
+                {/* 4. FORMS / SYMBOLS CONTROLS */}
+                {activeTool === "forms" && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-slate-400 text-xs">Select Symbol:</span>
+                    {[
+                      { id: "check", label: "✓ Checkmark" },
+                      { id: "cross", label: "✗ Cross" },
+                      { id: "radio", label: "● Bullet" },
+                      { id: "date", label: "📅 Date Stamp" },
+                      { id: "approved", label: "APPROVED" },
+                      { id: "confidential", label: "CONFIDENTIAL" },
+                    ].map((sym) => (
+                      <button
+                        key={sym.id}
+                        onClick={() => setActiveSymbol(sym.id as SymbolType)}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium border transition-all cursor-pointer ${
+                          activeSymbol === sym.id
+                            ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 font-bold shadow-[0_0_12px_rgba(56,189,248,0.5)]"
+                            : "bg-slate-900/60 border-white/10 text-slate-400 hover:text-white hover:border-sky-500/30"
+                        }`}
+                      >
+                        {sym.label}
+                      </button>
+                    ))}
+                    <span className="text-slate-500 text-[11px] hidden md:inline">• Click document to stamp</span>
+                  </div>
+                )}
+
+                {/* 5. WHITEOUT & REDACT */}
+                {(activeTool === "whiteout" || activeTool === "redact") && (
+                  <div className="flex items-center gap-2 text-xs text-slate-300">
+                    <div className={`w-3.5 h-3.5 rounded ${activeTool === "whiteout" ? "bg-white border border-slate-400 shadow-[0_0_8px_rgba(255,255,255,0.4)]" : "bg-slate-950 border border-sky-500/40 shadow-[0_0_8px_rgba(56,189,248,0.25)]"}`} />
+                    <span className="text-slate-300">
+                      {activeTool === "whiteout"
+                        ? "Whiteout: Click and drag over text or areas to cover with clean white"
+                        : "Redact: Click and drag over confidential records to blackout permanently"}
+                    </span>
+                  </div>
+                )}
+
+                {/* 6. SHAPES CONTROLS */}
+                {activeTool === "shapes" && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex items-center gap-1">
+                      {[
+                        { id: "rectangle", label: "Rectangle" },
+                        { id: "circle", label: "Circle" },
+                        { id: "line", label: "Line" },
+                        { id: "arrow", label: "Arrow" },
+                      ].map((s) => (
+                        <button
+                          key={s.id}
+                          onClick={() => setActiveShape(s.id as ShapeType)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
+                            activeShape === s.id
+                              ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 font-bold shadow-[0_0_12px_rgba(56,189,248,0.5)]"
+                              : "bg-slate-900/60 border-white/10 text-slate-400 hover:text-white hover:border-sky-500/30"
+                          }`}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Shape Color */}
+                    <div className="flex items-center gap-1 border-l border-sky-500/20 pl-2">
+                      {COLORS.slice(0, 5).map((c) => (
+                        <button
+                          key={c.value}
+                          onClick={() => setShapeColor(c.value)}
+                          style={{ backgroundColor: c.value }}
+                          className={`w-5 h-5 rounded-full border transition-all ${
+                            shapeColor === c.value
+                              ? "ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 scale-110 shadow-[0_0_10px_rgba(56,189,248,0.5)]"
+                              : "border-white/20 hover:scale-105"
+                          }`}
+                          title={c.name}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2 border-l border-sky-500/20 pl-2">
+                      <label className="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-sky-300 transition-colors">
+                        <input
+                          type="checkbox"
+                          checked={fillShape}
+                          onChange={(e) => setFillShape(e.target.checked)}
+                          className="rounded accent-sky-400"
+                        />
+                        <span>Fill</span>
+                      </label>
+                    </div>
+                    <span className="text-slate-500 text-[11px] hidden md:inline">• Drag on page to draw shape</span>
+                  </div>
+                )}
+
+                {/* 7. IMAGE STAMP CONTROLS */}
+                {activeTool === "image" && (
+                  <div className="flex items-center gap-3">
+                    <label className="px-3 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 hover:text-white font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-all shadow-sm">
+                      <Upload className="w-3.5 h-3.5 text-sky-400" />
+                      <span>Choose Stamp Image</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const imgF = e.target.files?.[0];
+                          if (imgF) handleImageStampUpload(imgF);
+                        }}
+                        className="hidden"
+                      />
+                    </label>
+                    {stampedImageUrl && (
+                      <div className="flex items-center gap-2 text-xs text-slate-300">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+                        </span>
+                        <span className="text-sky-300 font-medium">Stamp Armed</span>
+                        <span className="text-slate-400 text-[11px]">• Click page to place image</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* 8. PEN CONTROLS */}
+                {activeTool === "pen" && (
+                  <div className="flex items-center gap-3">
+                    <span className="text-slate-400 text-xs">Pen Color:</span>
+                    <div className="flex items-center gap-1">
+                      {COLORS.map((c) => (
+                        <button
+                          key={c.value}
+                          onClick={() => setPenColor(c.value)}
+                          style={{ backgroundColor: c.value }}
+                          className={`w-5 h-5 rounded-full border transition-all ${
+                            penColor === c.value
+                              ? "ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 scale-110 shadow-[0_0_10px_rgba(56,189,248,0.5)]"
+                              : "border-white/20 hover:scale-105"
+                          }`}
+                          title={c.name}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-2 border-l border-sky-500/20 pl-2">
+                      <span className="text-slate-400 text-xs">Width:</span>
+                      <input
+                        type="range"
+                        min={1}
+                        max={12}
+                        value={strokeWidth}
+                        onChange={(e) => setStrokeWidth(parseInt(e.target.value))}
+                        className="w-20 accent-sky-400 cursor-pointer"
+                      />
+                      <span className="font-mono text-sky-300 text-xs">{strokeWidth}px</span>
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            </div>
           </div>
         </div>
-      </div>
       )}
 
       {/* ========================================================================= */}
       {/* MAIN DOCUMENT VIEWPORT & CANVAS WORKSPACE                                 */}
       {/* ========================================================================= */}
-      <main className="flex-1 flex flex-col items-center justify-start p-4 sm:p-8 bg-[#040404]">
+      <main className="flex-1 flex flex-col items-center justify-start p-4 sm:p-8 bg-[#07101c]">
         
         {/* Upload State if no file is selected */}
         {!file && (
@@ -1071,23 +1166,23 @@ export default function PdfEditorPage() {
         {file && (
           <div className="w-full max-w-5xl flex flex-col items-center space-y-4">
             
-            {/* Page Navigation & Zoom Floating Controls */}
-            <div className="flex flex-wrap items-center justify-between w-full max-w-3xl px-4 py-2 rounded-2xl bg-[#0e0e0e] border border-white/10 text-xs font-mono">
+            {/* Page Navigation & Zoom Floating HUD Controls */}
+            <div className="flex flex-wrap items-center justify-between w-full max-w-3xl px-4 py-2 rounded-2xl bg-[#071224]/85 backdrop-blur-xl border border-sky-500/20 shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_15px_rgba(56,189,248,0.1)] text-xs font-mono">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                   disabled={currentPage <= 1 || loading}
-                  className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-white transition-colors"
+                  className="p-1.5 rounded-lg bg-slate-900/60 border border-white/5 hover:bg-sky-500/15 hover:border-sky-400/30 hover:text-sky-300 disabled:opacity-30 text-white transition-all cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-zinc-300">
-                  Page <strong className="text-white">{currentPage}</strong> of <strong className="text-white">{totalPages}</strong>
+                <span className="text-slate-300">
+                  Page <strong className="text-sky-300 font-bold">{currentPage}</strong> of <strong className="text-white">{totalPages}</strong>
                 </span>
                 <button
                   onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                   disabled={currentPage >= totalPages || loading}
-                  className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 disabled:opacity-30 text-white transition-colors"
+                  className="p-1.5 rounded-lg bg-slate-900/60 border border-white/5 hover:bg-sky-500/15 hover:border-sky-400/30 hover:text-sky-300 disabled:opacity-30 text-white transition-all cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1098,17 +1193,17 @@ export default function PdfEditorPage() {
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => setZoomScale(Math.max(0.7, zoomScale - 0.15))}
-                    className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 text-zinc-400 hover:text-white"
+                    className="p-1.5 rounded-lg bg-slate-900/60 border border-white/5 hover:bg-sky-500/15 hover:border-sky-400/30 hover:text-sky-300 text-slate-400 hover:text-white transition-all cursor-pointer"
                     title="Zoom Out"
                   >
                     <ZoomOut className="w-3.5 h-3.5" />
                   </button>
-                  <span className="text-zinc-400 text-[11px] w-12 text-center">
+                  <span className="text-sky-300 font-mono text-[11px] w-12 text-center">
                     {Math.round(zoomScale * 100)}%
                   </span>
                   <button
                     onClick={() => setZoomScale(Math.min(1.6, zoomScale + 0.15))}
-                    className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/15 text-zinc-400 hover:text-white"
+                    className="p-1.5 rounded-lg bg-slate-900/60 border border-white/5 hover:bg-sky-500/15 hover:border-sky-400/30 hover:text-sky-300 text-slate-400 hover:text-white transition-all cursor-pointer"
                     title="Zoom In"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
@@ -1118,7 +1213,7 @@ export default function PdfEditorPage() {
             </div>
 
             {/* Canvas Stack (PDF background + Interactive Overlay + Text Layer) */}
-            <div className="w-full max-w-full overflow-x-auto flex justify-center p-2 rounded-2xl bg-[#09090b] border border-white/10 touch-pan-x">
+            <div className="w-full max-w-full overflow-x-auto flex justify-center p-2 rounded-2xl bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)] touch-pan-x">
               <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white shrink-0">
               {loading && (
                 <div className="absolute inset-0 z-30 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
@@ -1686,17 +1781,17 @@ export default function PdfEditorPage() {
       {/* DIGITAL SIGNATURE CREATION MODAL                                         */}
       {/* ========================================================================= */}
       {isSignModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full rounded-3xl bg-[#0d0d0d] border border-white/15 p-6 space-y-5 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-3xl bg-[#071224]/95 backdrop-blur-xl border border-sky-500/30 p-6 space-y-5 shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_30px_rgba(56,189,248,0.15)]">
             
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+            <div className="flex items-center justify-between pb-3 border-b border-sky-500/20">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <PenTool className="w-4 h-4 text-zinc-300" />
+                <PenTool className="w-4 h-4 text-sky-400" />
                 <span>Create Digital Signature</span>
               </h3>
               <button
                 onClick={() => setIsSignModalOpen(false)}
-                className="text-zinc-400 hover:text-white"
+                className="text-slate-400 hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1712,10 +1807,10 @@ export default function PdfEditorPage() {
                 <button
                   key={m.id}
                   onClick={() => setSignMode(m.id as any)}
-                  className={`py-2 rounded-xl text-xs font-semibold border transition-all ${
+                  className={`py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     signMode === m.id
-                      ? "bg-white text-black border-white shadow"
-                      : "bg-[#111111] border-white/10 text-zinc-400 hover:text-white"
+                      ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 font-bold shadow-[0_0_12px_rgba(56,189,248,0.5)]"
+                      : "bg-slate-900/60 border-white/10 text-slate-400 hover:text-white hover:border-sky-500/30"
                   }`}
                 >
                   {m.label}
@@ -1755,7 +1850,7 @@ export default function PdfEditorPage() {
                   value={typedSignName}
                   onChange={(e) => setTypedSignName(e.target.value)}
                   placeholder="Enter full name..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-white/15 text-white text-sm focus:outline-none focus:border-white/30"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-sky-500/20 text-white text-sm focus:outline-none focus:border-sky-400"
                 />
                 <div className="h-28 rounded-2xl bg-white flex items-center justify-center p-4">
                   <span className="text-3xl text-black font-cursive" style={{ fontFamily: "'Brush Script MT', 'Caveat', cursive" }}>
@@ -1768,12 +1863,12 @@ export default function PdfEditorPage() {
             {/* TAB 3: UPLOAD SIGNATURE */}
             {signMode === "upload" && (
               <div className="space-y-3">
-                <label className="border border-dashed border-white/20 rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-white/40 transition-colors">
-                  <Upload className="w-8 h-8 text-zinc-400 mb-2" />
-                  <span className="text-xs font-medium text-zinc-200 mb-1">
+                <label className="border border-dashed border-sky-500/30 rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-sky-400 transition-colors">
+                  <Upload className="w-8 h-8 text-sky-400 mb-2" />
+                  <span className="text-xs font-medium text-slate-200 mb-1">
                     Upload Signature Photo
                   </span>
-                  <span className="text-[11px] text-zinc-500 font-mono">
+                  <span className="text-[11px] text-slate-500 font-mono">
                     PNG transparent recommended
                   </span>
                   <input
@@ -1798,13 +1893,13 @@ export default function PdfEditorPage() {
             <div className="pt-2 flex items-center justify-end gap-3">
               <button
                 onClick={() => setIsSignModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:text-white"
+                className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={saveSignature}
-                className="px-5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors"
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 text-xs font-bold hover:brightness-110 shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all active:scale-95 cursor-pointer"
               >
                 Use Signature
               </button>
