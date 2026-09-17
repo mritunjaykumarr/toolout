@@ -63,23 +63,29 @@ export default function FontPicker({
     });
   }, [currentFont]);
 
-  // Click outside listener
+  // Click outside listener (supports both mouse and touch events)
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("touchstart", handleClickOutside);
       setTimeout(() => searchInputRef.current?.focus(), 50);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
     };
   }, [isOpen]);
 
-  const handleSelectFont = (font: PdfFont) => {
+  const handleSelectFont = (font: PdfFont, e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     onChange(font.id);
     loadPdfFont(font);
 
@@ -106,11 +112,19 @@ export default function FontPicker({
   }, [recentFontIds, searchQuery]);
 
   return (
-    <div ref={containerRef} className={`relative inline-block ${className}`}>
+    <div
+      ref={containerRef}
+      onMouseDown={(e) => e.stopPropagation()}
+      className={`relative inline-block font-picker-container ${className}`}
+    >
       {/* Trigger Button */}
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsOpen(!isOpen);
+        }}
         className={`inline-flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-sky-500/15 border border-sky-500/30 hover:border-sky-400/50 text-white text-xs font-medium transition-all shadow-sm cursor-pointer group ${
           isOpen ? "ring-2 ring-sky-400/60 border-sky-400" : ""
         } ${buttonClassName}`}
@@ -175,6 +189,15 @@ export default function FontPicker({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && filteredFonts.length > 0) {
+                      e.preventDefault();
+                      handleSelectFont(filteredFonts[0]);
+                    } else if (e.key === "Escape") {
+                      e.preventDefault();
+                      setIsOpen(false);
+                    }
+                  }}
                   placeholder="Search 100+ fonts by name..."
                   className="w-full pl-8 pr-7 py-2 sm:py-1.5 rounded-xl bg-slate-900/90 border border-sky-500/30 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/50"
                 />
@@ -233,7 +256,7 @@ export default function FontPicker({
                           key={`recent-${font.id}`}
                           type="button"
                           onMouseEnter={() => loadPdfFont(font)}
-                          onClick={() => handleSelectFont(font)}
+                          onClick={(e) => handleSelectFont(font, e)}
                           className={`p-2.5 min-h-[44px] rounded-xl text-left flex items-center justify-between transition-all border cursor-pointer ${
                             isSelected
                               ? "bg-sky-500/20 border-sky-400 text-white shadow-sm"
@@ -291,7 +314,7 @@ export default function FontPicker({
                           key={font.id}
                           type="button"
                           onMouseEnter={() => loadPdfFont(font)}
-                          onClick={() => handleSelectFont(font)}
+                          onClick={(e) => handleSelectFont(font, e)}
                           className={`w-full px-3 py-2.5 min-h-[44px] rounded-xl flex items-center justify-between text-left transition-all group cursor-pointer ${
                             isSelected
                               ? "bg-gradient-to-r from-sky-500/20 to-blue-500/20 border border-sky-400/80 text-white shadow-sm"
