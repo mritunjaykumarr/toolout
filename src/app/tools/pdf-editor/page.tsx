@@ -169,7 +169,7 @@ export default function PdfEditorPage() {
   // Direct In-Place PDF Text Editing State
   const [extractedTexts, setExtractedTexts] = useState<ExtractedPdfText[]>([]);
   const [activeEditingItem, setActiveEditingItem] = useState<EditedPdfItem | null>(null);
-  const [showTextOutlines, setShowTextOutlines] = useState(true);
+  const [showTextOutlines, setShowTextOutlines] = useState(false);
   const editedTextsMapRef = useRef<Map<number, Map<string, EditedPdfItem>>>(new Map());
 
   // Canvas DOM refs
@@ -183,24 +183,42 @@ export default function PdfEditorPage() {
   const dragSnapshotRef = useRef<ImageData | null>(null);
   const isSigningPadDrawingRef = useRef(false);
 
+  // Helper to safely switch active tools and auto-commit any pending text edits
+  const handleSelectTool = (toolId: EditorTool) => {
+    if (activeEditingItem) {
+      commitTextEdit(activeEditingItem);
+    }
+    setActiveTool(toolId);
+    if (toolId === "sign" && !savedSignatureUrl) {
+      setIsSignModalOpen(true);
+    }
+  };
+
   // Helper to draw a text edit onto a 2D canvas context
   const applySingleTextEditToContext = (
     ctx: CanvasRenderingContext2D,
     edit: EditedPdfItem
   ) => {
-    // 1. Clean cover box over original text
+    // 1. Configure font first to measure text accurately
+    const selectedFont = getPdfFontById(edit.fontFamily).css;
+    const fontStyle = `${edit.isItalic ? "italic " : ""}${edit.isBold ? "bold " : ""}${edit.fontSize}px ${selectedFont}`;
+    ctx.font = fontStyle;
+
+    // 2. Clean cover box over original text and any expanded replacement text
+    const measuredWidth = edit.text ? ctx.measureText(edit.text).width : 0;
+    const coverWidth = Math.max(edit.width, measuredWidth) + 6;
+    const coverHeight = Math.max(edit.height, edit.fontSize * 1.2) + 4;
+
     ctx.fillStyle = edit.bgColor || "#ffffff";
     ctx.fillRect(
       Math.max(0, edit.x - 2),
       Math.max(0, edit.y - 2),
-      edit.width + 4,
-      edit.height + 4
+      coverWidth,
+      coverHeight
     );
 
-    // 2. Render new text if not deleted
+    // 3. Render new text if not deleted
     if (!edit.isDeleted && edit.text) {
-      const selectedFont = getPdfFontById(edit.fontFamily).css;
-      const fontStyle = `${edit.isItalic ? "italic " : ""}${edit.isBold ? "bold " : ""}${edit.fontSize}px ${selectedFont}`;
       ctx.font = fontStyle;
       ctx.fillStyle = edit.textColor || "#000000";
       ctx.textBaseline = "alphabetic";
@@ -208,7 +226,7 @@ export default function PdfEditorPage() {
     }
   };
 
-  // Commit text edit: cover original text and draw replacement
+  // Commit text edit: cover original text, draw replacement, and clear active box
   const commitTextEdit = (editItem: EditedPdfItem) => {
     loadPdfFontById(editItem.fontFamily);
     const overlay = overlayCanvasRef.current;
@@ -218,12 +236,21 @@ export default function PdfEditorPage() {
 
     applySingleTextEditToContext(ctx, editItem);
 
+    // Update width based on text length for future clicks/re-edits
+    const selectedFont = getPdfFontById(editItem.fontFamily).css;
+    ctx.font = `${editItem.isItalic ? "italic " : ""}${editItem.isBold ? "bold " : ""}${editItem.fontSize}px ${selectedFont}`;
+    const measuredWidth = editItem.text ? ctx.measureText(editItem.text).width : editItem.width;
+    const updatedItem: EditedPdfItem = {
+      ...editItem,
+      width: Math.max(editItem.width, measuredWidth),
+    };
+
     // Store in page edits map
     const pageEdits =
-      editedTextsMapRef.current.get(editItem.page) ||
+      editedTextsMapRef.current.get(updatedItem.page) ||
       new Map<string, EditedPdfItem>();
-    pageEdits.set(editItem.id, editItem);
-    editedTextsMapRef.current.set(editItem.page, pageEdits);
+    pageEdits.set(updatedItem.id, updatedItem);
+    editedTextsMapRef.current.set(updatedItem.page, pageEdits);
 
     saveCurrentOverlayState();
     setActiveEditingItem(null);
@@ -698,7 +725,7 @@ export default function PdfEditorPage() {
       }
     }
     setIsSignModalOpen(false);
-    setActiveTool("sign");
+    handleSelectTool("sign");
   };
 
   // Image Upload Stamp handler
@@ -708,7 +735,7 @@ export default function PdfEditorPage() {
     img.onload = () => {
       setStampImageObj(img);
       setStampedImageUrl(url);
-      setActiveTool("image");
+      handleSelectTool("image");
     };
     img.src = url;
   };
@@ -791,13 +818,15 @@ export default function PdfEditorPage() {
       {/* ========================================================================= */}
       {file && (
         <div className="sticky top-2 sm:top-3 z-40 w-full max-w-5xl mx-auto px-2 sm:px-6 my-1.5 sm:my-2 transition-all">
-          <div className="relative rounded-2xl bg-[#071224]/90 backdrop-blur-xl border border-sky-500/25 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.7),0_0_20px_rgba(56,189,248,0.15)] overflow-hidden">
+          <div className="relative rounded-2xl bg-[#071224]/90 backdrop-blur-xl border border-sky-500/25 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.7),0_0_20px_rgba(56,189,248,0.15)]">
             
-            {/* Subtle Futuristic Grid Background Texture */}
-            <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#38bdf815_1px,transparent_1px),linear-gradient(to_bottom,#38bdf815_1px,transparent_1px)] bg-[size:16px_16px]" />
-            
-            {/* Top Hairline Cyan Glow Gradient */}
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent pointer-events-none" />
+            {/* Decorative Background Container with Edge Clipping */}
+            <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
+              {/* Subtle Futuristic Grid Background Texture */}
+              <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#38bdf815_1px,transparent_1px),linear-gradient(to_bottom,#38bdf815_1px,transparent_1px)] bg-[size:16px_16px]" />
+              {/* Top Hairline Cyan Glow Gradient */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+            </div>
 
             {/* Mobile Ribbon Toolbar (< sm): 4 Core Tools + More (•••) + Pinned Undo/Clear */}
             <div className="sm:hidden relative px-2 py-1.5 flex items-center justify-between gap-1 w-full">
@@ -812,24 +841,24 @@ export default function PdfEditorPage() {
                   const Icon = tool.icon;
                   const isActive = activeTool === tool.id;
                   return (
-                    <button
-                      key={tool.id}
-                      onClick={() => {
-                        setActiveTool(tool.id as EditorTool);
-                        if (tool.id === "sign" && !savedSignatureUrl) {
-                          setIsSignModalOpen(true);
-                        }
-                      }}
-                      className={`min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 rounded-xl transition-all duration-150 active:scale-95 cursor-pointer ${
-                        isActive
-                          ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_14px_rgba(56,189,248,0.65)] ring-1 ring-sky-300/60 scale-105"
-                          : "text-slate-300 bg-slate-900/60 border border-white/5 hover:text-sky-200 active:bg-sky-500/15"
-                      }`}
-                      aria-label={tool.label}
-                      title={tool.label}
-                    >
-                      <Icon className="w-[18px] h-[18px]" />
-                    </button>
+                    <div key={tool.id} className="relative group">
+                      <button
+                        onClick={() => handleSelectTool(tool.id as EditorTool)}
+                        className={`min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 rounded-xl transition-all duration-150 active:scale-95 cursor-pointer ${
+                          isActive
+                            ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_14px_rgba(56,189,248,0.65)] ring-1 ring-sky-300/60 scale-105"
+                            : "text-slate-300 bg-slate-900/60 border border-white/5 hover:text-sky-200 active:bg-sky-500/15"
+                        }`}
+                        aria-label={tool.label}
+                        title={tool.label}
+                      >
+                        <Icon className="w-[18px] h-[18px]" />
+                      </button>
+                      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-[70] whitespace-nowrap px-2 py-0.5 rounded-md bg-[#071224]/98 border border-sky-400/60 text-sky-200 text-[10px] font-mono shadow-xl backdrop-blur-xl flex items-center gap-1">
+                        <span className="w-1 h-1 rounded-full bg-cyan-400 shadow-[0_0_4px_#22d3ee]" />
+                        <span>{tool.label}</span>
+                      </div>
+                    </div>
                   );
                 })}
 
@@ -875,7 +904,7 @@ export default function PdfEditorPage() {
             </div>
 
             {/* Desktop Ribbon Buttons (sm:flex) */}
-            <div className="hidden sm:flex relative px-3 sm:px-4 py-2.5 items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar w-full">
+            <div className="hidden sm:flex relative px-3 sm:px-4 py-2.5 items-center justify-between gap-2 sm:gap-3 w-full">
               
               {/* Grouped Tool Buttons with Illuminated Gradient Dividers */}
               <div className="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -893,25 +922,23 @@ export default function PdfEditorPage() {
                       return (
                         <div key={tool.id} className="relative group">
                           <button
-                            onClick={() => {
-                              setActiveTool(tool.id as EditorTool);
-                              if (tool.id === "sign" && !savedSignatureUrl) {
-                                setIsSignModalOpen(true);
-                              }
-                            }}
+                            onClick={() => handleSelectTool(tool.id as EditorTool)}
                             className={`relative inline-flex items-center justify-center p-2 sm:p-2.5 rounded-xl transition-all duration-200 active:scale-95 cursor-pointer ${
                               isActive
                                 ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_16px_rgba(56,189,248,0.65)] ring-1 ring-sky-300/60 scale-105"
                                 : "text-slate-400 bg-slate-900/50 border border-white/5 hover:text-sky-200 hover:bg-sky-500/15 hover:border-sky-400/40 hover:scale-105 hover:shadow-[0_0_12px_rgba(56,189,248,0.25)]"
                             }`}
                             aria-label={tool.label}
+                            title={tool.label}
                           >
                             <Icon className="w-[18px] h-[18px]" />
                           </button>
 
-                          {/* Futuristic HUD Floating Tooltip */}
-                          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50 whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-950/95 border border-sky-500/30 text-[10px] font-mono text-sky-300 shadow-lg backdrop-blur-md">
-                            {tool.label}
+                          {/* Futuristic HUD Floating Tooltip (Floats Above Button) */}
+                          <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-[70] whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#071224]/98 border border-sky-400/60 text-sky-200 text-[11px] font-mono shadow-[0_8px_24px_rgba(0,0,0,0.85),0_0_12px_rgba(56,189,248,0.4)] backdrop-blur-xl flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
+                            <span>{tool.label}</span>
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#071224] border-r border-b border-sky-400/60 rotate-45" />
                           </div>
                         </div>
                       );
@@ -933,11 +960,14 @@ export default function PdfEditorPage() {
                     disabled={!file}
                     className="p-2 sm:p-2.5 rounded-xl text-slate-400 bg-slate-900/50 border border-white/5 hover:text-sky-200 hover:bg-sky-500/15 hover:border-sky-400/40 hover:scale-105 hover:shadow-[0_0_12px_rgba(56,189,248,0.25)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:shadow-none transition-all duration-200 cursor-pointer"
                     aria-label="Undo last action"
+                    title="Undo Action"
                   >
                     <Undo2 className="w-[18px] h-[18px]" />
                   </button>
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50 whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-950/95 border border-sky-500/30 text-[10px] font-mono text-sky-300 shadow-lg backdrop-blur-md">
-                    Undo Action
+                  <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-[70] whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#071224]/98 border border-sky-400/60 text-sky-200 text-[11px] font-mono shadow-[0_8px_24px_rgba(0,0,0,0.85),0_0_12px_rgba(56,189,248,0.4)] backdrop-blur-xl flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]" />
+                    <span>Undo (Ctrl+Z)</span>
+                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#071224] border-r border-b border-sky-400/60 rotate-45" />
                   </div>
                 </div>
 
@@ -947,11 +977,14 @@ export default function PdfEditorPage() {
                     disabled={!file}
                     className="p-2 sm:p-2.5 rounded-xl text-slate-400 bg-slate-900/50 border border-white/5 hover:text-rose-300 hover:bg-rose-500/15 hover:border-rose-400/40 hover:scale-105 hover:shadow-[0_0_12px_rgba(244,63,94,0.25)] active:scale-95 disabled:opacity-30 disabled:hover:scale-100 disabled:hover:shadow-none transition-all duration-200 cursor-pointer"
                     aria-label="Clear all edits on current page"
+                    title="Clear Page Edits"
                   >
                     <Trash2 className="w-[18px] h-[18px]" />
                   </button>
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50 whitespace-nowrap px-2 py-0.5 rounded-md bg-slate-950/95 border border-rose-500/30 text-[10px] font-mono text-rose-300 shadow-lg backdrop-blur-md">
-                    Clear Page Edits
+                  <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-[70] whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#071224]/98 border border-rose-400/60 text-rose-200 text-[11px] font-mono shadow-[0_8px_24px_rgba(0,0,0,0.85),0_0_12px_rgba(244,63,94,0.4)] backdrop-blur-xl flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shadow-[0_0_6px_#f43f5e]" />
+                    <span>Clear Page Edits</span>
+                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#071224] border-r border-b border-rose-400/60 rotate-45" />
                   </div>
                 </div>
               </div>
@@ -959,7 +992,7 @@ export default function PdfEditorPage() {
             </div>
 
             {/* Secondary Contextual Tool Options Bar */}
-            <div className="relative bg-[#050c18]/90 border-t border-sky-500/15 py-2 px-3 sm:px-4 text-xs overflow-x-auto w-full max-w-full no-scrollbar">
+            <div className="relative rounded-b-2xl bg-[#050c18]/90 border-t border-sky-500/15 py-2 px-3 sm:px-4 text-xs overflow-x-auto w-full max-w-full no-scrollbar">
               <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 min-w-0">
                 
                 {/* 1. DIRECT IN-PLACE TEXT CONTROLS */}
@@ -986,7 +1019,7 @@ export default function PdfEditorPage() {
                         </span>
                       </div>
 
-                      <label className="flex items-center gap-1.5 cursor-pointer text-slate-300 text-xs hover:text-sky-300 transition-colors">
+                      <label className="flex items-center gap-1.5 cursor-pointer text-slate-300 text-xs hover:text-sky-300 transition-colors" title="Toggle visual bounding boxes around detected PDF text">
                         <input
                           type="checkbox"
                           checked={showTextOutlines}
@@ -1014,7 +1047,7 @@ export default function PdfEditorPage() {
                               ? "ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 scale-110 shadow-[0_0_10px_rgba(56,189,248,0.5)]"
                               : "border-white/20 hover:scale-105"
                           }`}
-                          title={hc.name}
+                          title={`Select ${hc.name} highlighter`}
                         />
                       ))}
                     </div>
@@ -1027,6 +1060,7 @@ export default function PdfEditorPage() {
                         value={highlightWidth}
                         onChange={(e) => setHighlightWidth(parseInt(e.target.value))}
                         className="w-24 accent-sky-400 cursor-pointer"
+                        title="Adjust highlighter stroke thickness"
                       />
                       <span className="font-mono text-sky-300 text-xs">{highlightWidth}px</span>
                     </div>
@@ -1039,6 +1073,7 @@ export default function PdfEditorPage() {
                     <button
                       onClick={() => setIsSignModalOpen(true)}
                       className="px-3 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-300 hover:text-white font-medium text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                      title="Open signature modal to draw, type, or upload signature"
                     >
                       <PenTool className="w-3.5 h-3.5 text-sky-400" />
                       <span>{savedSignatureUrl ? "Change Signature" : "Create Signature"}</span>
@@ -1061,16 +1096,17 @@ export default function PdfEditorPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-slate-400 text-xs">Select Symbol:</span>
                     {[
-                      { id: "check", label: "✓ Checkmark" },
-                      { id: "cross", label: "✗ Cross" },
-                      { id: "radio", label: "● Bullet" },
-                      { id: "date", label: "📅 Date Stamp" },
-                      { id: "approved", label: "APPROVED" },
-                      { id: "confidential", label: "CONFIDENTIAL" },
+                      { id: "check", label: "✓ Checkmark", tip: "Stamp verification checkmark (✓)" },
+                      { id: "cross", label: "✗ Cross", tip: "Stamp rejection cross (✗)" },
+                      { id: "radio", label: "● Bullet", tip: "Stamp list bullet (●)" },
+                      { id: "date", label: "📅 Date Stamp", tip: "Stamp current date" },
+                      { id: "approved", label: "APPROVED", tip: "Stamp official APPROVED badge" },
+                      { id: "confidential", label: "CONFIDENTIAL", tip: "Stamp bold CONFIDENTIAL badge" },
                     ].map((sym) => (
                       <button
                         key={sym.id}
                         onClick={() => setActiveSymbol(sym.id as SymbolType)}
+                        title={sym.tip}
                         className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium border transition-all cursor-pointer ${
                           activeSymbol === sym.id
                             ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 font-bold shadow-[0_0_12px_rgba(56,189,248,0.5)]"
@@ -1101,14 +1137,15 @@ export default function PdfEditorPage() {
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex items-center gap-1">
                       {[
-                        { id: "rectangle", label: "Rectangle" },
-                        { id: "circle", label: "Circle" },
-                        { id: "line", label: "Line" },
-                        { id: "arrow", label: "Arrow" },
+                        { id: "rectangle", label: "Rectangle", tip: "Draw rectangle or square box" },
+                        { id: "circle", label: "Circle", tip: "Draw circle or ellipse" },
+                        { id: "line", label: "Line", tip: "Draw straight rule line" },
+                        { id: "arrow", label: "Arrow", tip: "Draw directional pointer arrow" },
                       ].map((s) => (
                         <button
                           key={s.id}
                           onClick={() => setActiveShape(s.id as ShapeType)}
+                          title={s.tip}
                           className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
                             activeShape === s.id
                               ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 font-bold shadow-[0_0_12px_rgba(56,189,248,0.5)]"
@@ -1269,7 +1306,7 @@ export default function PdfEditorPage() {
                         key={t.id}
                         type="button"
                         onClick={() => {
-                          setActiveTool(t.id as EditorTool);
+                          handleSelectTool(t.id as EditorTool);
                           setIsMobileMoreOpen(false);
                         }}
                         className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
@@ -1310,10 +1347,7 @@ export default function PdfEditorPage() {
                         key={t.id}
                         type="button"
                         onClick={() => {
-                          setActiveTool(t.id as EditorTool);
-                          if (t.id === "sign" && !savedSignatureUrl) {
-                            setIsSignModalOpen(true);
-                          }
+                          handleSelectTool(t.id as EditorTool);
                           setIsMobileMoreOpen(false);
                         }}
                         className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
@@ -1498,6 +1532,9 @@ export default function PdfEditorPage() {
                     const isEdited = editedTextsMapRef.current
                       .get(currentPage)
                       ?.has(item.id);
+                    const existingEdit = editedTextsMapRef.current
+                      .get(currentPage)
+                      ?.get(item.id);
                     const isCurrentActive = activeEditingItem?.id === item.id;
 
                     if (isCurrentActive) return null;
@@ -1507,9 +1544,6 @@ export default function PdfEditorPage() {
                         key={item.id}
                         onClick={(e) => {
                           e.stopPropagation();
-                          const existingEdit = editedTextsMapRef.current
-                            .get(currentPage)
-                            ?.get(item.id);
 
                           const targetFont = existingEdit ? existingEdit.fontFamily : item.fontFamily;
                           loadPdfFontById(targetFont);
@@ -1521,7 +1555,7 @@ export default function PdfEditorPage() {
                             text: existingEdit ? existingEdit.text : item.str,
                             x: item.x,
                             y: item.y,
-                            width: item.width,
+                            width: existingEdit ? existingEdit.width : item.width,
                             height: item.height,
                             fontSize: existingEdit ? existingEdit.fontSize : item.fontSize,
                             fontFamily: targetFont,
@@ -1537,24 +1571,17 @@ export default function PdfEditorPage() {
                           position: "absolute",
                           left: `${item.x}px`,
                           top: `${item.y}px`,
-                          width: `${item.width}px`,
+                          width: `${existingEdit ? existingEdit.width : item.width}px`,
                           height: `${item.height}px`,
                         }}
                         className={`pointer-events-auto cursor-text transition-all group ${
                           showTextOutlines
-                            ? isEdited
-                              ? "border-2 border-emerald-500 bg-emerald-500/10 rounded"
-                              : "border border-dashed border-blue-400/60 hover:border-blue-500 hover:bg-blue-500/15 rounded"
-                            : "hover:border hover:border-dashed hover:border-blue-500 hover:bg-blue-500/15 rounded"
+                            ? "border border-dashed border-sky-400/50 bg-sky-500/5 hover:border-sky-400 hover:bg-sky-500/15 rounded"
+                            : "border border-transparent hover:border-dashed hover:border-sky-400/60 hover:bg-sky-500/10 rounded"
                         }`}
-                        title={`Click to edit text: "${item.str}"`}
+                        title={`Click to edit: "${existingEdit ? existingEdit.text : item.str}"`}
                       >
-                        {isEdited && (
-                          <span className="absolute -top-3.5 right-0 bg-emerald-600 text-white text-[8px] font-bold px-1 rounded shadow pointer-events-none">
-                            Edited
-                          </span>
-                        )}
-                        <span className="hidden group-hover:flex items-center gap-0.5 absolute -top-5 left-0 bg-blue-600 text-white text-[9px] font-medium px-1.5 py-0.5 rounded shadow whitespace-nowrap pointer-events-none z-30">
+                        <span className="hidden group-hover:flex items-center gap-1 absolute -top-5 left-0 bg-sky-600 text-white text-[9px] font-medium px-1.5 py-0.5 rounded shadow whitespace-nowrap pointer-events-none z-30">
                           ✏️ Edit Text
                         </span>
                       </div>
@@ -1564,7 +1591,7 @@ export default function PdfEditorPage() {
               )}
 
               {/* Inline Active Text Editor & Floating Ribbon */}
-              {activeEditingItem && (
+              {activeTool === "text" && activeEditingItem && (
                 <div
                   style={{
                     position: "absolute",
@@ -1741,6 +1768,16 @@ export default function PdfEditorPage() {
                         text: e.target.value,
                       })
                     }
+                    onBlur={(e) => {
+                      if (
+                        e.relatedTarget &&
+                        (e.currentTarget.parentElement?.contains(e.relatedTarget as Node) ||
+                         (e.relatedTarget as HTMLElement).closest(".font-picker-container"))
+                      ) {
+                        return;
+                      }
+                      commitTextEdit(activeEditingItem);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         commitTextEdit(activeEditingItem);
@@ -2168,7 +2205,7 @@ export default function PdfEditorPage() {
                         const url = URL.createObjectURL(f);
                         setSavedSignatureUrl(url);
                         setIsSignModalOpen(false);
-                        setActiveTool("sign");
+                        handleSelectTool("sign");
                       }
                     }}
                     className="hidden"
