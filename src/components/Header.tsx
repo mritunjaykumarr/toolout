@@ -67,10 +67,10 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
+          <ThemeToggle className="h-11 w-11" />
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white shrink-0 active:scale-95"
+            className="grid h-11 w-11 place-items-center rounded-xl border border-slate-700 bg-slate-900 text-slate-200 transition-colors hover:border-slate-500 hover:text-white shrink-0 active:scale-95 cursor-pointer"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"

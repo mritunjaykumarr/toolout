@@ -115,6 +115,7 @@ function HomeContent() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
+  const [isMobileCategoryModalOpen, setIsMobileCategoryModalOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -411,17 +412,82 @@ function HomeContent() {
 
       <section id="tool-directory" className="directory-section" aria-labelledby="directory-heading">
         <div className="safe-container py-12 sm:py-16">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div><p className="section-kicker">Tool directory</p><h2 id="directory-heading" className="section-title">Find the right tool, fast.</h2></div>
-            <div className="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-sm text-slate-300"><strong className="text-white">{filteredTools.length}</strong> {filteredTools.length === 1 ? "tool" : "tools"} available</div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsMobileCategoryModalOpen(true)}
+                className="sm:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 text-xs font-semibold transition-all active:scale-95 cursor-pointer"
+                aria-label="Filter tools by category"
+              >
+                <Sliders className="h-3.5 w-3.5" />
+                <span>Categories</span>
+              </button>
+              <div className="rounded-full border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs sm:text-sm text-slate-300"><strong className="text-white">{filteredTools.length}</strong> {filteredTools.length === 1 ? "tool" : "tools"} available</div>
+            </div>
           </div>
-          <div className="category-pills mt-7" role="toolbar" aria-label="Filter tools by category">
-            {CATEGORIES.map((category) => {
-              const Icon = category.icon;
-              const active = activeCategory === category.key && !searchQuery;
-              return <button type="button" key={category.key} onClick={() => chooseCategory(category.key)} aria-pressed={active} className={active ? "category-pill category-pill--active" : "category-pill"}><Icon className="h-3.5 w-3.5" />{category.label}</button>;
-            })}
+          <div className="category-pills-wrapper mt-5 sm:mt-7">
+            <div className="category-pills" role="toolbar" aria-label="Filter tools by category">
+              {CATEGORIES.map((category) => {
+                const Icon = category.icon;
+                const active = activeCategory === category.key && !searchQuery;
+                return <button type="button" key={category.key} onClick={() => chooseCategory(category.key)} aria-pressed={active} className={active ? "category-pill category-pill--active" : "category-pill"}><Icon className="h-3.5 w-3.5" />{category.label}</button>;
+              })}
+            </div>
           </div>
+
+          {/* Mobile Category Bottom Sheet Modal */}
+          {isMobileCategoryModalOpen && (
+            <div className="fixed inset-0 z-50 sm:hidden flex flex-col justify-end">
+              <div
+                className="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"
+                onClick={() => setIsMobileCategoryModalOpen(false)}
+                aria-hidden="true"
+              />
+              <div className="relative z-10 w-full rounded-t-3xl bg-[#071224]/95 backdrop-blur-2xl border-t border-sky-500/30 p-5 shadow-2xl max-h-[82vh] flex flex-col animate-in slide-in-from-bottom duration-200">
+                <div className="w-12 h-1.5 bg-slate-700/80 rounded-full mx-auto mb-3" />
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <Sliders className="h-4 w-4 text-sky-400" />
+                    <h3 className="text-sm font-bold text-white">Filter by Category</h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileCategoryModalOpen(false)}
+                    className="p-1 rounded-lg text-slate-400 hover:text-white"
+                    aria-label="Close category filter"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2 mt-4 overflow-y-auto max-h-[60vh] pb-4 no-scrollbar">
+                  {CATEGORIES.map((category) => {
+                    const Icon = category.icon;
+                    const active = activeCategory === category.key && !searchQuery;
+                    return (
+                      <button
+                        key={category.key}
+                        type="button"
+                        onClick={() => {
+                          chooseCategory(category.key);
+                          setIsMobileCategoryModalOpen(false);
+                        }}
+                        className={`flex items-center gap-2.5 p-3 rounded-xl border text-left text-xs font-semibold transition-all cursor-pointer ${
+                          active
+                            ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 shadow-md font-bold"
+                            : "bg-slate-900/80 border-slate-800 text-slate-200 hover:border-sky-500/40 active:scale-95"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="truncate">{category.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
           {filteredTools.length ? (
             <div id="popular-tools" className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filteredTools.map((tool) => <ToolCard key={tool.id} tool={tool} />)}</div>
           ) : (

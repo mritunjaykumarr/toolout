@@ -236,8 +236,61 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .category-card:hover > svg { color: #a8dcff; }
 
 .directory-section { border-block: 1px solid var(--border); background: #07101c; }
-.category-pills { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
-.category-pill { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .4rem; min-height: 2.35rem; border: 1px solid #263c56; border-radius: 999px; background: #0c1a2d; color: #aec1d5; font-size: .76rem; font-weight: 650; padding: .45rem .8rem; transition: color .16s ease, background .16s ease, border-color .16s ease; }
+.category-pills-wrapper {
+  position: relative;
+  width: 100%;
+}
+.category-pills-wrapper::before,
+.category-pills-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+.category-pills-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, #07101c, transparent);
+}
+.category-pills-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, #07101c, transparent);
+}
+.category-pills {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  padding-block: .25rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.category-pills::-webkit-scrollbar {
+  display: none;
+}
+.category-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid #263c56;
+  border-radius: 999px;
+  background: #0c1a2d;
+  color: #aec1d5;
+  font-size: .8rem;
+  font-weight: 650;
+  padding: .5rem 1rem;
+  touch-action: manipulation;
+  transition: color .16s ease, background .16s ease, border-color .16s ease, transform .12s ease;
+}
+.category-pill:active {
+  transform: scale(0.96);
+}
 .category-pill:hover { border-color: #638fba; color: white; }
 .category-pill--active { border-color: #8fd1ff; background: #b5e3ff; color: #07121f; }
 .category-pill--active:hover { color: #07121f; }

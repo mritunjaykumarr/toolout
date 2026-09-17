@@ -9,7 +9,7 @@ import {
   Undo2, Trash2, Highlighter, Circle, ArrowRight, Minus,
   Plus, Calendar, ShieldCheck, Image as ImageIcon,
   CheckSquare, X, Lock, RotateCw, ZoomIn, ZoomOut,
-  FileText, HelpCircle, Zap
+  FileText, HelpCircle, Zap, MoreHorizontal
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import AdSlot from "@/components/AdSlot";
@@ -119,6 +119,7 @@ export default function PdfEditorPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [zoomScale, setZoomScale] = useState<number>(1.0);
+  const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
 
   // Active Ribbon Tool
   const [activeTool, setActiveTool] = useState<EditorTool>("text");
@@ -257,7 +258,18 @@ export default function PdfEditorPage() {
     setError(null);
 
     try {
-      const baseScale = 1.35 * zoomScale;
+      // Calculate responsive auto-fit scale to guarantee zero horizontal overflow on mobile
+      let targetBaseScale = 1.35;
+      if (typeof window !== "undefined") {
+        if (window.innerWidth < 640) {
+          const availableWidth = Math.max(280, window.innerWidth - 24);
+          targetBaseScale = Math.min(1.15, availableWidth / 612);
+        } else if (window.innerWidth < 1024) {
+          const availableWidth = Math.max(500, window.innerWidth - 48);
+          targetBaseScale = Math.min(1.35, availableWidth / 612);
+        }
+      }
+      const baseScale = targetBaseScale * zoomScale;
       const { width, height, totalPages: pages, textItems } = await renderPdfPageToCanvas(
         file,
         pageToRender,
@@ -307,6 +319,23 @@ export default function PdfEditorPage() {
     if (file) {
       renderCurrentPage(currentPage);
     }
+  }, [file, currentPage, zoomScale]);
+
+  // Dynamic auto-fit re-render on window resize / orientation change
+  useEffect(() => {
+    if (!file) return;
+    let resizeTimer: any;
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        renderCurrentPage(currentPage);
+      }, 150);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      clearTimeout(resizeTimer);
+    };
   }, [file, currentPage, zoomScale]);
 
   // Save overlay state and push to history
@@ -713,36 +742,41 @@ export default function PdfEditorPage() {
     <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col w-full max-w-full overflow-x-hidden">
       
       {/* Top Header / Breadcrumbs Bar */}
-      <header className="border-b border-white/[0.08] bg-[#070707] py-3 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="hover:text-white text-zinc-400 text-xs flex items-center gap-1.5 transition-colors">
-            <ArrowLeft className="w-3.5 h-3.5" />
+      <header className="border-b border-white/[0.08] bg-[#070707] py-2.5 sm:py-3 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-50">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <Link
+            href="/"
+            className="hover:text-white text-zinc-400 text-xs flex items-center gap-1.5 transition-colors p-1.5 -ml-1 rounded-lg hover:bg-white/5 active:scale-95 shrink-0"
+            aria-label="Back to All Tools"
+          >
+            <ArrowLeft className="w-4 h-4" />
             <span className="hidden sm:inline">Back to All Tools</span>
           </Link>
-          <span className="text-zinc-600">/</span>
-          <div className="flex items-center gap-2">
-            <div className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
-              <span>PDF Document Studio</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 font-mono">
-                Pro Studio
-              </span>
-            </div>
+          <span className="text-zinc-600 hidden sm:inline">/</span>
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <h1 className="text-xs sm:text-sm font-bold text-white tracking-tight truncate">
+              PDF Studio
+            </h1>
+            <span className="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 font-mono shrink-0">
+              Pro Studio
+            </span>
           </div>
         </div>
 
         {/* Action Header */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {file && (
             <>
-              <div className="flex items-center gap-1 text-xs text-zinc-400 font-mono bg-[#111111] px-2.5 sm:px-3 py-1 rounded-lg border border-white/10">
+              <div className="flex items-center gap-1 text-[11px] sm:text-xs text-zinc-400 font-mono bg-[#111111] px-2 sm:px-3 py-1 rounded-lg border border-white/10">
                 <span className="text-white font-bold">{pageOverlaysRef.current.size}</span>
-                <span className="hidden xs:inline">pages</span>
+                <span className="hidden xs:inline">edits</span>
               </div>
 
+              {/* Desktop Download Button - Mobile primary CTA is in thumb-reachable bottom bar */}
               <button
                 onClick={handleSaveAndDownload}
                 disabled={saving || !file}
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
               >
                 {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                 <span>Download PDF</span>
@@ -756,8 +790,8 @@ export default function PdfEditorPage() {
       {/* INTERACTIVE FLOATING HUD TOOLBAR                                          */}
       {/* ========================================================================= */}
       {file && (
-        <div className="sticky top-3 z-40 w-full max-w-5xl mx-auto px-3 sm:px-6 my-2 transition-all">
-          <div className="relative rounded-2xl bg-[#071224]/85 backdrop-blur-xl border border-sky-500/25 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.7),0_0_20px_rgba(56,189,248,0.15)] overflow-hidden">
+        <div className="sticky top-2 sm:top-3 z-40 w-full max-w-5xl mx-auto px-2 sm:px-6 my-1.5 sm:my-2 transition-all">
+          <div className="relative rounded-2xl bg-[#071224]/90 backdrop-blur-xl border border-sky-500/25 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.7),0_0_20px_rgba(56,189,248,0.15)] overflow-hidden">
             
             {/* Subtle Futuristic Grid Background Texture */}
             <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#38bdf815_1px,transparent_1px),linear-gradient(to_bottom,#38bdf815_1px,transparent_1px)] bg-[size:16px_16px]" />
@@ -765,8 +799,83 @@ export default function PdfEditorPage() {
             {/* Top Hairline Cyan Glow Gradient */}
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent pointer-events-none" />
 
-            {/* Main Ribbon Buttons */}
-            <div className="relative px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar w-full">
+            {/* Mobile Ribbon Toolbar (< sm): 4 Core Tools + More (•••) + Pinned Undo/Clear */}
+            <div className="sm:hidden relative px-2 py-1.5 flex items-center justify-between gap-1 w-full">
+              {/* 4 Core Tools + More Button */}
+              <div className="flex items-center gap-1">
+                {[
+                  { id: "text", label: "Text", icon: Type },
+                  { id: "sign", label: "Sign", icon: PenTool },
+                  { id: "highlight", label: "Highlight", icon: Highlighter },
+                  { id: "redact", label: "Redact", icon: ShieldCheck },
+                ].map((tool) => {
+                  const Icon = tool.icon;
+                  const isActive = activeTool === tool.id;
+                  return (
+                    <button
+                      key={tool.id}
+                      onClick={() => {
+                        setActiveTool(tool.id as EditorTool);
+                        if (tool.id === "sign" && !savedSignatureUrl) {
+                          setIsSignModalOpen(true);
+                        }
+                      }}
+                      className={`min-w-[42px] min-h-[42px] inline-flex items-center justify-center p-2 rounded-xl transition-all duration-150 active:scale-95 cursor-pointer ${
+                        isActive
+                          ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_14px_rgba(56,189,248,0.65)] ring-1 ring-sky-300/60 scale-105"
+                          : "text-slate-300 bg-slate-900/60 border border-white/5 hover:text-sky-200 active:bg-sky-500/15"
+                      }`}
+                      aria-label={tool.label}
+                      title={tool.label}
+                    >
+                      <Icon className="w-[18px] h-[18px]" />
+                    </button>
+                  );
+                })}
+
+                {/* More Tools Drawer Button (•••) */}
+                <button
+                  onClick={() => setIsMobileMoreOpen(!isMobileMoreOpen)}
+                  className={`min-w-[42px] min-h-[42px] relative inline-flex items-center justify-center p-2 rounded-xl transition-all duration-150 active:scale-95 cursor-pointer ${
+                    ["shapes", "image", "pen", "forms", "whiteout"].includes(activeTool)
+                      ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_14px_rgba(56,189,248,0.65)] ring-1 ring-sky-300/60"
+                      : "text-slate-300 bg-slate-900/60 border border-white/5 hover:text-sky-200 active:bg-sky-500/15"
+                  }`}
+                  aria-label="More drawing, shapes, and media tools"
+                  title="More Tools"
+                >
+                  <MoreHorizontal className="w-[18px] h-[18px]" />
+                  {["shapes", "image", "pen", "forms", "whiteout"].includes(activeTool) && (
+                    <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
+                  )}
+                </button>
+              </div>
+
+              {/* Pinned Undo & Clear Actions on Mobile */}
+              <div className="flex items-center gap-1 pl-1 border-l border-sky-500/20">
+                <button
+                  onClick={handleUndo}
+                  disabled={!file}
+                  className="min-w-[38px] min-h-[42px] inline-flex items-center justify-center p-2 rounded-xl text-slate-300 bg-slate-900/60 border border-white/5 active:scale-95 disabled:opacity-30 cursor-pointer"
+                  aria-label="Undo last action"
+                  title="Undo"
+                >
+                  <Undo2 className="w-[18px] h-[18px]" />
+                </button>
+                <button
+                  onClick={handleClearPage}
+                  disabled={!file}
+                  className="min-w-[38px] min-h-[42px] inline-flex items-center justify-center p-2 rounded-xl text-rose-300 bg-slate-900/60 border border-white/5 active:scale-95 disabled:opacity-30 cursor-pointer"
+                  aria-label="Clear page edits"
+                  title="Clear Page"
+                >
+                  <Trash2 className="w-[18px] h-[18px]" />
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop Ribbon Buttons (sm:flex) */}
+            <div className="hidden sm:flex relative px-3 sm:px-4 py-2.5 items-center justify-between gap-2 sm:gap-3 overflow-x-auto no-scrollbar w-full">
               
               {/* Grouped Tool Buttons with Illuminated Gradient Dividers */}
               <div className="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -1113,9 +1222,155 @@ export default function PdfEditorPage() {
       )}
 
       {/* ========================================================================= */}
+      {/* MOBILE MORE TOOLS BOTTOM DRAWER                                           */}
+      {/* ========================================================================= */}
+      {isMobileMoreOpen && (
+        <div className="fixed inset-0 z-50 sm:hidden flex flex-col justify-end">
+          <div
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"
+            onClick={() => setIsMobileMoreOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="relative z-10 w-full rounded-t-3xl bg-[#071224]/98 backdrop-blur-2xl border-t border-sky-500/30 p-5 shadow-2xl max-h-[85vh] flex flex-col animate-in slide-in-from-bottom duration-200">
+            <div className="w-12 h-1.5 bg-slate-700/80 rounded-full mx-auto mb-3" />
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-sky-400" />
+                <h3 className="text-sm font-bold text-white">All PDF Tools &amp; Actions</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMobileMoreOpen(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                aria-label="Close tools drawer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto max-h-[60vh] py-3 space-y-4 no-scrollbar">
+              {/* Section 1: Extended Tools */}
+              <div>
+                <p className="text-[11px] font-mono text-sky-400 uppercase tracking-wider mb-2 font-semibold">
+                  Drawing, Shapes &amp; Media
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { id: "shapes", label: "Geometric Shapes", desc: "Rectangles, circles, arrows", icon: Circle },
+                    { id: "image", label: "Stamp Image", desc: "Upload & stamp image", icon: ImageIcon },
+                    { id: "pen", label: "Freehand Pen", desc: "Draw & sketch freehand", icon: Stamp },
+                    { id: "forms", label: "Check & Symbols", desc: "Checkmarks, crosses, dates", icon: CheckSquare },
+                    { id: "whiteout", label: "Whiteout Erase", desc: "Cover areas with white", icon: Square },
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    const isActive = activeTool === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTool(t.id as EditorTool);
+                          setIsMobileMoreOpen(false);
+                        }}
+                        className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                          isActive
+                            ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 shadow-[0_0_15px_rgba(56,189,248,0.5)] font-bold"
+                            : "bg-slate-900/80 border-white/5 text-slate-200 hover:border-sky-500/40 active:scale-95"
+                        }`}
+                      >
+                        <div className={`p-2 rounded-xl shrink-0 ${isActive ? "bg-slate-950/20 text-slate-950" : "bg-sky-500/15 text-sky-400"}`}>
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold truncate">{t.label}</p>
+                          <p className={`text-[10px] truncate mt-0.5 ${isActive ? "text-slate-900" : "text-slate-400"}`}>{t.desc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Section 2: Core Tools Quick Access */}
+              <div>
+                <p className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-2 font-semibold">
+                  Core Annotation Tools
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { id: "text", label: "Direct Text Edit", desc: "Edit or add PDF text", icon: Type },
+                    { id: "sign", label: "Digital Signature", desc: "Sign or draw signature", icon: PenTool },
+                    { id: "highlight", label: "Highlighter", desc: "Highlight text sections", icon: Highlighter },
+                    { id: "redact", label: "Blackout Redact", desc: "Cover confidential data", icon: ShieldCheck },
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    const isActive = activeTool === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTool(t.id as EditorTool);
+                          if (t.id === "sign" && !savedSignatureUrl) {
+                            setIsSignModalOpen(true);
+                          }
+                          setIsMobileMoreOpen(false);
+                        }}
+                        className={`flex items-start gap-2.5 p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                          isActive
+                            ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 shadow-[0_0_15px_rgba(56,189,248,0.5)] font-bold"
+                            : "bg-slate-900/80 border-white/5 text-slate-200 hover:border-sky-500/40 active:scale-95"
+                        }`}
+                      >
+                        <div className={`p-2 rounded-xl shrink-0 ${isActive ? "bg-slate-950/20 text-slate-950" : "bg-sky-500/15 text-sky-400"}`}>
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs font-bold truncate">{t.label}</p>
+                          <p className={`text-[10px] truncate mt-0.5 ${isActive ? "text-slate-900" : "text-slate-400"}`}>{t.desc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Section 3: History Actions */}
+              <div className="pt-2 border-t border-white/10 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleUndo();
+                    setIsMobileMoreOpen(false);
+                  }}
+                  disabled={!file}
+                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-200 hover:text-sky-300 text-xs font-semibold active:scale-95 disabled:opacity-40"
+                >
+                  <Undo2 className="w-4 h-4" />
+                  <span>Undo Last Action</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleClearPage();
+                    setIsMobileMoreOpen(false);
+                  }}
+                  disabled={!file}
+                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-rose-300 hover:text-rose-200 text-xs font-semibold active:scale-95 disabled:opacity-40"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  <span>Clear Page</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
       {/* MAIN DOCUMENT VIEWPORT & CANVAS WORKSPACE                                 */}
       {/* ========================================================================= */}
-      <main className="flex-1 flex flex-col items-center justify-start p-4 sm:p-8 bg-[#07101c]">
+      <main className="flex-1 flex flex-col items-center justify-start p-2 sm:p-8 bg-[#07101c] pb-24 sm:pb-8">
         
         {/* Upload State if no file is selected */}
         {!file && (
@@ -1215,8 +1470,8 @@ export default function PdfEditorPage() {
             </div>
 
             {/* Canvas Stack (PDF background + Interactive Overlay + Text Layer) */}
-            <div className="w-full max-w-full overflow-x-auto flex justify-center p-2 rounded-2xl bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)] touch-pan-x">
-              <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white shrink-0">
+            <div className="w-full max-w-full overflow-x-auto flex justify-center p-1 sm:p-2 rounded-2xl bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)] touch-pan-x touch-pan-y overscroll-contain">
+              <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white shrink-0 max-w-full">
               {loading && (
                 <div className="absolute inset-0 z-30 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
                   <RefreshCw className="w-8 h-8 text-white animate-spin mb-2" />
@@ -1321,7 +1576,7 @@ export default function PdfEditorPage() {
                   className="flex flex-col items-start"
                 >
                   {/* Floating Action Ribbon right above text */}
-                  <div className="absolute bottom-full left-0 mb-2 bg-[#071224]/95 backdrop-blur-xl border border-sky-500/30 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.85),0_0_20px_rgba(56,189,248,0.2)] p-1.5 flex items-center gap-1.5 z-50 whitespace-nowrap text-xs">
+                  <div className="fixed bottom-20 inset-x-3 sm:absolute sm:bottom-full sm:inset-x-auto sm:left-0 mb-2 bg-[#071224]/98 sm:bg-[#071224]/95 backdrop-blur-xl border border-sky-500/30 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.85),0_0_20px_rgba(56,189,248,0.2)] p-1.5 flex items-center gap-1.5 z-50 whitespace-nowrap text-xs overflow-x-auto max-w-[calc(100vw-24px)] no-scrollbar">
                     {/* Searchable HUD Font Picker */}
                     <FontPicker
                       value={activeEditingItem.fontFamily}
@@ -1939,6 +2194,46 @@ export default function PdfEditorPage() {
             </div>
 
           </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* FIXED MOBILE BOTTOM ACTION BAR (Thumb Reachable)                           */}
+      {/* ========================================================================= */}
+      {file && (
+        <div className="fixed bottom-3 inset-x-3 z-40 sm:hidden flex items-center justify-between gap-2 p-2 rounded-2xl bg-[#071224]/92 backdrop-blur-xl border border-sky-500/30 shadow-[0_8px_32px_rgba(0,0,0,0.85),0_0_15px_rgba(56,189,248,0.2)]">
+          {/* Page Controls */}
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+              disabled={currentPage <= 1 || loading}
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-900/80 text-white border border-white/10 active:scale-95 disabled:opacity-30 cursor-pointer"
+              aria-label="Previous Page"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="px-1.5 text-xs font-mono text-slate-200 shrink-0">
+              <strong className="text-sky-300">{currentPage}</strong>/{totalPages}
+            </span>
+            <button
+              onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage >= totalPages || loading}
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-900/80 text-white border border-white/10 active:scale-95 disabled:opacity-30 cursor-pointer"
+              aria-label="Next Page"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Primary CTA: Download PDF */}
+          <button
+            onClick={handleSaveAndDownload}
+            disabled={saving || !file}
+            className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold text-xs shadow-lg shadow-sky-500/25 active:scale-95 disabled:opacity-50 cursor-pointer"
+          >
+            {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+            <span>{saving ? "Exporting..." : "Download PDF"}</span>
+          </button>
         </div>
       )}
 
