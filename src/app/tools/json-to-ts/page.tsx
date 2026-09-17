@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Copy, Check, Code2, FileCode2 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 export default function JsonToTsPage() {
   const [rootName, setRootName] = useState("UserResponse");
@@ -123,7 +124,7 @@ export default function JsonToTsPage() {
                 />
                 <button
                   onClick={convertJson}
-                  className="px-3 py-1 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold transition-colors shrink-0"
+                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-xs font-bold shadow-md shadow-sky-500/20 transition-all shrink-0 cursor-pointer"
                 >
                   Generate
                 </button>
@@ -156,16 +157,27 @@ export default function JsonToTsPage() {
               <button
                 onClick={copyOutput}
                 disabled={!tsOutput || !!error}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 disabled:opacity-40 text-xs font-medium transition-colors cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? "Copied!" : "Copy Interface"}</span>
               </button>
             </div>
 
-            <pre className="p-4 rounded-xl bg-[#0e0e0e] border border-white/10 text-xs font-mono text-zinc-200 overflow-x-auto max-w-full min-h-[340px] leading-relaxed">
-              <code>{tsOutput}</code>
-            </pre>
+            {tsOutput && !error ? (
+              <pre className="p-4 rounded-xl bg-[#0e0e0e] border border-white/10 text-xs font-mono text-zinc-200 overflow-x-auto max-w-full min-h-[340px] leading-relaxed">
+                <code>{tsOutput}</code>
+              </pre>
+            ) : (
+              <div className="min-h-[340px] flex items-center justify-center">
+                <EmptyState
+                  icon={Code2}
+                  badge="TypeScript Interface Engine"
+                  title="Interfaces will appear here"
+                  description="Paste JSON payload on the left and click Generate to produce strictly typed TypeScript models."
+                />
+              </div>
+            )}
           </div>
         </div>
 

@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import type { DomainLookupResult } from "@/lib/domainLookupCore";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 export default function DomainCheckerPage() {
   const [domainInput, setDomainInput] = useState("");
@@ -104,16 +105,16 @@ export default function DomainCheckerPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-sm font-medium transition-colors flex items-center justify-center gap-2"
+            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-sm font-bold shadow-lg shadow-sky-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
+            {loading ? <RefreshCw className="w-4 h-4 animate-spin text-slate-950" /> : <Search className="w-4 h-4 text-slate-950" />}
             <span>{loading ? "Querying..." : "Inspect Domain"}</span>
           </button>
         </form>
 
         {/* Quick Samples */}
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-slate-500">Quick test:</span>
+          <span className="text-slate-400">Quick test:</span>
           {sampleDomains.map(sample => (
             <button
               key={sample}
@@ -121,7 +122,7 @@ export default function DomainCheckerPage() {
                 setDomainInput(sample);
                 handleLookup(sample);
               }}
-              className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 transition-colors"
+              className="px-2.5 py-1 rounded-md bg-white/5 hover:bg-sky-500/10 hover:text-sky-300 text-slate-300 border border-white/10 hover:border-sky-500/30 transition-colors cursor-pointer"
             >
               {sample}
             </button>
@@ -134,6 +135,27 @@ export default function DomainCheckerPage() {
         <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300 max-w-3xl mb-8 flex items-center gap-3 text-sm">
           <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-400" />
           <span>{error}</span>
+        </div>
+      )}
+
+      {/* Loading Progress State */}
+      {loading && (
+        <div className="p-8 rounded-2xl border border-sky-500/30 bg-sky-500/5 max-w-3xl mb-8 flex flex-col items-center justify-center text-center space-y-3">
+          <RefreshCw className="w-8 h-8 text-sky-400 animate-spin" />
+          <p className="text-sm font-semibold text-white">Querying Authoritative IANA RDAP Servers...</p>
+          <p className="text-xs text-slate-400">Retrieving registrar records, DNS nameservers, and certificate lifecycle data.</p>
+        </div>
+      )}
+
+      {/* Empty State when no query has been run yet */}
+      {!result && !error && !loading && (
+        <div className="max-w-3xl mb-8">
+          <EmptyState
+            icon={Globe}
+            badge="WHOIS & DNS Records"
+            title="Results will appear here"
+            description="Enter a domain name above or click one of the quick test presets to inspect authoritative registrar details, expiration timestamps, and DNS nameservers."
+          />
         </div>
       )}
 

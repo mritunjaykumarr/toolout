@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 import {
   signInWithGoogleForGmail,
   logoutFirebase,
@@ -480,7 +481,7 @@ Lead Architect · https://mritify.online`);
             )}
 
             {/* Recipients Pill List */}
-            {recipients.length > 0 && (
+            {recipients.length > 0 ? (
               <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                 {recipients.slice(0, 10).map((r, i) => (
                   <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-[#111111] border border-white/10 text-xs font-mono">
@@ -493,6 +494,21 @@ Lead Architect · https://mritify.online`);
                     +{recipients.length - 10} more recipients parsed
                   </p>
                 )}
+              </div>
+            ) : (
+              <div className="p-4 rounded-xl bg-[#111111] border border-white/10 text-center">
+                <p className="text-xs text-zinc-400">No recipients loaded yet.</p>
+                <button
+                  type="button"
+                  onClick={() => setRecipients([
+                    { email: "team@acme.org", name: "Jordan", company: "Acme Labs" },
+                    { email: "lead@hypergrowth.io", name: "Taylor", company: "Hypergrowth Inc" },
+                    { email: "contact@stellartech.dev", name: "Morgan", company: "StellarTech" }
+                  ])}
+                  className="mt-1.5 text-xs text-sky-400 hover:text-sky-300 font-semibold underline cursor-pointer"
+                >
+                  Load 3 Sample Contacts
+                </button>
               </div>
             )}
           </div>
@@ -523,20 +539,19 @@ Lead Architect · https://mritify.online`);
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                Subject Line
-              </label>
+              <label className="block text-xs font-medium text-zinc-400 mb-1.5">Email Subject Template</label>
               <input
                 type="text"
                 value={subject}
                 onChange={e => setSubject(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-lg bg-[#111111] border border-white/10 text-white text-xs focus:outline-none focus:border-white/30"
+                placeholder="e.g. Partnership inquiry for {company}"
+                className="w-full px-3.5 py-2 rounded-lg bg-[#111111] border border-white/10 font-mono text-xs text-white focus:outline-none focus:border-white/30"
               />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                Email Body (Supports Dynamic Variable Interpolation)
+                Body Content (Plaintext with Variables)
               </label>
               <textarea
                 rows={9}
@@ -565,7 +580,7 @@ Lead Architect · https://mritify.online`);
               <button
                 onClick={startBulkDispatch}
                 disabled={isSending || recipients.length === 0}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
               >
                 {isSending ? (
                   <>
@@ -647,9 +662,13 @@ Lead Architect · https://mritify.online`);
             {/* Real-time Logs Console */}
             <div className="rounded-xl bg-[#070707] border border-white/10 p-3.5 min-h-[220px] max-h-[300px] overflow-y-auto font-mono text-[11px] space-y-2">
               {progress.logs.length === 0 ? (
-                <div className="h-40 flex flex-col items-center justify-center text-center text-zinc-600">
-                  <Mail className="w-6 h-6 mb-2 opacity-40" />
-                  <span>Ready to broadcast. Click "Send" to commence dispatch sequence.</span>
+                <div className="py-4">
+                  <EmptyState
+                    icon={<Mail className="w-6 h-6 text-sky-400" />}
+                    badge="Dispatch Monitor"
+                    title="Ready to Broadcast"
+                    description="Upload your recipient list or load sample contacts, configure email template, and click Send to begin dispatch."
+                  />
                 </div>
               ) : (
                 progress.logs.map((log, idx) => (

@@ -8,6 +8,7 @@ import {
   AlignJustify, FileText, CheckCircle2
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 interface DiffLine {
   type: "added" | "removed" | "unchanged";
@@ -299,47 +300,58 @@ export default function DiffCheckerPage() {
           </span>
         </div>
 
-        <div className="overflow-x-auto max-h-[600px] overflow-y-auto divide-y divide-white/[0.04]">
-          {diffResult.lines.map((line, idx) => {
-            const isAdd = line.type === "added";
-            const isRem = line.type === "removed";
-            const bgClass = isAdd
-              ? "bg-emerald-950/30 text-emerald-200"
-              : isRem
-              ? "bg-rose-950/30 text-rose-200"
-              : "text-zinc-300 hover:bg-white/[0.02]";
+        {diffResult.lines.length > 0 ? (
+          <div className="overflow-x-auto max-h-[600px] overflow-y-auto divide-y divide-white/[0.04]">
+            {diffResult.lines.map((line, idx) => {
+              const isAdd = line.type === "added";
+              const isRem = line.type === "removed";
+              const bgClass = isAdd
+                ? "bg-emerald-950/30 text-emerald-200"
+                : isRem
+                ? "bg-rose-950/30 text-rose-200"
+                : "text-zinc-300 hover:bg-white/[0.02]";
 
-            return (
-              <div key={idx} className={`flex items-start ${bgClass} py-1 px-2`}>
-                {/* Line Numbers */}
-                <span className="w-10 shrink-0 text-right pr-3 select-none text-zinc-600 font-mono text-[11px]">
-                  {line.leftNum ?? ""}
-                </span>
-                <span className="w-10 shrink-0 text-right pr-3 select-none text-zinc-600 font-mono text-[11px]">
-                  {line.rightNum ?? ""}
-                </span>
+              return (
+                <div key={idx} className={`flex items-start ${bgClass} py-1 px-2`}>
+                  {/* Line Numbers */}
+                  <span className="w-10 shrink-0 text-right pr-3 select-none text-zinc-600 font-mono text-[11px]">
+                    {line.leftNum ?? ""}
+                  </span>
+                  <span className="w-10 shrink-0 text-right pr-3 select-none text-zinc-600 font-mono text-[11px]">
+                    {line.rightNum ?? ""}
+                  </span>
 
-                {/* Sign Indicator */}
-                <span
-                  className={`w-6 shrink-0 text-center select-none font-bold ${
-                    isAdd
-                      ? "text-emerald-400"
-                      : isRem
-                      ? "text-rose-400"
-                      : "text-zinc-600"
-                  }`}
-                >
-                  {isAdd ? "+" : isRem ? "-" : " "}
-                </span>
+                  {/* Sign Indicator */}
+                  <span
+                    className={`w-6 shrink-0 text-center select-none font-bold ${
+                      isAdd
+                        ? "text-emerald-400"
+                        : isRem
+                        ? "text-rose-400"
+                        : "text-zinc-600"
+                    }`}
+                  >
+                    {isAdd ? "+" : isRem ? "-" : " "}
+                  </span>
 
-                {/* Code Line Content */}
-                <pre className="flex-1 whitespace-pre-wrap break-all font-mono leading-relaxed pl-1">
-                  {line.content || " "}
-                </pre>
-              </div>
-            );
-          })}
-        </div>
+                  {/* Code Line Content */}
+                  <pre className="flex-1 whitespace-pre-wrap break-all font-mono leading-relaxed pl-1">
+                    {line.content || " "}
+                  </pre>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="p-8">
+            <EmptyState
+              icon={SplitSquareVertical}
+              badge="Side-by-Side Diff"
+              title="No differences to display"
+              description="Enter or paste original text on the left and modified text on the right to compute line-by-line differences."
+            />
+          </div>
+        )}
       </div>
 
       {/* SEO FAQ Section */}

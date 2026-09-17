@@ -91,7 +91,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   line-height: 1.08;
 }
 
-.btn-solid {
+.btn-solid, .btn-primary {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -104,12 +104,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: #07121f;
   font-size: .875rem;
   font-weight: 750;
-  padding: .65rem 1rem;
+  padding: .65rem 1.25rem;
   text-decoration: none;
-  transition: transform .16s ease, filter .16s ease;
+  transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
 }
-.btn-solid:hover { filter: brightness(1.08); transform: translateY(-1px); }
-.btn-solid:active { transform: translateY(0); }
+.btn-solid:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -12px rgba(51, 161, 255, .9);
+}
+.btn-solid:active:not(:disabled), .btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-solid:disabled, .btn-primary:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.35);
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
 
 .btn-ghost {
   display: inline-flex;

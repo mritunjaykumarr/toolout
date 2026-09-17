@@ -8,6 +8,7 @@ import {
   Maximize2, ArrowDownAZ, RefreshCw, Code2, FileJson
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 const SAMPLE_JSON = `{
   "api": "ToolOut Suite",
@@ -374,13 +375,35 @@ export default function JsonFormatterPage() {
                 )}
               </div>
             ) : viewMode === "code" ? (
-              <pre className="text-emerald-300/90 whitespace-pre-wrap select-all">
-                {formattedJson || <span className="text-zinc-600 italic">No output</span>}
-              </pre>
+              formattedJson ? (
+                <pre className="text-emerald-300/90 whitespace-pre-wrap select-all">
+                  {formattedJson}
+                </pre>
+              ) : (
+                <div className="h-full flex items-center justify-center py-12">
+                  <EmptyState
+                    icon={FileJson}
+                    badge="JSON Validator & Formatter"
+                    title="Formatted JSON will appear here"
+                    description="Paste or upload unformatted, compressed, or raw JSON on the left to validate and format."
+                  />
+                </div>
+              )
             ) : (
-              <div className="space-y-1 text-xs">
-                {renderJsonTree(parsedObject)}
-              </div>
+              parsedObject ? (
+                <div className="space-y-1 text-xs">
+                  {renderJsonTree(parsedObject)}
+                </div>
+              ) : (
+                <div className="h-full flex items-center justify-center py-12">
+                  <EmptyState
+                    icon={FileJson}
+                    badge="Tree View"
+                    title="Tree structure will appear here"
+                    description="Enter valid JSON on the left to explore properties and arrays interactively."
+                  />
+                </div>
+              )
             )}
           </div>
         </div>

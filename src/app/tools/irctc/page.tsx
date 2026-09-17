@@ -11,6 +11,7 @@ import {
   type PnrData, type LiveTrainStatusData
 } from "@/lib/irctcService";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 export default function IrctcPage() {
   const [activeTab, setActiveTab] = useState<"train" | "pnr">("train");
@@ -82,20 +83,20 @@ export default function IrctcPage() {
       <div className="flex gap-2 border-b border-white/10 pb-3 mb-8 overflow-x-auto no-scrollbar touch-pan-x">
         <button
           onClick={() => setActiveTab("train")}
-          className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+          className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
             activeTab === "train"
-              ? "bg-white text-black font-semibold shadow-sm"
-              : "bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/5"
+              ? "bg-sky-500/15 border-sky-400 text-sky-300 shadow-sm shadow-sky-500/10"
+              : "bg-white/[0.03] text-zinc-400 border-white/10 hover:text-white hover:bg-white/5"
           }`}
         >
           Live Train Running Status
         </button>
         <button
           onClick={() => setActiveTab("pnr")}
-          className={`px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+          className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border ${
             activeTab === "pnr"
-              ? "bg-white text-black font-semibold shadow-sm"
-              : "bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/5"
+              ? "bg-sky-500/15 border-sky-400 text-sky-300 shadow-sm shadow-sky-500/10"
+              : "bg-white/[0.03] text-zinc-400 border-white/10 hover:text-white hover:bg-white/5"
           }`}
         >
           10-Digit PNR Status
@@ -126,9 +127,9 @@ export default function IrctcPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-sm font-bold shadow-lg shadow-sky-500/20 disabled:opacity-40 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
-                {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Train className="w-4 h-4" />}
+                {loading ? <RefreshCw className="w-4 h-4 animate-spin text-slate-950" /> : <Train className="w-4 h-4 text-slate-950" />}
                 <span>Track Train</span>
               </button>
             </form>
@@ -196,6 +197,16 @@ export default function IrctcPage() {
               </div>
             </div>
           )}
+
+          {/* Empty State for Train Query */}
+          {!trainResult && !loading && (
+            <EmptyState
+              icon={Train}
+              badge="Live Transit Radar"
+              title="Results will appear here"
+              description="Enter a 5-digit Indian Railways train number or select one of the popular trains above to track live transit running status, station halts, and arrival delays."
+            />
+          )}
         </div>
       )}
 
@@ -223,13 +234,23 @@ export default function IrctcPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-sm font-medium transition-colors flex items-center justify-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-sm font-bold shadow-lg shadow-sky-500/20 disabled:opacity-40 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
-                {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+                {loading ? <RefreshCw className="w-4 h-4 animate-spin text-slate-950" /> : <Search className="w-4 h-4 text-slate-950" />}
                 <span>Fetch PNR</span>
               </button>
             </form>
           </div>
+
+          {/* Empty State for PNR Query */}
+          {!pnrResult && !loading && (
+            <EmptyState
+              icon={Search}
+              badge="PNR Passenger Records"
+              title="Results will appear here"
+              description="Enter your 10-digit PNR booking number above to check passenger seat confirmations, coach numbers, berth allocation, and live chart status."
+            />
+          )}
 
           {pnrResult && (
             <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-6 space-y-6">

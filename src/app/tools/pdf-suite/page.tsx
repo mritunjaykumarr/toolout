@@ -26,6 +26,7 @@ import {
   type CompressionResult
 } from "@/lib/pdfSuiteCore";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 type ActiveTab =
   | "merge"
@@ -417,7 +418,7 @@ export default function PdfSuitePage() {
         </div>
         <Link
           href="/tools/pdf-editor"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-all shrink-0 self-stretch sm:self-auto justify-center shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-xs font-bold transition-all shrink-0 self-stretch sm:self-auto justify-center shadow-lg shadow-sky-500/20 active:scale-[0.99]"
         >
           <span>Launch PDF Editor</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -433,14 +434,15 @@ export default function PdfSuitePage() {
             <button
               key={tab.id}
               onClick={() => handleTabChange(tab.id)}
-              className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all shrink-0 sm:shrink min-w-[96px] sm:min-w-0 ${
+              title={tab.desc}
+              className={`h-[74px] flex flex-col items-center justify-center p-2 rounded-xl border text-center transition-all shrink-0 sm:shrink min-w-[92px] sm:min-w-0 ${
                 isActive
-                  ? "bg-white text-black border-white shadow-sm font-semibold"
-                  : "bg-[#0a0a0a] text-zinc-400 border-white/10 hover:border-white/20 hover:text-white"
+                  ? "bg-sky-500/15 border-sky-400 text-sky-300 font-semibold shadow-sm ring-1 ring-sky-400/30"
+                  : "bg-slate-900/60 text-slate-400 border-slate-700/60 hover:border-slate-500 hover:text-slate-200 hover:bg-slate-800/60"
               }`}
             >
-              <Icon className="w-4 h-4 mb-1.5 shrink-0" />
-              <span className="text-[11px] leading-tight">{tab.label}</span>
+              <Icon className={`w-4 h-4 mb-1.5 shrink-0 ${isActive ? "text-sky-400" : "text-slate-400"}`} />
+              <span className="text-[11px] leading-tight truncate w-full px-1">{tab.label}</span>
             </button>
           );
         })}
@@ -546,7 +548,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleMerge}
                   disabled={loading || mergeFiles.length < 2}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Merge className="w-3.5 h-3.5" />}
                   <span>Merge {mergeFiles.length} PDFs</span>
@@ -592,7 +594,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleSplit}
                   disabled={loading || !splitFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Split className="w-3.5 h-3.5" />}
                   <span>Extract Pages</span>
@@ -679,7 +681,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleCompress}
                   disabled={loading || !compressFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Minimize2 className="w-3.5 h-3.5" />}
                   <span>Compress PDF File</span>
@@ -719,7 +721,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleWordToPdf}
                   disabled={loading || !wordFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <FileText className="w-3.5 h-3.5" />}
                   <span>Convert Word to PDF</span>
@@ -759,7 +761,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handlePdfToWord}
                   disabled={loading || !pdfToWordFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <FileEdit className="w-3.5 h-3.5" />}
                   <span>Convert PDF to Word (.docx)</span>
@@ -828,7 +830,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleImagesToPdf}
                   disabled={loading || imageFiles.length === 0}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <FileText className="w-3.5 h-3.5" />}
                   <span>Generate PDF from {imageFiles.length} Photos</span>
@@ -872,7 +874,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleRotate}
                   disabled={loading || !rotateFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <RotateCw className="w-3.5 h-3.5" />}
                   <span>Rotate Document ({rotateAngle}°)</span>
@@ -929,7 +931,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleWatermark}
                   disabled={loading || !watermarkFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Stamp className="w-3.5 h-3.5" />}
                   <span>Apply Watermark</span>
@@ -963,7 +965,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handlePageNumbers}
                   disabled={loading || !pageNumberFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Hash className="w-3.5 h-3.5" />}
                   <span>Add Page Numbers</span>
@@ -1006,7 +1008,7 @@ export default function PdfSuitePage() {
                 <button
                   onClick={handleDeletePages}
                   disabled={loading || !deleteFile}
-                  className="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 disabled:hover:to-blue-500 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
                 >
                   {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                   <span>Delete Specified Pages</span>
@@ -1092,16 +1094,20 @@ export default function PdfSuitePage() {
                 <a
                   href={downloadUrl}
                   download={outputFilename}
-                  className="w-full py-3 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors text-decoration-none"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] text-decoration-none"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download Processed PDF</span>
+                  <span>Download Processed File</span>
                 </a>
               </div>
             ) : (
-              <div className="py-20 text-center text-zinc-500 text-xs">
-                <FileText className="w-8 h-8 mx-auto mb-2 text-zinc-600" />
-                <p>Select your PDF operation and click the action button to generate your document.</p>
+              <div className="py-12 px-4">
+                <EmptyState
+                  icon={<FileText className="w-6 h-6 text-sky-400" />}
+                  badge="PDF Output"
+                  title="Document Output Ready Area"
+                  description="Select a PDF operation on the left, upload your files, and click the primary action button to process and download."
+                />
               </div>
             )}
           </div>

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 interface DimensionPreset {
   label: string;
@@ -486,7 +487,7 @@ export default function ImageResizerPage() {
               <button
                 onClick={handleDownload}
                 disabled={!processedUrl || processing}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs sm:text-sm font-bold shadow-lg transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Optimized Image</span>
@@ -523,10 +524,13 @@ export default function ImageResizerPage() {
                   className="max-h-[480px] max-w-full object-contain rounded-lg opacity-70"
                 />
               ) : (
-                <div className="text-center p-8 space-y-2">
-                  <ImageIcon className="w-12 h-12 text-zinc-700 mx-auto mb-2" />
-                  <p className="text-xs text-zinc-500">No image loaded yet.</p>
-                  <p className="text-[11px] text-zinc-600">Select an image on the left to start live resizing and compression.</p>
+                <div className="py-12 px-4">
+                  <EmptyState
+                    icon={<ImageIcon className="w-6 h-6 text-sky-400" />}
+                    badge="Visual Studio Canvas"
+                    title="No Image Loaded Yet"
+                    description="Upload or drop any JPG, PNG, or WEBP photo on the left to activate live dimensions, scaling, and instant compression."
+                  />
                 </div>
               )}
             </div>

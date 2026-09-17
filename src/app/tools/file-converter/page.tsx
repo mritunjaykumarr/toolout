@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 import {
   detectCategory,
   SUPPORTED_TARGETS,
@@ -336,7 +337,7 @@ export default function FileConverterPage() {
                 <button
                   onClick={handleConvert}
                   disabled={converting}
-                  className="px-6 py-2.5 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-50 text-black text-xs font-semibold flex items-center gap-2 transition-colors"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs font-bold flex items-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
                 >
                   {converting ? (
                     <>
@@ -429,16 +430,20 @@ export default function FileConverterPage() {
                 <a
                   href={result.downloadUrl}
                   download={result.newFilename}
-                  className="w-full py-3 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold flex items-center justify-center gap-2 transition-colors text-decoration-none"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] text-decoration-none cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download {result.newFilename}</span>
                 </a>
               </div>
             ) : (
-              <div className="py-16 text-center text-zinc-500 text-xs">
-                <Upload className="w-8 h-8 mx-auto mb-2 text-zinc-600" />
-                <p>Upload a file and click "Convert Now" to generate converted download.</p>
+              <div className="py-8 px-2">
+                <EmptyState
+                  icon={<Upload className="w-6 h-6 text-sky-400" />}
+                  badge="Conversion Pipeline"
+                  title="Awaiting File Input"
+                  description="Choose any media, document, or data file on the left, pick your output format, and click Convert Now."
+                />
               </div>
             )}
           </div>

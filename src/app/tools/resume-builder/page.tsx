@@ -189,6 +189,19 @@ export default function ResumeBuilderPage() {
   const [copiedText, setCopiedText] = useState(false);
   const printAreaRef = useRef<HTMLDivElement>(null);
   const fileImportRef = useRef<HTMLInputElement>(null);
+  const moreActionsRef = useRef<HTMLDivElement>(null);
+  const [showMoreActions, setShowMoreActions] = useState(false);
+
+  // Close utility dropdown on click outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (moreActionsRef.current && !moreActionsRef.current.contains(event.target as Node)) {
+        setShowMoreActions(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // AI & SEO Interactive States
   const [aiLoading, setAiLoading] = useState<string | null>(null);
@@ -706,46 +719,106 @@ export default function ResumeBuilderPage() {
           </p>
         </div>
 
-        {/* Action Controls */}
+        {/* Action Controls - 3-Tier Hierarchy */}
         <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/tools/ats-checker"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-500/30 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-all shadow-xs"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Upload & Check ATS Score</span>
-          </Link>
+          {/* TIER 1: PRIMARY ACTION */}
           <button
             onClick={handleDownloadPdf}
             disabled={downloadingPdf}
-            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-sky-500/25 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
             title={`Directly download toolout_${cleanName}_resume.pdf`}
           >
             {downloadingPdf ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-4 h-4" />
             )}
-            <span>{downloadingPdf ? "Generating PDF..." : "Download PDF (ToolOut)"}</span>
+            <span>{downloadingPdf ? "Generating PDF..." : "Download PDF"}</span>
           </button>
+
+          {/* TIER 2: SECONDARY ACTIONS */}
+          <Link
+            href="/tools/ats-checker"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-sky-400/30 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20 text-xs font-semibold transition-all shadow-sm"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+            <span>Upload &amp; Check ATS</span>
+          </Link>
 
           <button
             onClick={handlePrint}
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 hover:text-slate-950 border border-slate-200 dark:bg-[#111111] dark:hover:bg-white/10 dark:text-zinc-200 dark:hover:text-white dark:border-white/10 font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors"
+            className="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-white hover:border-slate-500 hover:bg-slate-800 font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
             title="Open browser print / Save as PDF preview"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span>Print / Save as PDF</span>
+            <Printer className="w-3.5 h-3.5 text-slate-300" />
+            <span>Print / Save</span>
           </button>
 
-          <button
-            onClick={handleExportJson}
-            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 border border-slate-200 dark:bg-[#111111] dark:hover:bg-white/10 dark:text-zinc-300 dark:hover:text-white dark:border-white/10 text-xs font-medium flex items-center gap-1.5 transition-colors"
-            title="Save JSON backup"
-          >
-            <FileDown className="w-3.5 h-3.5" />
-            <span>Save Backup</span>
-          </button>
+          {/* TIER 3: UTILITY MORE ACTIONS DROPDOWN */}
+          <div className="relative" ref={moreActionsRef}>
+            <button
+              onClick={() => setShowMoreActions(prev => !prev)}
+              className="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="More actions: Save/Load backups, Sample resume, Clear"
+            >
+              <span>More Actions</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showMoreActions ? "rotate-180" : ""}`} />
+            </button>
+
+            {showMoreActions && (
+              <div className="absolute right-0 mt-2 w-52 rounded-xl bg-[#0b1626] border border-slate-700 shadow-2xl p-1.5 z-50 space-y-0.5 animate-in fade-in slide-in-from-top-1">
+                <button
+                  onClick={() => {
+                    handleExportJson();
+                    setShowMoreActions(false);
+                  }}
+                  className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium text-slate-200 hover:bg-white/10 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <FileDown className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Save Backup (JSON)</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setShowMoreActions(false);
+                    fileImportRef.current?.click();
+                  }}
+                  className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium text-slate-200 hover:bg-white/10 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Load Backup (JSON)</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    setResume(DEFAULT_RESUME);
+                    setShowMoreActions(false);
+                    showToast("Loaded sample Harvard engineering resume!");
+                  }}
+                  className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium text-slate-200 hover:bg-white/10 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Load Sample Data</span>
+                </button>
+
+                <div className="h-px bg-slate-700/60 my-1" />
+
+                <button
+                  onClick={() => {
+                    setShowMoreActions(false);
+                    if (confirm("Clear form and start with a blank canvas?")) {
+                      setResume(BLANK_RESUME);
+                      showToast("✨ Started fresh with a blank resume canvas!");
+                    }
+                  }}
+                  className="w-full px-3 py-2 rounded-lg text-left text-xs font-medium text-rose-400 hover:bg-rose-500/15 flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                  <span>Clear / Blank</span>
+                </button>
+              </div>
+            )}
+          </div>
 
           <input
             type="file"
@@ -754,65 +827,33 @@ export default function ResumeBuilderPage() {
             accept=".json"
             className="hidden"
           />
-          <button
-            onClick={() => fileImportRef.current?.click()}
-            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 border border-slate-200 dark:bg-[#111111] dark:hover:bg-white/10 dark:text-zinc-300 dark:hover:text-white dark:border-white/10 text-xs font-medium flex items-center gap-1.5 transition-colors"
-            title="Load JSON backup"
-          >
-            <Upload className="w-3.5 h-3.5" />
-            <span>Load Backup</span>
-          </button>
-
-          <button
-            onClick={() => {
-              if (confirm("Clear form and start with a blank canvas?")) {
-                setResume(BLANK_RESUME);
-                showToast("✨ Started fresh with a blank resume canvas!");
-              }
-            }}
-            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 dark:bg-white/5 dark:hover:bg-rose-500/20 dark:text-zinc-400 dark:hover:text-rose-300 text-xs dark:border-white/5 transition-colors"
-            title="Start from a blank canvas"
-          >
-            Clear / Blank
-          </button>
-
-          <button
-            onClick={() => {
-              setResume(DEFAULT_RESUME);
-              showToast("Loaded sample Harvard engineering resume!");
-            }}
-            className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-950 border border-slate-200 dark:bg-white/5 dark:hover:bg-white/10 dark:text-zinc-400 dark:hover:text-white text-xs dark:border-white/5 transition-colors"
-            title="Reset to default sample"
-          >
-            Sample Data
-          </button>
         </div>
       </div>
 
       {/* 3-Step Guided Workflow Banner */}
-      <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 border-emerald-200 dark:bg-gradient-to-r dark:from-emerald-950/30 dark:to-cyan-950/30 dark:border-emerald-500/20 border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
-          <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30 font-bold flex items-center justify-center text-[11px] border shrink-0">1</span>
-            <span className="text-slate-900 dark:text-zinc-100 font-semibold">Fill in Your Details</span>
-            <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(or click AI buttons to polish)</span>
+      <div className="mb-6 p-4 md:p-5 rounded-2xl bg-[#0b1626] border border-slate-700/80 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs no-print">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-5 w-full md:w-auto">
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-sky-400 text-slate-950 font-black flex items-center justify-center text-xs shadow-md shadow-sky-500/30 shrink-0">1</span>
+            <span className="text-white font-bold tracking-wide">Fill in Your Details</span>
+            <span className="text-slate-400 hidden lg:inline">(or use AI to polish)</span>
           </div>
-          <span className="text-slate-400 dark:text-zinc-500 hidden md:inline">→</span>
-          <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-cyan-100 text-cyan-700 border-cyan-300 dark:bg-cyan-500/20 dark:text-cyan-400 dark:border-cyan-500/30 font-bold flex items-center justify-center text-[11px] border shrink-0">2</span>
-            <span className="text-slate-900 dark:text-zinc-100 font-semibold">Check Live ATS Meter</span>
-            <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(aim for 90%+)</span>
+          <span className="text-slate-600 font-bold hidden md:inline px-1">→</span>
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-black flex items-center justify-center text-xs shadow-md shadow-emerald-500/30 shrink-0">2</span>
+            <span className="text-white font-bold tracking-wide">Check Live ATS Meter</span>
+            <span className="text-slate-400 hidden lg:inline">(aim for 90%+)</span>
           </div>
-          <span className="text-slate-400 dark:text-zinc-500 hidden md:inline">→</span>
-          <div className="flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 border-purple-300 dark:bg-purple-500/20 dark:text-purple-400 dark:border-purple-500/30 font-bold flex items-center justify-center text-[11px] border shrink-0">3</span>
-            <span className="text-slate-900 dark:text-zinc-100 font-semibold">Click &ldquo;Download PDF (ToolOut)&rdquo;</span>
-            <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">(Instant vector download or Print preview)</span>
+          <span className="text-slate-600 font-bold hidden md:inline px-1">→</span>
+          <div className="flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-indigo-400 text-slate-950 font-black flex items-center justify-center text-xs shadow-md shadow-indigo-500/30 shrink-0">3</span>
+            <span className="text-white font-bold tracking-wide">Download Vector PDF</span>
+            <span className="text-slate-400 hidden lg:inline">(Instant client-side export)</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 pt-2 border-t border-emerald-500/10 md:border-0 md:pt-0 self-start md:self-auto">
-          <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono flex items-center gap-1 font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> 100% Client-Side Vector PDF
+        <div className="flex items-center gap-2 pt-2 border-t border-slate-700/60 md:border-0 md:pt-0 self-start md:self-auto">
+          <span className="text-[11px] text-sky-400 font-mono flex items-center gap-1.5 font-bold px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30">
+            <ShieldCheck className="w-3.5 h-3.5 text-sky-400" /> 100% Client-Side Vector PDF
           </span>
         </div>
       </div>

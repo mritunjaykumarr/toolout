@@ -10,6 +10,7 @@ import {
   Tv, Film
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 interface Mirror {
   name: string;
@@ -334,6 +335,25 @@ export default function TeraBoxDownloaderPage() {
             </div>
           )}
         </section>
+
+        {/* Empty State when no link has been resolved yet */}
+        {!result && !isLoading && !errorMessage && (
+          <EmptyState
+            icon={Film}
+            badge="Streaming & Direct Download"
+            title="Results will appear here"
+            description="Paste any valid TeraBox share link above to inspect file metadata, stream video directly in your browser, or generate high-speed multi-threaded download links."
+            action={
+              <button
+                type="button"
+                onClick={loadSample}
+                className="px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-mono transition-colors cursor-pointer"
+              >
+                Try sample link
+              </button>
+            }
+          />
+        )}
 
         {/* Result Card: Video Player & Direct Download Mirrors */}
         {result && (

@@ -9,6 +9,7 @@ import {
   HelpCircle, ThumbsUp
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import EmptyState from "@/components/EmptyState";
 
 interface AnalysisResult {
   score: number;
@@ -590,7 +591,7 @@ ${analysis.pitch}
           <div className="flex flex-wrap gap-3">
             <button
               onClick={copyPitch}
-              className="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition-colors"
+              className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99]"
             >
               {copiedPitch ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copiedPitch ? "Pitch Copied to Clipboard!" : "Copy Tailored Recruiter Pitch"}</span>
@@ -610,9 +611,23 @@ ${analysis.pitch}
         {/* RIGHT COLUMN: LIVE ATS COMPATIBILITY REPORT & BREAKDOWN                  */}
         {/* ========================================================================= */}
         <div className="lg:col-span-6 space-y-6">
-          
-          {/* Main Scorecard Card */}
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 relative overflow-hidden shadow-2xl">
+          {!resumeText.trim() && !jdText.trim() ? (
+            <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-8 min-h-[420px] flex items-center justify-center">
+              <EmptyState
+                icon={<Target className="w-6 h-6 text-sky-400" />}
+                badge="ATS Match Engine"
+                title="Match Scorecard Waiting for Input"
+                description="Paste your resume and target job requirements on the left (or pick an industry preset) to compute keyword matching, gap analysis, and tailored outreach pitch."
+                actionLabel="Load Tech Sample Resume"
+                onAction={() => {
+                  setResumeText(SAMPLE_RESUMES.tech);
+                  setCandidateName("Sarah Jenkins");
+                }}
+              />
+            </div>
+          ) : (
+            /* Main Scorecard Card */
+            <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 relative overflow-hidden shadow-2xl">
             
             {/* Top Score Banner */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
@@ -743,6 +758,7 @@ ${analysis.pitch}
             </div>
 
           </div>
+          )}
 
           {/* Cross-Link to ATS Friendly Resume Builder */}
           <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-transparent border border-emerald-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

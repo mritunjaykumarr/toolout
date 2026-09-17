@@ -706,7 +706,7 @@ export default function PdfEditorPage() {
               <button
                 onClick={handleSaveAndDownload}
                 disabled={saving || !file}
-                className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-black text-xs font-bold shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
               >
                 {saving ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                 <span>Download PDF</span>
@@ -1050,7 +1050,7 @@ export default function PdfEditorPage() {
                 </p>
               </div>
 
-              <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm cursor-pointer transition-all shadow-lg">
+              <label className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer transition-all shadow-lg shadow-sky-500/20 active:scale-[0.99]">
                 <Upload className="w-4 h-4" />
                 <span>Select PDF Document</span>
                 <input
