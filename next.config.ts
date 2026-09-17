@@ -74,16 +74,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Static JS/CSS chunks produced by Next.js
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
         // Public marketing and tool directory pages (cached at Cloudflare edge with background stale-while-revalidate)
         source: "/(tools|about|contact|privacy|terms)",
         headers: [

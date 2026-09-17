@@ -176,6 +176,7 @@ export default function PdfEditorPage() {
   const pdfCanvasRef = useRef<HTMLCanvasElement>(null);
   const overlayCanvasRef = useRef<HTMLCanvasElement>(null);
   const signPadRef = useRef<HTMLCanvasElement>(null);
+  const scrollViewportRef = useRef<HTMLDivElement>(null);
 
   // Interaction tracking refs
   const isInteractingRef = useRef(false);
@@ -429,7 +430,17 @@ export default function PdfEditorPage() {
     setExtractedTexts([]);
     setActiveEditingItem(null);
     setError(null);
+    if (scrollViewportRef.current) {
+      scrollViewportRef.current.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
   };
+
+  // Scroll to top of viewport on page change
+  useEffect(() => {
+    if (scrollViewportRef.current) {
+      scrollViewportRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [currentPage]);
 
   // Canvas Drawing & Mouse Events
   const getCanvasCoords = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -766,7 +777,7 @@ export default function PdfEditorPage() {
   };
 
   return (
-    <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col w-full max-w-full overflow-x-hidden">
+    <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col w-full max-w-full overflow-x-clip">
       
       {/* Top Header / Breadcrumbs Bar */}
       <header className="relative z-20 border-b border-white/[0.08] bg-[#070707] py-2.5 sm:py-3 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
@@ -794,10 +805,40 @@ export default function PdfEditorPage() {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {file && (
             <>
-              <div className="flex items-center gap-1 text-[11px] sm:text-xs text-zinc-400 font-mono bg-[#111111] px-2 sm:px-3 py-1 rounded-lg border border-white/10">
-                <span className="text-white font-bold">{pageOverlaysRef.current.size}</span>
+              {/* Document Filename Badge */}
+              <div
+                className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-zinc-300 max-w-[180px]"
+                title={file.name}
+              >
+                <FileText className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <span className="truncate font-mono text-[11px]">{file.name}</span>
+              </div>
+
+              {/* Number of edits counter */}
+              <div className="flex items-center gap-1 text-[11px] sm:text-xs text-zinc-400 font-mono bg-[#111111] px-2 sm:px-3 py-1.5 rounded-xl border border-white/10">
+                <span className="text-sky-300 font-bold">{pageOverlaysRef.current.size}</span>
                 <span className="hidden xs:inline">edits</span>
               </div>
+
+              {/* Change PDF Button */}
+              <label
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-sky-500/25 hover:border-sky-400/60 text-sky-300 hover:text-white text-xs font-semibold transition-all cursor-pointer shadow-sm active:scale-95"
+                title="Upload a different PDF file to edit"
+              >
+                <Upload className="w-3.5 h-3.5 text-sky-400" />
+                <span className="hidden xs:inline">Change PDF</span>
+                <span className="xs:hidden">Change</span>
+                <input
+                  type="file"
+                  accept=".pdf"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleFileSelect(f);
+                    e.target.value = "";
+                  }}
+                  className="hidden"
+                />
+              </label>
 
               {/* Desktop Download Button - Mobile primary CTA is in thumb-reachable bottom bar */}
               <button
@@ -1458,7 +1499,7 @@ export default function PdfEditorPage() {
           <div className="w-full max-w-5xl flex flex-col items-center space-y-4">
             
             {/* Page Navigation & Zoom Floating HUD Controls */}
-            <div className="flex flex-wrap items-center justify-between w-full max-w-3xl px-4 py-2 rounded-2xl bg-[#071224]/85 backdrop-blur-xl border border-sky-500/20 shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_15px_rgba(56,189,248,0.1)] text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between w-full max-w-3xl px-4 py-2 rounded-2xl bg-[#071224]/85 backdrop-blur-xl border border-sky-500/20 shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_15px_rgba(56,189,248,0.1)] text-xs font-mono gap-2">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
@@ -1478,6 +1519,25 @@ export default function PdfEditorPage() {
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
+
+              {/* Middle Action: Change PDF Document */}
+              <label
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/70 border border-sky-500/25 hover:border-sky-400/50 hover:bg-sky-500/10 text-sky-300 hover:text-white transition-all cursor-pointer text-[11px] font-semibold"
+                title="Upload another PDF document"
+              >
+                <Upload className="w-3.5 h-3.5 text-sky-400" />
+                <span>Change PDF</span>
+                <input
+                  type="file"
+                  accept=".pdf"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleFileSelect(f);
+                    e.target.value = "";
+                  }}
+                  className="hidden"
+                />
+              </label>
 
               {/* Zoom Controls */}
               <div className="flex items-center gap-3">
@@ -1504,26 +1564,46 @@ export default function PdfEditorPage() {
             </div>
 
             {/* Canvas Stack (PDF background + Interactive Overlay + Text Layer) */}
-            <div className="w-full max-w-full overflow-x-auto flex justify-center p-1 sm:p-2 rounded-2xl bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)] touch-pan-x touch-pan-y overscroll-contain">
-              <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white shrink-0 max-w-full">
-              {loading && (
-                <div className="absolute inset-0 z-30 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
-                  <RefreshCw className="w-8 h-8 text-white animate-spin mb-2" />
-                  <span className="text-xs text-zinc-300 font-mono">Rendering Page {currentPage}...</span>
-                </div>
-              )}
+            <div
+              className="w-full max-w-5xl rounded-2xl bg-[#071224]/50 border border-sky-500/15 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                const droppedFile = e.dataTransfer.files?.[0];
+                if (droppedFile && droppedFile.type === "application/pdf") {
+                  handleFileSelect(droppedFile);
+                }
+              }}
+            >
+              {/* Dedicated Viewport with custom smooth scrolling */}
+              <div
+                ref={scrollViewportRef}
+                id="pdf-viewport-container"
+                className="w-full max-h-[calc(100vh-14rem)] min-h-[460px] overflow-y-auto overflow-x-auto p-2 sm:p-6 flex justify-center items-start scroll-smooth"
+                style={{ scrollbarGutter: "stable" }}
+              >
+                <div className="relative rounded-lg shadow-2xl overflow-hidden border border-white/20 bg-white shrink-0 max-w-full my-auto">
+                {loading && (
+                  <div className="absolute inset-0 z-30 bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
+                    <RefreshCw className="w-8 h-8 text-white animate-spin mb-2" />
+                    <span className="text-xs text-zinc-300 font-mono">Rendering Page {currentPage}...</span>
+                  </div>
+                )}
 
-              {/* Base Canvas: PDF Page Background */}
-              <canvas ref={pdfCanvasRef} className="block" />
+                {/* Base Canvas: PDF Page Background */}
+                <canvas ref={pdfCanvasRef} className="block" />
 
-              {/* Overlay Canvas: Captures Drawings, Annotations & Text Cover-Ups */}
-              <canvas
-                ref={overlayCanvasRef}
-                onMouseDown={handleMouseDown}
-                onMouseMove={handleMouseMove}
-                onMouseUp={handleMouseUp}
-                className="absolute inset-0 z-20 cursor-crosshair touch-none"
-              />
+                {/* Overlay Canvas: Captures Drawings, Annotations & Text Cover-Ups */}
+                <canvas
+                  ref={overlayCanvasRef}
+                  onMouseDown={handleMouseDown}
+                  onMouseMove={handleMouseMove}
+                  onMouseUp={handleMouseUp}
+                  className="absolute inset-0 z-20 cursor-crosshair"
+                  style={{
+                    touchAction: activeTool === "pen" || activeTool === "highlight" ? "none" : "pan-x pan-y",
+                  }}
+                />
 
               {/* Interactive Text Detection Layer */}
               {activeTool === "text" && (
@@ -1799,6 +1879,7 @@ export default function PdfEditorPage() {
                   />
                 </div>
               )}
+                </div>
               </div>
             </div>
 
@@ -2261,6 +2342,24 @@ export default function PdfEditorPage() {
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
+
+          {/* Change PDF on mobile */}
+          <label
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-900/80 text-sky-400 border border-sky-500/30 active:scale-95 cursor-pointer shrink-0"
+            title="Change PDF document"
+          >
+            <Upload className="w-4 h-4" />
+            <input
+              type="file"
+              accept=".pdf"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) handleFileSelect(f);
+                e.target.value = "";
+              }}
+              className="hidden"
+            />
+          </label>
 
           {/* Primary CTA: Download PDF */}
           <button
