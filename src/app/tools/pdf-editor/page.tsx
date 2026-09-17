@@ -769,7 +769,7 @@ export default function PdfEditorPage() {
     <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col w-full max-w-full overflow-x-hidden">
       
       {/* Top Header / Breadcrumbs Bar */}
-      <header className="border-b border-white/[0.08] bg-[#070707] py-2.5 sm:py-3 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-50">
+      <header className="relative z-20 border-b border-white/[0.08] bg-[#070707] py-2.5 sm:py-3 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Link
             href="/"
@@ -817,7 +817,7 @@ export default function PdfEditorPage() {
       {/* INTERACTIVE FLOATING HUD TOOLBAR                                          */}
       {/* ========================================================================= */}
       {file && (
-        <div className="sticky top-2 sm:top-3 z-40 w-full max-w-5xl mx-auto px-2 sm:px-6 my-1.5 sm:my-2 transition-all">
+        <div className="sticky top-[4.5rem] z-40 w-full max-w-5xl mx-auto px-2 sm:px-6 my-2.5 sm:my-3.5 transition-all">
           <div className="relative rounded-2xl bg-[#071224]/90 backdrop-blur-xl border border-sky-500/25 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.7),0_0_20px_rgba(56,189,248,0.15)]">
             
             {/* Decorative Background Container with Edge Clipping */}
