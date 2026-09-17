@@ -20,6 +20,10 @@ import {
   type TextAnnotation,
   type RedactionBox
 } from "@/lib/pdfEditorCore";
+import { PDF_FONT_LIBRARY, getPdfFontById } from "@/lib/pdfFontLibrary";
+import { loadPdfFontById } from "@/lib/pdfFontLoader";
+import { detectClosestFont } from "@/lib/pdfFontMatcher";
+import FontPicker from "@/components/pdf-editor/FontPicker";
 
 export interface EditedPdfItem {
   id: string;
@@ -54,12 +58,7 @@ type EditorTool =
 type ShapeType = "rectangle" | "circle" | "line" | "arrow";
 type SymbolType = "check" | "cross" | "radio" | "date" | "approved" | "confidential" | "draft";
 
-const FONT_FAMILIES = [
-  { id: "sans", label: "Sans-Serif", css: "system-ui, -apple-system, sans-serif" },
-  { id: "serif", label: "Serif", css: "Georgia, Cambria, serif" },
-  { id: "mono", label: "Monospace", css: "ui-monospace, monospace" },
-  { id: "cursive", label: "Handwriting", css: "'Brush Script MT', 'Caveat', cursive" }
-];
+const FONT_FAMILIES = PDF_FONT_LIBRARY;
 
 const COLORS = [
   { name: "Black", value: "#000000" },
@@ -127,7 +126,8 @@ export default function PdfEditorPage() {
   // Tool Specific Options
   // 1. Text Tool Options
   const [textInput, setTextInput] = useState("Client Signature / Name");
-  const [fontFamily, setFontFamily] = useState("sans");
+  const [fontFamily, setFontFamily] = useState("inter");
+  const [signFont, setSignFont] = useState("caveat");
   const [fontSize, setFontSize] = useState(18);
   const [isBold, setIsBold] = useState(true);
   const [isItalic, setIsItalic] = useState(false);
@@ -198,8 +198,7 @@ export default function PdfEditorPage() {
 
     // 2. Render new text if not deleted
     if (!edit.isDeleted && edit.text) {
-      const selectedFont =
-        FONT_FAMILIES.find((f) => f.id === edit.fontFamily)?.css || "sans-serif";
+      const selectedFont = getPdfFontById(edit.fontFamily).css;
       const fontStyle = `${edit.isItalic ? "italic " : ""}${edit.isBold ? "bold " : ""}${edit.fontSize}px ${selectedFont}`;
       ctx.font = fontStyle;
       ctx.fillStyle = edit.textColor || "#000000";
@@ -210,6 +209,7 @@ export default function PdfEditorPage() {
 
   // Commit text edit: cover original text and draw replacement
   const commitTextEdit = (editItem: EditedPdfItem) => {
+    loadPdfFontById(editItem.fontFamily);
     const overlay = overlayCanvasRef.current;
     if (!overlay) return;
     const ctx = overlay.getContext("2d");
@@ -426,11 +426,12 @@ export default function PdfEditorPage() {
         width: 140,
         height: 24,
         fontSize: 18,
-        fontFamily: "sans",
+        fontFamily: fontFamily || "inter",
         textColor: "#000000",
         bgColor: "#ffffff",
         isNew: true,
       });
+      loadPdfFontById(fontFamily || "inter");
       isInteractingRef.current = false;
       return;
     } else if (activeTool === "sign") {
@@ -654,15 +655,16 @@ export default function PdfEditorPage() {
       const dataUrl = canvas.toDataURL("image/png");
       setSavedSignatureUrl(dataUrl);
     } else if (signMode === "type") {
-      // Render typed cursive name to canvas
+      // Render typed cursive name to canvas using chosen script font
       const canvas = document.createElement("canvas");
-      canvas.width = 320;
-      canvas.height = 120;
+      canvas.width = 380;
+      canvas.height = 130;
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        ctx.font = "40px 'Brush Script MT', 'Caveat', cursive";
+        const fontCss = getPdfFontById(signFont).css;
+        ctx.font = `42px ${fontCss}`;
         ctx.fillStyle = "#000000";
-        ctx.fillText(typedSignName, 20, 70);
+        ctx.fillText(typedSignName || "Signature", 20, 75);
         setSavedSignatureUrl(canvas.toDataURL("image/png"));
       }
     }
@@ -1254,6 +1256,9 @@ export default function PdfEditorPage() {
                             .get(currentPage)
                             ?.get(item.id);
 
+                          const targetFont = existingEdit ? existingEdit.fontFamily : item.fontFamily;
+                          loadPdfFontById(targetFont);
+
                           setActiveEditingItem({
                             id: item.id,
                             page: currentPage,
@@ -1264,7 +1269,7 @@ export default function PdfEditorPage() {
                             width: item.width,
                             height: item.height,
                             fontSize: existingEdit ? existingEdit.fontSize : item.fontSize,
-                            fontFamily: existingEdit ? existingEdit.fontFamily : item.fontFamily,
+                            fontFamily: targetFont,
                             textColor: existingEdit ? existingEdit.textColor : "#000000",
                             bgColor: existingEdit ? existingEdit.bgColor : "#ffffff",
                             isBold: existingEdit ? existingEdit.isBold : false,
@@ -1316,23 +1321,18 @@ export default function PdfEditorPage() {
                   className="flex flex-col items-start"
                 >
                   {/* Floating Action Ribbon right above text */}
-                  <div className="absolute bottom-full left-0 mb-2 bg-[#141414] border border-white/20 rounded-xl shadow-2xl p-1.5 flex items-center gap-1.5 z-50 whitespace-nowrap text-xs">
-                    {/* Font Family */}
-                    <select
+                  <div className="absolute bottom-full left-0 mb-2 bg-[#071224]/95 backdrop-blur-xl border border-sky-500/30 rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.85),0_0_20px_rgba(56,189,248,0.2)] p-1.5 flex items-center gap-1.5 z-50 whitespace-nowrap text-xs">
+                    {/* Searchable HUD Font Picker */}
+                    <FontPicker
                       value={activeEditingItem.fontFamily}
-                      onChange={(e) =>
+                      onChange={(newFontId) => {
                         setActiveEditingItem({
                           ...activeEditingItem,
-                          fontFamily: e.target.value,
-                        })
-                      }
-                      className="bg-[#222222] text-white border border-white/10 rounded-lg px-2 py-1 text-xs outline-none cursor-pointer"
-                    >
-                      <option value="sans">Sans-Serif</option>
-                      <option value="serif">Serif</option>
-                      <option value="mono">Monospace</option>
-                      <option value="cursive">Handwriting</option>
-                    </select>
+                          fontFamily: newFontId,
+                        });
+                        loadPdfFontById(newFontId);
+                      }}
+                    />
 
                     {/* Font Size Stepper */}
                     <div className="flex items-center gap-1 bg-[#222222] rounded-lg px-1.5 py-0.5 border border-white/10">
@@ -1497,15 +1497,13 @@ export default function PdfEditorPage() {
                       width: `${Math.max(activeEditingItem.width + 30, 160)}px`,
                       height: `${Math.max(activeEditingItem.height + 6, 30)}px`,
                       fontSize: `${activeEditingItem.fontSize}px`,
-                      fontFamily:
-                        FONT_FAMILIES.find((f) => f.id === activeEditingItem.fontFamily)
-                          ?.css || "sans-serif",
+                      fontFamily: getPdfFontById(activeEditingItem.fontFamily).css,
                       color: activeEditingItem.textColor,
                       fontWeight: activeEditingItem.isBold ? "bold" : "normal",
                       fontStyle: activeEditingItem.isItalic ? "italic" : "normal",
                       backgroundColor: activeEditingItem.bgColor || "#ffffff",
                     }}
-                    className="border-2 border-blue-500 rounded px-1.5 outline-none shadow-2xl text-left"
+                    className="border-2 border-sky-400 rounded px-1.5 outline-none shadow-2xl text-left"
                   />
                 </div>
               )}
@@ -1852,8 +1850,43 @@ export default function PdfEditorPage() {
                   placeholder="Enter full name..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-sky-500/20 text-white text-sm focus:outline-none focus:border-sky-400"
                 />
+
+                {/* Script Font Selection Chips */}
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+                  {[
+                    { id: "caveat", name: "Caveat" },
+                    { id: "dancing-script", name: "Dancing" },
+                    { id: "great-vibes", name: "Great Vibes" },
+                    { id: "pacifico", name: "Pacifico" },
+                    { id: "sacramento", name: "Sacramento" },
+                    { id: "satisfy", name: "Satisfy" },
+                    { id: "alex-brush", name: "Alex Brush" },
+                    { id: "kalam", name: "Kalam" },
+                  ].map((sf) => (
+                    <button
+                      key={sf.id}
+                      type="button"
+                      onClick={() => {
+                        setSignFont(sf.id);
+                        loadPdfFontById(sf.id);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap ${
+                        signFont === sf.id
+                          ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 font-bold shadow-[0_0_10px_rgba(56,189,248,0.4)]"
+                          : "bg-slate-900/60 border border-white/5 text-slate-400 hover:text-white hover:border-sky-500/30"
+                      }`}
+                      style={{ fontFamily: getPdfFontById(sf.id).css }}
+                    >
+                      {sf.name}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="h-28 rounded-2xl bg-white flex items-center justify-center p-4">
-                  <span className="text-3xl text-black font-cursive" style={{ fontFamily: "'Brush Script MT', 'Caveat', cursive" }}>
+                  <span
+                    className="text-3xl text-black font-cursive"
+                    style={{ fontFamily: getPdfFontById(signFont).css }}
+                  >
                     {typedSignName || "Signature Preview"}
                   </span>
                 </div>

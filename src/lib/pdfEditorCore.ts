@@ -1,4 +1,5 @@
 import { PDFDocument } from "pdf-lib";
+import { detectClosestFont } from "./pdfFontMatcher";
 
 export interface TextAnnotation {
   id: string;
@@ -41,6 +42,7 @@ export interface ExtractedPdfText {
   height: number;
   fontSize: number;
   fontFamily: string;
+  rawFontName?: string;
   normX: number;
   normY: number;
   normW: number;
@@ -103,8 +105,7 @@ export async function renderPdfPageToCanvas(
       const height = Math.max((item.height || fontScale) * viewport.scale, fontSize * 1.2);
       const top = Math.max(0, vy - fontSize * 0.85);
 
-      const isSerif = item.fontName?.toLowerCase().includes("serif") || item.fontName?.toLowerCase().includes("times") || item.fontName?.toLowerCase().includes("roman");
-      const isMono = item.fontName?.toLowerCase().includes("mono") || item.fontName?.toLowerCase().includes("courier");
+      const detected = detectClosestFont(item.fontName);
 
       rawItems.push({
         id: `txt-${pageNumber}-${i}`,
@@ -114,7 +115,8 @@ export async function renderPdfPageToCanvas(
         width: Math.round(width),
         height: Math.round(height),
         fontSize,
-        fontFamily: isMono ? "mono" : isSerif ? "serif" : "sans",
+        fontFamily: detected.id,
+        rawFontName: item.fontName,
         normX: vx / viewport.width,
         normY: top / viewport.height,
         normW: width / viewport.width,
