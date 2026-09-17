@@ -39,7 +39,7 @@ const SAMPLE_TERABOX_URL = "https://1024terabox.com/s/1aB2c3D4e5F6g7H8";
 const FAQ_ITEMS = [
   {
     q: "How do I download TeraBox files without installing the mobile or PC app?",
-    a: "TeraBox deliberately blocks downloads on web browsers to force users into installing their software. ToolOut bypasses this lock by extracting the raw CDN streaming and storage endpoints directly. Simply paste your TeraBox share link above, click 'Get Download Link', and click 'Direct Fast Download' to save the file straight from your browser."
+    a: "TeraBox typically prompts users to install desktop or mobile apps for file access. ToolOut provides a convenient web interface by fetching direct CDN streaming and download endpoints for publicly shared links. Simply paste your link above, click 'Get Download Link', and download the file directly from your browser."
   },
   {
     q: "Can I watch TeraBox videos online without downloading the entire file?",
@@ -713,6 +713,17 @@ export default function TeraBoxDownloaderPage() {
               );
             })}
           </div>
+        </section>
+
+        {/* Legal & DMCA Compliance Notice */}
+        <section className="p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] text-xs text-zinc-400 space-y-2">
+          <div className="flex items-center gap-2 text-zinc-200 font-semibold">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>Fair Use &amp; Intellectual Property Notice</span>
+          </div>
+          <p className="leading-relaxed">
+            ToolOut is a neutral web gateway designed exclusively for accessing user-owned or authorized, publicly shared media files. ToolOut does not host, store, catalog, or redistribute files or copyrighted media on any servers. All streaming and download requests connect directly to content provider endpoints. Users are responsible for complying with the terms of service of the content host and all applicable copyright laws. For DMCA notices or inquiries, please contact <a href="mailto:security@toolout.online" className="text-zinc-200 underline">security@toolout.online</a>.
+          </p>
         </section>
 
         {/* Explore More Tools Footer Callout */}

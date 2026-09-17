@@ -1,0 +1,7 @@
+Contact: mailto:security@toolout.online
+Contact: https://toolout.online/contact
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://toolout.online/.well-known/security.txt
+Policy: https://toolout.online/terms
+Acknowledgments: https://toolout.online/about

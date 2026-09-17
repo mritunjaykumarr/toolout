@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "terabox direct download link",
     "terabox video player online",
     "download terabox without app",
-    "terabox link bypass",
+    "terabox link generator",
     "terabox to direct link",
     "terabox fast downloader",
     "terabox video downloader online",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "terashare downloader",
     "terabox link converter",
     "terabox idm download",
-    "terabox bypass app",
+    "terabox web access",
     "terabox online"
   ],
   alternates: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Free TeraBox Downloader & Video Player | ToolOut",
-    description: "Bypass the TeraBox app requirement. Direct high-speed download links and in-browser video streaming.",
+    description: "Fast in-browser access for shared TeraBox links. Direct high-speed download links and in-browser video streaming.",
     images: ["https://toolout.online/og-image.png"],
   }
 };
