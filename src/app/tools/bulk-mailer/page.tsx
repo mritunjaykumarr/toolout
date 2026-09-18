@@ -37,6 +37,7 @@ export default function BulkMailerPage() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [avatarError, setAvatarError] = useState(false);
+  const [dismissDnsNotice, setDismissDnsNotice] = useState(false);
 
   // Campaign state
   const [senderName, setSenderName] = useState("Mritunjay Kumar");
@@ -314,15 +315,27 @@ Lead Architect · https://mritify.online`);
                   </button>
                 </div>
 
-                {currentUser?.email && !currentUser.email.endsWith("@gmail.com") && !currentUser.email.endsWith("@googlemail.com") && (
-                  <div className="mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-start gap-2.5 text-xs text-amber-200">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-amber-300">Custom Domain DNS Check ({currentUser.email.split("@")[1]})</p>
-                      <p className="text-[11px] text-amber-200/90 mt-0.5 leading-relaxed">
-                        Gmail blocks emails from custom domains unless your domain DNS has an SPF record (<code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-100 font-mono">v=spf1 include:_spf.google.com ~all</code>). Without this, recipient mail servers block emails with <span className="font-mono text-rose-300">550 5.7.26 unauthenticated sender</span>.
-                      </p>
+                {currentUser?.email && !currentUser.email.endsWith("@gmail.com") && !currentUser.email.endsWith("@googlemail.com") && !dismissDnsNotice && (
+                  <div className="mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-start justify-between gap-2.5 text-xs text-amber-200">
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <p className="font-semibold text-amber-300">Custom Domain DNS Check ({currentUser.email.split("@")[1]})</p>
+                        </div>
+                        <p className="text-[11px] text-amber-200/90 mt-1 leading-relaxed">
+                          Ensure your domain DNS has Google's SPF TXT record: <code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-100 font-mono select-all">v=spf1 include:_spf.google.com ~all</code> to prevent Gmail 550 delivery blocks. Once configured, you can dismiss this notice.
+                        </p>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => setDismissDnsNotice(true)}
+                      className="text-amber-400/60 hover:text-amber-200 text-xs px-1.5 py-0.5 rounded hover:bg-white/5 cursor-pointer shrink-0"
+                      title="Dismiss notice"
+                    >
+                      ✕
+                    </button>
                   </div>
                 )}
               </div>
