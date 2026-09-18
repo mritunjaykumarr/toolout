@@ -36,6 +36,7 @@ const imageByTool: Record<string, string> = {
   "word-counter": "/banners/tool-word-counter.jpg",
   "case-converter": "/banners/tool-case-converter.jpg",
   "invoice-generator": "/banners/tool-invoice.jpg",
+  "upi-qr-generator": "/banners/tool-upi-qr.jpg",
   "password-generator": "/banners/tool-password-gen.jpg",
 
   // Outreach & Travel
