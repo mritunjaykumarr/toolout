@@ -6,12 +6,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/tools/terabox-downloader"],
+      },
+      {
+        userAgent: "Mediapartners-Google",
+        allow: "/",
+        disallow: ["/api/", "/tools/terabox-downloader"],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/tools/terabox-downloader"],
       },
       {
         userAgent: "Googlebot-Image",
@@ -20,7 +25,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/tools/terabox-downloader"],
       },
       {
         userAgent: "Applebot",

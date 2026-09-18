@@ -64,8 +64,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // App metadata, robots, manifests, and sitemaps (24hr edge cache with 7-day stale revalidation)
-        source: "/(favicon.ico|icon.svg|manifest.webmanifest|robots.txt|sitemap.xml)",
+        // App metadata, robots, manifests, sitemaps, and ads.txt
+        source: "/(favicon.ico|icon.svg|manifest.webmanifest|robots.txt|sitemap.xml|ads.txt)",
         headers: [
           {
             key: "Cache-Control",
@@ -74,8 +74,18 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Public marketing and tool directory pages (cached at Cloudflare edge with background stale-while-revalidate)
-        source: "/(tools|about|contact|privacy|terms)",
+        // Root homepage and core compliance pages
+        source: "/(about|contact|privacy|terms)?",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        // Tool directory and all tool utility pages (cached at edge with background stale-while-revalidate)
+        source: "/tools/:path*",
         headers: [
           {
             key: "Cache-Control",

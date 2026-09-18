@@ -42,12 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.99,
     },
     {
-      url: `${baseUrl}/tools/terabox-downloader`,
-      lastModified: now,
-      changeFrequency: "daily" as const,
-      priority: 0.99,
-    },
-    {
       url: `${baseUrl}/tools/word-counter`,
       lastModified: now,
       changeFrequency: "daily" as const,

@@ -19,8 +19,18 @@ export const metadata: Metadata = {
     "terabox link converter",
     "terabox idm download",
     "terabox web access",
-    "terabox online"
+    "terabox online",
   ],
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   alternates: {
     canonical: "https://toolout.online/tools/terabox-downloader",
   },

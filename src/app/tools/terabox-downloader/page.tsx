@@ -9,7 +9,6 @@ import {
   Terminal, Globe, ChevronDown, ChevronUp, HardDrive, CheckCircle2,
   Tv, Film
 } from "lucide-react";
-import AdSlot from "@/components/AdSlot";
 import EmptyState from "@/components/EmptyState";
 
 interface Mirror {
@@ -582,9 +581,6 @@ export default function TeraBoxDownloaderPage() {
             </div>
           </section>
         )}
-
-        {/* Mid-page Ad Slot */}
-        <AdSlot id="terabox-mid-unit" slotId="terabox-slot-1" />
 
         {/* Feature Grid: Why ToolOut TeraBox Converter? */}
         <section className="space-y-6">

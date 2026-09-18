@@ -79,7 +79,6 @@ export const metadata: Metadata = {
     "json formatter online",
     "image compressor free",
     "tinypng alternative free",
-    "terabox video downloader",
     "client side private tools",
     "toolout",
     "toolout online",
