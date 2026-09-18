@@ -26,6 +26,11 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
+  // Allow Google Auth popups to communicate back to opener window without COOP blocks
+  {
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin-allow-popups",
+  },
   // DNS Prefetch control
   {
     key: "X-DNS-Prefetch-Control",

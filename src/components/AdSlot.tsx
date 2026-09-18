@@ -11,7 +11,7 @@ interface AdSlotProps {
 
 export default function AdSlot({
   id,
-  slotId = "1234567890",
+  slotId,
   format = "auto",
   className = "",
 }: AdSlotProps) {
@@ -19,15 +19,17 @@ export default function AdSlot({
   const pushedRef = useRef(false);
   const [isFilled, setIsFilled] = useState(false);
 
+  // Check if slotId is valid (not undefined, empty, or placeholder "1234567890")
+  const isRealSlot = !!slotId && slotId !== "1234567890" && slotId.trim().length > 0;
+
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !isRealSlot) return;
 
     const isLocal =
       window.location.hostname === "localhost" ||
       window.location.hostname === "127.0.0.1";
 
-    // In local dev with placeholder slot, skip push to avoid 400 network errors
-    if (!pushedRef.current && !(isLocal && slotId === "1234567890")) {
+    if (!pushedRef.current && !isLocal) {
       try {
         const adsbygoogle = (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle || [];
         adsbygoogle.push({});
@@ -62,7 +64,12 @@ export default function AdSlot({
     });
 
     return () => observer.disconnect();
-  }, [slotId]);
+  }, [slotId, isRealSlot]);
+
+  // If no real slotId is provided, don't render invalid adsbygoogle element to prevent 400 errors
+  if (!isRealSlot) {
+    return null;
+  }
 
   return (
     <aside

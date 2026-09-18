@@ -284,33 +284,47 @@ Lead Architect · https://mritify.online`);
             </div>
 
             {currentUser ? (
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#111111] border border-white/10">
-                <div className="flex items-center gap-3">
-                  {currentUser.photoURL && !avatarError ? (
-                    <img
-                      src={currentUser.photoURL}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      onError={() => setAvatarError(true)}
-                      className="w-10 h-10 rounded-full border border-white/10 object-cover shrink-0"
-                    />
-                  ) : (
-                    <div className="w-10 h-10 rounded-full bg-white text-black font-bold flex items-center justify-center text-sm shrink-0">
-                      {(currentUser.displayName || currentUser.email || "U").charAt(0).toUpperCase()}
+              <div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#111111] border border-white/10">
+                  <div className="flex items-center gap-3">
+                    {currentUser.photoURL && !avatarError ? (
+                      <img
+                        src={currentUser.photoURL}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        onError={() => setAvatarError(true)}
+                        className="w-10 h-10 rounded-full border border-white/10 object-cover shrink-0"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-white text-black font-bold flex items-center justify-center text-sm shrink-0">
+                        {(currentUser.displayName || currentUser.email || "U").charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <div>
+                      <div className="font-semibold text-white text-sm">{currentUser.displayName || "Google Account"}</div>
+                      <div className="text-xs text-zinc-400 font-mono">{currentUser.email}</div>
                     </div>
-                  )}
-                  <div>
-                    <div className="font-semibold text-white text-sm">{currentUser.displayName || "Google Account"}</div>
-                    <div className="text-xs text-zinc-400 font-mono">{currentUser.email}</div>
                   </div>
+                  <button
+                    onClick={handleSignOut}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Disconnect</span>
+                  </button>
                 </div>
-                <button
-                  onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>Disconnect</span>
-                </button>
+
+                {currentUser?.email && !currentUser.email.endsWith("@gmail.com") && !currentUser.email.endsWith("@googlemail.com") && (
+                  <div className="mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-start gap-2.5 text-xs text-amber-200">
+                    <AlertCircle className="w-4 h-4 shrink-0 text-amber-400 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-amber-300">Custom Domain DNS Check ({currentUser.email.split("@")[1]})</p>
+                      <p className="text-[11px] text-amber-200/90 mt-0.5 leading-relaxed">
+                        Gmail blocks emails from custom domains unless your domain DNS has an SPF record (<code className="bg-black/40 px-1.5 py-0.5 rounded text-amber-100 font-mono">v=spf1 include:_spf.google.com ~all</code>). Without this, recipient mail servers block emails with <span className="font-mono text-rose-300">550 5.7.26 unauthenticated sender</span>.
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="space-y-3">
