@@ -38,6 +38,16 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/tools/terabox-downloader"],
       },
       {
+        userAgent: "Slurp",
+        allow: "/",
+        disallow: ["/api/", "/tools/terabox-downloader"],
+      },
+      {
+        userAgent: "YandexBot",
+        allow: "/",
+        disallow: ["/api/", "/tools/terabox-downloader"],
+      },
+      {
         userAgent: "Applebot",
         allow: "/",
         disallow: ["/api/"],
