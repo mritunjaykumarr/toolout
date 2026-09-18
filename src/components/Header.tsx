@@ -16,6 +16,7 @@ const links = [
 export default function Header() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(true);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -46,6 +47,53 @@ export default function Header() {
       }`}
       style={menuOpen ? { backgroundColor: "#07101c" } : undefined}
     >
+      {/* Indian Pride Responsive Announcement Banner */}
+      {bannerVisible && (
+        <aside
+          aria-label="Made in India Announcement"
+          className="relative z-50 border-b border-orange-500/20 bg-gradient-to-r from-orange-950/70 via-slate-900/90 to-emerald-950/70 backdrop-blur-md"
+        >
+          {/* Top Indian Tricolor Micro-Line */}
+          <div className="h-[2.5px] w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808]" />
+
+          <div className="safe-container flex items-center justify-between gap-3 py-1.5 text-[11px] sm:text-xs">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 border border-slate-700 shadow-sm text-xs select-none">
+                🇮🇳
+              </span>
+              <span className="font-semibold text-white truncate">
+                Proudly Built in India{" "}
+                <span className="hidden sm:inline font-normal text-slate-300">
+                  • 100% Free &amp; Private Tools for Students, Aspirants &amp; Cyber Cafes
+                </span>
+              </span>
+              <span className="hidden lg:inline-flex items-center rounded-full bg-gradient-to-r from-orange-500/20 via-white/10 to-emerald-500/20 border border-orange-400/30 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                #DigitalBharat
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                href="/#tool-directory"
+                className="inline-flex items-center gap-1 font-semibold text-sky-300 hover:text-white transition-colors"
+              >
+                <span>Explore Bharat Tools</span>
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setBannerVisible(false)}
+                className="p-1 text-slate-400 hover:text-white rounded transition-colors cursor-pointer"
+                aria-label="Dismiss banner"
+                title="Dismiss"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
+
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-sky-200 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950">Skip to content</a>
       <div className="safe-container flex h-[4.25rem] shrink-0 items-center justify-between gap-3">
         <Link href="/" className="group inline-flex shrink-0 items-center gap-2.5" aria-label="ToolOut home" onClick={() => setMenuOpen(false)}>
