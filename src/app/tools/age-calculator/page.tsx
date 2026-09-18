@@ -247,51 +247,51 @@ export default function AgeCalculatorPage() {
     >
       <div className="space-y-6">
         {/* Input Card */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 shadow-xs">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {/* Date of birth */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-sky-400" />
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <Calendar className="h-4 w-4 text-sky-600 dark:text-sky-400" />
                 Date of Birth (as per 10th marksheet)
               </label>
               <input
                 type="date"
                 value={dobString}
                 onChange={(e) => setDobString(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
               />
             </div>
 
             {/* Age As On Cut-Off Date */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-emerald-400" />
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <Clock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 Age As On (Recruitment Cut-Off Date)
               </label>
               <input
                 type="date"
                 value={asOnDateString}
                 onChange={(e) => setAsOnDateString(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
               />
             </div>
 
             {/* Reservation Category */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                <Award className="h-4 w-4 text-amber-400" />
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <Award className="h-4 w-4 text-amber-500 dark:text-amber-400" />
                 Candidate Reservation Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as any)}
-                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none"
+                className="mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
               >
-                <option value="gen">General / EWS (No age relaxation)</option>
-                <option value="obc">OBC Non-Creamy Layer (+3 Years Relaxation)</option>
-                <option value="sc-st">SC / ST (+5 Years Relaxation)</option>
-                <option value="pwd">PwD Candidates (+10 Years Relaxation)</option>
+                <option value="gen" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">General / EWS (No age relaxation)</option>
+                <option value="obc" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">OBC Non-Creamy Layer (+3 Years Relaxation)</option>
+                <option value="sc-st" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">SC / ST (+5 Years Relaxation)</option>
+                <option value="pwd" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">PwD Candidates (+10 Years Relaxation)</option>
               </select>
             </div>
           </div>
@@ -417,14 +417,14 @@ export default function AgeCalculatorPage() {
               </div>
 
               <div>
-                <label className="text-xs text-slate-400">Select Exam to Test:</label>
+                <label className="text-xs text-slate-600 dark:text-slate-400">Select Exam to Test:</label>
                 <select
                   value={selectedExam}
                   onChange={(e) => setSelectedExam(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
                 >
                   {EXAM_PRESETS.map((e) => (
-                    <option key={e.id} value={e.id}>
+                    <option key={e.id} value={e.id} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
                       {e.name}
                     </option>
                   ))}

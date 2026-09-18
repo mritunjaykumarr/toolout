@@ -394,8 +394,8 @@ export default function DocToPdfPage() {
         {/* Top Target Size & Filter Bar */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {/* Target KB Presets */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-            <label className="text-xs font-semibold text-slate-300">Target Maximum File Size</label>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Target Maximum File Size</label>
             <div className="mt-2 grid grid-cols-3 gap-2">
               <button
                 type="button"
@@ -403,7 +403,7 @@ export default function DocToPdfPage() {
                 className={`py-1.5 rounded-lg text-xs font-semibold border ${
                   targetKb === 100
                     ? "border-sky-500 bg-sky-500 text-slate-950 shadow"
-                    : "border-slate-700 bg-slate-800 text-slate-300 hover:text-white"
+                    : "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 &lt; 100 KB
@@ -414,7 +414,7 @@ export default function DocToPdfPage() {
                 className={`py-1.5 rounded-lg text-xs font-semibold border ${
                   targetKb === 200
                     ? "border-sky-500 bg-sky-500 text-slate-950 shadow"
-                    : "border-slate-700 bg-slate-800 text-slate-300 hover:text-white"
+                    : "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 &lt; 200 KB ★
@@ -425,43 +425,43 @@ export default function DocToPdfPage() {
                 className={`py-1.5 rounded-lg text-xs font-semibold border ${
                   targetKb === 500
                     ? "border-sky-500 bg-sky-500 text-slate-950 shadow"
-                    : "border-slate-700 bg-slate-800 text-slate-300 hover:text-white"
+                    : "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 &lt; 500 KB
               </button>
             </div>
-            <p className="mt-1.5 text-[11px] text-slate-400">&lt; 200 KB is standard for 90% of exam portals</p>
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">&lt; 200 KB is standard for 90% of exam portals</p>
           </div>
 
           {/* Scanner Enhancement Filter */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-            <label className="text-xs font-semibold text-slate-300">Document Scanner Filter</label>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Document Scanner Filter</label>
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value as any)}
-              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
             >
-              <option value="magic">Magic Clean (Whiten Background + Darken Ink)</option>
-              <option value="bw">High Contrast Black & White (Smallest Size)</option>
-              <option value="grayscale">Smooth Grayscale</option>
-              <option value="color">Original Color</option>
+              <option value="magic" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Magic Clean (Whiten Background + Darken Ink)</option>
+              <option value="bw" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">High Contrast Black &amp; White (Smallest Size)</option>
+              <option value="grayscale" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Smooth Grayscale</option>
+              <option value="color" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Original Color</option>
             </select>
-            <p className="mt-1.5 text-[11px] text-slate-400">Cleans low-light shadows from phone photos</p>
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Cleans low-light shadows from phone photos</p>
           </div>
 
           {/* Page Layout Mode */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-            <label className="text-xs font-semibold text-slate-300">Page Layout Arrangement</label>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Page Layout Arrangement</label>
             <select
               value={layoutMode}
               onChange={(e) => setLayoutMode(e.target.value as any)}
-              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
             >
-              <option value="one-per-page">Standard (1 Document per A4 Page)</option>
-              <option value="two-in-one">2-in-1 Compact (Aadhaar Front + Back on 1 Page)</option>
+              <option value="one-per-page" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Standard (1 Document per A4 Page)</option>
+              <option value="two-in-one" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">2-in-1 Compact (Aadhaar Front + Back on 1 Page)</option>
             </select>
-            <p className="mt-1.5 text-[11px] text-slate-400">Great for front & back ID card proofs</p>
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Great for front &amp; back ID card proofs</p>
           </div>
         </div>
 

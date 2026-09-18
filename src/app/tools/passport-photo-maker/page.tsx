@@ -350,49 +350,49 @@ export default function PassportPhotoMakerPage() {
         {/* Top Control Grid */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Spec selector */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-            <label className="text-xs font-semibold text-slate-300">Photo Size Standard</label>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Photo Size Standard</label>
             <select
               value={selectedSpec}
               onChange={(e) => setSelectedSpec(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
             >
               {PASSPORT_SPECS.map((s) => (
-                <option key={s.id} value={s.id}>
+                <option key={s.id} value={s.id} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
                   {s.name}
                 </option>
               ))}
             </select>
-            <p className="mt-1.5 text-[11px] text-slate-400">{spec.desc}</p>
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">{spec.desc}</p>
           </div>
 
           {/* Paper Format */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-            <label className="text-xs font-semibold text-slate-300">Print Paper Format</label>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Print Paper Format</label>
             <select
               value={paperFormat}
               onChange={(e) => setPaperFormat(e.target.value as any)}
-              className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+              className="mt-2 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"
             >
-              <option value="4x6-8">4×6 Photo Paper (8 Photos - 2×4 Grid)</option>
-              <option value="4x6-6">4×6 Photo Paper (6 Photos - 2×3 Grid)</option>
-              <option value="a4-16">A4 Sheet Paper (16 Photos - 4×4 Grid)</option>
-              <option value="single">Single Photo (1 Individual Passport Photo)</option>
+              <option value="4x6-8" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">4×6 Photo Paper (8 Photos - 2×4 Grid)</option>
+              <option value="4x6-6" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">4×6 Photo Paper (6 Photos - 2×3 Grid)</option>
+              <option value="a4-16" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">A4 Sheet Paper (16 Photos - 4×4 Grid)</option>
+              <option value="single" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Single Photo (1 Individual Passport Photo)</option>
             </select>
-            <p className="mt-1.5 text-[11px] text-slate-400">Standard for cyber cafe photo printers</p>
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Standard for cyber cafe photo printers</p>
           </div>
 
           {/* Background color */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-            <label className="text-xs font-semibold text-slate-300">Background Tint</label>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs">
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Background Tint</label>
             <div className="mt-2 grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => setBgColor("white")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium border flex items-center justify-center gap-1.5 ${
                   bgColor === "white"
-                    ? "border-sky-500 bg-white text-slate-950 font-bold"
-                    : "border-slate-700 bg-slate-800 text-slate-300"
+                    ? "border-sky-500 bg-white text-slate-950 font-bold shadow-xs"
+                    : "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 <span className="h-3 w-3 rounded-full bg-white border border-slate-300 inline-block" />
@@ -403,8 +403,8 @@ export default function PassportPhotoMakerPage() {
                 onClick={() => setBgColor("blue")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium border flex items-center justify-center gap-1.5 ${
                   bgColor === "blue"
-                    ? "border-sky-500 bg-sky-400 text-slate-950 font-bold"
-                    : "border-slate-700 bg-slate-800 text-slate-300"
+                    ? "border-sky-500 bg-sky-400 text-slate-950 font-bold shadow-xs"
+                    : "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 <span className="h-3 w-3 rounded-full bg-sky-400 inline-block" />
@@ -415,8 +415,8 @@ export default function PassportPhotoMakerPage() {
                 onClick={() => setBgColor("grey")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium border flex items-center justify-center gap-1.5 ${
                   bgColor === "grey"
-                    ? "border-sky-500 bg-slate-300 text-slate-950 font-bold"
-                    : "border-slate-700 bg-slate-800 text-slate-300"
+                    ? "border-sky-500 bg-slate-300 text-slate-950 font-bold shadow-xs"
+                    : "border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 <span className="h-3 w-3 rounded-full bg-slate-300 inline-block" />
@@ -426,16 +426,16 @@ export default function PassportPhotoMakerPage() {
           </div>
 
           {/* Border / Cut marks */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col justify-between">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 shadow-xs flex flex-col justify-between">
             <div>
-              <label className="text-xs font-semibold text-slate-300">Cutting Lines</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Cutting Lines</label>
               <div className="mt-2.5 flex items-center justify-between">
-                <span className="text-xs text-slate-400">Scissor cut borders</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">Scissor cut borders</span>
                 <input
                   type="checkbox"
                   checked={showBorders}
                   onChange={(e) => setShowBorders(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-700 text-sky-500 focus:ring-0 cursor-pointer"
+                  className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-sky-500 focus:ring-0 cursor-pointer"
                 />
               </div>
             </div>
@@ -446,10 +446,10 @@ export default function PassportPhotoMakerPage() {
         {/* Workspace Split */}
         <div className="grid gap-6 lg:grid-cols-12 items-start">
           {/* Upload & Alignment Controls */}
-          <div className="lg:col-span-5 space-y-5 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6">
-            <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Camera className="h-4 w-4 text-sky-400" />
-              Upload & Adjust Photo
+          <div className="lg:col-span-5 space-y-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-5 sm:p-6 shadow-xs">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <Camera className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+              Upload &amp; Adjust Photo
             </h3>
 
             {/* Upload Box */}
@@ -467,15 +467,15 @@ export default function PassportPhotoMakerPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full flex flex-col items-center justify-center p-6 rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-500 bg-slate-800/40 hover:bg-slate-800/70 transition-all text-center cursor-pointer"
+                className="w-full flex flex-col items-center justify-center p-6 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-500 bg-slate-50 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all text-center cursor-pointer"
               >
-                <div className="h-12 w-12 rounded-full bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                   <Upload className="h-6 w-6" />
                 </div>
-                <p className="mt-3 text-xs sm:text-sm font-semibold text-white">
+                <p className="mt-3 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">
                   {file ? "Change Photo" : "Upload Portrait / Selfie"}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                   {file ? file.name : "JPEG, PNG or WebP"}
                 </p>
               </button>
@@ -483,11 +483,11 @@ export default function PassportPhotoMakerPage() {
 
             {/* Zoom & Position controls */}
             {imgElement && (
-              <div className="space-y-4 pt-2 border-t border-slate-800">
+              <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-slate-300">
+                  <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                     <span className="flex items-center gap-1.5">
-                      <ZoomIn className="h-3.5 w-3.5 text-sky-400" /> Face Zoom
+                      <ZoomIn className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" /> Face Zoom
                     </span>
                     <span>{Math.round(zoom * 100)}%</span>
                   </div>
@@ -503,9 +503,9 @@ export default function PassportPhotoMakerPage() {
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-slate-300">
+                  <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                     <span className="flex items-center gap-1.5">
-                      <Move className="h-3.5 w-3.5 text-sky-400" /> Vertical Position
+                      <Move className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" /> Vertical Position
                     </span>
                     <span>{panY}px</span>
                   </div>
@@ -520,9 +520,9 @@ export default function PassportPhotoMakerPage() {
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs font-medium text-slate-300">
+                  <div className="flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
                     <span className="flex items-center gap-1.5">
-                      <Move className="h-3.5 w-3.5 text-sky-400" /> Horizontal Position
+                      <Move className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" /> Horizontal Position
                     </span>
                     <span>{panX}px</span>
                   </div>
@@ -540,21 +540,21 @@ export default function PassportPhotoMakerPage() {
           </div>
 
           {/* Live Sheet Preview & Export */}
-          <div className="lg:col-span-7 space-y-5 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6">
+          <div className="lg:col-span-7 space-y-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-5 sm:p-6 shadow-xs">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-                <Printer className="h-4 w-4 text-emerald-400" />
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                <Printer className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 Printable Sheet Preview
               </h3>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 {paperFormat === "single" ? "1 Photo" : paperFormat.startsWith("4x6") ? "4×6 Inch Sheet" : "A4 Sheet"}
               </span>
             </div>
 
             {/* Display Box */}
-            <div className="min-h-[380px] flex flex-col items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-center overflow-hidden">
+            <div className="min-h-[380px] flex flex-col items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-4 text-center overflow-hidden">
               {sheetPreviewUrl ? (
-                <div className="relative inline-block border-2 border-slate-500 rounded shadow-2xl overflow-hidden bg-white max-w-full">
+                <div className="relative inline-block border-2 border-slate-400 dark:border-slate-500 rounded shadow-2xl overflow-hidden bg-white max-w-full">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={sheetPreviewUrl}
@@ -564,10 +564,10 @@ export default function PassportPhotoMakerPage() {
                 </div>
               ) : (
                 <div className="text-slate-500 space-y-2 p-8">
-                  <div className="h-12 w-12 rounded-full bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+                  <div className="h-12 w-12 rounded-full bg-slate-200 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-500 dark:text-slate-400">
                     <Grid className="h-6 w-6" />
                   </div>
-                  <p className="text-xs sm:text-sm font-medium text-slate-400">
+                  <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
                     Upload a portrait to generate your printable sheet
                   </p>
                   <p className="text-[11px] text-slate-500 max-w-xs">
@@ -593,7 +593,7 @@ export default function PassportPhotoMakerPage() {
                 type="button"
                 onClick={handleDownloadJpeg}
                 disabled={!sheetPreviewUrl || isProcessing}
-                className="py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="h-4 w-4" />
                 Download High-Res JPEG
