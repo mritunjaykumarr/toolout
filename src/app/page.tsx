@@ -381,47 +381,35 @@ function HomeContent() {
 
           <div className="hero-workflow-card">
             <div className="hero-art relative group overflow-hidden" aria-hidden="true">
-              {/* Background CRO Hero Banner */}
+              {/* ToolOut Productivity Suite 3D Workspace Illustration */}
               <img
-                src="/images/toolout-cro-hero.jpg"
-                alt="ToolOut Online Productivity Workspace Preview"
+                src="/images/toolout-hero-workspace.jpg"
+                alt="ToolOut Online Productivity Workspace Preview - Passport Photo Grid, Private Document Shield, ATS Resume"
                 width={640}
                 height={420}
                 loading="eager"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060e1a]/95 via-[#060e1a]/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060e1a]/85 via-transparent to-black/25 pointer-events-none" />
 
               {/* Top Floating Trust & Rating Badges */}
               <div className="absolute top-2.5 inset-x-3 flex items-center justify-between gap-2 z-10">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 shadow-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-emerald-500/40 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 shadow-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Instant Local Engine
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-400/30 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 shadow-sm">
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-amber-400/40 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 shadow-md">
                   ★ 4.9 (2.8k+ reviews)
                 </span>
               </div>
 
-              {/* Center Interactive Conversion Highlights */}
-              <div className="absolute top-11 inset-x-3 flex flex-wrap items-center gap-2 z-10 pointer-events-none">
-                <div className="rounded-lg bg-slate-950/90 backdrop-blur-md border border-sky-400/40 px-2.5 py-1 text-[10px] font-bold text-sky-200 shadow-md flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 text-sky-300" />
-                  ATS Resume 98% Pass
-                </div>
-                <div className="rounded-lg bg-slate-950/90 backdrop-blur-md border border-emerald-400/40 px-2.5 py-1 text-[10px] font-bold text-emerald-200 shadow-md flex items-center gap-1.5">
-                  <CheckCircle2 className="h-3 w-3 text-emerald-300" />
-                  Govt Photo 20–50 KB
-                </div>
-              </div>
-
               {/* Bottom Caption Bar */}
               <div className="hero-art__caption">
-                <span className="flex items-center gap-1.5 text-[11px] font-bold text-white">
+                <span className="flex items-center gap-1.5 text-[11px] font-bold text-white drop-shadow-xs">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                   100% Private in Browser
                 </span>
-                <span className="font-bold text-[10px] uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-400/40">
+                <span className="font-bold text-[10px] uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-400/40 px-2.5 py-0.5 rounded-full shadow-sm">
                   Zero Watermark
                 </span>
               </div>
