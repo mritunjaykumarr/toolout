@@ -19,7 +19,14 @@ export default function Footer() {
           </div>
           {footerGroups.map((group) => <div key={group.title}><h2 className="text-xs font-bold uppercase tracking-[.13em] text-slate-300">{group.title}</h2><ul className="mt-4 space-y-2.5">{group.links.map((link) => <li key={link.href}><Link href={link.href} className="text-xs text-slate-400 transition-colors hover:text-sky-200">{link.label}</Link></li>)}</ul></div>)}
         </div>
-        <div className="mt-10 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-sky-300" />© {new Date().getFullYear()} ToolOut. Built for useful work.</div><div className="flex items-center gap-4"><Link href="https://mritify.online" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-sky-200">Mritunjay Kumar <ArrowUpRight className="h-3 w-3" /></Link><Link href="https://github.com/mritunjaykumarr" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-sky-200">GitHub <ArrowUpRight className="h-3 w-3" /></Link></div></div>
+        <div className="mt-10 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-sky-300" />© {new Date().getFullYear()} ToolOut. Built for useful work.</div>
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-700/60 bg-slate-900 px-2 py-0.5 text-[11px] text-slate-300">
+              <span className="text-sm leading-none">🇮🇳</span> Engineered in India
+            </span>
+          </div>
+          <div className="flex items-center gap-4"><Link href="https://mritify.online" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-sky-200">Mritunjay Kumar <ArrowUpRight className="h-3 w-3" /></Link><Link href="https://github.com/mritunjaykumarr" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-sky-200">GitHub <ArrowUpRight className="h-3 w-3" /></Link></div></div>
       </div>
     </footer>
   );

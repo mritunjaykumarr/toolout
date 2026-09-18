@@ -194,7 +194,12 @@ function HomeContent() {
         <div className="home-hero__glow" aria-hidden="true" />
         <div className="safe-container relative z-10 grid items-center gap-12 py-16 lg:grid-cols-[1.08fr_.92fr] lg:py-24">
           <div className="max-w-2xl relative z-20">
-            <div className="eyebrow"><ShieldCheck className="h-3.5 w-3.5" /> Private tools. Clear results.</div>
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="eyebrow"><ShieldCheck className="h-3.5 w-3.5" /> Private tools. Clear results.</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/20 bg-gradient-to-r from-orange-500/10 via-white/5 to-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-slate-200">
+                <span className="text-sm leading-none">🇮🇳</span> Built in India for the World
+              </span>
+            </div>
             <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.04]">
               Free online tools, <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">made beautifully simple.</span>
             </h1>

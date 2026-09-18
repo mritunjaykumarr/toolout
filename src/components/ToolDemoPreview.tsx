@@ -1,8 +1,15 @@
 interface ToolDemoPreviewProps { toolId: string; category: string; }
 
 const imageByTool: Record<string, string> = {
+  // Career & Hiring
   "resume-builder": "/banners/trending-resume.jpg",
+  "ats-checker": "/banners/trending-ats.jpg",
   "recruiter-matcher": "/banners/trending-ats.jpg",
+  "biodata-maker": "/banners/tool-biodata.jpg",
+  "age-calculator": "/banners/tool-age-calc.jpg",
+  "exam-photo-resizer": "/banners/tool-exam-photo.jpg",
+
+  // PDF & Media
   "pdf-editor": "/banners/trending-pdf.jpg",
   "pdf-suite": "/banners/trending-pdf.jpg",
   "pdf-compressor": "/banners/trending-pdf.jpg",
@@ -10,7 +17,30 @@ const imageByTool: Record<string, string> = {
   "pdf-to-word": "/banners/trending-converter.jpg",
   "file-converter": "/banners/trending-converter.jpg",
   "image-resizer": "/banners/trending-image.jpg",
+  "passport-photo-maker": "/banners/tool-passport-photo.jpg",
+  "doc-to-pdf": "/banners/tool-doc-to-pdf.jpg",
+
+  // Developer & Code
+  "json-to-ts": "/banners/tool-json-to-ts.jpg",
+  "json-formatter": "/banners/tool-json-formatter.jpg",
+  "diff-checker": "/banners/tool-diff-checker.jpg",
+  "playground": "/banners/tool-playground.jpg",
+  "dev-utils": "/banners/tool-dev-utils.jpg",
+
+  // Web & Domain
+  "og-preview": "/banners/tool-og-preview.jpg",
+  "domain-checker": "/banners/tool-domain-checker.jpg",
+  "qr-code-generator": "/banners/tool-qr-code.jpg",
+
+  // Text & Business
+  "word-counter": "/banners/tool-word-counter.jpg",
+  "case-converter": "/banners/tool-case-converter.jpg",
+  "invoice-generator": "/banners/tool-invoice.jpg",
+  "password-generator": "/banners/tool-password-gen.jpg",
+
+  // Outreach & Travel
   "bulk-mailer": "/banners/trending-mailer.jpg",
+  "irctc": "/banners/tool-irctc.jpg",
 };
 
 const labelByCategory: Record<string, string> = {
