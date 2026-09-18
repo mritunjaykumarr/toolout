@@ -471,23 +471,47 @@ html.light .hero-search-dropdown .search-drop-pill:hover {
   background-color: #f0f9ff !important;
   color: #0284c7 !important;
 }
+html.light .home-hero span.border-orange-500\/20,
+html.light .home-hero span.border-orange-500\/30 {
+  background: #ffedd5 !important;
+  border-color: #fdba74 !important;
+  color: #7c2d12 !important;
+}
 html.light .hero-workflow-card {
   border: 1px solid #e2e8f0;
   background: #ffffff;
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.06);
 }
+html.light .hero-workflow-card h2 {
+  color: #0f172a !important;
+}
+html.light .hero-workflow-card p.text-sky-200,
+html.light .hero-workflow-card .text-sky-200 {
+  color: #0369a1 !important;
+}
+html.light .hero-workflow-card .text-emerald-200 {
+  color: #065f46 !important;
+}
+html.light .hero-workflow-card .border-white\/10 {
+  border-color: #e2e8f0 !important;
+}
 html.light .hero-art {
-  border-color: #e2e8f0;
-  background: #f1f5f9;
+  border-color: #cbd5e1;
+  background: #0a1829;
 }
 html.light .hero-art::after {
-  background: linear-gradient(180deg, transparent 38%, rgba(255, 255, 255, 0.95));
+  background: linear-gradient(180deg, transparent 25%, rgba(6, 14, 26, 0.92)) !important;
 }
-html.light .hero-art__caption { color: #0f172a; }
+html.light .hero-art__caption {
+  color: #ffffff !important;
+}
+html.light .hero-art__caption span {
+  color: #ffffff !important;
+}
 html.light .hero-art__caption span:last-child {
-  border-color: rgba(2, 132, 199, 0.25);
-  background: rgba(2, 132, 199, 0.08);
-  color: #0369a1;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  background: rgba(8, 23, 42, 0.9) !important;
+  color: #7dd3fc !important;
 }
 html.light .quick-start-card {
   border: 1px solid #e2e8f0;
@@ -664,6 +688,8 @@ html.light .tool-product-shell :is([class*="bg-[#050505]"], [class*="bg-[#070707
 }
 html.light .tool-product-shell [class*="border-white"],
 html.light .tool-product-shell [class*="border-slate-700"],
+html.light .tool-product-shell [class*="border-slate-800"],
+html.light .tool-product-shell [class*="border-slate-900"],
 html.light .tool-product-shell [class*="border-zinc-800"] {
   border-color: #e2e8f0 !important;
 }

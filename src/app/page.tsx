@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
+import IndiaFlag from "@/components/IndiaFlag";
 
 const TOOLS: ToolItemData[] = [
   { id: "exam-photo-resizer", title: "Govt Exam Photo & Signature Resizer", category: "career-hiring", categoryLabel: "Career", desc: "Compress candidate photos and signatures to exact 20-50 KB with Name & Date (DOP) stamp.", path: "/tools/exam-photo-resizer", icon: FileCheck, tags: ["Exam", "SSC", "UPSC", "Photo"], badge: "Trending", isTrending: true },
@@ -196,8 +197,8 @@ function HomeContent() {
           <div className="max-w-2xl relative z-20">
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span className="eyebrow"><ShieldCheck className="h-3.5 w-3.5" /> Private tools. Clear results.</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/20 bg-gradient-to-r from-orange-500/10 via-white/5 to-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-slate-200">
-                <span className="text-sm leading-none">🇮🇳</span> Built in India for the World
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-100/80 dark:bg-gradient-to-r dark:from-orange-500/10 dark:via-white/5 dark:to-emerald-500/10 dark:border-orange-500/20 px-3 py-1 text-[11px] font-bold text-amber-950 dark:text-slate-200 shadow-xs">
+                <IndiaFlag className="h-3 w-[18px] rounded-[2px] shadow-sm shrink-0" /> Built in India for the World
               </span>
             </div>
             <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.04]">
@@ -359,8 +360,8 @@ function HomeContent() {
               </div>
 
               {/* Quick Suggestion Chips */}
-              <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-                <span>Try:</span>
+              <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+                <span className="font-medium text-slate-700 dark:text-slate-400">Try:</span>
                 {["merge PDF", "resume", "JSON", "invoice", "QR code"].map((tag) => (
                   <button
                     key={tag}
@@ -369,7 +370,7 @@ function HomeContent() {
                       setSearchQuery(tag);
                       setIsFocused(true);
                     }}
-                    className="rounded-md border border-slate-700/80 bg-slate-900/60 px-2 py-0.5 text-xs text-sky-200 hover:border-sky-400/50 hover:bg-sky-500/10 transition-colors cursor-pointer"
+                    className="rounded-md border border-slate-300 dark:border-slate-700/80 bg-white/90 dark:bg-slate-900/60 px-2 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-200 hover:border-sky-400 hover:bg-sky-50 dark:hover:border-sky-400/50 dark:hover:bg-sky-500/10 transition-colors cursor-pointer shadow-xs"
                   >
                     {tag}
                   </button>
@@ -379,19 +380,60 @@ function HomeContent() {
           </div>
 
           <div className="hero-workflow-card">
-            <div className="hero-art" aria-hidden="true">
+            <div className="hero-art relative group overflow-hidden" aria-hidden="true">
+              {/* Background CRO Hero Banner */}
               <img
-                src="/images/toolout-hero-v3.png"
+                src="/images/toolout-cro-hero.jpg"
                 alt="ToolOut Online Productivity Workspace Preview"
                 width={640}
                 height={420}
                 loading="eager"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="hero-art__caption"><span>One calm place for useful work</span><span>Private by design</span></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060e1a]/95 via-[#060e1a]/50 to-transparent" />
+
+              {/* Top Floating Trust & Rating Badges */}
+              <div className="absolute top-2.5 inset-x-3 flex items-center justify-between gap-2 z-10">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Instant Local Engine
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-400/30 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200 shadow-sm">
+                  ★ 4.9 (2.8k+ reviews)
+                </span>
+              </div>
+
+              {/* Center Interactive Conversion Highlights */}
+              <div className="absolute top-11 inset-x-3 flex flex-wrap items-center gap-2 z-10 pointer-events-none">
+                <div className="rounded-lg bg-slate-950/90 backdrop-blur-md border border-sky-400/40 px-2.5 py-1 text-[10px] font-bold text-sky-200 shadow-md flex items-center gap-1.5">
+                  <Sparkles className="h-3 w-3 text-sky-300" />
+                  ATS Resume 98% Pass
+                </div>
+                <div className="rounded-lg bg-slate-950/90 backdrop-blur-md border border-emerald-400/40 px-2.5 py-1 text-[10px] font-bold text-emerald-200 shadow-md flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3 w-3 text-emerald-300" />
+                  Govt Photo 20–50 KB
+                </div>
+              </div>
+
+              {/* Bottom Caption Bar */}
+              <div className="hero-art__caption">
+                <span className="flex items-center gap-1.5 text-[11px] font-bold text-white">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                  100% Private in Browser
+                </span>
+                <span className="font-bold text-[10px] uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-400/40">
+                  Zero Watermark
+                </span>
+              </div>
             </div>
-            <div className="flex items-center justify-between border-b border-white/10 pb-5">
-              <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">Start here</p><h2 className="mt-1 text-xl font-semibold text-white">Choose your next task</h2></div>
-              <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">No account needed</span>
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-700 dark:text-sky-200">Start here</p>
+                <h2 className="mt-1 text-xl font-semibold text-slate-900 dark:text-white">Choose your next task</h2>
+              </div>
+              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-200 dark:border-emerald-500/20 shadow-xs">
+                No account needed
+              </span>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {QUICK_STARTS.map((item) => {
@@ -399,7 +441,7 @@ function HomeContent() {
                 return <button key={item.label} type="button" onClick={() => { setActiveCategory("all"); setSearchQuery(item.query); document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth" }); }} className="quick-start-card"><span><Icon className="h-4 w-4" /></span><span>{item.label}</span><ArrowRight className="h-4 w-4" /></button>;
               })}
             </div>
-            <div className="mt-5 grid grid-cols-3 gap-3 border-t border-white/10 pt-5 text-center">
+            <div className="mt-5 grid grid-cols-3 gap-3 border-t border-slate-200 dark:border-white/10 pt-5 text-center">
               <div><strong>{TOOLS.length}+</strong><span>tools</span></div><div><strong>Local</strong><span>processing</span></div><div><strong>Free</strong><span>to use</span></div>
             </div>
           </div>
@@ -433,7 +475,7 @@ function HomeContent() {
                 <Sliders className="h-3.5 w-3.5" />
                 <span>Categories</span>
               </button>
-              <div className="rounded-full border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs sm:text-sm text-slate-300"><strong className="text-white">{filteredTools.length}</strong> {filteredTools.length === 1 ? "tool" : "tools"} available</div>
+              <div className="rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/70 px-3.5 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 shadow-xs"><strong className="text-slate-950 dark:text-white">{filteredTools.length}</strong> {filteredTools.length === 1 ? "tool" : "tools"} available</div>
             </div>
           </div>
           <div className="category-pills-wrapper mt-5 sm:mt-7">
@@ -454,17 +496,17 @@ function HomeContent() {
                 onClick={() => setIsMobileCategoryModalOpen(false)}
                 aria-hidden="true"
               />
-              <div className="relative z-10 w-full rounded-t-3xl bg-[#071224]/95 backdrop-blur-2xl border-t border-sky-500/30 p-5 shadow-2xl max-h-[82vh] flex flex-col animate-in slide-in-from-bottom duration-200">
-                <div className="w-12 h-1.5 bg-slate-700/80 rounded-full mx-auto mb-3" />
-                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="relative z-10 w-full rounded-t-3xl bg-white dark:bg-[#071224]/95 backdrop-blur-2xl border-t border-slate-200 dark:border-sky-500/30 p-5 shadow-2xl max-h-[82vh] flex flex-col animate-in slide-in-from-bottom duration-200">
+                <div className="w-12 h-1.5 bg-slate-300 dark:bg-slate-700/80 rounded-full mx-auto mb-3" />
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
                   <div className="flex items-center gap-2">
-                    <Sliders className="h-4 w-4 text-sky-400" />
-                    <h3 className="text-sm font-bold text-white">Filter by Category</h3>
+                    <Sliders className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">Filter by Category</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsMobileCategoryModalOpen(false)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-white"
+                    className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     aria-label="Close category filter"
                   >
                     <X className="h-4 w-4" />
@@ -485,7 +527,7 @@ function HomeContent() {
                         className={`flex items-center gap-2.5 p-3 rounded-xl border text-left text-xs font-semibold transition-all cursor-pointer ${
                           active
                             ? "bg-gradient-to-r from-sky-400 to-blue-500 text-slate-950 border-sky-300 shadow-md font-bold"
-                            : "bg-slate-900/80 border-slate-800 text-slate-200 hover:border-sky-500/40 active:scale-95"
+                            : "bg-slate-50 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-sky-500/40 active:scale-95"
                         }`}
                       >
                         <Icon className="h-4 w-4 shrink-0" />

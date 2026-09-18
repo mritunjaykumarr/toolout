@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Menu, Search, ShieldCheck, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import IndiaFlag from "./IndiaFlag";
 
 const links = [
   { href: "/#tool-directory", label: "All tools" },
@@ -57,10 +58,8 @@ export default function Header() {
           <div className="h-[2.5px] w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808]" />
 
           <div className="safe-container flex items-center justify-between gap-3 py-1.5 text-[11px] sm:text-xs">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 border border-slate-700 shadow-sm text-xs select-none">
-                🇮🇳
-              </span>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <IndiaFlag className="h-3.5 w-5 rounded-[2px] shadow-sm shrink-0" />
               <span className="font-semibold text-white truncate">
                 Proudly Built in India{" "}
                 <span className="hidden sm:inline font-normal text-slate-300">
