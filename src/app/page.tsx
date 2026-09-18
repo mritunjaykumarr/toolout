@@ -7,12 +7,17 @@ import {
   ArrowRight, Briefcase, CheckCircle2, Code2, FileCheck, FileJson, FileText, Globe,
   KeyRound, Layers, Lock, Mail, Minimize2, PenTool, Play, QrCode, Quote, Receipt,
   Search, ShieldCheck, Sliders, Sparkles, SplitSquareVertical, Star, Terminal,
-  Train, Type, Video, X, Zap, type LucideIcon,
+  Train, Type, Video, X, Zap, Camera, Calendar, Heart, type LucideIcon,
 } from "lucide-react";
 import ToolCard, { type ToolItemData } from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
 
 const TOOLS: ToolItemData[] = [
+  { id: "exam-photo-resizer", title: "Govt Exam Photo & Signature Resizer", category: "career-hiring", categoryLabel: "Career", desc: "Compress candidate photos and signatures to exact 20-50 KB with Name & Date (DOP) stamp.", path: "/tools/exam-photo-resizer", icon: FileCheck, tags: ["Exam", "SSC", "UPSC", "Photo"], badge: "Trending", isTrending: true },
+  { id: "passport-photo-maker", title: "Passport Photo Grid Sheet", category: "media-files", categoryLabel: "PDF & Files", desc: "Create 8 passport photos on 4x6 photo paper or 16 on A4 with scissor cut lines.", path: "/tools/passport-photo-maker", icon: Camera, tags: ["Passport", "Print", "4x6"], badge: "Popular", isTrending: true },
+  { id: "biodata-maker", title: "Matrimonial & Job Biodata Maker", category: "career-hiring", categoryLabel: "Career", desc: "Create respectful marriage & job biodatas with photo. Download 1-page A4 PDF.", path: "/tools/biodata-maker", icon: Heart, tags: ["Biodata", "Marriage", "Job"], badge: "New", isTrending: true },
+  { id: "age-calculator", title: "Govt Job Age Calculator", category: "career-hiring", categoryLabel: "Career", desc: "Calculate exact age as on recruitment cut-off date with OBC, SC/ST, and PwD relaxation.", path: "/tools/age-calculator", icon: Calendar, tags: ["Age", "SSC", "UPSC", "Govt"], badge: "Popular", isTrending: true },
+  { id: "doc-to-pdf", title: "Document to 100/200KB PDF", category: "media-files", categoryLabel: "PDF & Files", desc: "Compress Aadhaar cards & marksheets into a single PDF under 100 KB or 200 KB.", path: "/tools/doc-to-pdf", icon: FileText, tags: ["Aadhaar", "PDF", "200KB"], badge: "Featured", isTrending: true },
   { id: "ats-checker", title: "AI ATS Resume Checker", category: "career-hiring", categoryLabel: "Career", desc: "Upload your resume (PDF/Word) to audit ATS compatibility, keyword match, and formatting.", path: "/tools/ats-checker", icon: FileCheck, tags: ["ATS", "Resume", "Scanner"], badge: "Trending", isTrending: true },
   { id: "resume-builder", title: "ATS Resume Builder", category: "career-hiring", categoryLabel: "Career", desc: "Build a polished, ATS-friendly resume with live editing and PDF export.", path: "/tools/resume-builder", icon: Sparkles, tags: ["Resume", "ATS"], badge: "Trending", isTrending: true },
   { id: "pdf-editor", title: "PDF Editor", category: "media-files", categoryLabel: "PDF & Files", desc: "Annotate, sign, redact, and add text to PDF documents in your browser.", path: "/tools/pdf-editor", icon: PenTool, tags: ["PDF", "Sign"], badge: "Popular", isTrending: true },

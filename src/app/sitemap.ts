@@ -18,6 +18,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/tools/exam-photo-resizer`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/passport-photo-maker`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/biodata-maker`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/age-calculator`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
+      url: `${baseUrl}/tools/doc-to-pdf`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.99,
+    },
+    {
       url: `${baseUrl}/tools/ats-checker`,
       lastModified: now,
       changeFrequency: "daily" as const,
