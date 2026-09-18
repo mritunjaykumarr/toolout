@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight, Briefcase, CheckCircle2, Code2, FileCheck, FileJson, FileText, Globe,
-  KeyRound, Layers, Lock, Mail, Minimize2, PenTool, Play, QrCode, Quote, Receipt,
+  IndianRupee, KeyRound, Layers, Lock, Mail, Minimize2, PenTool, Play, QrCode, Quote, Receipt,
   Search, ShieldCheck, Sliders, Sparkles, SplitSquareVertical, Star, Terminal,
   Train, Type, Video, X, Zap, Camera, Calendar, Heart, type LucideIcon,
 } from "lucide-react";
@@ -14,6 +14,7 @@ import AdSlot from "@/components/AdSlot";
 import IndiaFlag from "@/components/IndiaFlag";
 
 const TOOLS: ToolItemData[] = [
+  { id: "upi-qr-generator", title: "UPI QR Code Generator", category: "business-finance", categoryLabel: "Business", desc: "Generate instant scannable UPI QR codes with custom amounts for GPay, PhonePe, and Paytm.", path: "/tools/upi-qr-generator", icon: IndianRupee, tags: ["UPI", "Payment", "GPay", "QR"], badge: "New", isTrending: true },
   { id: "exam-photo-resizer", title: "Govt Exam Photo & Signature Resizer", category: "career-hiring", categoryLabel: "Career", desc: "Compress candidate photos and signatures to exact 20-50 KB with Name & Date (DOP) stamp.", path: "/tools/exam-photo-resizer", icon: FileCheck, tags: ["Exam", "SSC", "UPSC", "Photo"], badge: "Trending", isTrending: true },
   { id: "passport-photo-maker", title: "Passport Photo Grid Sheet", category: "media-files", categoryLabel: "PDF & Files", desc: "Create 8 passport photos on 4x6 photo paper or 16 on A4 with scissor cut lines.", path: "/tools/passport-photo-maker", icon: Camera, tags: ["Passport", "Print", "4x6"], badge: "Popular", isTrending: true },
   { id: "biodata-maker", title: "Matrimonial & Job Biodata Maker", category: "career-hiring", categoryLabel: "Career", desc: "Create respectful marriage & job biodatas with photo. Download 1-page A4 PDF.", path: "/tools/biodata-maker", icon: Heart, tags: ["Biodata", "Marriage", "Job"], badge: "New", isTrending: true },
