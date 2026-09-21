@@ -5,7 +5,7 @@ import IndiaFlag from "./IndiaFlag";
 const footerGroups = [
   { title: "Popular", links: [{ label: "PDF Editor", href: "/tools/pdf-editor" }, { label: "Resume Builder", href: "/tools/resume-builder" }, { label: "Image Compressor", href: "/tools/image-resizer" }, { label: "PDF Suite", href: "/tools/pdf-suite" }] },
   { title: "Explore", links: [{ label: "All tools", href: "/#tool-directory" }, { label: "Career tools", href: "/?q=resume#tool-directory" }, { label: "Developer tools", href: "/?q=json#tool-directory" }, { label: "About ToolOut", href: "/about" }] },
-  { title: "Support", links: [{ label: "Contact", href: "/contact" }, { label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] },
+  { title: "Support", links: [{ label: "Contact", href: "/contact" }, { label: "Sitemap", href: "/sitemap" }, { label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }] },
 ];
 
 export default function Footer() {

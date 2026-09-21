@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, startTransition, useContext, useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
@@ -12,39 +12,34 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function applyThemeClass(newTheme: Theme) {
+  const root = document.documentElement;
+  if (newTheme === "light") {
+    root.classList.remove("dark");
+    root.classList.add("light");
+  } else {
+    root.classList.remove("light");
+    root.classList.add("dark");
+  }
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
     try {
       const storedTheme = localStorage.getItem("toolout-theme") as Theme | null;
       if (storedTheme === "light" || storedTheme === "dark") {
-        setThemeState(storedTheme);
+        startTransition(() => setThemeState(storedTheme));
         applyThemeClass(storedTheme);
       } else {
-        const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-        const initialTheme: Theme = prefersLight ? "light" : "dark";
-        setThemeState(initialTheme);
-        applyThemeClass(initialTheme);
+        startTransition(() => setThemeState("light"));
+        applyThemeClass("light");
       }
     } catch {
-      applyThemeClass("dark");
-    } finally {
-      setMounted(true);
+      applyThemeClass("light");
     }
   }, []);
-
-  const applyThemeClass = (newTheme: Theme) => {
-    const root = document.documentElement;
-    if (newTheme === "light") {
-      root.classList.remove("dark");
-      root.classList.add("light");
-    } else {
-      root.classList.remove("light");
-      root.classList.add("dark");
-    }
-  };
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
