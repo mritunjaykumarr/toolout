@@ -29,60 +29,28 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor, QR Generator",
-    template: "%s | ToolOut — 100% Free Online Tools",
+    default: "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
+    template: "%s | ToolOut — Free Online Tools",
   },
   description:
     "100% free, private online tools with zero sign-up & no watermarks. AI ATS resume builder, Harvard templates, in-browser PDF editor, custom QR generator & dev utilities.",
   keywords: [
-    // Top Trending High-Volume Search Keywords
+    "toolout",
+    "toolout online",
     "free online tools",
-    "online tools no sign up",
     "ats resume builder",
     "free ats resume builder",
     "ai resume builder free",
-    "ats friendly resume builder",
-    "harvard resume template free",
-    "free resume maker online no sign up",
-    "workday ats resume builder",
-    "greenhouse resume template",
-    "ats resume checker free",
-    "resume score checker online",
-    // PDF Editor & Suite
     "pdf editor free",
-    "free pdf editor online",
     "edit pdf online free",
-    "edit existing text in pdf",
-    "sign pdf online free",
-    "pdf editor no watermark",
-    "merge pdf online free",
-    "pdf compressor free",
-    "word to pdf converter",
-    "pdf to word converter",
-    // QR Code Generator
     "qr code generator",
-    "free qr code maker",
-    "qr code generator with logo",
-    "custom qr code maker free",
-    "wifi qr code generator",
-    // Word Counter & Text Utilities
-    "word counter",
-    "character counter online",
-    "reading time calculator",
-    "case converter",
-    "diff checker online",
-    "text compare free",
-    // Business & Dev Utilities
+    "custom qr code maker",
+    "word counter online",
     "invoice generator free",
-    "free invoice maker pdf",
-    "password generator secure",
-    "json formatter online",
     "image compressor free",
-    "tinypng alternative free",
-    "client side private tools",
-    "toolout",
-    "toolout online",
-    "tool out free",
+    "json formatter online",
+    "diff checker online",
+    "upi qr code generator"
   ],
   authors: [{ name: "ToolOut", url: "https://toolout.online" }],
   creator: "ToolOut",
@@ -246,39 +214,6 @@ const globalJsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "2850",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
-      "review": [
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Arjun Mehta" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-          "reviewBody": "Used the ATS Resume Builder to apply to top tier tech companies. Scored a 94 on the ATS audit and got 4 interview callbacks within 2 weeks."
-        },
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Sarah Lin" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-          "reviewBody": "The PDF Editor and Invoice Generator saved my consulting practice hours every week. I can redact contracts, add digital signatures, and export invoices directly in browser without paying $24/mo for Adobe."
-        },
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "David Kim" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-          "reviewBody": "The custom QR Code Studio with SVG vector download and in-browser Image Compressor are daily essentials for our marketing team. Zero lag, 100% client-side private."
-        },
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Elena Rostova" },
-          "reviewRating": { "@type": "Rating", "ratingValue": "5" },
-          "reviewBody": "Every other resume maker puts a paywall right at the download button. ToolOut gave me a clean Harvard template in seconds with instant PDF download. Landed my first engineering role!"
-        }
-      ],
       "featureList": [
         "100% Client-Side Processing for Zero Server Data Uploads",
         "AI-Powered ATS Resume Builder with Harvard Formatting",
