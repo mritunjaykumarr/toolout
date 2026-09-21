@@ -68,8 +68,8 @@ export const metadata: Metadata = {
       { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/icon.svg" },
     ],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+    shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
   robots: {
     index: true,

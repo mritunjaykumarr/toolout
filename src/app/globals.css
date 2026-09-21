@@ -702,6 +702,39 @@ html.dark .directory-section { background: #07101c; }
 html.dark .home-hero h1, html.dark .hero-workflow-card h2, html.dark .tool-card h3 { color: #f5f8fc !important; }
 html.dark .home-hero p, html.dark .tool-card p { color: #9dadc1 !important; }
 html.dark .hero-workflow-card, html.dark .tool-card { background: linear-gradient(150deg, rgba(19, 37, 60, .98), rgba(10, 22, 38, .98)); }
+html.dark .quick-start-card, html.dark .category-card { color: #e6f2fd; }
+html.dark .quick-start-card > span:nth-child(2), html.dark .category-card strong { color: #f5f8fc; }
+html.dark .category-card small, html.dark .hero-workflow-card > .grid:last-child span { color: #9dadc1; }
+html.dark .hero-search-dropdown .search-drop-title { color: #f5f8fc; }
+html.dark .hero-search-dropdown .search-drop-muted { color: #9dadc1; }
+html.dark .hero-search-dropdown .search-drop-hover:hover { background-color: rgba(90, 178, 255, .12); }
+html.dark .hero-search-dropdown .search-drop-icon { color: #9bd6ff; }
+html.dark header strong { color: #f5f8fc; }
+html.dark header small, html.dark header nav a { color: #9dadc1; }
+html.dark header nav a:hover { color: #b9e6ff; }
+html.dark header form input { color: #f5f8fc; }
+html.dark header form input::placeholder { color: #8293ab; }
+html.dark .tool-card h3 { color: #f5f8fc !important; }
+html.dark .tool-card p { color: #9dadc1 !important; }
+html.dark .hero-search-dropdown {
+  background-color: #081324 !important;
+  color: #f5f8fc !important;
+}
+html.dark .hero-search-dropdown .search-drop-title,
+html.dark .hero-search-dropdown .search-drop-hover,
+html.dark .hero-search-dropdown .search-drop-hover span { color: #f5f8fc !important; }
+html.dark .hero-search-dropdown .search-drop-muted { color: #9dadc1 !important; }
+
+html.light .hero-search-dropdown {
+  background-color: #ffffff !important;
+  color: #182033 !important;
+}
+html.light .hero-search-dropdown .search-drop-title,
+html.light .hero-search-dropdown .search-drop-hover,
+html.light .hero-search-dropdown .search-drop-hover span { color: #182033 !important; }
+html.light .hero-search-dropdown .search-drop-muted { color: #68738a !important; }
+html.light .hero-search-dropdown .search-drop-hover:hover { background-color: #eef1ff !important; }
+html.light .hero-search-dropdown .search-drop-icon { color: #5969c2 !important; }
 
 @media (max-width: 639px) {
   .home-hero .safe-container { padding-top: 3rem; padding-bottom: 3.5rem; }
