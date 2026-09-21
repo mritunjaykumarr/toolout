@@ -173,6 +173,24 @@ const globalJsonLd = {
         },
         "query-input": "required name=search_term_string",
       },
+      "hasPart": [
+        { "@id": "https://toolout.online/#site-navigation" },
+        { "@id": "https://toolout.online/#top-tools" },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://toolout.online/#site-navigation",
+      "name": "ToolOut primary navigation",
+      "description": "The main sections and popular workspaces available on ToolOut.",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "All Tools", "url": "https://toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "ATS Resume Builder", "url": "https://toolout.online/tools/resume-builder" },
+        { "@type": "ListItem", "position": 3, "name": "PDF Editor", "url": "https://toolout.online/tools/pdf-editor" },
+        { "@type": "ListItem", "position": 4, "name": "QR Code Studio", "url": "https://toolout.online/tools/qr-code-generator" },
+        { "@type": "ListItem", "position": 5, "name": "About ToolOut", "url": "https://toolout.online/about" },
+        { "@type": "ListItem", "position": 6, "name": "Contact ToolOut", "url": "https://toolout.online/contact" },
+      ],
     },
     {
       "@type": "Organization",
