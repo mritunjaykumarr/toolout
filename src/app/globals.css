@@ -702,6 +702,16 @@ html.dark .directory-section { background: #07101c; }
 html.dark .home-hero h1, html.dark .hero-workflow-card h2, html.dark .tool-card h3 { color: #f5f8fc !important; }
 html.dark .home-hero p, html.dark .tool-card p { color: #9dadc1 !important; }
 html.dark .hero-workflow-card, html.dark .tool-card { background: linear-gradient(150deg, rgba(19, 37, 60, .98), rgba(10, 22, 38, .98)); }
+html.dark .home-hero .eyebrow { color: #9bd6ff !important; }
+html.dark .home-hero span.border-orange-500\/20,
+html.dark .home-hero span.border-orange-500\/30 { background: rgba(15, 35, 52, .88) !important; border-color: rgba(255, 177, 92, .32) !important; color: #f8d3a8 !important; }
+html.dark .search-panel { border-color: rgba(160, 206, 255, .25) !important; background: rgba(5, 14, 27, .78) !important; color: #f5f8fc !important; }
+html.dark .search-panel:focus-within { background: rgba(5, 14, 27, .96) !important; border-color: #7cc5ff !important; }
+html.dark .search-panel input { color: #f5f8fc !important; }
+html.dark .search-panel input::placeholder { color: #9dadc1 !important; }
+html.dark .search-panel button { background: rgba(255, 255, 255, .1) !important; color: #d4e7fa !important; }
+html.dark .search-panel button:hover { background: rgba(255, 255, 255, .18) !important; }
+html.dark .home-hero .text-slate-700, html.dark .home-hero .text-slate-600 { color: #9dadc1 !important; }
 html.dark .quick-start-card, html.dark .category-card { color: #e6f2fd; }
 html.dark .quick-start-card > span:nth-child(2), html.dark .category-card strong { color: #f5f8fc; }
 html.dark .category-card small, html.dark .hero-workflow-card > .grid:last-child span { color: #9dadc1; }
@@ -1021,3 +1031,34 @@ html.light main [class*="text-zinc-400"], html.light main [class*="text-zinc-500
 @media (min-width: 1024px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }.category-card { min-height: 5.8rem; } }
 @media (max-width: 640px) { .home-hero::after { display: none; }.home-hero__glow { mask-image: none; }.category-grid { grid-template-columns: 1fr; }.tool-screen { padding-bottom: 2.75rem; }.tool-screen h1 { font-size: 1.9rem; line-height: 1.15; }.tool-screen input:not([type="checkbox"]):not([type="radio"]), .tool-screen textarea, .tool-screen select { font-size: 16px; }.tool-screen .sticky { position: static; }.hero-workflow-card > .grid:last-child { font-size: .8rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Keep the interactive hero search dark when the document is in dark mode.
+   This intentionally sits at the end of the cascade because the homepage
+   also contains legacy light-mode compatibility rules. */
+html.dark .home-page .search-panel,
+html.dark .home-page .search-panel:focus-within {
+  border-color: rgba(160, 206, 255, .25) !important;
+  background: rgba(5, 14, 27, .9) !important;
+  color: #f5f8fc !important;
+}
+html.dark .home-page .search-panel input { color: #f5f8fc !important; }
+html.dark .home-page .search-panel input::placeholder { color: #9dadc1 !important; }
+html.dark .home-page .search-panel button { background: rgba(255, 255, 255, .1) !important; color: #d4e7fa !important; }
+
+/* Category cards must stay dark as a group in dark mode. The light premium
+   card treatment above is intentionally overridden here as the final rule. */
+html.dark .home-page .category-card {
+  border-color: rgba(165, 190, 224, .16) !important;
+  background: linear-gradient(145deg, rgba(18, 34, 56, .98), rgba(12, 25, 43, .98)) !important;
+  color: #f5f8fc !important;
+  box-shadow: 0 12px 28px -24px rgba(0, 0, 0, .85) !important;
+}
+html.dark .home-page .category-card:hover {
+  border-color: rgba(174, 211, 255, .34) !important;
+  background: #142741 !important;
+}
+html.dark .home-page .category-card strong { color: #f5f8fc !important; }
+html.dark .home-page .category-card small { color: #a9bad0 !important; }
+html.dark .home-page .category-card > svg { color: #8ca6c2 !important; }
+html.dark .home-page .category-card:hover > svg { color: #b9e6ff !important; }
+html.dark .home-page .category-card__icon { background: rgba(83, 174, 248, .16) !important; color: #9bd6ff !important; }
