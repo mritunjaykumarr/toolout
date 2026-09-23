@@ -50,20 +50,13 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "940",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description": "Calculate words, characters, reading duration, speaking time, and keyword density 100% locally in your browser."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tools" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
         { "@type": "ListItem", "position": 3, "name": "Word & Text Counter", "item": "https://toolout.online/tools/word-counter" }
       ]
     }

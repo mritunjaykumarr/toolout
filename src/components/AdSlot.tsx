@@ -1,5 +1,6 @@
 "use client";
 
+import { ADSENSE_CLIENT } from "@/lib/site-config";
 import { useEffect, useRef, useState } from "react";
 
 interface AdSlotProps {
@@ -83,7 +84,7 @@ export default function AdSlot({
         ref={adRef}
         className="adsbygoogle block w-full text-center"
         style={{ display: "block", minHeight: isFilled ? "90px" : "1px" }}
-        data-ad-client="ca-pub-7211021479773356"
+        data-ad-client={ADSENSE_CLIENT}
         data-ad-slot={slotId}
         data-ad-format={format}
         data-full-width-responsive="true"

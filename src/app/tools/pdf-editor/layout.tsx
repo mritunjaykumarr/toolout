@@ -56,13 +56,6 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1250",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "description":
         "Free in-browser PDF editor and electronic signature tool. Edit, sign, annotate, whiteout, and redact PDF documents with zero server uploads and no watermark.",
       "featureList": [
@@ -89,7 +82,7 @@ const jsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "Tools",
-          "item": "https://toolout.online/#tools"
+          "item": "https://toolout.online/#tool-directory"
         },
         {
           "@type": "ListItem",

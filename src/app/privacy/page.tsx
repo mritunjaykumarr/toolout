@@ -1,94 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, Lock, CheckCircle2 } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "Privacy Policy — ToolOut Platform",
-  description: "Read ToolOut's Privacy Policy. 100% in-browser processing, zero file retention, and client-side data security.",
-  alternates: {
-    canonical: "https://toolout.online/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy — ToolOut Platform",
-    description: "ToolOut's commitment to privacy: zero server file uploads, no account tracking, and 100% in-browser processing.",
-    url: "https://toolout.online/privacy",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacy Policy — ToolOut Platform",
-    description: "100% private, client-side tools with zero data collection.",
-    images: ["https://toolout.online/og-image.png"],
-  },
-};
-
+export const metadata: Metadata = { title: "Privacy Policy | ToolOut", description: "How ToolOut handles browser processing, online integrations, saved tools, analytics, and advertising.", alternates: { canonical: "https://toolout.online/privacy" } };
 export default function PrivacyPage() {
-  return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-      {/* Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Tools</span>
-        </Link>
-        <span>/</span>
-        <span className="text-zinc-200">Privacy Policy</span>
-      </div>
-
-      <div className="space-y-8 text-sm text-zinc-300 leading-relaxed">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-zinc-300 mb-3">
-            <Lock className="w-3.5 h-3.5 text-emerald-400" />
-            <span>DATA PRIVACY ARCHITECTURE</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-2">
-            Privacy Policy
-          </h1>
-          <p className="text-xs text-zinc-500 font-mono">
-            Last Updated: September 2026 • Effective Immediately
-          </p>
-        </div>
-
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-white">1. Fundamental Principle: Zero File Uploads</h2>
-          <p>
-            Unlike traditional file conversion and PDF editing websites, ToolOut operates on a <strong>pure client-side computing model</strong>. When you select a PDF, image, video, audio file, or document, your file is read directly by your web browser through modern HTML5 APIs (FileReader, WebAssembly, Canvas API, Web Audio API).
-          </p>
-          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs flex items-center gap-2.5">
-            <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>Your files never leave your computer or phone. ToolOut servers never receive, store, or transmit your document contents.</span>
-          </div>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-white">2. Information We Do Not Collect</h2>
-          <ul className="list-disc pl-5 space-y-1.5 text-zinc-400">
-            <li>We do NOT store uploaded documents, signatures, or photos.</li>
-            <li>We do NOT retain email addresses or recipient lists processed in the Bulk Mailer.</li>
-            <li>We do NOT sell, license, or share user-generated content with any third party.</li>
-            <li>We do NOT train AI models on your files or text inputs.</li>
-          </ul>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-white">3. Third-Party Services &amp; Advertising</h2>
-          <p>
-            To keep our utility suite completely free for everyone, we display advertisements provided by <strong>Google AdSense</strong>. Google uses cookies to serve ads based on user visits to this and other websites on the Internet.
-          </p>
-          <p className="text-xs text-zinc-400">
-            Users may opt out of personalized advertising by visiting Google's Ads Settings or <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-white underline">aboutads.info</a>.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-white">4. Contact &amp; Questions</h2>
-          <p>
-            If you have questions about our zero-upload privacy architecture or terms, contact us at <a href="mailto:support@toolout.online" className="text-white underline">support@toolout.online</a>, submit an inquiry on our <Link href="/contact" className="text-white underline">Contact Page</Link>, or reach out through <a href="https://mritify.online" target="_blank" rel="noopener noreferrer" className="text-white underline">mritify.online</a>.
-          </p>
-        </section>
-      </div>
-    </div>
-  );
+  return <article className="info-page safe-container"><Link href="/">← Back to tools</Link><span className="label-kicker">YOUR INFORMATION</span><h1>Privacy, explained clearly.</h1><p className="info-intro">Last updated: 23 September 2026. ToolOut includes both browser-based utilities and features that connect to online services.</p>
+<section><h2>Files and browser processing</h2><p>Many tools, including local text utilities, image resizing, and PDF editing, process the files you select in your browser. Selecting a file for a local tool does not by itself upload it to ToolOut. Local processing uses your device’s memory; downloaded results are saved where your browser normally saves files.</p></section>
+<section><h2>Features that use online services</h2><p>AI resume assistance and AI resume checks send the requested input to ToolOut’s API and may forward it to OpenRouter and a model provider. Domain lookups and rail information require external requests. Gmail features require Google authorization and send messages through Google’s services when you initiate sending. These features are not entirely local. Avoid sending confidential information unless you are comfortable with the relevant service’s terms.</p></section>
+<section><h2>Saved preferences</h2><p>Theme choices, saved tools, recent tools, and PDF font preferences are stored in your browser. These preferences do not require a ToolOut account. Your browser’s site-data controls can remove them. Tools that offer drafts or other persistent settings may also use browser storage; clearing site data removes that information.</p></section>
+<section><h2>Advertising and analytics</h2><p>ToolOut integrates Google AdSense and Google Tag Manager. Google and its partners may use cookies, device identifiers, and information about your visits to provide and measure advertising. Tags configured through Tag Manager may measure site usage. Browser-based file processing does not mean the website makes no network requests.</p><p>Learn about <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google’s use of information from partner sites</a> and manage ad personalization in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>. Where a consent message is shown, use its controls to manage your choices. You can also manage cookies in your browser.</p></section>
+<section><h2>Contacting us</h2><p>The contact form prepares a draft in your own email application. Nothing is sent by that form until you send the email. Messages you email us include the information you choose to provide and are handled through email services.</p></section>
+<section><h2>Questions or requests</h2><p>For privacy questions or requests relating to information you have sent us, email <a href="mailto:support@toolout.online">support@toolout.online</a> or visit <Link href="/contact">our contact page</Link>. Do not include passwords or sensitive documents in an initial inquiry.</p></section></article>;
 }

@@ -49,20 +49,13 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1120",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description": "Real-time JSON syntax validation with line/column pointers, indentation formatting, minify mode, and interactive collapsible tree view."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tools" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
         { "@type": "ListItem", "position": 3, "name": "JSON Formatter", "item": "https://toolout.online/tools/json-formatter" }
       ]
     }

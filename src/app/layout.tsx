@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./redesign.css";
+import ToolPreferences from "@/components/ToolPreferences";
+import { ADSENSE_CLIENT } from "@/lib/site-config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -30,10 +33,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default: "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
-    template: "%s | ToolOut — Free Online Tools",
+    template: "%s",
   },
   description:
-    "100% free, private online tools with zero sign-up & no watermarks. AI ATS resume builder, Harvard templates, in-browser PDF editor, custom QR generator & dev utilities.",
+    "Free online tools for PDFs, images, resumes, text, and code. Find a useful workspace, save your favorites, and finish everyday tasks in your browser.",
   keywords: [
     "toolout",
     "toolout online",
@@ -58,10 +61,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://toolout.online"),
   alternates: {
     canonical: "https://toolout.online",
-    languages: {
-      "en-US": "https://toolout.online",
-      "x-default": "https://toolout.online",
-    },
   },
   icons: {
     icon: [
@@ -85,9 +84,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
+    title: "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
     description:
-      "100% free, private online tools with zero sign-up. AI ATS resume builder, Harvard templates, in-browser PDF editor, custom QR code studio & developer suite.",
+      "Free PDF, image, resume, QR code, text, and developer tools. Simple workspaces for everyday tasks.",
     url: "https://toolout.online",
     siteName: "ToolOut",
     locale: "en_US",
@@ -99,7 +98,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor & Developer Tools Suite",
+        alt: "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor & Developer Tools Suite",
       },
     ],
   },
@@ -107,9 +106,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@toolout_online",
     creator: "@toolout_online",
-    title: "ToolOut — #1 Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
+    title: "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
     description:
-      "100% free, private online tools with zero sign-up. Harvard ATS resumes, PDF editor, custom QR codes & dev tools.",
+      "Free browser tools for resumes, PDFs, images, QR codes, and everyday developer tasks.",
     images: [
       {
         url: "https://toolout.online/og-image.png",
@@ -135,6 +134,7 @@ export const metadata: Metadata = {
     },
   },
   other: {
+    "google-adsense-account": ADSENSE_CLIENT,
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     "apple-mobile-web-app-title": "ToolOut",
@@ -153,207 +153,8 @@ export const metadata: Metadata = {
 const globalJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://toolout.online/#website",
-      "url": "https://toolout.online",
-      "name": "ToolOut",
-      "alternateName": ["ToolOut Online", "Tool Out", "ToolOut Free Tools"],
-      "description":
-        "100% free, private online tools with zero sign-up. AI ATS Resume Builder, in-browser PDF Editor, Custom QR Code Generator, Image Compressor, and Word Counter.",
-      "publisher": {
-        "@id": "https://toolout.online/#organization",
-      },
-      "inLanguage": "en-US",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://toolout.online/?q={search_term_string}",
-        },
-        "query-input": "required name=search_term_string",
-      },
-      "hasPart": [
-        { "@id": "https://toolout.online/#site-navigation" },
-        { "@id": "https://toolout.online/#top-tools" },
-      ],
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://toolout.online/#site-navigation",
-      "name": "ToolOut primary navigation",
-      "description": "The main sections and popular workspaces available on ToolOut.",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "All Tools", "url": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 2, "name": "ATS Resume Builder", "url": "https://toolout.online/tools/resume-builder" },
-        { "@type": "ListItem", "position": 3, "name": "PDF Editor", "url": "https://toolout.online/tools/pdf-editor" },
-        { "@type": "ListItem", "position": 4, "name": "QR Code Studio", "url": "https://toolout.online/tools/qr-code-generator" },
-        { "@type": "ListItem", "position": 5, "name": "About ToolOut", "url": "https://toolout.online/about" },
-        { "@type": "ListItem", "position": 6, "name": "Contact ToolOut", "url": "https://toolout.online/contact" },
-      ],
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://toolout.online/#organization",
-      "name": "ToolOut",
-      "alternateName": "ToolOut Online Tools Platform",
-      "url": "https://toolout.online",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://toolout.online/icon.svg",
-        "width": 512,
-        "height": 512,
-      },
-      "image": "https://toolout.online/og-image.png",
-      "sameAs": ["https://twitter.com/toolout_online"],
-      "description":
-        "ToolOut provides ultra-fast, client-side, privacy-first online productivity tools with zero data tracking, no registration, and no subscriptions.",
-      "knowsAbout": [
-        "Applicant Tracking Systems (ATS)",
-        "Resume Writing & Optimization",
-        "PDF Document Editing & Cryptography",
-        "QR Code Matrix Generation",
-        "WebAssembly Client-Side Processing",
-        "Developer Utilities"
-      ],
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://toolout.online/#webapp",
-      "name": "ToolOut Online Productivity Suite",
-      "url": "https://toolout.online",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All modern web browsers (Chrome, Safari, Firefox, Edge)",
-      "browserRequirements": "Requires JavaScript. Requires HTML5.",
-      "softwareVersion": "2.4.0",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-      },
-      "featureList": [
-        "100% Client-Side Processing for Zero Server Data Uploads",
-        "AI-Powered ATS Resume Builder with Harvard Formatting",
-        "Full In-Browser Interactive PDF Editor & Digital Signatures",
-        "High-Resolution Custom QR Code Generator with Logos",
-        "Zero Account Registration, No Paywalls, No Watermarks"
-      ],
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://toolout.online/#top-tools",
-      "name": "Top Free Online Tools",
-      "description": "Most popular free online utilities on ToolOut",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Free AI ATS Resume Builder",
-          "url": "https://toolout.online/tools/resume-builder",
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Interactive PDF Document Editor",
-          "url": "https://toolout.online/tools/pdf-editor",
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Custom QR Code Studio",
-          "url": "https://toolout.online/tools/qr-code-generator",
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "AI ATS Resume Checker & Scanner",
-          "url": "https://toolout.online/tools/ats-checker",
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "Image Compressor & Resizer",
-          "url": "https://toolout.online/tools/image-resizer",
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "Online Word & Character Counter",
-          "url": "https://toolout.online/tools/word-counter",
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "name": "Professional Invoice Generator",
-          "url": "https://toolout.online/tools/invoice-generator",
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "name": "Online Text Difference Checker",
-          "url": "https://toolout.online/tools/diff-checker",
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "name": "JSON Formatter & Validator",
-          "url": "https://toolout.online/tools/json-formatter",
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "name": "Cryptographically Secure Password Generator",
-          "url": "https://toolout.online/tools/password-generator",
-        },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://toolout.online/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Are the tools on ToolOut really 100% free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Every tool on ToolOut is completely free forever. There are zero paywalls, no trial limits, no credit card requirements, and zero watermarks on any generated or edited files.",
-          },
-        },
-        {
-          "@type": "Question",
-          "name": "Does ToolOut upload or store my private files and resumes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. All file processing, PDF editing, resume building, and image conversions happen 100% client-side in your web browser using WebAssembly and HTML5 APIs. Your sensitive documents never leave your computer or phone.",
-          },
-        },
-        {
-          "@type": "Question",
-          "name": "Will resumes created with ToolOut pass corporate ATS screening systems?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. ToolOut resumes are engineered specifically to comply with top Applicant Tracking Systems including Workday, Greenhouse, Taleo, and Lever using standardized single-column Harvard formatting and clean semantic parsing.",
-          },
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need to create an account or sign up to use ToolOut?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No account, email, or login is required. You can edit PDFs, generate QR codes, or build resumes instantly upon visiting the page.",
-          },
-        },
-        {
-          "@type": "Question",
-          "name": "Can I edit existing text in a PDF document using ToolOut?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. ToolOut's PDF Editor allows you to directly edit existing text, add new text, annotate, highlight, draw, redact sensitive details, and add digital signatures directly in your browser without installing software.",
-          },
-        },
-      ],
-    },
+    { "@type": "WebSite", "@id": "https://toolout.online/#website", name: "ToolOut", url: "https://toolout.online", description: "Free online tools for everyday tasks.", publisher: { "@id": "https://toolout.online/#organization" } },
+    { "@type": "Organization", "@id": "https://toolout.online/#organization", name: "ToolOut", url: "https://toolout.online", logo: "https://toolout.online/icon.svg" }
   ],
 };
 
@@ -363,7 +164,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
         {/* Resource hints for Core Web Vitals speed & SEO */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -375,7 +176,7 @@ export default function RootLayout({
         {/* Google AdSense Script for Site Verification & Auto Ads */}
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7211021479773356"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
         />
 
@@ -383,7 +184,7 @@ export default function RootLayout({
         <script
           id="toolout-theme-init"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('toolout-theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('toolout-theme');if(t!=='dark'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}else{document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');}}catch(e){}})();`,
           }}
         />
 
@@ -423,11 +224,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
 
         <ThemeProvider>
+          <ToolPreferences>
           <Header />
-          <main id="main-content" className="flex-1 w-full max-w-full overflow-x-hidden">
+          <main id="main-content" className="flex-1 w-full max-w-full">
             {children}
           </main>
           <Footer />
+          </ToolPreferences>
         </ThemeProvider>
       </body>
     </html>

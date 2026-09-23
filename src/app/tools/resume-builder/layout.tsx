@@ -97,13 +97,6 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1420",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description":
         "Free AI-assisted ATS resume maker that formats single-column, parseable resumes designed specifically to pass automated applicant tracking systems (Workday, Greenhouse, Taleo, Lever) with 99% pass rate.",
       "featureList": [
@@ -209,7 +202,7 @@ const jsonLd = {
           "@type": "ListItem",
           "position": 2,
           "name": "Tools",
-          "item": "https://toolout.online/#tools",
+          "item": "https://toolout.online/#tool-directory",
         },
         {
           "@type": "ListItem",

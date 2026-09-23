@@ -1062,3 +1062,23 @@ html.dark .home-page .category-card small { color: #a9bad0 !important; }
 html.dark .home-page .category-card > svg { color: #8ca6c2 !important; }
 html.dark .home-page .category-card:hover > svg { color: #b9e6ff !important; }
 html.dark .home-page .category-card__icon { background: rgba(83, 174, 248, .16) !important; color: #9bd6ff !important; }
+
+/* Hero workflow card contrast: keep every interactive and metric surface
+   readable against the dark card instead of inheriting light-mode styles. */
+html.dark .home-page .hero-workflow-card .quick-start-card {
+  border-color: rgba(177, 207, 240, .16) !important;
+  background: rgba(1, 9, 20, .34) !important;
+  color: #e8f2fc !important;
+}
+html.dark .home-page .hero-workflow-card .quick-start-card:hover {
+  border-color: rgba(145, 209, 255, .46) !important;
+  background: rgba(53, 114, 172, .22) !important;
+}
+html.dark .home-page .hero-workflow-card .quick-start-card > span:nth-child(2) { color: #e8f2fc !important; }
+html.dark .home-page .hero-workflow-card .quick-start-card > span:first-child { background: rgba(79, 171, 249, .14) !important; color: #9bd6ff !important; }
+html.dark .home-page .hero-workflow-card .quick-start-card > svg { color: #88a3bd !important; }
+html.dark .home-page .hero-workflow-card .quick-start-card:hover > svg { color: #c8e9ff !important; }
+html.dark .home-page .hero-workflow-card > .flex span { color: #a7f3d0 !important; background-color: rgba(16, 185, 129, .12) !important; border-color: rgba(52, 211, 153, .25) !important; }
+html.dark .home-page .hero-workflow-card > .grid:last-child { border-color: rgba(255, 255, 255, .1) !important; }
+html.dark .home-page .hero-workflow-card > .grid:last-child strong { color: #f5f8fc !important; }
+html.dark .home-page .hero-workflow-card > .grid:last-child span { color: #9dadc1 !important; }

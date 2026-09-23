@@ -50,20 +50,13 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "590",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description": "Convert text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, and snake_case instantly."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tools" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
         { "@type": "ListItem", "position": 3, "name": "Case Converter", "item": "https://toolout.online/tools/case-converter" }
       ]
     }

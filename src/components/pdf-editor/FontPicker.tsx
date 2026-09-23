@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect, useMemo, useId, startTransition } from "react";
+import { createPortal } from "react-dom";
+import { fontPopoverPosition } from "@/lib/fontPopoverPosition";
 import { Search, ChevronDown, Check, Clock, Sparkles, X } from "lucide-react";
 import {
   PdfFont,
   FontCategory,
   FONT_CATEGORIES,
-  PDF_FONT_LIBRARY,
   getPdfFontById,
   filterPdfFonts,
 } from "@/lib/pdfFontLibrary";
-import { loadPdfFont, isFontLoaded } from "@/lib/pdfFontLoader";
+import { loadPdfFont } from "@/lib/pdfFontLoader";
 
 interface FontPickerProps {
   value: string; // font ID
@@ -36,6 +37,11 @@ export default function FontPicker({
   const [recentFontIds, setRecentFontIds] = useState<string[]>(DEFAULT_RECENT);
   const [, setLoadedCount] = useState(0);
 
+  const popupId = useId();
+  const popupRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [position, setPosition] = useState<React.CSSProperties>({});
+
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -48,7 +54,7 @@ export default function FontPicker({
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setRecentFontIds(parsed);
+          startTransition(() => setRecentFontIds(parsed.filter((id: unknown) => typeof id === "string").slice(0, 6)));
         }
       }
     } catch {
@@ -63,21 +69,49 @@ export default function FontPicker({
     });
   }, [currentFont]);
 
-  // Click outside listener (supports both mouse and touch events)
+  // Render outside the PDF canvas and toolbar clipping/stacking contexts.
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
+    if (!isOpen) return;
+    const reposition = () => {
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const viewport = window.visualViewport;
+      startTransition(() => setPosition(fontPopoverPosition(rect, {
+        width: viewport?.width ?? window.innerWidth,
+        height: viewport?.height ?? window.innerHeight,
+        offsetTop: viewport?.offsetTop ?? 0,
+        offsetLeft: viewport?.offsetLeft ?? 0,
+      })));
+    };
+    const outside = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node) && !popupRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setIsOpen(false); triggerRef.current?.focus(); }
+      if (event.key === "Tab") {
+        const focusable = popupRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input, [tabindex="0"]');
+        if (!focusable?.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     };
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("touchstart", handleClickOutside);
-      setTimeout(() => searchInputRef.current?.focus(), 50);
-    }
+    reposition();
+    const frame = requestAnimationFrame(() => searchInputRef.current?.focus());
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", keys, true);
+    window.addEventListener("resize", reposition);
+    window.addEventListener("scroll", reposition, true);
+    window.visualViewport?.addEventListener("resize", reposition);
+    window.visualViewport?.addEventListener("scroll", reposition);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", keys, true);
+      window.removeEventListener("resize", reposition);
+      window.removeEventListener("scroll", reposition, true);
+      window.visualViewport?.removeEventListener("resize", reposition);
+      window.visualViewport?.removeEventListener("scroll", reposition);
     };
   }, [isOpen]);
 
@@ -99,6 +133,7 @@ export default function FontPicker({
     }
 
     setIsOpen(false);
+    triggerRef.current?.focus();
   };
 
   const filteredFonts = useMemo(() => {
@@ -119,15 +154,26 @@ export default function FontPicker({
     >
       {/* Trigger Button */}
       <button
+        ref={triggerRef}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? popupId : undefined}
         type="button"
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
+          const viewport = window.visualViewport;
+          setPosition(fontPopoverPosition(e.currentTarget.getBoundingClientRect(), {
+            width: viewport?.width ?? window.innerWidth,
+            height: viewport?.height ?? window.innerHeight,
+            offsetTop: viewport?.offsetTop ?? 0,
+            offsetLeft: viewport?.offsetLeft ?? 0,
+          }));
           setIsOpen(!isOpen);
         }}
         className={`inline-flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-sky-500/15 border border-sky-500/30 hover:border-sky-400/50 text-white text-xs font-medium transition-all shadow-sm cursor-pointer group ${
           isOpen ? "ring-2 ring-sky-400/60 border-sky-400" : ""
-        } ${buttonClassName}`}
+        } ${size === "md" ? "min-h-11" : "min-h-9"} ${buttonClassName}`}
         title={`Selected Font: ${currentFont.name}`}
       >
         <span
@@ -147,16 +193,17 @@ export default function FontPicker({
       </button>
 
       {/* Floating HUD Dropdown / Mobile Bottom Sheet */}
-      {isOpen && (
+      {isOpen && createPortal(
         <>
           {/* Mobile Backdrop Overlay */}
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-xs sm:hidden z-40 transition-opacity"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs sm:hidden z-[1000]"
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
           />
 
-          <div className="fixed inset-x-0 bottom-0 z-50 rounded-t-3xl max-h-[85vh] sm:max-h-[420px] sm:absolute sm:inset-auto sm:left-0 sm:top-full sm:mt-2 w-full sm:w-[380px] sm:rounded-2xl bg-[#071224]/98 sm:bg-[#071224]/95 backdrop-blur-2xl border-t sm:border border-sky-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(56,189,248,0.2)] overflow-hidden animate-in slide-in-from-bottom-4 sm:slide-in-from-top-2 sm:zoom-in-95 duration-150 flex flex-col">
+          <div ref={popupRef} id={popupId} role="dialog" aria-modal="true" aria-label="Choose a PDF font" style={position} onMouseDown={event => event.stopPropagation()} className="font-picker-container font-picker-overlay rounded-2xl bg-[#071224] border border-sky-500/30 shadow-2xl overflow-hidden flex flex-col">
+
             
             {/* Mobile Sheet Pull Indicator */}
             <div className="sm:hidden pt-3 pb-1 flex justify-center shrink-0">
@@ -168,7 +215,7 @@ export default function FontPicker({
 
             {/* Search Header */}
             <div className="p-3 border-b border-sky-500/20 bg-slate-950/60 space-y-2.5 shrink-0">
-              <div className="flex items-center justify-between sm:hidden pb-1">
+              <div className="flex items-center justify-between pb-1">
                 <span className="text-xs font-bold text-white flex items-center gap-1.5">
                   <span>Choose Typeface (100+ Fonts)</span>
                 </span>
@@ -187,6 +234,7 @@ export default function FontPicker({
                 <input
                   ref={searchInputRef}
                   type="text"
+                  aria-label="Search PDF fonts"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => {
@@ -235,7 +283,7 @@ export default function FontPicker({
             </div>
 
             {/* Scrollable Font List */}
-            <div className="flex-1 max-h-[55vh] sm:max-h-[320px] overflow-y-auto overflow-x-hidden p-2 space-y-3 divide-y divide-sky-500/15">
+            <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2 space-y-3 divide-y divide-sky-500/15">
               
               {/* 1. Pinned Recently Used Section (when no search query or matches query) */}
               {recentFonts.length > 0 && (
@@ -372,7 +420,7 @@ export default function FontPicker({
             </div>
 
           </div>
-        </>
+        </>, document.body
       )}
     </div>
   );

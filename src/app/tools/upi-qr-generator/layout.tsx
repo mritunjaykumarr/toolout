@@ -50,20 +50,13 @@ const jsonLd = {
         "priceCurrency": "INR",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1450",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description": "Generate NPCI-compliant dynamic UPI QR codes with embedded amount, transaction note, and reference ID. Works with Google Pay, PhonePe, Paytm, BHIM, and CRED."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tools" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
         { "@type": "ListItem", "position": 3, "name": "UPI QR Code Generator", "item": "https://toolout.online/tools/upi-qr-generator" }
       ]
     }

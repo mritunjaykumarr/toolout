@@ -49,20 +49,13 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "1180",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description": "Generate permanent, non-expiring QR codes with color palettes, embedded logo icons, and vector SVG downloads."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tools" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
         { "@type": "ListItem", "position": 3, "name": "Custom QR Code Studio", "item": "https://toolout.online/tools/qr-code-generator" }
       ]
     }

@@ -1,10 +1,11 @@
+import { ADSENSE_PUBLISHER } from "@/lib/site-config";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
 export async function GET() {
-  const content = "google.com, pub-7211021479773356, DIRECT, f08c47fec0942fa0\n";
+  const content = `google.com, ${ADSENSE_PUBLISHER}, DIRECT, f08c47fec0942fa0\n`;
   return new NextResponse(content, {
     status: 200,
     headers: {

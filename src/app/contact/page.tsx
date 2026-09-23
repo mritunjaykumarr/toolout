@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact ToolOut Support & Partnerships",
     description:
-      "Reach out to ToolOut for customer support, advertising inquiries, tool suggestions, or technical feedback. We typically respond within 24–48 hours.",
+      "Reach out to ToolOut for customer support, advertising inquiries, tool suggestions, or technical feedback. Use the contact form to prepare an email to ToolOut.",
     url: "https://toolout.online/contact",
     siteName: "ToolOut",
     type: "website",

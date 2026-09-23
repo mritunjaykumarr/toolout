@@ -65,20 +65,13 @@ const jsonLd = {
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "2840",
-        "bestRating": "5",
-        "worstRating": "1",
-      },
       "description": "Extract direct download links and stream videos from TeraBox, 1024Tera, and TeraShare without downloading their desktop or mobile application."
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tools" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
         { "@type": "ListItem", "position": 3, "name": "TeraBox Downloader", "item": "https://toolout.online/tools/terabox-downloader" }
       ]
     },

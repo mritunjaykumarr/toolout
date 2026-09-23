@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const OPENROUTER_API_KEY =
-  process.env.OPENROUTER_API_KEY ||
-  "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";
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
 
 // Top free & reliable models via OpenRouter (Gemini, Llama 3.3, Mistral)
 const AI_MODELS = [
@@ -320,6 +318,7 @@ Return a single valid JSON object strictly matching this schema:
 
     // Call OpenRouter
     try {
+      if (!OPENROUTER_API_KEY) throw new Error("AI service is not configured");
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 14000);
 
