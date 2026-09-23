@@ -27,27 +27,27 @@ export default function ToolPageWrapper({ toolName, categoryName, tagline, descr
   const faqSchema = faqs?.length ? { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((faq) => ({ "@type": "Question", "name": faq.q, "acceptedAnswer": { "@type": "Answer", "text": faq.a } })) } : null;
 
   return (
-    <div className="tool-screen">
+    <div className="tool-screen tool-screen--redesigned">
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
         <Link href="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-600 dark:hover:text-sky-200"><ArrowLeft className="h-3.5 w-3.5" />All tools</Link><span className="text-slate-400 dark:text-slate-600">/</span><Link href="/#tool-directory" className="transition-colors hover:text-sky-600 dark:hover:text-sky-200">{categoryName}</Link><span className="text-slate-400 dark:text-slate-600">/</span><span className="font-medium text-slate-900 dark:text-slate-200">{toolName}</span>
       </nav>
 
-      <section className="mt-7 grid gap-6 border-b border-slate-200 dark:border-slate-700/70 pb-9 lg:grid-cols-[1fr_17rem] lg:items-end">
+      <section className="tool-intro mt-7 grid gap-6 lg:grid-cols-[1fr_17rem] lg:items-end">
         <div className="max-w-3xl">
           <div className="eyebrow"><Sparkles className="h-3.5 w-3.5" />{tagline}</div>
           <h1 className="mt-4 text-3xl font-semibold tracking-[-.045em] text-slate-900 dark:text-white sm:text-4xl">{toolName}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-[.95rem]">{description}</p>
         </div>
-        <div className="rounded-xl border border-sky-500/20 bg-sky-50 dark:border-sky-300/15 dark:bg-sky-400/[.07] p-4"><div className="flex items-center gap-2 text-sm font-semibold text-sky-900 dark:text-sky-100"><ShieldCheck className="h-4 w-4 text-sky-600 dark:text-sky-300" />Use with confidence</div><p className="mt-1.5 text-xs leading-5 text-slate-600 dark:text-slate-300">No account required to get started.</p></div>
+        <div className="tool-confidence"><div className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="h-4 w-4" />Ready when you are</div><p className="mt-1.5 text-xs leading-5">No account required to get started.</p></div>
       </section>
 
-      <section aria-label={`${toolName} workspace`} className="mt-8">
-        <div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold text-slate-900 dark:text-white">Workspace</h2><span className="hidden text-xs text-slate-500 sm:inline">Complete the task below, then export your result.</span></div>
-        {children}
+      <section aria-label={`${toolName} workspace`} className="tool-workspace mt-8">
+        <div className="tool-workspace__heading"><div><span className="tool-workspace__number">01</span><h2>Workspace</h2></div><span>Complete the task below, then export your result.</span></div>
+        <div className="tool-workspace__content">{children}</div>
       </section>
 
-      <aside className="mt-6 flex flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/60 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-2 text-slate-700 dark:text-slate-300"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" /><span>{privacyNote}</span></div><span className="shrink-0 font-medium text-sky-700 dark:text-sky-200">Private by default</span></aside>
+      <aside className="tool-privacy mt-5"><div><Lock className="h-4 w-4 shrink-0" /><span>{privacyNote}</span></div><span>Private by default</span></aside>
 
       {steps?.length ? <section className="mt-12 border-t border-slate-200 dark:border-slate-700/70 pt-10"><div><p className="section-kicker">How it works</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Complete your task in a few steps.</h2></div><ol className="mt-6 grid gap-4 md:grid-cols-3">{steps.map((step) => <li key={step.step} className="rounded-xl border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900/45 p-5 shadow-xs"><span className="grid h-7 w-7 place-items-center rounded-full bg-sky-100 dark:bg-sky-200 text-[11px] font-bold text-sky-950 dark:text-slate-950">{step.step}</span><h3 className="mt-4 text-sm font-semibold text-slate-900 dark:text-white">{step.title}</h3><p className="mt-1.5 text-xs leading-5 text-slate-600 dark:text-slate-400">{step.desc}</p></li>)}</ol></section> : null}
 
