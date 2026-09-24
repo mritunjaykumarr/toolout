@@ -8,6 +8,7 @@ import { ADSENSE_CLIENT } from "@/lib/site-config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -225,6 +226,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <ThemeProvider>
           <ToolPreferences>
+          <SmoothScroll />
           <Header />
           <main id="main-content" className="flex-1 w-full max-w-full">
             {children}
