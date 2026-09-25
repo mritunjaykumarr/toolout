@@ -1,0 +1,70 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+
+export type LoginState = { error?: string; needsConfirmation?: boolean };
+export type ResetState = { error?: string; sent?: boolean };
+
+const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+// Sign-in accepts a username OR an email. An email signs in directly (no secret needed). A
+// username must be mapped to its email, which means reading auth.users — done here with the
+// service-role client (server-only) so no email address is ever exposed to the browser.
+async function resolveEmail(identifier: string): Promise<string | null> {
+  if (looksLikeEmail(identifier)) return identifier;
+  const admin = createSupabaseAdminClient();
+  const { data: profile } = await admin
+    .from("profiles")
+    .select("id")
+    .eq("username", identifier)
+    .maybeSingle();
+  if (!profile?.id) return null;
+  const { data } = await admin.auth.admin.getUserById(profile.id as string);
+  return data.user?.email ?? null;
+}
+
+export async function signInWithUsername(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  if (formData.get("company")) return { error: "Something went wrong. Please try again." }; // honeypot
+  const identifier = String(formData.get("identifier") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  if (!identifier || !password) return { error: "Enter your username (or email) and password." };
+
+  let email: string | null;
+  try {
+    email = await resolveEmail(identifier);
+  } catch {
+    return { error: "Login is temporarily unavailable. Please try again shortly." };
+  }
+  if (!email) return { error: "Incorrect username or password." };
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    if (error.code === "email_not_confirmed" || /confirm/i.test(error.message)) {
+      return { needsConfirmation: true };
+    }
+    return { error: "Incorrect username or password." };
+  }
+  redirect("/account");
+}
+
+export async function requestPasswordReset(_prev: ResetState, formData: FormData): Promise<ResetState> {
+  const email = String(formData.get("email") ?? "").trim();
+  if (!looksLikeEmail(email)) return { error: "Enter the email address you signed up with." };
+
+  const store = await headers();
+  const host = store.get("x-forwarded-host") ?? store.get("host") ?? "";
+  const proto = store.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  const origin = host ? `${proto}://${host}` : "";
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/auth/reset`,
+  });
+  // Always report success so the form doesn't reveal whether an email is registered.
+  if (error) console.warn("Password reset request failed:", error.message);
+  return { sent: true };
+}

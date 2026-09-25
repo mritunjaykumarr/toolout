@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import "./redesign.css";
 import ToolPreferences from "@/components/ToolPreferences";
+import AuthProvider from "@/components/AuthProvider";
 import { ADSENSE_CLIENT } from "@/lib/site-config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -234,6 +235,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <AdSenseScript />
 
         <ThemeProvider>
+          <AuthProvider>
           <ToolPreferences>
           <SmoothScroll />
           <Header />
@@ -242,6 +244,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </main>
           <Footer />
           </ToolPreferences>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
