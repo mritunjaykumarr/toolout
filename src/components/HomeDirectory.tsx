@@ -8,7 +8,6 @@ import { ArrowRight, ArrowUpRight, Bookmark, Check, Clock3, Command, Layers, Sea
 import { m, useReducedMotion } from "framer-motion";
 import { TOOLS, CATEGORIES } from "@/lib/tools";
 import ToolCard from "./ToolCard";
-import HeroPlayground from "./HeroPlayground";
 import { useToolbox } from "./ToolPreferences";
 
 // CSS "toolkit orbit" hero visual — client-only so it never touches SSR, and lazily fetched so
@@ -82,8 +81,7 @@ export default function HomeDirectory() {
 
         gsap.timeline({ defaults: { ease: "power3.out" } })
           .from("[data-hero-eyebrow]", { y: 16, opacity: 0, duration: .5 })
-          .from("[data-hero-copy]", { y: 26, opacity: 0, duration: .8, stagger: .1 }, "-=.25")
-          .from("[data-hero-art]", { y: 40, opacity: 0, scale: .96, duration: .9, clearProps: "opacity,scale" }, "-=.6");
+          .from("[data-hero-copy]", { y: 26, opacity: 0, duration: .8, stagger: .1 }, "-=.25");
 
         gsap.to(".hero-canvas", {
           yPercent: 16, ease: "none",
@@ -170,7 +168,7 @@ export default function HomeDirectory() {
         <p className="hero-description" data-hero-copy>Your everyday tasks, a little easier. Free online tools for PDFs, images, resumes, and all the little things in between.</p>
         <div className="hero-actions" data-hero-copy><a href="#tool-directory" className="primary-action" data-magnetic>Find your tool <ArrowRight size={17} /></a><a href="#workflows" className="text-action">Not sure where to start? <ArrowUpRight size={16} /></a></div>
         <div className="hero-proof" data-hero-copy><span><Check size={15} /> Free to use</span><span><Check size={15} /> No installation</span><span><Check size={15} /> Made for real work</span></div>
-      </div><HeroPlayground />
+      </div>
     </div></section>
     <div className="benefits-strip"><div className="safe-container"><span><Layers size={17} /><strong>{TOOLS.length} tools.</strong> One handy place.</span><span><ShieldCheck size={17} /> Local processing for many tasks</span><span><Zap size={17} /> Open. Create. Carry on.</span></div></div>
     <div className="tool-marquee" aria-hidden="true"><div className="marquee-track">{[...TOOLS, ...TOOLS].map((tool, index) => <span key={`${tool.id}-${index}`}>{tool.title}<i /></span>)}</div></div>
