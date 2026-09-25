@@ -11,9 +11,9 @@ import ToolCard from "./ToolCard";
 import HeroPlayground from "./HeroPlayground";
 import { useToolbox } from "./ToolPreferences";
 
-// WebGL hero orb — client-only so it never touches SSR, and lazily fetched so
-// the three.js/R3F bundle stays off the critical path until the page is live.
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+// CSS "toolkit orbit" hero visual — client-only so it never touches SSR, and lazily fetched so
+// it stays off the critical path until the page is live.
+const HeroVisual = dynamic(() => import("./HeroVisual"), { ssr: false });
 
 const flowSteps = [
   { title: "Search or just browse.", body: "Type what you need, or tap a category. Every tool sits in one clean, filterable list." },
@@ -163,7 +163,7 @@ export default function HomeDirectory() {
 
   return <div className="landing" ref={root}>
     <Suspense fallback={null}><DirectoryQuerySync onChange={syncQuery} /></Suspense>
-    <section className="landing-hero">{!reduced && <HeroScene />}<div className="hero-aurora" aria-hidden="true" /><div className="safe-container hero-grid">
+    <section className="landing-hero"><HeroVisual /><div className="hero-aurora" aria-hidden="true" /><div className="safe-container hero-grid">
       <div className="hero-copy">
         <div className="hero-eyebrow" data-hero-eyebrow><span /><span>A SMALL TOOL FOR YOUR NEXT BIG THING</span></div>
         <h1 data-hero-copy>Less busywork.<br />More <span>possibilities.</span><svg viewBox="0 0 370 18" aria-hidden="true"><path d="M3 12 Q160 -4 362 8 M60 17 Q210 5 330 13" /></svg></h1>

@@ -173,6 +173,34 @@ html.lenis, html.lenis body { height: auto; }
 .hero-aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 70% 38%, #7c5cf644, transparent 52%), radial-gradient(circle at 24% 78%, #54e6ff22, transparent 48%); filter: blur(30px); }
 .hero-grid { position: relative; z-index: 2; }
 .hero-playground { box-shadow: 0 30px 80px -30px #4a3ea55c, 0 0 0 1px #ffffff08, 0 4px 15px #6960a410; }
+
+/* Hero "toolkit orbit" — non-WebGL, theme-aware creative visual (replaces the 3D orb) */
+.hero-visual { opacity: 1; -webkit-mask-image: radial-gradient(circle at 70% 43%, #000 0%, #000 47%, transparent 76%); mask-image: radial-gradient(circle at 70% 43%, #000 0%, #000 47%, transparent 76%); }
+.hv-stage { position: absolute; top: 43%; left: 70%; width: 540px; height: 540px; transform: translate(-50%, -50%); }
+.hv-aura { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 40%, transparent) 0%, transparent 60%); filter: blur(16px); animation: hv-breathe 7s ease-in-out infinite; }
+.hv-aura::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 64% 34%, #54e6ff42, transparent 54%), radial-gradient(circle at 32% 72%, #ff6bd63a, transparent 54%); filter: blur(24px); }
+.hv-halo { position: absolute; top: 50%; left: 50%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0%, color-mix(in srgb, var(--brand) 72%, transparent) 14%, transparent 40%, #54e6ff8c 62%, transparent 84%); -webkit-mask: radial-gradient(circle, transparent 58%, #000 61%, #000 69%, transparent 72%); mask: radial-gradient(circle, transparent 58%, #000 61%, #000 69%, transparent 72%); opacity: .85; animation: hv-spin 14s linear infinite; }
+.hv-orbit { position: absolute; top: 50%; left: 50%; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent); box-shadow: inset 0 0 24px color-mix(in srgb, var(--brand) 9%, transparent); }
+.hv-orbit-1 { width: 196px; height: 196px; margin: -98px 0 0 -98px; animation: hv-spin 17s linear infinite; }
+.hv-orbit-2 { width: 346px; height: 346px; margin: -173px 0 0 -173px; border-style: dashed; border-color: color-mix(in srgb, var(--brand) 20%, transparent); animation: hv-spin 27s linear infinite reverse; }
+.hv-orbit-3 { width: 498px; height: 498px; margin: -249px 0 0 -249px; animation: hv-spin 41s linear infinite; }
+.hv-chip { position: absolute; display: grid; place-items: center; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 13px; background: var(--page-card); border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--page-line)); color: var(--brand); box-shadow: 0 9px 22px -9px color-mix(in srgb, var(--brand) 60%, transparent), inset 0 0 0 1px #ffffff12; }
+.hv-chip svg { width: 19px; height: 19px; }
+.hv-chip-top { top: 0; left: 50%; }
+.hv-chip-bottom { top: 100%; left: 50%; }
+.hv-chip-left { top: 50%; left: 0; }
+.hv-chip-right { top: 50%; left: 100%; }
+.hv-orbit-1 .hv-chip { animation: hv-spin 17s linear infinite reverse; }
+.hv-orbit-2 .hv-chip { animation: hv-spin 27s linear infinite; }
+.hv-orbit-3 .hv-chip { animation: hv-spin 41s linear infinite reverse; }
+.hv-core { position: absolute; top: 50%; left: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 38% 30%, #b3abff, #6f5cf6 46%, #4a3fce 100%); box-shadow: 0 0 0 1px #ffffff33, 0 0 36px -2px color-mix(in srgb, var(--brand) 75%, transparent), 0 20px 44px -14px color-mix(in srgb, var(--brand) 66%, transparent); animation: hv-core-pulse 4.6s ease-in-out infinite; }
+.hv-core svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 5px #0003); }
+.hv-core::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--brand) 42%, transparent); animation: hv-breathe 4.6s ease-in-out infinite; }
+.hv-dust { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--brand) 80%, #fff); box-shadow: 0 0 9px 1px color-mix(in srgb, var(--brand) 55%, transparent); opacity: .5; animation: hv-twinkle var(--d, 6s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@keyframes hv-spin { to { transform: rotate(360deg); } }
+@keyframes hv-breathe { 0%, 100% { transform: scale(1); opacity: .82; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes hv-core-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@keyframes hv-twinkle { 0%, 100% { opacity: .18; transform: translateY(0); } 50% { opacity: .85; transform: translateY(-7px); } }
 .split-word { display: inline-block; will-change: transform; }
 
 /* Scrolling tool ticker */
@@ -211,6 +239,8 @@ html.dark .hero-playground { box-shadow: 0 30px 80px -30px #0008, 0 0 0 1px #fff
 html.dark .tool-marquee, html.dark .stat-band { background: #14141f; }
 html.dark .flow-step { background: #191925; }
 html.dark .hero-aurora { background: radial-gradient(circle at 70% 38%, #7c5cf655, transparent 52%), radial-gradient(circle at 24% 78%, #54e6ff2e, transparent 48%); }
+html.dark .hv-aura { background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 30%, transparent) 0%, transparent 58%); }
+html.dark .hv-chip { background: color-mix(in srgb, var(--page-card) 88%, #000); box-shadow: 0 9px 24px -9px #000b, 0 0 16px -5px color-mix(in srgb, var(--brand) 70%, transparent), inset 0 0 0 1px #ffffff0c; }
 
 /* Reduced motion: no ticker, resolved reveal states */
 @media (prefers-reduced-motion: reduce) {
@@ -232,4 +262,6 @@ html.dark .hero-aurora { background: radial-gradient(circle at 70% 38%, #7c5cf65
   .flow-step { padding: 20px; gap: 15px; }
   .marquee-track span { font-size: 12px; gap: 18px; padding-right: 18px; }
   .hero-canvas { opacity: .6; -webkit-mask-image: radial-gradient(circle at 80% 20%, #000 0, transparent 58%); mask-image: radial-gradient(circle at 80% 20%, #000 0, transparent 58%); }
+  .hero-visual { opacity: .5; -webkit-mask-image: radial-gradient(circle at 82% 16%, #000 0, transparent 60%); mask-image: radial-gradient(circle at 82% 16%, #000 0, transparent 60%); }
+  .hv-stage { top: 16%; left: 82%; transform: translate(-50%, -50%) scale(.6); }
 }

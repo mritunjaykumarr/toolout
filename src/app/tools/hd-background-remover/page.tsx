@@ -697,7 +697,7 @@ export default function HdBackgroundRemoverPage() {
                     alt="Image with background removed"
                     className="max-h-[520px] w-auto max-w-full object-contain"
                   />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 text-[10px] font-medium text-white backdrop-blur">
+                  <span className="background-remover-result-badge absolute top-3 left-3 inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium backdrop-blur">
                     <CheckCircle2 className="w-3 h-3 text-emerald-400" /> HD · Background removed
                   </span>
                 </>

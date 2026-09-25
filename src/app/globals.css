@@ -993,6 +993,12 @@ html.light .tool-product-shell [class*="rounded-xl"][class*="border"],
 html.light .tool-product-shell [class*="rounded-3xl"][class*="border"] {
   box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.05);
 }
+html.light .tool-product-shell .background-remover-result-badge,
+html.dark .tool-product-shell .background-remover-result-badge {
+  background: rgba(2, 6, 23, .86) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, .22) !important;
+}
 html.light .tool-product-shell :is(h1, h2, h3, h4, h5, [class*="font-bold"], [class*="font-black"]):not([class*="text-emerald"]):not([class*="text-rose"]):not([class*="text-sky"]):not([class*="text-amber"]):not([class*="text-blue"]):not([class*="text-purple"]):not([class*="text-indigo"]):not([class*="text-red"]) {
   color: #0f172a !important;
 }
