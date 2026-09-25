@@ -440,7 +440,7 @@ export default function HdBackgroundRemoverPage() {
 
   const busy = status === "loading" || status === "processing";
   return (
-    <div className="tool-screen">
+    <div className="tool-screen background-remover-page">
       <style>{`
         .to-scan{animation:toScan 2.1s ease-in-out infinite}
         @keyframes toScan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
@@ -686,7 +686,7 @@ export default function HdBackgroundRemoverPage() {
             </div>
 
             <div
-              className="relative rounded-xl overflow-hidden border border-white/10 min-h-[320px] flex items-center justify-center"
+              className="background-remover-preview relative rounded-xl overflow-hidden border border-white/10 min-h-[320px] flex items-center justify-center"
               style={resultUrl ? CHECKER_STYLE : { background: "#0d0d0d" }}
             >
               {resultUrl ? (
