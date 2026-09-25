@@ -32,6 +32,7 @@ export const TOOLS: ToolItemData[] = [
   { id: "pdf-compressor", title: "PDF Compressor", category: "media-files", categoryLabel: "PDF & Files", desc: "Reduce PDF file size while retaining the quality you need.", path: "/tools/pdf-suite?tab=compress", icon: Minimize2, tags: ["Compress", "PDF"] },
   { id: "word-to-pdf", title: "Word to PDF", category: "media-files", categoryLabel: "PDF & Files", desc: "Convert Word documents into well-formatted PDFs without extra software.", path: "/tools/pdf-suite?tab=word-to-pdf", icon: FileText, tags: ["DOCX", "PDF"] },
   { id: "pdf-to-word", title: "PDF to Word", category: "media-files", categoryLabel: "PDF & Files", desc: "Extract a PDF into an editable Word document for your next revision.", path: "/tools/pdf-suite?tab=pdf-to-word", icon: FileText, tags: ["PDF", "DOCX"] },
+  { id: "hd-background-remover", title: "HD Background Remover", category: "media-files", categoryLabel: "PDF & Files", desc: "AI-powered HD background removal tool. Remove backgrounds from images with professional quality results. Perfect for product photos, portraits, and social media graphics.", path: "/tools/hd-background-remover", icon: Camera, tags: ["Background Remover", "AI", "Image", "Professional", "HD", "Remove Background", "Object Segmentation"], badge: "New", isTrending: true },
 ];
 
 export const CATEGORIES: { key: string; label: string; icon: LucideIcon; description: string }[] = [
