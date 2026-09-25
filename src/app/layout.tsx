@@ -9,6 +9,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
+import AdSenseScript from "@/components/AdSenseScript";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -188,13 +189,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
-        {/* Google AdSense Script for Site Verification & Auto Ads */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
-
         {/* Immediate theme initialization to prevent flash of wrong theme */}
         <script
           id="toolout-theme-init"
@@ -237,6 +231,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-WR2JRSP7');`,
           }}
         />
+        <AdSenseScript />
 
         <ThemeProvider>
           <ToolPreferences>
