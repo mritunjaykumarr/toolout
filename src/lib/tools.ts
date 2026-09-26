@@ -1,4 +1,4 @@
-import { Briefcase, Code2, FileCheck, FileJson, FileText, Globe, IndianRupee, KeyRound, Layers, Mail, Minimize2, PenTool, Play, QrCode, Receipt, Sliders, Sparkles, SplitSquareVertical, Terminal, Train, Type, Camera, Calendar, Heart, type LucideIcon } from "lucide-react";
+import { Briefcase, Code2, FileCheck, FileJson, FileText, Globe, IndianRupee, KeyRound, Layers, Mail, Minimize2, PenTool, Play, QrCode, Receipt, Sliders, Sparkles, SplitSquareVertical, Terminal, Type, Camera, Calendar, Heart, type LucideIcon } from "lucide-react";
 import type { ToolItemData } from "@/components/ToolCard";
 
 export const TOOLS: ToolItemData[] = [
@@ -28,7 +28,6 @@ export const TOOLS: ToolItemData[] = [
   { id: "playground", title: "Code Playground", category: "code-types", categoryLabel: "Developer", desc: "Prototype HTML, CSS, and JavaScript in a fast live preview workspace.", path: "/tools/playground", icon: Play, tags: ["HTML", "CSS"], badge: "Featured" },
   { id: "dev-utils", title: "Developer Utilities", category: "crypto-utils", categoryLabel: "Utilities", desc: "Generate UUIDs, encode Base64, and calculate SHA-256 hashes in one workspace.", path: "/tools/dev-utils", icon: Terminal, tags: ["UUID", "Hash"] },
   { id: "bulk-mailer", title: "Bulk Mailer", category: "email-outreach", categoryLabel: "Outreach", desc: "Prepare personalised email campaigns with CSV contacts and Gmail OAuth.", path: "/tools/bulk-mailer", icon: Mail, tags: ["Email", "CSV"], badge: "Featured" },
-  { id: "irctc", title: "Rail Status", category: "transit-travel", categoryLabel: "Travel", desc: "Check PNR, live train status, station boards, routes, and fares.", path: "/tools/irctc", icon: Train, tags: ["PNR", "Train"] },
   { id: "pdf-compressor", title: "PDF Compressor", category: "media-files", categoryLabel: "PDF & Files", desc: "Reduce PDF file size while retaining the quality you need.", path: "/tools/pdf-suite?tab=compress", icon: Minimize2, tags: ["Compress", "PDF"] },
   { id: "word-to-pdf", title: "Word to PDF", category: "media-files", categoryLabel: "PDF & Files", desc: "Convert Word documents into well-formatted PDFs without extra software.", path: "/tools/pdf-suite?tab=word-to-pdf", icon: FileText, tags: ["DOCX", "PDF"] },
   { id: "pdf-to-word", title: "PDF to Word", category: "media-files", categoryLabel: "PDF & Files", desc: "Extract a PDF into an editable Word document for your next revision.", path: "/tools/pdf-suite?tab=pdf-to-word", icon: FileText, tags: ["PDF", "DOCX"] },
@@ -46,6 +45,5 @@ export const CATEGORIES: { key: string; label: string; icon: LucideIcon; descrip
   { key: "web-domain", label: "Web", icon: Globe, description: "Domains and sharing previews" },
   { key: "crypto-utils", label: "Utilities", icon: Terminal, description: "Small, dependable helpers" },
   { key: "email-outreach", label: "Outreach", icon: Mail, description: "Email campaign preparation" },
-  { key: "transit-travel", label: "Travel", icon: Train, description: "Indian rail information" },
 ];
 

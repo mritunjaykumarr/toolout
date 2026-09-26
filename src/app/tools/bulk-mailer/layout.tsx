@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Free Bulk Mail Sender Online — Official Gmail OAuth2 API | ToolOut",
-  description: "Send personalized bulk cold emails and automated outreach campaigns safely through Google's official Gmail API with dynamic CSV variables. 100% free with zero third-party SMTP limits.",
+  description: "Send personalized bulk cold emails and automated outreach campaigns safely through Google's official Gmail API with dynamic CSV variables. Free to use; Gmail sending limits and account permissions apply.",
   keywords: [
     "bulk email sender",
     "bulk mailer online free",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Free Bulk Mail Sender Online — Official Gmail OAuth2 API | ToolOut",
-    description: "Send personalized multi-contact email campaigns directly via your Gmail account with zero SMTP walls.",
+    description: "Send personalized multi-contact email campaigns directly via your Gmail account using CSV variables. Gmail sending limits apply.",
     url: "https://toolout.online/tools/bulk-mailer",
     siteName: "ToolOut",
     type: "website",

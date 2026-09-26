@@ -1,21 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
-import { ADSENSE_CLIENT } from "@/lib/site-config";
+import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { ADSENSE_CLIENT, ADSENSE_ENABLED, isAdSupportedPath } from "@/lib/site-config";
 
 const SCRIPT_ID = "google-adsense";
 
 export default function AdSenseScript() {
-  useEffect(() => {
-    if (document.getElementById(SCRIPT_ID)) return;
-
-    const script = document.createElement("script");
-    script.id = SCRIPT_ID;
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
-    document.head.appendChild(script);
-  }, []);
-
-  return null;
+  const pathname = usePathname();
+  if (!ADSENSE_ENABLED || !isAdSupportedPath(pathname)) return null;
+  return <Script id={SCRIPT_ID} async crossOrigin="anonymous" strategy="afterInteractive"
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} />;
 }

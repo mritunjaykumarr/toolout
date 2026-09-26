@@ -49,7 +49,7 @@ export default function ContactClient() {
         ) : (
           <form action={formAction} className="contact-form">
             <h2>Write to ToolOut</h2>
-            <p>Your message goes straight to the ToolOut team.</p>
+            <p>Your name, email, and message are stored so ToolOut can respond. <Link href="/privacy">Read the privacy policy</Link>.</p>
             <label>
               Your name
               <input name="name" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />

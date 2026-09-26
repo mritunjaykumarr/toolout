@@ -60,6 +60,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.99,
     },
     {
+      url: `${baseUrl}/tools/hd-background-remover`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/tools/qr-code-generator`,
       changeFrequency: "daily" as const,
       priority: 0.99,
@@ -142,11 +147,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/tools/dev-utils`,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/tools/irctc`,
-      changeFrequency: "weekly" as const,
       priority: 0.8,
     },
     {

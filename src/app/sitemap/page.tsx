@@ -56,6 +56,7 @@ const branches: SitemapBranch[] = [
       { label: "Passport Photo Maker", href: "/tools/passport-photo-maker" },
       { label: "QR Code Studio", href: "/tools/qr-code-generator" },
       { label: "Image Compressor", href: "/tools/image-resizer" },
+      { label: "HD Background Remover", href: "/tools/hd-background-remover" },
     ],
   },
   {
@@ -103,7 +104,6 @@ const branches: SitemapBranch[] = [
       { label: "Word Counter", href: "/tools/word-counter" },
       { label: "Case Converter", href: "/tools/case-converter" },
       { label: "Password Generator", href: "/tools/password-generator" },
-      { label: "Rail Status", href: "/tools/irctc" },
     ],
   },
 ];

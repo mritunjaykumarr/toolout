@@ -768,7 +768,7 @@ ${analysis.pitch}
               </div>
               <h4 className="text-sm font-bold text-white">Need an ATS-Compliant Resume?</h4>
               <p className="text-xs text-zinc-400">
-                Use our ATS Resume Builder to generate a clean, Ivy-League certified resume that parses with 99% accuracy.
+                Use our resume builder to create a single-column resume, then review the exported PDF before applying.
               </p>
             </div>
             <Link

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact ToolOut — Support, Feedback & Advertising Inquiries",
+  title: "Contact ToolOut — Support & Feedback",
   description:
-    "Get in touch with the ToolOut team for support, feature requests, bug reports, and advertising or AdSense partnership inquiries.",
+    "Contact ToolOut for tool support, feature requests, bug reports, and privacy questions.",
   alternates: {
     canonical: "https://toolout.online/contact",
   },
   openGraph: {
-    title: "Contact ToolOut Support & Partnerships",
+    title: "Contact ToolOut Support",
     description:
-      "Reach out to ToolOut for customer support, advertising inquiries, tool suggestions, or technical feedback. Use the contact form to prepare an email to ToolOut.",
+      "Send ToolOut a support request through the contact form or email support@toolout.online.",
     url: "https://toolout.online/contact",
     siteName: "ToolOut",
     type: "website",
@@ -25,7 +25,7 @@ export default function ContactPage() {
     name: "Contact ToolOut",
     url: "https://toolout.online/contact",
     description:
-      "Official contact page for ToolOut online utilities. Inquire about technical support, bug reports, tool suggestions, and advertising partnerships.",
+      "Contact page for ToolOut online utilities: technical support, bug reports, tool suggestions, and privacy questions.",
     mainEntity: {
       "@type": "Organization",
       name: "ToolOut",
@@ -36,12 +36,6 @@ export default function ContactPage() {
           "@type": "ContactPoint",
           email: "support@toolout.online",
           contactType: "customer support",
-          availableLanguage: ["English"],
-        },
-        {
-          "@type": "ContactPoint",
-          email: "partners@toolout.online",
-          contactType: "advertising inquiries",
           availableLanguage: ["English"],
         },
       ],

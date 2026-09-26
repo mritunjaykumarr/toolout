@@ -140,8 +140,6 @@ export default function AtsCheckerPage() {
   const [copiedReport, setCopiedReport] = useState(false);
   const [copiedKeyword, setCopiedKeyword] = useState<string | null>(null);
 
-  // FAQ state
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Client-side file upload (PDF, DOCX, TXT)
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -150,6 +148,8 @@ export default function AtsCheckerPage() {
 
     setIsExtracting(true);
     setExtractError("");
+    setResumeText("");
+    setReport(null);
     setFileName(file.name);
     setFileSize(file.size);
 
@@ -320,7 +320,7 @@ ${report.improvements.join("\n")}`;
             </div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 font-medium text-emerald-700 dark:text-emerald-300">
               <Shield className="h-3.5 w-3.5 text-emerald-500" />
-              100% Client-Side Privacy — Zero Server Storage
+              Local file extraction; online analysis
             </div>
           </div>
 
@@ -328,25 +328,25 @@ ${report.improvements.join("\n")}`;
           <div className="mt-6 max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Tested Against Workday, Greenhouse, Taleo & Lever</span>
+              <span>Resume structure and keyword review</span>
             </div>
             <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-[var(--color-text)]">
               Free AI ATS Resume Checker & Scanner
             </h1>
             <p className="mt-3 text-base sm:text-lg leading-relaxed text-[var(--color-text-muted)]">
-              Upload your resume in PDF or Word format to simulate real enterprise ATS parsers. Get an instant 0–100 score, uncover missing keywords, and get Google XYZ bullet rewrites before recruiters see it.
+              Review your PDF, DOCX or text resume for structure, keywords and clear descriptions of your work. The score is a writing aid, not an employer ATS result or a guarantee of interviews.
             </p>
           </div>
 
           {/* Quick Metrics Bar */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
-              <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">99.2%</div>
-              <div className="text-xs text-[var(--color-text-muted)] mt-0.5">ATS Parser Precision</div>
+              <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">PDF / DOCX</div>
+              <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Supported Resume Files</div>
             </div>
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
-              <div className="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">0 ms</div>
-              <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Server Storage (100% Local)</div>
+              <div className="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">Online</div>
+              <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Server-Based Analysis</div>
             </div>
             <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
               <div className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400">Google XYZ</div>
@@ -569,11 +569,12 @@ ${report.improvements.join("\n")}`;
               )}
             </div>
 
+            <p className="text-xs leading-6 text-[var(--color-text-muted)]">Running a scan sends your resume text and job description to ToolOut&apos;s server and may send them to an AI provider. Remove sensitive details first. <Link href="/privacy" className="underline">Privacy details</Link>.</p>
             {/* Run ATS Scan Action Button */}
             <div>
               <button
                 onClick={handleRunScan}
-                disabled={isScanning || !resumeText.trim()}
+                disabled={isScanning || isExtracting || !resumeText.trim()}
                 className="group relative flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 py-3.5 px-6 font-semibold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-500 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm sm:text-base"
               >
                 {isScanning ? (
@@ -581,7 +582,7 @@ ${report.improvements.join("\n")}`;
                     <RefreshCw className="h-5 w-5 animate-spin" />
                     <span>
                       {scanStep === 1 && "Parsing resume structure & sections..."}
-                      {scanStep === 2 && "Auditing Workday & Greenhouse compatibility..."}
+                      {scanStep === 2 && "Reviewing extracted resume text..."}
                       {scanStep === 3 && "Evaluating Google XYZ impact metrics..."}
                       {scanStep >= 4 && "Finalizing comprehensive ATS score report..."}
                     </span>
@@ -597,7 +598,7 @@ ${report.improvements.join("\n")}`;
               <div className="mt-2.5 flex items-center justify-center gap-4 text-xs text-[var(--color-text-muted)]">
                 <span className="flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                  Zero server file uploads
+                  Text sent for analysis
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1">
@@ -607,7 +608,7 @@ ${report.improvements.join("\n")}`;
                 <span>•</span>
                 <span className="flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                  Harvard format alignment
+                  Review before applying
                 </span>
               </div>
             </div>
@@ -627,7 +628,7 @@ ${report.improvements.join("\n")}`;
                   </div>
                   <div>
                     <span className="font-medium text-[var(--color-text)]">ATS Layout & Parseability:</span>
-                    <p className="text-xs text-[var(--color-text-muted)] mt-0.5">Tests if Workday/Taleo can extract your contact info, headers, and dates without garbling.</p>
+                    <p className="text-xs text-[var(--color-text-muted)] mt-0.5">Checks the extracted text for contact details and resume sections; cannot validate an employer parser.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -636,7 +637,7 @@ ${report.improvements.join("\n")}`;
                   </div>
                   <div>
                     <span className="font-medium text-[var(--color-text)]">Keyword Gap Analysis:</span>
-                    <p className="text-xs text-[var(--color-text-muted)] mt-0.5">Identifies top-ranking industry competencies missing from your skills section.</p>
+                    <p className="text-xs text-[var(--color-text-muted)] mt-0.5">Compares text with the supplied job description or general keyword suggestions.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -666,13 +667,13 @@ ${report.improvements.join("\n")}`;
                   Need to Build from Scratch?
                 </div>
                 <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Use our 100% Free Harvard-Standard ATS Resume Builder with live AI bullet rewriting and instant PDF export.
+                  Use our free single-column resume builder with optional AI writing assistance and PDF export.
                 </p>
                 <Link
                   href="/tools/resume-builder"
                   className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline"
                 >
-                  Open Harvard Resume Builder <ArrowRight className="h-3.5 w-3.5" />
+                  Open Resume Builder <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
@@ -977,7 +978,7 @@ ${report.improvements.join("\n")}`;
                     ) : (
                       <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:text-emerald-300">
                         <CheckCircle2 className="h-5 w-5 text-emerald-500" />
-                        <span>Zero critical parsing blockers found. Your layout complies with enterprise ATS requirements!</span>
+                        <span>No issues flagged by this review. Check the exported file and the employer requirements yourself.</span>
                       </div>
                     )}
                   </div>
@@ -987,348 +988,16 @@ ${report.improvements.join("\n")}`;
           </section>
         )}
 
-        {/* Educational Authority SEO & FAQ Master Guide */}
-        <section className="mt-16 border-t border-[var(--color-border)] pt-12 space-y-16">
-          {/* Guide Header */}
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              Comprehensive Recruiter Guide
-            </div>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[var(--color-text)] sm:text-3xl lg:text-4xl">
-              How Enterprise ATS Parsers Score Your Resume (and How to Beat Them)
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
-              Over 75% of job applicants are rejected by automated applicant tracking systems before a human recruiter or hiring manager ever reviews their resume. Understanding how platforms like Workday, Greenhouse, Taleo, and Lever process resumes is the single highest-ROI step you can take in your job search.
-            </p>
-          </div>
-
-          {/* Section 1: 3 Step Breakdown */}
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-base">
-                01
-              </div>
-              <h3 className="mt-4 font-bold text-[var(--color-text)] text-lg">Section & Field Extraction</h3>
-              <p className="mt-2 text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
-                The parser deconstructs your resume into relational database records: Contact Information, Work Experience, Skills, and Degrees. Double columns, Canva tables, or text box overlays cause section entanglement, resulting in missing experience or discarded candidate profiles.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold text-base">
-                02
-              </div>
-              <h3 className="mt-4 font-bold text-[var(--color-text)] text-lg">Semantic Keyword Matching</h3>
-              <p className="mt-2 text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
-                Recruiters filter candidate databases using exact hard skills and role competencies (e.g. &quot;PostgreSQL&quot;, &quot;Terraform&quot;, &quot;A/B Testing&quot;). Modern ATS systems also evaluate keyword frequency and context to verify authentic hands-on experience rather than empty keyword stuffing.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold text-base">
-                03
-              </div>
-              <h3 className="mt-4 font-bold text-[var(--color-text)] text-lg">Quantifiable Impact & Ranking</h3>
-              <p className="mt-2 text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
-                Elite recruiters rank candidates who demonstrate measurable business outcomes. Vague job descriptions (&quot;Responsible for updating web pages&quot;) fail recruiter screens, while data-backed statements (&quot;Decreased page load time by 45% using Redis caching&quot;) place you in the top 5%.
-              </p>
-            </div>
-          </div>
-
-          {/* Section 2: ATS Score Benchmark Table */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-[var(--color-text)]">
-              ATS Score Benchmark: What Score Do You Need to Get Interviews?
-            </h3>
-            <p className="text-xs sm:text-sm text-[var(--color-text-muted)]">
-              We evaluated thousands of tech, business, and creative resumes through Workday and Greenhouse screening rules. Here is how your score translates to real-world interview callbacks:
-            </p>
-            <div className="overflow-x-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-card)]">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--color-border)] bg-[var(--color-bg)]/60 text-[var(--color-text)] font-semibold">
-                    <th className="p-3.5 sm:p-4">ATS Score Tier</th>
-                    <th className="p-3.5 sm:p-4">Parser Status</th>
-                    <th className="p-3.5 sm:p-4">Typical Callback Rate</th>
-                    <th className="p-3.5 sm:p-4">Recommended Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-border)] text-[var(--color-text-muted)]">
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-600 dark:text-emerald-400">90% – 100%</td>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Tier-1 Elite Match</td>
-                    <td className="p-3.5 sm:p-4">70% – 85% callback rate</td>
-                    <td className="p-3.5 sm:p-4">Ready to submit. Apply directly to target openings.</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-500">80% – 89%</td>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Competitive Pass</td>
-                    <td className="p-3.5 sm:p-4">45% – 65% callback rate</td>
-                    <td className="p-3.5 sm:p-4">Add 2-3 missing hard skills to guarantee top rank.</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-amber-500">65% – 79%</td>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Needs Optimization</td>
-                    <td className="p-3.5 sm:p-4">15% – 25% callback rate</td>
-                    <td className="p-3.5 sm:p-4">Add numbers (%) to experience bullets and fix weak verbs.</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-rose-500">Under 65%</td>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Auto-Rejection Risk</td>
-                    <td className="p-3.5 sm:p-4">Under 5% callback rate</td>
-                    <td className="p-3.5 sm:p-4">Rebuild using our Harvard ATS single-column template.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Section 3: Google XYZ Formula Deep Dive */}
-          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-8 space-y-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-md bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-700 dark:text-purple-300">
-                <Zap className="h-3.5 w-3.5" />
-                Proven Executive Formula
-              </div>
-              <h3 className="mt-3 text-xl sm:text-2xl font-bold text-[var(--color-text)]">
-                Mastering Google&apos;s XYZ Resume Bullet Formula
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
-                Popularized by Laszlo Bock, former SVP of People Operations at Google, the XYZ formula is the universally accepted standard for high-converting resume bullets:
-              </p>
-              <div className="mt-4 rounded-xl border border-purple-500/20 bg-purple-500/5 p-4 text-center">
-                <span className="text-sm sm:text-base font-bold text-purple-700 dark:text-purple-300">
-                  &quot;Accomplished [X], as measured by [Y], by doing [Z]&quot;
-                </span>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4">
-                <div className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
-                  ❌ Weak Task Description (Auto-Filtered)
-                </div>
-                <p className="mt-2 text-xs sm:text-sm text-[var(--color-text-muted)] italic">
-                  &quot;Responsible for managing the company database and helping developers write queries.&quot;
-                </p>
-                <div className="mt-3 text-xs text-rose-600/90 dark:text-rose-400/90">
-                  Problem: Passive phrasing, zero metrics, no business context.
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-                <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                  ✅ Google XYZ Formula Rewrite (Top 1%)
-                </div>
-                <p className="mt-2 text-xs sm:text-sm text-[var(--color-text)] font-medium">
-                  &quot;Optimized 14 mission-critical PostgreSQL query pipelines, cutting server latency by 58% and supporting 150K+ daily active users.&quot;
-                </p>
-                <div className="mt-3 text-xs text-emerald-600/90 dark:text-emerald-400/90">
-                  Success: Strong action verb + exact percentage + technical methodology.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 4: 7 Deadly ATS Formatting Mistakes */}
-          <div className="space-y-6">
-            <h3 className="text-xl font-bold text-[var(--color-text)]">
-              The 7 Deadly ATS Formatting Mistakes That Get You Auto-Rejected
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                { title: "Multi-Column Layouts", desc: "ATS algorithms read text linearly left-to-right. Two-column resumes read across columns, garbling your work experience into nonsense." },
-                { title: "Header & Footer Trapping", desc: "Many ATS parsers automatically strip headers and footers to save memory. Placing your phone, email, or portfolio link here leaves you uncontactable." },
-                { title: "Canva & Image-Based PDFs", desc: "PDFs created in Canva or graphic design tools are frequently exported as flattened images. If text cannot be selected or copied, ATS parses zero words." },
-                { title: "Creative Section Headings", desc: "Using headings like 'My Journey' or 'Where I've Contributed' confuses parser taxonomies. Use standard headings: 'Work Experience', 'Skills', 'Education'." },
-                { title: "Skill Rating Bars & Stars", desc: "Graphical proficiency bars (e.g. 4/5 stars in Python) are invisible to ATS algorithms and signal an amateur resume design to technical hiring managers." },
-                { title: "Hidden White Text Tricks", desc: "Copying job descriptions into your footer in white 1pt font was patched years ago. Modern ATS software flags this immediately as malicious fraud." }
-              ].map((mistake, idx) => (
-                <div key={idx} className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-4">
-                  <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 text-xs font-bold">
-                    <AlertTriangle className="h-4 w-4 shrink-0" />
-                    <span>Mistake #{idx + 1}: {mistake.title}</span>
-                  </div>
-                  <p className="mt-2 text-xs text-[var(--color-text-muted)] leading-relaxed">
-                    {mistake.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Section 5: Competitor Comparison Table */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-[var(--color-text)]">
-              Why ToolOut is the Best Free ATS Resume Checker Online
-            </h3>
-            <div className="overflow-x-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-card)]">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-[var(--color-border)] bg-[var(--color-bg)]/60 text-[var(--color-text)] font-semibold">
-                    <th className="p-3.5 sm:p-4">Feature</th>
-                    <th className="p-3.5 sm:p-4 text-emerald-600 dark:text-emerald-400 font-bold">ToolOut ATS Checker</th>
-                    <th className="p-3.5 sm:p-4">Jobscan</th>
-                    <th className="p-3.5 sm:p-4">Resume Worded</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--color-border)] text-[var(--color-text-muted)]">
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Price</td>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-600 dark:text-emerald-400">100% Free Forever</td>
-                    <td className="p-3.5 sm:p-4">$49.95 / month</td>
-                    <td className="p-3.5 sm:p-4">$49.00 / month</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Monthly Scan Limit</td>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-600 dark:text-emerald-400">Unlimited Free Scans</td>
-                    <td className="p-3.5 sm:p-4">2 scans then paywall</td>
-                    <td className="p-3.5 sm:p-4">3 scans then paywall</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Zero Server Storage (Privacy)</td>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-600 dark:text-emerald-400">✅ 100% Client-Side</td>
-                    <td className="p-3.5 sm:p-4">❌ Uploaded to US Cloud</td>
-                    <td className="p-3.5 sm:p-4">❌ Uploaded to Cloud</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Mandatory Sign-Up / Email</td>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-600 dark:text-emerald-400">❌ Never Required</td>
-                    <td className="p-3.5 sm:p-4">Required</td>
-                    <td className="p-3.5 sm:p-4">Required</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-medium text-[var(--color-text)]">Google XYZ Formula AI Rewrites</td>
-                    <td className="p-3.5 sm:p-4 font-bold text-emerald-600 dark:text-emerald-400">✅ Included Free</td>
-                    <td className="p-3.5 sm:p-4">Paid tiers only</td>
-                    <td className="p-3.5 sm:p-4">Paid tiers only</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Section 6: Comprehensive 8-Question Interactive FAQ Accordion */}
-          <div className="space-y-4">
-            <h3 className="text-xl sm:text-2xl font-bold text-[var(--color-text)]">Frequently Asked Questions</h3>
-            <p className="text-xs sm:text-sm text-[var(--color-text-muted)]">
-              Got questions about applicant tracking systems, file compatibility, or interview preparation? Here are our expert answers:
-            </p>
-            <div className="space-y-3">
-              {[
-                {
-                  q: "What is an ATS and why does it matter?",
-                  a: "ATS stands for Applicant Tracking System. Enterprise employers use software like Workday, Greenhouse, Taleo, and Lever to scan, score, and rank hundreds of applicant resumes for every open role. If your resume uses incompatible fonts, multi-column tables, or lacks required keywords, it can be rejected automatically without human review."
-                },
-                {
-                  q: "Is this ATS Resume Checker completely free?",
-                  a: "Yes, 100% free with zero catch. No credit card, no email signup, no paywall, and no watermarks. You can scan as many resumes as you want."
-                },
-                {
-                  q: "Is my resume kept private and secure?",
-                  a: "Yes. Unlike competing tools that upload your resume to their database to sell recruitment leads, ToolOut extracts and processes your files directly in your web browser. Your resume is never saved or retained."
-                },
-                {
-                  q: "Can ATS read PDF resumes?",
-                  a: "Yes, standard text-based single-column PDFs are fully readable by modern ATS systems like Workday and Greenhouse. However, PDFs exported as flattened images or complex multi-column Canva graphics often fail parsing completely."
-                },
-                {
-                  q: "What ATS score should I aim for?",
-                  a: "Aim for a score of 80% or higher. A score of 80+ indicates strong keyword alignment, active action verbs, and clear quantifiable achievements, giving you a high likelihood of passing automatic filters."
-                },
-                {
-                  q: "What is Google's XYZ resume formula?",
-                  a: "Google's XYZ formula is 'Accomplished [X], as measured by [Y], by doing [Z]'. It transforms passive duty descriptions into high-impact, quantifiable achievements that ATS algorithms and recruiters reward."
-                },
-                {
-                  q: "How does comparing against a Job Description improve my score?",
-                  a: "Modern ATS platforms rank resumes using semantic search and keyword frequency matching against the target job posting. By pasting the job description, ToolOut pinpoints the exact skills and keywords you are missing for that specific opening."
-                },
-                {
-                  q: "How can I fix the issues found in my audit?",
-                  a: "You can click 'Fix in Resume Builder' to open our Harvard-standard free resume builder, which enforces 100% ATS-compliant single-column layouts and includes AI bullet rewrites."
-                }
-              ].map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] overflow-hidden transition-colors"
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between p-4 text-left font-semibold text-sm sm:text-base text-[var(--color-text)] hover:text-emerald-600 dark:hover:text-emerald-400"
-                    >
-                      <span>{faq.q}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 transition-transform ${isOpen ? "rotate-180 text-emerald-500" : "text-[var(--color-text-muted)]"}`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed border-t border-[var(--color-border)]/50">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Section 7: Internal Linking Hub */}
-          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-[var(--color-text)]">Explore More Free Career & Productivity Tools</h3>
-            <p className="mt-1 text-xs sm:text-sm text-[var(--color-text-muted)]">
-              ToolOut provides a full suite of client-side, 100% free privacy tools with zero server tracking.
-            </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Link
-                href="/tools/resume-builder"
-                className="group rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-all hover:border-emerald-500 hover:bg-emerald-500/5"
-              >
-                <div className="text-sm font-semibold text-[var(--color-text)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-                  ATS Resume Builder →
-                </div>
-                <div className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Harvard format single-column builder with live PDF export.
-                </div>
-              </Link>
-              <Link
-                href="/tools/recruiter-matcher"
-                className="group rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-all hover:border-sky-500 hover:bg-sky-500/5"
-              >
-                <div className="text-sm font-semibold text-[var(--color-text)] group-hover:text-sky-600 dark:group-hover:text-sky-400">
-                  Resume Matcher →
-                </div>
-                <div className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Compare your resume against any job description.
-                </div>
-              </Link>
-              <Link
-                href="/tools/word-counter"
-                className="group rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-all hover:border-purple-500 hover:bg-purple-500/5"
-              >
-                <div className="text-sm font-semibold text-[var(--color-text)] group-hover:text-purple-600 dark:group-hover:text-purple-400">
-                  Word & Keyword Counter →
-                </div>
-                <div className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Inspect keyword density and reading time.
-                </div>
-              </Link>
-              <Link
-                href="/tools/pdf-editor"
-                className="group rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-all hover:border-amber-500 hover:bg-amber-500/5"
-              >
-                <div className="text-sm font-semibold text-[var(--color-text)] group-hover:text-amber-600 dark:group-hover:text-amber-400">
-                  Free PDF Editor & Signer →
-                </div>
-                <div className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Sign, redact, and annotate documents in-browser.
-                </div>
-              </Link>
-            </div>
-          </div>
+        <section className="mt-16 space-y-6 border-t border-[var(--color-border)] pt-10 text-sm leading-7 text-[var(--color-text-muted)]">
+          <h2 className="text-2xl font-semibold text-[var(--color-text)]">How to use this resume review</h2>
+          <p>Upload a text-based PDF, DOCX or TXT file, or paste your resume. Check the extracted text before running a scan: a scanned PDF without selectable text needs transcription first. Add the actual job description to make keyword comparisons more relevant.</p>
+          <h3 className="text-lg font-semibold text-[var(--color-text)]">What the score means</h3>
+          <p>The score is ToolOut&apos;s review aid for contact details, resume sections, keywords, action verbs and measurable examples. It is not a result from an employer&apos;s applicant tracking system, an independently validated accuracy measure, or a prediction of an interview. Extraction can lose columns and formatting, so inspect the original document yourself.</p>
+          <h3 className="text-lg font-semibold text-[var(--color-text)]">Review suggestions in context</h3>
+          <p>A missing keyword does not mean you should add an unfamiliar skill. Include only experience you can explain and substantiate. For a bullet such as &ldquo;Maintained the reporting dashboard,&rdquo; describe what you changed and the actual result. Use a number only when you have evidence for it.</p>
+          <h3 className="text-lg font-semibold text-[var(--color-text)]">Where your text goes</h3>
+          <p>File text is extracted in your browser. Running a scan sends the extracted resume text and optional job description to ToolOut&apos;s server; AI analysis may also send that text to OpenRouter and its model provider. Remove details you do not want to share before scanning. See our <Link href="/privacy" className="underline">privacy policy</Link>.</p>
+          <p>Use the <Link href="/tools/resume-builder" className="underline">resume builder</Link> to make revisions, then check the exported PDF for readable text, correct dates and complete contact details.</p>
         </section>
       </main>
     </div>

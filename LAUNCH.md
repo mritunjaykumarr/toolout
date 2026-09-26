@@ -1,19 +1,16 @@
 # ToolOut launch and growth notes
 
-## AdSense verification
+## AdSense verification and review
 
-The site uses the existing publisher account `ca-pub-7211021479773356`. The ownership meta tag and ad loader in the document head, ad slots, and `/ads.txt` now share `src/lib/site-config.ts`.
+See [ADSENSE-REVIEW.md](ADSENSE-REVIEW.md) for the current audit, deployment checks, and account steps. The rejection email is a general policy rejection, not proof of a missing verification tag.
 
-1. Deploy this version to `https://toolout.online`.
-2. Confirm the publisher ID matches **your** AdSense account. Change `src/lib/site-config.ts` if the account provides a different ID.
-3. Open `/ads.txt` publicly. It must return HTTP 200 with `google.com, pub-7211021479773356, DIRECT, f08c47fec0942fa0`.
-4. In AdSense, open **Sites → toolout.online**, complete the offered ownership-verification method, and request review. The source code cannot confirm account ownership or approve the site.
-5. Configure the appropriate Google-certified consent message in AdSense **Privacy & messaging** before serving ads to applicable regional traffic. No consent-platform ID has been invented or inserted in this repository.
-6. Confirm that `support@toolout.online` is a mailbox you monitor. The contact form opens a real email draft; it does not claim delivery.
+The existing publisher account is `ca-pub-7211021479773356`. Ownership metadata and `/ads.txt` share `src/lib/site-config.ts`. The App Router endpoint is the single source for ads.txt; do not also add a public/ads.txt file.
 
-Verification and site approval are separate. Google evaluates accessibility, original value, navigation, and policy compliance. A publisher script or ads.txt record alone does not establish approval.
+Ad serving is off unless `NEXT_PUBLIC_ADSENSE_ENABLED=true` at build time. The meta tag and ads.txt remain available for ownership verification while ads are off. After approval, configure consent and Auto ads exclusions in the AdSense account before enabling and rebuilding. A route guard cannot unload Google's script after client-side navigation, so account-level exclusions remain necessary.
 
-Sources: [Google site verification and review guidance](https://support.google.com/adsense/answer/12176698?hl=en), [Google consent requirements](https://support.google.com/adsense/answer/13554116?hl=en).
+Confirm that `support@toolout.online` is a mailbox you monitor. The contact form stores submissions in Supabase when configured; the public email link is the fallback. Test delivery/storage with your own test message after deployment.
+
+Sources: [Google site verification and review guidance](https://support.google.com/adsense/answer/12176698?hl=en), [Google ownership methods](https://support.google.com/adsense/answer/7584263?hl=en).
 
 ## Search and traffic
 

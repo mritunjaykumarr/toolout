@@ -18,6 +18,18 @@ interface TeraFileResult {
   error?: string;
 }
 
+// A share page is not a downloadable file. Accept only explicit provider download fields.
+function isDownloadLink(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password
+      && !/^\/(?:s|sharing|share)(?:\/|$)/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 // Format bytes into human-readable size
 function formatBytes(bytes: number): string {
   if (!bytes || isNaN(bytes) || bytes <= 0) return "Unknown size";
@@ -129,9 +141,9 @@ export async function POST(req: NextRequest) {
         
         // Check for common response structures
         const fileObj = data?.data || data?.list?.[0] || data?.file || data;
-        const directLink = fileObj?.download_link || fileObj?.dlink || fileObj?.direct_link || fileObj?.url;
+        const directLink = fileObj?.download_link || fileObj?.dlink || fileObj?.direct_link;
 
-        if (directLink) {
+        if (isDownloadLink(directLink)) {
           const filename = fileObj?.file_name || fileObj?.filename || fileObj?.server_filename || `terabox_file_${surl}`;
           const sizeBytes = parseInt(fileObj?.size || fileObj?.size_bytes || "0", 10);
           const category = detectCategory(filename);
@@ -143,18 +155,17 @@ export async function POST(req: NextRequest) {
             size: fileObj?.size_formatted || formatBytes(sizeBytes),
             size_bytes: sizeBytes,
             download_url: directLink,
-            fast_download_url: fileObj?.fast_download || directLink,
-            streaming_url: category === "video" ? (fileObj?.streaming_url || directLink) : undefined,
+            fast_download_url: isDownloadLink(fileObj?.fast_download) ? fileObj.fast_download : directLink,
+            streaming_url: category === "video" ? (isDownloadLink(fileObj?.streaming_url) ? fileObj.streaming_url : directLink) : undefined,
             thumbnail: thumb,
             category,
             surl,
             fs_id: fileObj?.fs_id,
             mirrors: [
-              { name: "Direct High-Speed CDN", url: directLink, speed: "Ultra (10-50 MB/s)" },
-              ...(fileObj?.fast_download && fileObj.fast_download !== directLink
+              { name: "Provider Download Link", url: directLink, speed: "Provider" },
+              ...(isDownloadLink(fileObj?.fast_download) && fileObj.fast_download !== directLink
                 ? [{ name: "High-Bandwidth Mirror", url: fileObj.fast_download, speed: "Fast" }]
                 : []),
-              { name: "1024Tera Web Stream", url: `https://1024terabox.com/s/1${surl}`, speed: "In-Browser" },
             ],
           };
 
@@ -183,10 +194,10 @@ export async function POST(req: NextRequest) {
       if (res.ok) {
         const data = await res.json();
         const fileItem = data?.list?.[0] || data?.data?.[0] || data?.data;
-        const dlink = fileItem?.dlink || fileItem?.download_link || fileItem?.url;
+        const dlink = fileItem?.dlink || fileItem?.download_link;
 
-        if (dlink) {
-          const filename = fileItem?.server_filename || fileItem?.filename || fileItem?.file_name || `terabox_${surl}.mp4`;
+        if (isDownloadLink(dlink)) {
+          const filename = fileItem?.server_filename || fileItem?.filename || fileItem?.file_name || `terabox_${surl}`;
           const sizeBytes = parseInt(fileItem?.size || "0", 10);
           const category = detectCategory(filename);
 
@@ -203,8 +214,7 @@ export async function POST(req: NextRequest) {
             surl,
             fs_id: fileItem?.fs_id,
             mirrors: [
-              { name: "Direct High-Speed CDN", url: dlink, speed: "Ultra" },
-              { name: "1024Tera Web Stream", url: `https://1024terabox.com/s/1${surl}`, speed: "Standard" },
+              { name: "Provider Download Link", url: dlink, speed: "Provider" },
             ],
           };
 
@@ -241,7 +251,7 @@ export async function POST(req: NextRequest) {
           const dlink = item?.dlink;
 
           // If dlink is present directly
-          if (dlink) {
+          if (isDownloadLink(dlink)) {
             const result: TeraFileResult = {
               success: true,
               file_name: filename,
@@ -254,60 +264,26 @@ export async function POST(req: NextRequest) {
               surl,
               fs_id: item?.fs_id,
               mirrors: [
-                { name: "Official Direct Link", url: dlink, speed: "Fast" },
-                { name: "1024Tera Web Stream", url: `https://1024terabox.com/s/1${surl}`, speed: "Web Player" },
+                { name: "TeraBox Download Link", url: dlink, speed: "Fast" },
               ],
             };
             return NextResponse.json(result);
           }
 
-          // Even if dlink is protected by session cookies, we extract verified metadata
-          // and provide direct 1024Tera web player bypass & download mirrors!
-          const bypassUrl = `https://1024terabox.com/s/1${surl}`;
-          const result: TeraFileResult = {
-            success: true,
-            file_name: filename,
-            size: formatBytes(sizeBytes),
-            size_bytes: sizeBytes,
-            download_url: bypassUrl,
-            streaming_url: category === "video" ? bypassUrl : undefined,
-            thumbnail: item?.thumbs?.url3 || item?.thumbs?.url2,
-            category,
-            surl,
-            fs_id: item?.fs_id,
-            mirrors: [
-              { name: "1024Tera Direct Stream (No App)", url: bypassUrl, speed: "Full Speed" },
-              { name: "TeraShare Web Bypass", url: `https://terasharelink.com/s/1${surl}`, speed: "Fast" },
-              { name: "MirroBox Direct Portal", url: `https://mirrobox.com/s/1${surl}`, speed: "Standard" },
-            ],
-          };
-          return NextResponse.json(result);
+          return NextResponse.json(
+            { success: false, error: "The file was found, but a direct download is unavailable. Open the original share link in TeraBox to access it." },
+            { status: 422 }
+          );
         }
       }
     } catch {
-      // Continue to Tier 4
+      // No verified direct link is available; return an error below.
     }
 
-    // TIER 4: Fallback verified bypass routing
-    // Provide direct instant bypass mirrors so users can play and download without app
-    const fallbackBypass = `https://1024terabox.com/s/1${surl}`;
-    const result: TeraFileResult = {
-      success: true,
-      file_name: `TeraBox_Media_${surl}.mp4`,
-      size: "Stream Ready",
-      size_bytes: 0,
-      download_url: fallbackBypass,
-      streaming_url: fallbackBypass,
-      category: "video",
-      surl,
-      mirrors: [
-        { name: "1024Tera In-Browser Player (Bypass App)", url: fallbackBypass, speed: "High Speed" },
-        { name: "TeraShare Direct Web Mirror", url: `https://terasharelink.com/s/1${surl}`, speed: "Fast" },
-        { name: "MirroBox Streaming Mirror", url: `https://mirrobox.com/s/1${surl}`, speed: "Standard" },
-      ],
-    };
-
-    return NextResponse.json(result);
+    return NextResponse.json(
+      { success: false, error: "Could not resolve a direct download. The link may be private, expired, or the download provider may be unavailable. Try the original TeraBox share link." },
+      { status: 502 }
+    );
   } catch (error: unknown) {
     const errMessage = error instanceof Error ? error.message : "Internal Server Error";
     return NextResponse.json(

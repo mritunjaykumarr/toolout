@@ -32,8 +32,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     rank: "⭐ #1 CAREER ESSENTIAL",
     rankNum: "01",
     title: "ATS Friendly Resume Builder",
-    tagline: "99% Workday & Greenhouse Parser Pass Rate",
-    desc: "Build a job-winning, recruiter-approved resume formatted to pass Workday, Greenhouse, Taleo, and Lever ATS parsers. Live optimization meter and instant clean PDF download.",
+    tagline: "Single-column resume layout with PDF export",
+    desc: "Build a resume with clear sections, live editing, and PDF export. Review optional writing suggestions before using them.",
     category: "Career & Resume",
     accentGradient: "from-emerald-400 via-teal-500 to-cyan-500",
     borderColor: "border-emerald-500/40",
@@ -41,8 +41,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     glowColor: "rgba(16, 185, 129, 0.35)",
     image: "/banners/trending-resume.jpg",
     path: "/tools/resume-builder",
-    highlights: ["99% Parser Pass Rate", "Real-Time ATS Meter", "Clean Harvard Format"],
-    stats: "99% Pass Rate • 100% Free"
+    highlights: ["Single-column layout", "Real-Time ATS Meter", "Clean Harvard Format"],
+    stats: "Live Editing • 100% Free"
   },
   {
     id: "pdf-editor",
@@ -66,8 +66,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     rank: "⚡ #3 MOST POPULAR UTILITY",
     rankNum: "03",
     title: "Image Compressor & Resizer Studio",
-    tagline: "Up to 80% Reduction With Zero Quality Loss",
-    desc: "Shrink JPEG, PNG & WebP images by up to 80% with real-time compression slider preview, dimension scaling, and zero upload limits.",
+    tagline: "Adjust image quality and dimensions",
+    desc: "Resize and compress JPEG, PNG and WebP images with a quality preview. File savings and visible quality changes depend on the image and settings.",
     category: "Media & Graphics",
     accentGradient: "from-purple-500 via-violet-500 to-indigo-500",
     borderColor: "border-purple-500/40",
@@ -75,8 +75,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     glowColor: "rgba(168, 85, 247, 0.35)",
     image: "/banners/trending-image.jpg",
     path: "/tools/image-resizer",
-    highlights: ["Up to 80% Savings", "WebP, JPG & PNG", "Multi-file Batch"],
-    stats: "80% Size Reduction • Real-time Slider"
+    highlights: ["Adjustable Quality", "WebP, JPG & PNG", "Multi-file Batch"],
+    stats: "Size Preview • Real-time Slider"
   },
   {
     id: "recruiter-matcher",
@@ -84,7 +84,7 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     rankNum: "04",
     title: "Recruiter ATS Matcher & Resume Scorer",
     tagline: "Intelligent Job Description Fit Analysis",
-    desc: "AI-powered keyword matching against modern ATS algorithms. Discover matched skills, identify missing requirements, and generate tailored elevator pitches.",
+    desc: "Compare resume keywords with a job description. Discover matched skills, identify missing requirements, and generate tailored elevator pitches.",
     category: "AI & Career",
     accentGradient: "from-amber-500 via-orange-500 to-rose-500",
     borderColor: "border-amber-500/40",
@@ -92,7 +92,7 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     glowColor: "rgba(245, 158, 11, 0.35)",
     image: "/banners/trending-ats.jpg",
     path: "/tools/recruiter-matcher",
-    highlights: ["98% Score Accuracy", "ATS Keyword Audit", "Custom Elevator Pitch"],
+    highlights: ["Keyword Comparison", "ATS Keyword Audit", "Custom Elevator Pitch"],
     stats: "Live Compatibility Gauge • Instant Report"
   },
   {
@@ -117,8 +117,8 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     rank: "📬 #6 EMAIL AUTOMATION",
     rankNum: "06",
     title: "Bulk Email Sender (Official Gmail API)",
-    tagline: "High-Delivery Cold Mail Campaign Dispatcher",
-    desc: "Direct Gmail API integration with official Google OAuth2. Send personalized cold email batches with custom variables and 0% tracking risk.",
+    tagline: "Personalized Gmail campaign preparation",
+    desc: "Direct Gmail API integration with official Google OAuth2. Prepare personalized email batches with CSV variables. Gmail limits apply; inbox delivery is not guaranteed.",
     category: "Automation",
     accentGradient: "from-emerald-500 via-teal-500 to-cyan-500",
     borderColor: "border-emerald-500/40",
@@ -127,7 +127,7 @@ export const TRENDING_TOOLS: TrendingToolSlide[] = [
     image: "/banners/trending-mailer.jpg",
     path: "/tools/bulk-mailer",
     highlights: ["Official Gmail OAuth2", "Custom CSV Variables", "Delivery Telemetry"],
-    stats: "10,000+ Sent • OAuth2 Verified"
+    stats: "CSV Personalization • Gmail Sign-In"
   }
 ];
 
@@ -319,10 +319,10 @@ export default function TrendingBanner() {
                 </Link>
 
                 <Link
-                  href="/#tools-directory"
+                  href="/#tool-directory"
                   className="btn-ghost text-xs py-2.5 px-4 text-zinc-400 hover:text-white"
                 >
-                  <span>Browse All 15+ Tools</span>
+                  <span>Browse All Tools</span>
                 </Link>
               </div>
 

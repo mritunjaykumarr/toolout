@@ -1,6 +1,7 @@
 "use client";
 
-import { ADSENSE_CLIENT } from "@/lib/site-config";
+import { ADSENSE_CLIENT, ADSENSE_ENABLED, isAdSupportedPath } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 interface AdSlotProps {
@@ -16,12 +17,13 @@ export default function AdSlot({
   format = "auto",
   className = "",
 }: AdSlotProps) {
+  const pathname = usePathname();
   const adRef = useRef<HTMLModElement>(null);
   const pushedRef = useRef(false);
   const [isFilled, setIsFilled] = useState(false);
 
   // Check if slotId is valid (not undefined, empty, or placeholder "1234567890")
-  const isRealSlot = !!slotId && slotId !== "1234567890" && slotId.trim().length > 0;
+  const isRealSlot = ADSENSE_ENABLED && isAdSupportedPath(pathname) && !!slotId && /^\d+$/.test(slotId) && slotId !== "1234567890";
 
   useEffect(() => {
     if (typeof window === "undefined" || !isRealSlot) return;
@@ -32,7 +34,8 @@ export default function AdSlot({
 
     if (!pushedRef.current && !isLocal) {
       try {
-        const adsbygoogle = (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle || [];
+        const adWindow = window as unknown as { adsbygoogle?: unknown[] };
+        const adsbygoogle = adWindow.adsbygoogle = adWindow.adsbygoogle || [];
         adsbygoogle.push({});
         pushedRef.current = true;
       } catch {
@@ -45,11 +48,7 @@ export default function AdSlot({
 
     const checkStatus = () => {
       const status = el.getAttribute("data-ad-status");
-      const hasIframe = !!el.querySelector("iframe");
-      const hasContent = el.clientHeight > 20 && el.children.length > 0;
-      if (status === "filled" || hasIframe || hasContent) {
-        setIsFilled(true);
-      }
+      setIsFilled(status === "filled");
     };
 
     checkStatus();

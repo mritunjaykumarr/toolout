@@ -342,7 +342,7 @@ Lead Architect · https://mritify.online`);
             ) : (
               <div className="space-y-3">
                 <p className="text-xs text-zinc-400 leading-relaxed">
-                  Sign in with your Google account to send real personalized emails through the official Gmail API with 99.2% inbox deliverability, or test in simulation sandbox mode.
+                  Sign in with your Google account to send real personalized emails through the Gmail API, or try a simulation that sends no messages. Gmail sending limits apply; delivery to the inbox is not guaranteed.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
