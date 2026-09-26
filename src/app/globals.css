@@ -9,12 +9,12 @@
   --surface-raised: #ffffff;
   --surface-soft: rgba(255, 255, 255, 0.58);
   --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(76, 98, 166, 0.28);
+  --border-strong: rgba(28, 95, 214, 0.26);
   --text: #182033;
   --text-muted: #68738a;
-  --accent: #6171c8;
-  --accent-strong: #4c5ab1;
-  --accent-soft: #e9ecff;
+  --accent: #1c5fd6;
+  --accent-strong: #1547b0;
+  --accent-soft: #eaf0fc;
   --shadow-sm: 0 8px 24px rgba(61, 76, 112, 0.07);
   --shadow-md: 0 22px 55px rgba(61, 76, 112, 0.12);
 }
@@ -158,21 +158,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   justify-content: center;
   gap: .45rem;
-  border: 1px solid #8ed0ff;
-  border-radius: .85rem;
-  background: linear-gradient(135deg, #aeb8ff, #7281dc);
-  box-shadow: 0 12px 26px -14px rgba(76, 90, 177, .62);
-  color: #202746;
+  border: 1px solid var(--accent-strong);
+  border-radius: .7rem;
+  background: var(--accent);
+  color: #fff;
   font-size: .875rem;
-  font-weight: 750;
+  font-weight: 650;
   padding: .65rem 1.25rem;
   text-decoration: none;
-  transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
 }
 .btn-solid:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px -12px rgba(51, 161, 255, .9);
 }
 .btn-solid:active:not(:disabled), .btn-primary:active:not(:disabled) {
   transform: translateY(0);
