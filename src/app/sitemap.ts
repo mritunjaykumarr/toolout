@@ -65,6 +65,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/tools/quiz-maker`,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/tools/qr-code-generator`,
       changeFrequency: "daily" as const,
       priority: 0.99,

@@ -39,6 +39,11 @@ export default function PrivacyPage() {
       </section>
 
       <section>
+        <h2>Quiz Maker</h2>
+        <p>The MCQ Quiz Maker is not a purely in-browser tool. To let you share a quiz and score responses, the quizzes you create — their questions, options, and settings — are stored in Supabase under your account. When a signed-in participant attempts a quiz, their selected answers, score, and submission time are also stored there so the quiz&apos;s creator can view results and per-question analytics. A creator can see the ToolOut username of participants who responded to their quizzes. Correct answers are graded on the server and are not sent to a participant&apos;s browser before they submit. Deleting a quiz removes its questions and stored responses.</p>
+      </section>
+
+      <section>
         <h2>Contact messages</h2>
         <p>Submitting our contact form sends your name, email address, subject, and message to ToolOut and stores them in Supabase so we can read and respond to your request. The separate &quot;Email instead&quot; button prepares a draft in your own email application; you must send that draft yourself. Direct emails are handled through email services.</p>
         <p>Please send only the details needed to explain your question. Do not include passwords, access tokens, or private documents.</p>

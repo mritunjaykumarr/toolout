@@ -1,4 +1,4 @@
-import { Briefcase, Code2, FileCheck, FileJson, FileText, Globe, IndianRupee, KeyRound, Layers, Mail, Minimize2, PenTool, Play, QrCode, Receipt, Sliders, Sparkles, SplitSquareVertical, Terminal, Type, Camera, Calendar, Heart, type LucideIcon } from "lucide-react";
+import { Briefcase, Code2, FileCheck, FileJson, FileText, Globe, IndianRupee, KeyRound, Layers, Mail, Minimize2, PenTool, Play, QrCode, Receipt, Sliders, Sparkles, SplitSquareVertical, Terminal, Type, Camera, Calendar, Heart, ListChecks, GraduationCap, type LucideIcon } from "lucide-react";
 import type { ToolItemData } from "@/components/ToolCard";
 
 export const TOOLS: ToolItemData[] = [
@@ -32,6 +32,7 @@ export const TOOLS: ToolItemData[] = [
   { id: "word-to-pdf", title: "Word to PDF", category: "media-files", categoryLabel: "PDF & Files", desc: "Convert Word documents into well-formatted PDFs without extra software.", path: "/tools/pdf-suite?tab=word-to-pdf", icon: FileText, tags: ["DOCX", "PDF"] },
   { id: "pdf-to-word", title: "PDF to Word", category: "media-files", categoryLabel: "PDF & Files", desc: "Extract a PDF into an editable Word document for your next revision.", path: "/tools/pdf-suite?tab=pdf-to-word", icon: FileText, tags: ["PDF", "DOCX"] },
   { id: "hd-background-remover", title: "HD Background Remover", category: "media-files", categoryLabel: "PDF & Files", desc: "AI-powered HD background removal tool. Remove backgrounds from images with professional quality results. Perfect for product photos, portraits, and social media graphics.", path: "/tools/hd-background-remover", icon: Camera, tags: ["Background Remover", "AI", "Image", "Professional", "HD", "Remove Background", "Object Segmentation"], badge: "New", isTrending: true },
+  { id: "quiz-maker", title: "MCQ Quiz Maker", category: "education", categoryLabel: "Education", desc: "Build a multiple-choice quiz, share a link, and get automatic scoring with per-question analytics. Timed tests, instant results, and a live responses dashboard.", path: "/tools/quiz-maker", icon: ListChecks, tags: ["Quiz", "MCQ", "Exam", "Test", "Assessment"], badge: "New" },
 ];
 
 export const CATEGORIES: { key: string; label: string; icon: LucideIcon; description: string }[] = [
@@ -45,5 +46,6 @@ export const CATEGORIES: { key: string; label: string; icon: LucideIcon; descrip
   { key: "web-domain", label: "Web", icon: Globe, description: "Domains and sharing previews" },
   { key: "crypto-utils", label: "Utilities", icon: Terminal, description: "Small, dependable helpers" },
   { key: "email-outreach", label: "Outreach", icon: Mail, description: "Email campaign preparation" },
+  { key: "education", label: "Education", icon: GraduationCap, description: "Quizzes, tests, and learning" },
 ];
 

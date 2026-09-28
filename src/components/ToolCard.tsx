@@ -7,7 +7,7 @@ import { useToolbox } from "./ToolPreferences";
 export interface ToolItemData {
   id: string;
   title: string;
-  category: "media-files" | "email-outreach" | "career-hiring" | "web-domain" | "code-types" | "crypto-utils" | "transit-travel" | "text-content" | "business-finance";
+  category: "media-files" | "email-outreach" | "career-hiring" | "web-domain" | "code-types" | "crypto-utils" | "transit-travel" | "text-content" | "business-finance" | "education";
   categoryLabel: string;
   desc: string;
   path: string;

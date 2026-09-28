@@ -22,6 +22,13 @@ export default function LoginPage() {
   const [mode, setMode] = useState<Mode>("signin");
   const [showPassword, setShowPassword] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
+  // Read ?next= from the URL without useSearchParams (which would force a Suspense boundary).
+  // Only relative paths are honored; the server action re-validates before redirecting.
+  const [nextPath, setNextPath] = useState("/account");
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("next");
+    if (raw && raw.startsWith("/")) setNextPath(raw);
+  }, []);
 
   const [signInState, signInAction, signInPending] = useActionState<LoginState, FormData>(
     signInWithUsername,
@@ -41,8 +48,8 @@ export default function LoginPage() {
 
   // Someone already signed in has no reason to sit on the login screen.
   useEffect(() => {
-    if (!loading && user) router.replace("/account");
-  }, [loading, user, router]);
+    if (!loading && user) router.replace(nextPath);
+  }, [loading, user, router, nextPath]);
 
   const handleSignUp = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -74,7 +81,7 @@ export default function LoginPage() {
         password: signUp.password,
         options: {
           data: { username },
-          emailRedirectTo: `${window.location.origin}/auth/confirm?next=/account`,
+          emailRedirectTo: `${window.location.origin}/auth/confirm?next=${encodeURIComponent(nextPath)}`,
         },
       });
       if (error) {
@@ -242,6 +249,7 @@ export default function LoginPage() {
                     className="auth-hp"
                     aria-hidden="true"
                   />
+                  <input type="hidden" name="next" value={nextPath} />
                   <button type="submit" className="primary-action auth-submit" disabled={signInPending}>
                     {signInPending ? (
                       <>

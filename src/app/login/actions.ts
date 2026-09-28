@@ -32,6 +32,10 @@ export async function signInWithUsername(_prev: LoginState, formData: FormData):
   const password = String(formData.get("password") ?? "");
   if (!identifier || !password) return { error: "Enter your username (or email) and password." };
 
+  // Only relative paths are honored, so an attacker can't turn login into an open redirect.
+  const nextParamRaw = String(formData.get("next") ?? "");
+  const nextPath = nextParamRaw.startsWith("/") ? nextParamRaw : "/account";
+
   let email: string | null;
   try {
     email = await resolveEmail(identifier);
@@ -48,7 +52,7 @@ export async function signInWithUsername(_prev: LoginState, formData: FormData):
     }
     return { error: "Incorrect username or password." };
   }
-  redirect("/account");
+  redirect(nextPath);
 }
 
 export async function requestPasswordReset(_prev: ResetState, formData: FormData): Promise<ResetState> {
