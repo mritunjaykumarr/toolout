@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-
+::selection {
+  background-color: #f0001cff;
+  color: #fff;
+}
 :root {
   color-scheme: light;
   --canvas: #f3f4f6;
