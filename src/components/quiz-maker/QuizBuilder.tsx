@@ -1,25 +1,14 @@
 "use client";
 
-// Quiz builder. Structural editing (questions/options/settings) is offered only while the quiz is
-// a draft; once published the content is locked (its live submissions depend on it) and the panel
-// switches to a read-only view with share/close controls. Save is explicit. See quiz.md §13.
+// Quiz builder — orchestrator. Owns all state and the data-layer calls (load/save/publish/close);
+// the UI is composed from presentational pieces in ./builder. Structural editing (questions/
+// options/settings) is offered only while the quiz is a draft; once published the content is locked
+// (its live submissions depend on it) and the panel switches to a read-only view with share/close
+// controls. Save is explicit — there is no autosave. See quiz.md §13.
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Copy,
-  Loader2,
-  Lock,
-  Plus,
-  Save,
-  Send,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Link2, Loader2 } from "lucide-react";
 import { loadQuizForEdit, saveQuiz, publishQuiz, closeQuiz, DEFAULT_SETTINGS } from "@/lib/quiz/client";
 import type {
   OptionDraft,
@@ -28,6 +17,19 @@ import type {
   QuizStatus,
   ResultsVisibility,
 } from "@/lib/quiz/types";
+
+import QuizBuilderHeader from "./builder/QuizBuilderHeader";
+import QuizDetailsCard from "./builder/QuizDetailsCard";
+import QuestionCard from "./builder/QuestionCard";
+import AddQuestionButton from "./builder/AddQuestionButton";
+import ReadOnlyQuestions from "./builder/ReadOnlyQuestions";
+import QuizOverviewCard from "./builder/QuizOverviewCard";
+import QuizSettingsCard from "./builder/QuizSettingsCard";
+import QuizTipsCard from "./builder/QuizTipsCard";
+import PublishQuizModal from "./builder/PublishQuizModal";
+import ShareQuizModal from "./builder/ShareQuizModal";
+import PreviewModal from "./builder/PreviewModal";
+import { Card } from "./builder/primitives";
 
 const uid = () => crypto.randomUUID();
 const newOption = (): OptionDraft => ({ id: uid(), label: "", is_correct: false, position: 0 });
@@ -55,11 +57,6 @@ function validate(title: string, questions: QuestionDraft[]): string | null {
   return null;
 }
 
-const inputCls =
-  "w-full rounded-lg border border-[var(--page-line)] bg-[var(--page-bg)] px-3 py-2 text-sm text-[var(--page-ink)] outline-none transition-colors focus:border-[var(--brand)]";
-const ghostBtn =
-  "inline-flex items-center gap-1.5 rounded-lg border border-[var(--page-line)] px-3 py-1.5 text-xs font-medium text-[var(--page-ink)] transition-colors hover:border-[var(--brand)] disabled:opacity-50";
-
 export default function QuizBuilder({ quizId }: { quizId: string }) {
   const [status, setStatus] = useState<QuizStatus>("draft");
   const [slug, setSlug] = useState<string | null>(null);
@@ -68,15 +65,21 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
   const [visibility, setVisibility] = useState<ResultsVisibility>("immediate");
   const [timeLimitMin, setTimeLimitMin] = useState("");
   const [questions, setQuestions] = useState<QuestionDraft[]>([]);
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [dirty, setDirty] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [showPublish, setShowPublish] = useState(false);
+  const [showShare, setShowShare] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   const readOnly = status !== "draft";
+  const skipDirty = useRef(true);
 
   useEffect(() => {
     let active = true;
@@ -116,6 +119,16 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
     };
   }, [quizId]);
 
+  // Track unsaved changes. Skip the first run after load so a freshly loaded quiz reads as "Saved".
+  useEffect(() => {
+    if (loading) return;
+    if (skipDirty.current) {
+      skipDirty.current = false;
+      return;
+    }
+    setDirty(true);
+  }, [title, description, visibility, timeLimitMin, questions, loading]);
+
   // @@HANDLERS@@
   const patchQuestion = (qid: string, patch: Partial<QuestionDraft>) =>
     setQuestions((qs) => qs.map((q) => (q.id === qid ? { ...q, ...patch } : q)));
@@ -139,7 +152,24 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
     );
 
   const addQuestion = () => setQuestions((qs) => [...qs, newQuestion()]);
-  const removeQuestion = (qid: string) => setQuestions((qs) => qs.filter((q) => q.id !== qid));
+  const removeQuestion = (qid: string) => {
+    if (!window.confirm("Delete this question?")) return;
+    setQuestions((qs) => qs.filter((q) => q.id !== qid));
+  };
+  const duplicateQuestion = (qid: string) =>
+    setQuestions((qs) => {
+      const idx = qs.findIndex((q) => q.id === qid);
+      if (idx < 0) return qs;
+      const src = qs[idx];
+      const copy: QuestionDraft = {
+        ...src,
+        id: uid(),
+        options: src.options.map((o) => ({ ...o, id: uid() })),
+      };
+      const next = qs.slice();
+      next.splice(idx + 1, 0, copy);
+      return next;
+    });
   const moveQuestion = (idx: number, dir: -1 | 1) =>
     setQuestions((qs) => {
       const next = qs.slice();
@@ -162,9 +192,12 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
       ),
     );
 
+  const toggleCollapse = (qid: string) => setCollapsed((c) => ({ ...c, [qid]: !c[qid] }));
+
   const currentSettings = useCallback(
     (): QuizSettings => ({
-      time_limit_seconds: timeLimitMin.trim() && Number(timeLimitMin) > 0 ? Math.round(Number(timeLimitMin) * 60) : null,
+      time_limit_seconds:
+        timeLimitMin.trim() && Number(timeLimitMin) > 0 ? Math.round(Number(timeLimitMin) * 60) : null,
       results_visibility: visibility,
       require_login: true,
     }),
@@ -181,6 +214,7 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
     setSaving(true);
     try {
       await persist();
+      setDirty(false);
       setNotice("Draft saved.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save.");
@@ -189,23 +223,35 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
     }
   };
 
-  const handlePublish = async () => {
-    setError(null);
+  // Header "Publish" → validate first, then open the confirmation modal.
+  const handlePublishClick = () => {
     setNotice(null);
     const problem = validate(title, questions);
     if (problem) {
       setError(problem);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
+    setError(null);
+    setShowPublish(true);
+  };
+
+  // Modal confirm → the real publish (save + assign slug + flip status).
+  const doPublish = async () => {
+    setError(null);
     setPublishing(true);
     try {
       await persist();
       const newSlug = await publishQuiz(quizId);
       setSlug(newSlug);
       setStatus("published");
-      setNotice("Published — your share link is ready below.");
+      setDirty(false);
+      setShowPublish(false);
+      setShowShare(true);
+      setNotice("Published — your share link is ready.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not publish.");
+      setShowPublish(false);
     } finally {
       setPublishing(false);
     }
@@ -223,7 +269,9 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
     }
   };
 
-  const shareUrl = slug ? `${typeof window !== "undefined" ? window.location.origin : ""}/q/${slug}` : "";
+  const shareUrl = slug
+    ? `${typeof window !== "undefined" ? window.location.origin : ""}/q/${slug}`
+    : "";
   const handleCopy = async () => {
     if (!shareUrl) return;
     try {
@@ -254,240 +302,154 @@ export default function QuizBuilder({ quizId }: { quizId: string }) {
     );
   }
 
+  const saveState = saving ? "saving" : dirty ? "dirty" : "saved";
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/tools/quiz-maker"
-          className="inline-flex items-center gap-1.5 text-sm text-[var(--page-muted)] transition-colors hover:text-[var(--page-ink)]"
-        >
-          <ArrowLeft size={15} /> Your quizzes
-        </Link>
-        <span className="rounded-full border border-[var(--page-line)] px-3 py-1 text-xs font-medium capitalize text-[var(--page-muted)]">
-          {status}
-        </span>
-      </div>
+    <>
+      <QuizBuilderHeader
+        status={status}
+        saving={saving}
+        publishing={publishing}
+        saveState={saveState}
+        onPreview={() => setShowPreview(true)}
+        onSave={handleSave}
+        onPublish={handlePublishClick}
+        onClose={handleClose}
+      />
 
-      {readOnly && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--page-line)] bg-[var(--page-card)] p-4 text-sm text-[var(--page-muted)]">
-          <Lock size={16} className="mt-0.5 shrink-0 text-[var(--brand)]" />
-          <span>
-            This quiz is <b className="text-[var(--page-ink)]">{status}</b>, so its questions are locked to
-            protect existing responses. Share the link or view results below.
-          </span>
-        </div>
-      )}
-
-      {error && (
-        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-500">
-          {error}
-        </p>
-      )}
-      {notice && (
-        <p role="status" className="rounded-lg border border-[color-mix(in_srgb,var(--brand)_35%,transparent)] bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-4 py-2.5 text-sm text-[var(--brand)]">
-          {notice}
-        </p>
-      )}
-
-      {/* Meta */}
-      <div className="rounded-2xl border border-[var(--page-line)] bg-[var(--page-card)] p-5 space-y-4">
-        <label className="block">
-          <span className="mb-1.5 block text-xs font-medium text-[var(--page-muted)]">Quiz title</span>
-          <input
-            className={inputCls}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. JavaScript Basics — Week 1"
-            disabled={readOnly}
-          />
-        </label>
-        <label className="block">
-          <span className="mb-1.5 block text-xs font-medium text-[var(--page-muted)]">Description (optional)</span>
-          <textarea
-            className={`${inputCls} min-h-[72px] resize-y`}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Shown to participants before they start."
-            disabled={readOnly}
-          />
-        </label>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-[var(--page-muted)]">Time limit (minutes)</span>
-            <input
-              type="number"
-              min={0}
-              className={inputCls}
-              value={timeLimitMin}
-              onChange={(e) => setTimeLimitMin(e.target.value)}
-              placeholder="Leave blank for untimed"
-              disabled={readOnly}
-            />
-          </label>
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-[var(--page-muted)]">Show results to participants</span>
-            <select
-              className={inputCls}
-              value={visibility}
-              onChange={(e) => setVisibility(e.target.value as ResultsVisibility)}
-              disabled={readOnly}
-            >
-              <option value="immediate">Immediately after submitting</option>
-              <option value="after_close">Only after I close the quiz</option>
-              <option value="never">Never (only I see scores)</option>
-            </select>
-          </label>
-        </div>
-        <p className="text-xs text-[var(--page-muted)]">
-          Sign-in is required to attempt, so each person can submit once. Responses are stored on
-          ToolOut&apos;s server — this tool is not fully in-browser.
-        </p>
-      </div>
-
-      {/* @@QUESTIONS@@ */}
-      {readOnly ? (
-        <div className="space-y-3">
-          {questions.map((q, i) => (
-            <div key={q.id} className="rounded-2xl border border-[var(--page-line)] bg-[var(--page-card)] p-5">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-medium text-[var(--page-ink)]">
-                  {i + 1}. {q.prompt}
-                </h3>
-                <span className="shrink-0 text-xs text-[var(--page-muted)]">{q.marks} {q.marks === 1 ? "mark" : "marks"}</span>
-              </div>
-              <ul className="mt-3 space-y-1.5">
-                {q.options.map((o) => (
-                  <li
-                    key={o.id}
-                    className={`flex items-center gap-2 text-sm ${o.is_correct ? "text-[var(--brand)] font-medium" : "text-[var(--page-muted)]"}`}
-                  >
-                    {o.is_correct ? <Check size={15} /> : <span className="inline-block h-[15px] w-[15px]" />}
-                    {o.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {questions.map((q, i) => (
-            <div key={q.id} className="rounded-2xl border border-[var(--page-line)] bg-[var(--page-card)] p-5 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-[var(--page-ink)]">Question {i + 1}</span>
-                <div className="ml-auto flex items-center gap-1">
-                  <button type="button" onClick={() => moveQuestion(i, -1)} disabled={i === 0} className={ghostBtn} aria-label="Move up">
-                    <ChevronUp size={14} />
-                  </button>
-                  <button type="button" onClick={() => moveQuestion(i, 1)} disabled={i === questions.length - 1} className={ghostBtn} aria-label="Move down">
-                    <ChevronDown size={14} />
-                  </button>
-                  <button type="button" onClick={() => removeQuestion(q.id)} className={`${ghostBtn} hover:!border-red-500/50 hover:text-red-500`} aria-label="Delete question">
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-              </div>
-              <textarea
-                className={`${inputCls} min-h-[56px] resize-y`}
-                value={q.prompt}
-                onChange={(e) => patchQuestion(q.id, { prompt: e.target.value })}
-                placeholder="Question prompt"
-              />
-              <div className="space-y-2">
-                {q.options.map((o) => (
-                  <div key={o.id} className="flex items-center gap-2">
-                    <input
-                      type="radio"
-                      name={`correct-${q.id}`}
-                      checked={o.is_correct}
-                      onChange={() => setCorrect(q.id, o.id)}
-                      className="h-4 w-4 shrink-0 accent-[var(--brand)]"
-                      aria-label="Mark as correct answer"
-                    />
-                    <input
-                      className={inputCls}
-                      value={o.label}
-                      onChange={(e) => patchOption(q.id, o.id, { label: e.target.value })}
-                      placeholder="Answer option"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeOption(q.id, o.id)}
-                      disabled={q.options.length <= 2}
-                      className={`${ghostBtn} px-2`}
-                      aria-label="Remove option"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button type="button" onClick={() => addOption(q.id)} className={ghostBtn}>
-                  <Plus size={13} /> Add option
-                </button>
-                <label className="flex items-center gap-2 text-xs text-[var(--page-muted)]">
-                  Marks
-                  <input
-                    type="number"
-                    min={1}
-                    value={q.marks}
-                    onChange={(e) => patchQuestion(q.id, { marks: Math.max(1, Math.floor(Number(e.target.value) || 1)) })}
-                    className="w-16 rounded-lg border border-[var(--page-line)] bg-[var(--page-bg)] px-2 py-1 text-sm text-[var(--page-ink)] outline-none focus:border-[var(--brand)]"
-                  />
-                </label>
-              </div>
-              <p className="text-xs text-[var(--page-muted)]">Select the radio next to the one correct answer.</p>
-            </div>
-          ))}
-          <button
-            type="button"
-            onClick={addQuestion}
-            className="w-full rounded-2xl border border-dashed border-[var(--page-line)] py-4 text-sm font-medium text-[var(--page-muted)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
-          >
-            <Plus size={15} className="mr-1.5 inline" /> Add question
-          </button>
-        </div>
-      )}
-
-      {/* Share link (once published) */}
-      {slug && (
-        <div className="rounded-2xl border border-[var(--page-line)] bg-[var(--page-card)] p-4">
-          <span className="mb-1.5 block text-xs font-medium text-[var(--page-muted)]">Share link</span>
-          <div className="flex items-center gap-2">
-            <input readOnly value={shareUrl} className={`${inputCls} font-mono text-xs`} onFocus={(e) => e.target.select()} />
-            <button type="button" onClick={handleCopy} className={ghostBtn}>
-              {copied ? <Check size={13} className="text-[var(--brand)]" /> : <Copy size={13} />}
-              {copied ? "Copied" : "Copy"}
-            </button>
+      <div className="mt-5 space-y-4">
+        {readOnly && (
+          <div className="flex items-start gap-2.5 rounded-xl border border-[var(--qb-line)] bg-[var(--page-card)] p-4 text-sm text-[var(--page-muted)]">
+            <span className="mt-0.5 shrink-0 text-[var(--brand)]">
+              <Link2 size={16} />
+            </span>
+            <span>
+              This quiz is <b className="text-[var(--page-ink)]">{status}</b>, so its questions are locked
+              to protect existing responses. Share the link or view results below.
+            </span>
           </div>
-        </div>
-      )}
-
-      {/* Footer actions */}
-      <div className="flex flex-wrap items-center gap-3 border-t border-[var(--page-line)] pt-5">
-        {status === "draft" && (
-          <>
-            <button type="button" onClick={handleSave} disabled={saving} className={`${ghostBtn} px-4 py-2 text-sm`}>
-              {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Save draft
-            </button>
-            <button type="button" onClick={handlePublish} disabled={publishing} className="primary-action inline-flex items-center gap-2 disabled:opacity-60">
-              {publishing ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} Publish
-            </button>
-          </>
         )}
-        {status === "published" && (
-          <button type="button" onClick={handleClose} className={`${ghostBtn} px-4 py-2 text-sm`}>
-            <Lock size={15} /> Close quiz
-          </button>
+        {error && (
+          <p
+            role="alert"
+            className="rounded-lg border border-[color-mix(in_srgb,var(--qb-danger)_45%,transparent)] bg-[var(--qb-danger-soft)] px-4 py-2.5 text-sm text-[var(--qb-danger)]"
+          >
+            {error}
+          </p>
         )}
-        <Link
-          href={`/tools/quiz-maker/${quizId}/results`}
-          className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-[var(--brand)]"
-        >
-          View results →
-        </Link>
+        {notice && (
+          <p
+            role="status"
+            className="rounded-lg border border-[color-mix(in_srgb,var(--brand)_35%,transparent)] bg-[color-mix(in_srgb,var(--brand)_12%,transparent)] px-4 py-2.5 text-sm text-[var(--brand)]"
+          >
+            {notice}
+          </p>
+        )}
       </div>
-    </div>
+
+      <div className="qb-layout mt-4">
+        {/* Main builder column */}
+        <main className="min-w-0 space-y-4">
+          <QuizDetailsCard
+            title={title}
+            description={description}
+            timeLimitMin={timeLimitMin}
+            visibility={visibility}
+            readOnly={readOnly}
+            titleInvalid={!!error && !title.trim()}
+            onTitle={setTitle}
+            onDescription={setDescription}
+            onTimeLimit={setTimeLimitMin}
+            onVisibility={setVisibility}
+          />
+
+          {readOnly ? (
+            <ReadOnlyQuestions questions={questions} />
+          ) : (
+            <div className="space-y-4">
+              {questions.map((q, i) => (
+                <QuestionCard
+                  key={q.id}
+                  question={q}
+                  index={i}
+                  total={questions.length}
+                  collapsed={!!collapsed[q.id]}
+                  onToggleCollapse={() => toggleCollapse(q.id)}
+                  onMoveUp={() => moveQuestion(i, -1)}
+                  onMoveDown={() => moveQuestion(i, 1)}
+                  onDuplicate={() => duplicateQuestion(q.id)}
+                  onDelete={() => removeQuestion(q.id)}
+                  onPrompt={(v) => patchQuestion(q.id, { prompt: v })}
+                  onMarks={(v) => patchQuestion(q.id, { marks: v })}
+                  onOptionLabel={(oid, label) => patchOption(q.id, oid, { label })}
+                  onSelectCorrect={(oid) => setCorrect(q.id, oid)}
+                  onAddOption={() => addOption(q.id)}
+                  onRemoveOption={(oid) => removeOption(q.id, oid)}
+                />
+              ))}
+              <AddQuestionButton onClick={addQuestion} />
+            </div>
+          )}
+
+          {slug && (
+            <Card title="Share link" subtitle="Anyone signed in can attempt this quiz once.">
+              <div className="flex items-center gap-2">
+                <input
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(e) => e.target.select()}
+                  className="qb-input font-mono text-[13px]"
+                />
+                <button type="button" onClick={handleCopy} className="qb-btn qb-btn--secondary shrink-0">
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+            </Card>
+          )}
+
+          <div className="flex items-center border-t border-[var(--qb-line)] pt-4">
+            <Link
+              href={`/tools/quiz-maker/${quizId}/results`}
+              className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-[var(--brand)]"
+            >
+              View results →
+            </Link>
+          </div>
+        </main>
+
+        {/* Sidebar */}
+        <aside className="min-w-0">
+          <div className="qb-sidebar-sticky space-y-4">
+            <QuizOverviewCard questions={questions} timeLimitMin={timeLimitMin} />
+            <QuizSettingsCard />
+            <QuizTipsCard />
+          </div>
+        </aside>
+      </div>
+
+      <PublishQuizModal
+        open={showPublish}
+        publishing={publishing}
+        questions={questions}
+        timeLimitMin={timeLimitMin}
+        onCancel={() => setShowPublish(false)}
+        onConfirm={doPublish}
+      />
+      <ShareQuizModal
+        open={showShare}
+        shareUrl={shareUrl}
+        copied={copied}
+        onCopy={handleCopy}
+        onClose={() => setShowShare(false)}
+      />
+      <PreviewModal
+        open={showPreview}
+        onClose={() => setShowPreview(false)}
+        title={title}
+        description={description}
+        questions={questions}
+        timeLimitMin={timeLimitMin}
+      />
+    </>
   );
 }
