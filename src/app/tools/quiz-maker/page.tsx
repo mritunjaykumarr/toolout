@@ -10,6 +10,7 @@ import { BarChart3, Clock, Link2, ListChecks, Loader2, LogIn, ShieldCheck } from
 import { useAuth } from "@/components/AuthProvider";
 import AdSlot from "@/components/AdSlot";
 import QuizDashboard from "@/components/quiz-maker/QuizDashboard";
+import { QUIZ_FAQS } from "./faq";
 
 const FEATURES = [
   {
@@ -145,6 +146,27 @@ export default function QuizMakerPage() {
           server. Correct answers are never sent to a participant’s browser before grading, and only
           you can see your quizzes and their responses.
         </p>
+      </section>
+
+      {/* FAQ — mirrors the FAQPage JSON-LD in layout.tsx (shared source in ./faq). */}
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold text-[var(--page-ink)]">Frequently asked questions</h2>
+        <div className="mt-4 space-y-2.5">
+          {QUIZ_FAQS.map((f) => (
+            <details
+              key={f.q}
+              className="group rounded-2xl border border-[var(--page-line)] bg-[var(--page-card)] p-4 [&_summary::-webkit-details-marker]:hidden"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[var(--page-ink)]">
+                {f.q}
+                <span className="shrink-0 text-[var(--page-muted)] transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--page-muted)]">{f.a}</p>
+            </details>
+          ))} 
+        </div>
       </section>
     </div>
   );

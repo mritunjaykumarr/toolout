@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback, Suspense, startTransition } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Bookmark, Braces, Check, Clock3, Command, FileText, Image as ImageIcon, Layers, Search, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bookmark, Braces, Check, Clock3, Command, FileText, FileType, Image as ImageIcon, Images, MonitorSmartphone, Search, ShieldCheck, Sparkles, Type, Users, X, Zap } from "lucide-react";
 import { m, useReducedMotion } from "framer-motion";
 import { TOOLS, CATEGORIES } from "@/lib/tools";
 import ToolCard from "./ToolCard";
@@ -26,6 +26,25 @@ const questions = [
   { q: "Do my files stay on my device?", a: "Many file, image, text, and PDF tools process content in your browser. AI assistance, domain lookups, train information, and email integrations use online services. Check the tool's instructions and our privacy policy before sharing sensitive information." },
   { q: "Can I save my favorite tools?", a: "Yes. Select the bookmark on a tool card or the Save tool button in a workspace. Your saved and recent tools are stored in this browser, without a ToolOut account. Clearing browser storage removes them." },
   { q: "Can I use ToolOut on my phone?", a: "Yes, the directory and tool workspaces adapt to smaller screens. A desktop browser is more comfortable for detailed PDF editing and larger documents. File size and processing speed depend on your device." },
+];
+
+// Static, decorative product-preview cards for the hero mockup (aria-hidden). Not linked — this is
+// a picture of the product, mirrored by the real, interactive directory below.
+const previewCards = [
+  { icon: FileText, title: "PDF Editor", desc: "Annotate & sign PDFs" },
+  { icon: FileType, title: "PDF to Word", desc: "Editable documents" },
+  { icon: ImageIcon, title: "Image Resizer", desc: "Resize & compress" },
+  { icon: Images, title: "Image Converter", desc: "PNG, JPG, WebP" },
+  { icon: Braces, title: "JSON Formatter", desc: "Validate & prettify" },
+  { icon: Type, title: "Text Tools", desc: "Count & transform" },
+];
+const previewTabs = ["Popular", "Media", "Developer", "Documents", "Text", "All"];
+
+const valueCards = [
+  { icon: Zap, title: "Save time", body: "Powerful tools that work instantly in your browser." },
+  { icon: ShieldCheck, title: "Your data stays private", body: "Most tools run right in your browser, so your files never leave your device." },
+  { icon: MonitorSmartphone, title: "Use anywhere", body: "Works on desktop, tablet and mobile." },
+  { icon: Users, title: "Built for everyone", body: "Simple and easy to use, no technical skills needed." },
 ];
 
 function DirectoryQuerySync({ onChange }: { onChange: (query: string, category: string) => void }) {
@@ -79,7 +98,60 @@ export default function HomeDirectory() {
           });
         });
 
+        // "How it works" walkthrough: left copy stagger, per-card reveal, and a snap-per-step
+        // vertical timeline whose azure fill (transform: scaleY) advances to the active node.
+        const flowCopy = gsap.utils.toArray<HTMLElement>("[data-flow-copy]");
+        if (flowCopy.length) {
+          gsap.from(flowCopy, {
+            y: 24, opacity: 0, duration: .55, ease: "power2.out", stagger: .1,
+            scrollTrigger: { trigger: ".flow-visual", start: "top 82%" },
+          });
+        }
+
+        const steps = gsap.utils.toArray<HTMLElement>("[data-flow-step]");
+        const nodes = gsap.utils.toArray<HTMLElement>("[data-flow-node]");
+        const fill = root.current?.querySelector<HTMLElement>("[data-flow-fill]") ?? null;
+        const line = root.current?.querySelector<HTMLElement>(".flow-line") ?? null;
+
+        steps.forEach((step) => {
+          gsap.from(step, {
+            y: 20, opacity: 0, duration: .5, ease: "power2.out",
+            scrollTrigger: { trigger: step, start: "top 88%" },
+          });
+        });
+
+        let current = 0;
+        const activate = (idx: number) => {
+          current = idx;
+          steps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+          nodes.forEach((n, i) => {
+            n.classList.toggle("is-active", i === idx);
+            n.classList.toggle("is-done", i < idx);
+          });
+          if (fill && line && nodes[idx]) {
+            const lineRect = line.getBoundingClientRect();
+            const nRect = nodes[idx].getBoundingClientRect();
+            const frac = lineRect.height ? (nRect.top - lineRect.top + nRect.height / 2) / lineRect.height : 0;
+            gsap.to(fill, { scaleY: Math.min(1, Math.max(0, frac)), duration: .35, ease: "power2.out" });
+          }
+        };
+
+        if (steps.length) {
+          steps.forEach((step, i) => {
+            ScrollTrigger.create({
+              trigger: step,
+              start: "top 65%",
+              end: "bottom 45%",
+              onToggle: (self) => { if (self.isActive) activate(i); },
+            });
+          });
+          activate(0);
+        }
+
+        const onRefresh = () => activate(current);
+        ScrollTrigger.addEventListener("refresh", onRefresh);
         ScrollTrigger.refresh();
+        return () => { ScrollTrigger.removeEventListener("refresh", onRefresh); };
       }, root);
     })();
 
@@ -98,30 +170,46 @@ export default function HomeDirectory() {
     if (query) url.searchParams.set("q", query); else url.searchParams.delete("q");
     window.history.replaceState(null, "", `${url.pathname}${url.search}#tool-directory`);
   };
+  const submitHeroSearch = (event: React.FormEvent) => {
+    event.preventDefault();
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set("q", query); else url.searchParams.delete("q");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}#tool-directory`);
+    document.getElementById("directory-results")?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+  };
 
   return <div className="landing" ref={root}>
     <Suspense fallback={null}><DirectoryQuerySync onChange={syncQuery} /></Suspense>
-    <section className="landing-hero"><div className="safe-container hero-grid">
+    <section className="landing-hero">
+      <div className="hero-bg" aria-hidden="true"><span className="hero-bg-grid" /><span className="hero-bg-glow" /></div>
+      <div className="safe-container hero-grid">
       <div className="hero-copy">
-        <div className="hero-eyebrow" data-hero-eyebrow><span /><span>A SMALL TOOL FOR YOUR NEXT BIG THING</span></div>
-        <h1 data-hero-copy>Less busywork.<br />More <span>possibilities.</span></h1>
-        <p className="hero-description" data-hero-copy>Your everyday tasks, a little easier. Free online tools for PDFs, images, resumes, and all the little things in between.</p>
-        <div className="hero-actions" data-hero-copy><a href="#tool-directory" className="primary-action">Find your tool <ArrowRight size={17} /></a><a href="#workflows" className="text-action">Not sure where to start? <ArrowUpRight size={16} /></a></div>
-        <div className="hero-proof" data-hero-copy><span><Check size={15} /> Free to use</span><span><Check size={15} /> No installation</span><span><Check size={15} /> Made for real work</span></div>
+        <div className="hero-pill-row" data-hero-eyebrow>
+          <span className="hero-pill"><span className="hero-pill-dot" />{TOOLS.length} FREE TOOLS</span>
+          <span className="hero-pill-note">SIMPLE. FAST. NO INSTALLATION.</span>
+        </div>
+        <h1 data-hero-copy>Everyday tools<br />for <span>real work.</span></h1>
+        <p className="hero-description" data-hero-copy>ToolOut brings all your essential tools together — from PDFs and images to JSON, text and more. Simple, fast and free to use.</p>
+        <form className="hero-search" role="search" data-hero-copy onSubmit={submitHeroSearch}>
+          <Search size={19} aria-hidden="true" />
+          <label htmlFor="hero-query" className="sr-only">Find a tool</label>
+          <input id="hero-query" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find a tool (e.g. image resize, pdf, json...)" autoComplete="off" />
+          <button type="submit" aria-label="Search tools"><ArrowRight size={18} /></button>
+        </form>
+        <div className="hero-proof" data-hero-copy><span><Check size={15} /> Free to use</span><span><Check size={15} /> No installation</span><span><Check size={15} /> Works on any device</span></div>
       </div>
       <div className="hero-preview" data-hero-copy aria-hidden="true">
         <div className="hero-preview-bar"><span className="hero-preview-dots"><i /><i /><i /></span><span>toolout.online</span></div>
         <div className="hero-preview-body">
-          <div className="hero-preview-search"><Search size={15} /> resize a photo</div>
+          <div className="hero-preview-search"><Search size={14} /> Search tools</div>
+          <div className="hero-preview-tabs">{previewTabs.map((tab, i) => <span key={tab} className={i === 0 ? "is-active" : ""}>{tab}</span>)}</div>
           <ul className="hero-preview-list">
-            <li><span className="hero-preview-ico"><FileText size={17} /></span><div><h4>PDF Editor</h4><span>Media &amp; files</span></div><ArrowUpRight size={15} /></li>
-            <li><span className="hero-preview-ico"><ImageIcon size={17} /></span><div><h4>Image Resizer</h4><span>Media &amp; files</span></div><ArrowUpRight size={15} /></li>
-            <li><span className="hero-preview-ico"><Braces size={17} /></span><div><h4>JSON Formatter</h4><span>Developer</span></div><ArrowUpRight size={15} /></li>
+            {previewCards.map(card => { const Icon = card.icon; return <li key={card.title}><span className="hero-preview-ico"><Icon size={17} /></span><div><h4>{card.title}</h4><span>{card.desc}</span></div><ArrowUpRight size={15} /></li>; })}
           </ul>
         </div>
       </div>
     </div></section>
-    <div className="benefits-strip"><div className="safe-container"><span><Layers size={17} /><strong>{TOOLS.length} tools.</strong> One handy place.</span><span><ShieldCheck size={17} /> Local processing for many tasks</span><span><Zap size={17} /> Open. Create. Carry on.</span></div></div>
+    <div className="value-strip"><div className="safe-container value-grid">{valueCards.map(card => { const Icon = card.icon; return <article key={card.title} className="value-card" data-reveal><span className="value-icon"><Icon size={19} /></span><h3>{card.title}</h3><p>{card.body}</p></article>; })}</div></div>
 
     <section id="tool-directory" className="safe-container directory-v2" aria-labelledby="directory-heading">
       <div className="section-heading"><div><span className="label-kicker">THE TOOLBOX</span><h2 id="directory-heading" data-split>What are we getting done today?</h2><p>Find the right tool. Make a little progress.</p></div><span className="collection-count"><span /> {TOOLS.length} free tools, ready when you are</span></div>
@@ -135,13 +223,14 @@ export default function HomeDirectory() {
 
     <section className="flow-section" id="how-it-works" aria-labelledby="flow-heading"><div className="safe-container flow-grid">
       <div className="flow-visual">
-        <span className="label-kicker">HOW IT WORKS</span>
-        <h2 id="flow-heading" data-split>Three steps.<br />Barely a detour.</h2>
-        <p>No accounts, no setup, no hunting through menus. Pick a tool and get on with your day.</p>
-        <a href="#tool-directory" className="primary-action">Jump to the tools <ArrowRight size={16} /></a>
+        <span className="label-kicker" data-flow-copy>HOW IT WORKS</span>
+        <h2 id="flow-heading" data-flow-copy>Three steps.<br />Barely a detour.</h2>
+        <p data-flow-copy>No accounts, no setup, no hunting through menus. Pick a tool and get on with your day.</p>
+        <a href="#tool-directory" className="primary-action" data-flow-copy>Jump to the tools <ArrowRight size={16} /></a>
       </div>
-      <ol className="flow-steps">
-        {flowSteps.map((step, index) => <li className="flow-step" key={step.title}><span className="flow-index">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}
+      <ol className="flow-steps" data-flow-steps>
+        <span className="flow-line" aria-hidden="true"><span className="flow-line-fill" data-flow-fill /></span>
+        {flowSteps.map((step, index) => <li className="flow-step" data-flow-step key={step.title}><span className="flow-node" data-flow-node aria-hidden="true"><i /></span><span className="flow-index">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}
       </ol>
     </div></section>
 
