@@ -1,4 +1,4 @@
-import { Briefcase, Code2, FileCheck, FileJson, FileText, Globe, IndianRupee, KeyRound, Layers, Mail, Minimize2, PenTool, Play, QrCode, Receipt, Sliders, Sparkles, SplitSquareVertical, Terminal, Type, Camera, Calendar, Heart, ListChecks, GraduationCap, type LucideIcon } from "lucide-react";
+import { Briefcase, Code2, FileCheck, FileJson, FileText, Globe, IndianRupee, KeyRound, Layers, Link2, Mail, Minimize2, PenTool, Play, QrCode, Receipt, Sliders, Sparkles, SplitSquareVertical, Terminal, Type, Camera, Calendar, Heart, ListChecks, GraduationCap, type LucideIcon } from "lucide-react";
 import type { ToolItemData } from "@/components/ToolCard";
 
 export const TOOLS: ToolItemData[] = [
@@ -33,6 +33,7 @@ export const TOOLS: ToolItemData[] = [
   { id: "pdf-to-word", title: "PDF to Word", category: "media-files", categoryLabel: "PDF & Files", desc: "Extract a PDF into an editable Word document for your next revision.", path: "/tools/pdf-suite?tab=pdf-to-word", icon: FileText, tags: ["PDF", "DOCX"] },
   { id: "hd-background-remover", title: "HD Background Remover", category: "media-files", categoryLabel: "PDF & Files", desc: "AI-powered HD background removal tool. Remove backgrounds from images with professional quality results. Perfect for product photos, portraits, and social media graphics.", path: "/tools/hd-background-remover", icon: Camera, tags: ["Background Remover", "AI", "Image", "Professional", "HD", "Remove Background", "Object Segmentation"], badge: "New", isTrending: true },
   { id: "quiz-maker", title: "MCQ Quiz Maker", category: "education", categoryLabel: "Education", desc: "Free online quiz maker: build a multiple-choice quiz, share a link, and get automatic scoring with per-question analytics. Timed tests, instant results, and a live responses dashboard. A free Google Forms & Kahoot alternative.", path: "/tools/quiz-maker", icon: ListChecks, tags: ["Quiz", "MCQ", "Exam", "Test", "Assessment", "Online Test", "Quiz Maker", "Google Forms Alternative", "Kahoot Alternative", "Teachers"], badge: "New", isTrending: true },
+  { id: "link-shortener", title: "URL Shortener", category: "web-domain", categoryLabel: "Web", desc: "Free URL shortener with custom aliases and QR codes. Turn long links into short, branded toolout.online/s/ links and download a QR code for each one. A free Bitly & TinyURL alternative.", path: "/tools/link-shortener", icon: Link2, tags: ["URL Shortener", "Link Shortener", "Short Link", "Custom URL", "Branded Links", "QR Code", "Bitly Alternative", "TinyURL Alternative"], badge: "New", isTrending: true },
 ];
 
 export const CATEGORIES: { key: string; label: string; icon: LucideIcon; description: string }[] = [
