@@ -125,6 +125,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/tools/link-shortener`,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/tools/recruiter-matcher`,
       changeFrequency: "weekly" as const,
       priority: 0.85,
