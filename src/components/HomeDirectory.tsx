@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback, Suspense, startTransition } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import Script from "next/script";
 import { ArrowRight, ArrowUpRight, Bookmark, Braces, Check, Clock3, Command, FileText, FileType, Image as ImageIcon, Images, MonitorSmartphone, Search, ShieldCheck, Sparkles, Type, Users, X, Zap } from "lucide-react";
 import { m, useReducedMotion } from "framer-motion";
 import { TOOLS, CATEGORIES } from "@/lib/tools";
@@ -209,6 +210,15 @@ export default function HomeDirectory() {
         </div>
       </div>
     </div></section>
+    <section className="safe-container landing-ad" aria-label="Advertisement">
+      <Script
+        async
+        strategy="afterInteractive"
+        data-cfasync="false"
+        src="https://bicea.org/21/83fd545f209d555e5f5372f12f50d010"
+      />
+      <div id="container-83fd545f209d555e5f5372f12f50d010" />
+    </section>
     <div className="value-strip"><div className="safe-container value-grid">{valueCards.map(card => { const Icon = card.icon; return <article key={card.title} className="value-card" data-reveal><span className="value-icon"><Icon size={19} /></span><h3>{card.title}</h3><p>{card.body}</p></article>; })}</div></div>
 
     <section id="tool-directory" className="safe-container directory-v2" aria-labelledby="directory-heading">
