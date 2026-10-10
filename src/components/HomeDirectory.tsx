@@ -210,15 +210,6 @@ export default function HomeDirectory() {
         </div>
       </div>
     </div></section>
-    <section className="safe-container landing-ad" aria-label="Advertisement">
-      <Script
-        async
-        strategy="afterInteractive"
-        data-cfasync="false"
-        src="https://bicea.org/21/83fd545f209d555e5f5372f12f50d010"
-      />
-      <div id="container-83fd545f209d555e5f5372f12f50d010" />
-    </section>
     <div className="value-strip"><div className="safe-container value-grid">{valueCards.map(card => { const Icon = card.icon; return <article key={card.title} className="value-card" data-reveal><span className="value-icon"><Icon size={19} /></span><h3>{card.title}</h3><p>{card.body}</p></article>; })}</div></div>
 
     <section id="tool-directory" className="safe-container directory-v2" aria-labelledby="directory-heading">
@@ -247,5 +238,14 @@ export default function HomeDirectory() {
     <section id="workflows" className="workflow-section"><div className="safe-container"><div className="section-heading"><div><span className="label-kicker">A GOOD PLACE TO START</span><h2 data-split>A few tools. A bigger difference.</h2><p>Little collections for the work you have in mind.</p></div></div><div className="workflow-grid" id="popular-tools">{workflows.map((workflow, index) => <m.article key={workflow.title} className={`workflow-card ${workflow.className}`} initial={false} whileInView={reduced ? undefined : { y: [12, 0] }} viewport={{ once: true, amount: .3 }} transition={{ duration: .5, delay: index * .07 }}><span className="label-kicker">{workflow.label}</span><h3>{workflow.title}</h3><p>{workflow.description}</p><div>{workflow.tools.map((id, i) => { const tool = TOOLS.find(item => item.id === id)!; return <Link key={id} href={tool.path}><span>0{i + 1}</span>{tool.title}<ArrowUpRight size={16} /></Link>; })}</div></m.article>)}</div></div></section>
     <section className="safe-container faq-section"><div><span className="label-kicker">GOOD TO KNOW</span><h2 data-split>Small questions.<br />Straight answers.</h2><p>Need a hand with something else?</p><Link href="/contact" className="text-action">Let’s help you out <ArrowUpRight size={16} /></Link></div><div className="home-faqs">{questions.map(item => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
     <section className="safe-container"><div className="closing-note" data-reveal><span className="closing-icon"><Zap size={29} /></span><div><h2>Your next task? Consider it started.</h2><p>Keep a few useful tools in your corner.</p></div><a href="#tool-directory" className="primary-action">Explore the toolbox <ArrowRight size={16} /></a></div></section>
+    <section className="safe-container landing-ad" aria-label="Advertisement">
+      <Script
+        async
+        strategy="afterInteractive"
+        data-cfasync="false"
+        src="https://bicea.org/21/83fd545f209d555e5f5372f12f50d010"
+      />
+      <div id="container-83fd545f209d555e5f5372f12f50d010" />
+    </section>
   </div>;
 }
