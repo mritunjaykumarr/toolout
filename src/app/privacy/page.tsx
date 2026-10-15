@@ -1,10 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | ToolOut",
-  description: "How ToolOut handles local files, accounts, contact messages, online tools, cookies, and advertising.",
-  alternates: { canonical: "https://toolout.online/privacy" },
+  ...pageMetadata("/privacy", "Privacy Policy | ToolOut", "How ToolOut handles local files, accounts, contact messages, online tools, cookies, and advertising."),
 };
 
 export default function PrivacyPage() {
@@ -51,6 +50,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>Cookies, advertising, and analytics</h2>
+        <p>The image compressor and word counter emit tool-open, processing, failure and download-action events through the existing Tag Manager integration. Event payloads contain only an event name and tool identifier, without filenames, text, image contents or error details.</p>
         <p>ToolOut integrates Google AdSense and Google Tag Manager. When advertising is enabled, third-party vendors, including Google, may use cookies to serve ads based on your previous visits to this website or other websites. Google&apos;s advertising cookies allow Google and its partners to personalize ads. Tags configured through Tag Manager may collect usage information such as pages visited, device and browser details, and network identifiers.</p>
         <p>You can manage personalized Google ads in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a> and learn about participating vendors&apos; choices at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">YourAdChoices</a>. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>. Where a consent message is displayed, use its controls to manage your choices. Browser cookie settings provide additional controls.</p>
       </section>

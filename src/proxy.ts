@@ -13,6 +13,9 @@ export async function proxy(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return response;
 
+  // Public crawls and anonymous tool visits do not need an auth network request.
+  if (!request.cookies.getAll().some(cookie => cookie.name.startsWith("sb-") && cookie.name.includes("auth-token"))) return response;
+
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll() {
@@ -35,6 +38,9 @@ export async function proxy(request: NextRequest) {
 
   // Must run before the response is generated so a refreshed token is written back.
   await supabase.auth.getUser();
+
+  // Never share responses to session-bearing requests through a public cache.
+  response.headers.set("Cache-Control", "private, no-store");
 
   return response;
 }

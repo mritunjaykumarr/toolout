@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Case Converter Online — Uppercase, Lowercase, Title Case | ToolOut",
-  description: "Instantly transform text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and PascalCase. 100% free with 1-click clipboard copy.",
+  ...pageMetadata("/tools/case-converter", "Free Case Converter Online — Uppercase, Lowercase, Title Case | ToolOut", "Instantly transform text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and PascalCase. 100% free with 1-click clipboard copy."),
   keywords: [
     "case converter",
     "uppercase to lowercase",
@@ -15,24 +15,7 @@ export const metadata: Metadata = {
     "convert text case",
     "change text case",
     "toolout case converter"
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/case-converter",
-  },
-  openGraph: {
-    title: "Free Case Converter Online | ToolOut",
-    description: "Switch text case between Sentence case, UPPERCASE, lowercase, Title Case, camelCase, and kebab-case instantly.",
-    url: "https://toolout.online/tools/case-converter",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free Case Converter Online | ToolOut",
-    description: "Transform between all major programming and typography cases online.",
-    images: ["https://toolout.online/og-image.png"],
-  }
+  ]
 };
 
 const jsonLd = {
@@ -40,7 +23,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/case-converter#software",
+      "@id": "https://www.toolout.online/tools/case-converter#software",
       "name": "ToolOut Case Converter & Code Casing Formatter",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All modern browsers",
@@ -55,9 +38,9 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 3, "name": "Case Converter", "item": "https://toolout.online/tools/case-converter" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 3, "name": "Case Converter", "item": "https://www.toolout.online/tools/case-converter" }
       ]
     }
   ]

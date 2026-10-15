@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -17,16 +18,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Sitemap — Explore ToolOut",
-  description: "Browse every ToolOut page and online utility from one clear, organized sitemap.",
-  alternates: { canonical: "https://toolout.online/sitemap" },
-  openGraph: {
-    title: "ToolOut Sitemap — Explore Every Online Tool",
-    description: "A visual guide to ToolOut's private, free online tools and essential pages.",
-    url: "https://toolout.online/sitemap",
-    siteName: "ToolOut",
-    type: "website",
-  },
+  ...pageMetadata("/sitemap", "Sitemap — Explore ToolOut", "Browse every ToolOut page and online utility from one clear, organized sitemap."),
 };
 
 type SitemapLink = { label: string; href: string; description?: string };

@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Invoice Generator — Create & Download PDF Invoices | ToolOut",
-  description: "Create professional, branded invoices and receipts in seconds. Itemized billing, tax calculation, multi-currency support, and instant vector PDF download. 100% free with zero watermarks.",
+  ...pageMetadata("/tools/invoice-generator", "Free Invoice Generator — Create & Download PDF Invoices | ToolOut", "Create professional, branded invoices and receipts in seconds. Itemized billing, tax calculation, multi-currency support, and instant vector PDF download. 100% free with zero watermarks."),
   keywords: [
     "invoice generator",
     "free invoice maker",
@@ -14,24 +14,7 @@ export const metadata: Metadata = {
     "simple invoice generator",
     "free invoice template",
     "toolout invoice generator"
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/invoice-generator",
-  },
-  openGraph: {
-    title: "Free Invoice Generator — Create & Download PDF Invoices | ToolOut",
-    description: "Generate professional itemized invoices with automated tax calculations and vector PDF exports.",
-    url: "https://toolout.online/tools/invoice-generator",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free Invoice Generator | ToolOut",
-    description: "Create professional client invoices and download PDF receipts with zero sign-up.",
-    images: ["https://toolout.online/og-image.png"],
-  }
+  ]
 };
 
 const jsonLd = {
@@ -39,7 +22,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/invoice-generator#software",
+      "@id": "https://www.toolout.online/tools/invoice-generator#software",
       "name": "ToolOut Free Invoice & Receipt Generator",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All modern browsers",
@@ -54,9 +37,9 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 3, "name": "Invoice Generator", "item": "https://toolout.online/tools/invoice-generator" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 3, "name": "Invoice Generator", "item": "https://www.toolout.online/tools/invoice-generator" }
       ]
     }
   ]

@@ -53,7 +53,7 @@ export default function LinkShortenerPage() {
   const [copied, setCopied] = useState<string | null>(null);
 
   const [origin] = useState(() =>
-    typeof window !== "undefined" ? window.location.origin : "https://toolout.online",
+    typeof window !== "undefined" ? window.location.origin : "https://www.toolout.online",
   );
 
   const shortUrl = useCallback((code: string) => `${origin}/s/${code}`, [origin]);

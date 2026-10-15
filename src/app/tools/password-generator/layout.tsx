@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Ultra-Secure Password Generator — Strong Random Passwords | ToolOut",
-  description: "Generate cryptographically secure passwords and memorable passphrases with custom length, symbols, and entropy strength meters. 100% client-side Web Crypto API with zero logging.",
+  ...pageMetadata("/tools/password-generator", "Free Ultra-Secure Password Generator — Strong Random Passwords | ToolOut", "Generate cryptographically secure passwords and memorable passphrases with custom length, symbols, and entropy strength meters. 100% client-side Web Crypto API with zero logging."),
   keywords: [
     "password generator",
     "strong password generator",
@@ -14,24 +14,7 @@ export const metadata: Metadata = {
     "password entropy calculator",
     "safe password maker",
     "toolout password generator"
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/password-generator",
-  },
-  openGraph: {
-    title: "Free Ultra-Secure Password Generator | ToolOut",
-    description: "Generate unbreakable cryptographically secure passwords and memorable multi-word passphrases in your browser.",
-    url: "https://toolout.online/tools/password-generator",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free Ultra-Secure Password Generator | ToolOut",
-    description: "Cryptographically secure password and passphrase maker powered by Web Crypto API.",
-    images: ["https://toolout.online/og-image.png"],
-  }
+  ]
 };
 
 const jsonLd = {
@@ -39,7 +22,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/password-generator#software",
+      "@id": "https://www.toolout.online/tools/password-generator#software",
       "name": "ToolOut Ultra-Secure Password Generator",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "All modern browsers",
@@ -54,9 +37,9 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 3, "name": "Password Generator", "item": "https://toolout.online/tools/password-generator" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 3, "name": "Password Generator", "item": "https://www.toolout.online/tools/password-generator" }
       ]
     }
   ]

@@ -49,22 +49,22 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        // Permanent immutable caching for static font bundles and media assets
+        // Revalidate unhashed assets so replacements reach returning visitors
         source: "/(fonts|images|banners)/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, must-revalidate",
           },
         ],
       },
       {
-        // Heavy PDF.js Web Worker (1.26MB) - cached forever
+        // Unhashed PDF.js worker must be revalidated after upgrades
         source: "/pdf.worker.min.mjs",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, must-revalidate",
           },
         ],
       },
@@ -75,26 +75,6 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
-          },
-        ],
-      },
-      {
-        // Root homepage and core compliance pages
-        source: "/(about|contact|privacy|terms)?",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
-          },
-        ],
-      },
-      {
-        // Tool directory and all tool utility pages (cached at edge with background stale-while-revalidate)
-        source: "/tools/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
           },
         ],
       },

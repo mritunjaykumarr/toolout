@@ -6,10 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/q/"],
+        disallow: ["/api/"],
       },
     ],
-    sitemap: "https://toolout.online/sitemap.xml",
+    sitemap: "https://www.toolout.online/sitemap.xml",
   };
 }
 

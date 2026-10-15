@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-10-13T07:45:35.867Z",
+  "base": "http://localhost:3100",
+  "note": "Decoded bytes of initial first-party script tags only; excludes lazy imports, third parties and model downloads. Not compressed transfer bytes, execution time or field CWV.",
+  "measurements": [
+    {
+      "path": "/",
+      "htmlBytes": 116096,
+      "initialScriptCount": 13,
+      "initialScriptDecodedBytes": 951202,
+      "failures": []
+    },
+    {
+      "path": "/tools/image-resizer",
+      "htmlBytes": 52232,
+      "initialScriptCount": 14,
+      "initialScriptDecodedBytes": 966749,
+      "failures": []
+    },
+    {
+      "path": "/tools/word-counter",
+      "htmlBytes": 54679,
+      "initialScriptCount": 14,
+      "initialScriptDecodedBytes": 948691,
+      "failures": []
+    },
+    {
+      "path": "/tools/pdf-editor",
+      "htmlBytes": 59107,
+      "initialScriptCount": 18,
+      "initialScriptDecodedBytes": 1472852,
+      "failures": []
+    },
+    {
+      "path": "/tools/hd-background-remover",
+      "htmlBytes": 47355,
+      "initialScriptCount": 15,
+      "initialScriptDecodedBytes": 998269,
+      "failures": []
+    }
+  ]
+}

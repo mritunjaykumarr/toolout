@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const base = (process.env.TOOLOUT_CHECK_URL || "http://localhost:3000").replace(/\/$/, "");
-const canonicalOrigin = "https://toolout.online";
+const canonicalOrigin = "https://www.toolout.online";
 const config = await readFile(new URL("../src/lib/site-config.ts", import.meta.url), "utf8");
 const publisher = config.match(/ADSENSE_CLIENT\s*=\s*"(ca-pub-\d+)"/)?.[1];
 assert.ok(publisher, "Site configuration must define an AdSense publisher");
@@ -37,6 +37,9 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => m
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap URLs must be unique");
 assert.ok(!sitemap.includes("<lastmod>"), "Do not invent modification dates");
 const paths = new Set(["/", ...[...expectedLinks].map(link => link.split("?")[0]), "/about", "/contact", "/privacy", "/terms", "/sitemap"]);
+const titles = new Map();
+const descriptions = new Map();
+const internalLinks = new Set();
 for (const url of sitemapUrls) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, canonicalOrigin, "Sitemap must use the canonical origin");
@@ -47,16 +50,52 @@ for (const path of paths) {
   const canonicalUrl = `${canonicalOrigin}${path === "/" ? "" : path}`;
   assert.ok(sitemapUrls.includes(canonicalUrl), `${path} must be listed in the sitemap`);
   const html = path === "/" ? homepage : await fetchText(path);
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const title = visible.match(/<title>(.*?)<\/title>/s)?.[1];
+  const description = visible.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && description, `${path} needs title and description`);
+  assert.ok(!titles.has(title), `${path} duplicates title on ${titles.get(title)}`);
+  assert.ok(!descriptions.has(description), `${path} duplicates description on ${descriptions.get(description)}`);
+  titles.set(title, path); descriptions.set(description, path);
+  assert.equal([...visible.matchAll(/<h1\b/g)].length, 1, `${path} must have one primary heading`);
+  for (const match of visible.matchAll(/<a\b[^>]*href="(\/[^"#]*)/g)) internalLinks.add(match[1].replaceAll("&amp;", "&").split(/[?#]/)[0] || "/");
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
   assert.equal(canonical?.[1], canonicalUrl, `${path} canonical must match the page`);
   const robots = [...html.matchAll(/<meta name="(?:robots|googlebot)" content="([^"]+)"/g)];
   for (const match of robots) assert.doesNotMatch(match[1], /noindex|none/i, `${path} is in the sitemap and must allow indexing`);
   assert.ok(html.includes("site-header"), `${path} should use the shared header`);
   if (path.startsWith("/tools/")) assert.ok(html.includes("workspace-nav"), `${path} should have workspace actions`);
-  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  const schemaIds = new Set();
+  for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     const schema = JSON.parse(match[1]);
     assert.ok(!JSON.stringify(schema).includes("aggregateRating"), `${path} must not include unverified ratings`);
+    for (const node of schema["@graph"] || [schema]) {
+      assert.ok(node["@type"], `${path} schema node requires a type`);
+      if (node["@id"]) { assert.ok(!schemaIds.has(node["@id"]), `${path} repeats schema ID`); schemaIds.add(node["@id"]); }
+    }
   }
+}
+for (const path of internalLinks) {
+  if (!paths.has(path)) await fetchResponse(path);
+}
+for (const path of ["/tools/does-not-exist-seo-check", "/does-not-exist-seo-check"]) {
+  const response = await fetch(`${base}${path}`);
+  assert.equal(response.status, 404, `${path} must be a real 404`);
+}
+for (const path of ["/tools/quiz-maker/seo-check/edit", "/tools/quiz-maker/seo-check/results"]) {
+  const response = await fetch(`${base}${path}`);
+  const html = await response.text();
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/, `${path} needs noindex`);
+  assert.match(response.headers.get("cache-control") || "", /private|no-store/, `${path} cannot be publicly cached`);
+}
+const tabHtml = await fetchText("/tools/pdf-suite?tab=compress");
+assert.ok(tabHtml.includes(`rel="canonical" href="${canonicalOrigin}/tools/pdf-suite"`), "Tab shortcuts must canonicalize to the PDF suite");
+const og = await fetchResponse("/og-image.png");
+assert.match(og.headers.get("content-type") || "", /image\/png/);
+for (const body of ["{", "null", "{}", '{"domain":42}']) {
+  const response = await fetch(`${base}/api/domain-lookup`, { method: "POST", headers: { "content-type": "application/json" }, body });
+  assert.equal(response.status, 400, "Malformed domain lookup inputs must return 400 without an upstream call");
+  assert.ok((await response.json()).error);
 }
 for (const path of ["/tools/terabox-downloader", "/tools/irctc", "/account", "/login"]) {
   assert.ok(!sitemapUrls.includes(`${canonicalOrigin}${path}`), `${path} should stay out of sitemap`);

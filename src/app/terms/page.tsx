@@ -1,10 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | ToolOut",
-  description: "Usage terms, tool limitations, account responsibilities, and contact information for ToolOut.",
-  alternates: { canonical: "https://toolout.online/terms" },
+  ...pageMetadata("/terms", "Terms of Service | ToolOut", "Usage terms, tool limitations, account responsibilities, and contact information for ToolOut."),
 };
 
 export default function TermsPage() {

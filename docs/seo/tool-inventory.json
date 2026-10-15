@@ -1,0 +1,1340 @@
+[
+  {
+    "id": "upi-qr-generator",
+    "name": "UPI QR Code Generator",
+    "url": "/tools/upi-qr-generator",
+    "canonicalPath": "/tools/upi-qr-generator",
+    "functionality": "Encodes payment details; verify payee in a payment app. No payment is processed by this tool.",
+    "audience": "Freelancers and small businesses",
+    "primaryQueryHypothesis": "upi qr code generator online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Dynamic UPI QR Code Generator with Amount — Instant &amp; Free | ToolOut",
+    "description": "Create dynamic UPI QR codes with custom amount, payee name, and note. Supports Google Pay, PhonePe, Paytm, BHIM, and CRED. Download high-res PNG/SVG or printable merchant standee with 100% privacy.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "qrcode",
+      "@/components/ToolPageWrapper",
+      "@/components/IndiaFlag"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "exam-photo-resizer",
+    "name": "Govt Exam Photo & Signature Resizer",
+    "url": "/tools/exam-photo-resizer",
+    "canonicalPath": "/tools/exam-photo-resizer",
+    "functionality": "Canvas compression, dimensions and optional name/date. Preset requirements need current exam-notice verification; no acceptance guarantee.",
+    "audience": "Job applicants",
+    "primaryQueryHypothesis": "govt exam photo & signature resizer online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Govt Exam Photo &amp; Signature Resizer Online (SSC, UPSC, IBPS, Police) | ToolOut",
+    "description": "Free online photo and signature resizer for government exams (SSC, UPSC, IBPS, Railway, NEET, State Police). Compress to exact 20KB–50KB or 10KB–20KB, add Candidate Name and Date of Photo (DOP) stamp. 100% private in-browser.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/passport-photo-maker",
+      "/tools/biodata-maker",
+      "/tools/age-calculator",
+      "/tools/doc-to-pdf",
+      "/tools/image-resizer",
+      "/tools/hd-background-remover"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/ToolPageWrapper"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "passport-photo-maker",
+    "name": "Passport Photo Grid Sheet",
+    "url": "/tools/passport-photo-maker",
+    "canonicalPath": "/tools/passport-photo-maker",
+    "functionality": "Photo print grids and PDF export; does not certify official photo compliance.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "passport photo grid sheet online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Passport Size Photo Maker Online (Printable 4x6 &amp; A4 Sheets) | ToolOut",
+    "description": "Free online passport size photo maker. Crop to 35x45mm or 2x2 inch, change background to white/blue, and generate printable 4x6 (8 photos) or A4 sheets with cutting borders. Print ready PDF &amp; JPEG download.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/exam-photo-resizer",
+      "/tools/biodata-maker",
+      "/tools/age-calculator",
+      "/tools/doc-to-pdf",
+      "/tools/hd-background-remover"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "pdf-lib",
+      "@/components/ToolPageWrapper"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "biodata-maker",
+    "name": "Matrimonial & Job Biodata Maker",
+    "url": "/tools/biodata-maker",
+    "canonicalPath": "/tools/biodata-maker",
+    "functionality": "Editable personal/job biodata with PDF output; review on shared devices.",
+    "audience": "Job applicants",
+    "primaryQueryHypothesis": "matrimonial & job biodata maker online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Biodata Maker Online (Marriage &amp; Job Biodata PDF) | ToolOut",
+    "description": "Create beautiful marriage (matrimonial/shaadi) biodata and simple job biodata online for free. Elegant traditional Vedic, Islamic, and modern themes with photo upload. Download 1-page print-ready PDF &amp; WhatsApp image instantly.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/passport-photo-maker"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/ToolPageWrapper"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "age-calculator",
+    "name": "Govt Job Age Calculator",
+    "url": "/tools/age-calculator",
+    "canonicalPath": "/tools/age-calculator",
+    "functionality": "Date arithmetic and configurable relaxation; verify actual recruitment rules externally.",
+    "audience": "Job applicants",
+    "primaryQueryHypothesis": "govt job age calculator online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Govt Job Age Calculator Online (Cut-off Date &amp; Exam Eligibility) | ToolOut",
+    "description": "Calculate your exact age in years, months, and days as on any recruitment cut-off date. Instant eligibility checker for SSC CGL, UPSC, Banking (IBPS), Railway, and Police exams with category age relaxation (OBC, SC/ST, PwD).",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/exam-photo-resizer",
+      "/tools/doc-to-pdf"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/ToolPageWrapper"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "doc-to-pdf",
+    "name": "Document to 100/200KB PDF",
+    "url": "/tools/doc-to-pdf",
+    "canonicalPath": "/tools/doc-to-pdf",
+    "functionality": "Image-document PDF generation with target-size controls; validate legibility and final byte size.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "document to 100/200kb pdf online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Document to 100KB / 200KB PDF (Aadhaar &amp; Marksheet Compressor) | ToolOut",
+    "description": "Convert multiple photos of documents, Aadhaar cards, and marksheets into a single PDF strictly under 100 KB, 200 KB, or 500 KB. Scanner-quality contrast enhancement with side-by-side card layout. 100% free &amp; client-side.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/exam-photo-resizer",
+      "/tools/passport-photo-maker",
+      "/tools/biodata-maker",
+      "/tools/age-calculator"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "pdf-lib",
+      "@/components/ToolPageWrapper"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "ats-checker",
+    "name": "AI ATS Resume Checker",
+    "url": "/tools/ats-checker",
+    "canonicalPath": "/tools/ats-checker",
+    "functionality": "Resume text extraction and API-assisted checklist; external processing and heuristic fallback, not an employer ATS prediction.",
+    "audience": "Job applicants",
+    "primaryQueryHypothesis": "ai ats resume checker online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free ATS Resume Checker",
+    "description": "Review resume text for contact details, sections, keywords and writing clarity. Upload PDF, DOCX or TXT. Online analysis produces a review aid, not an employer ATS result.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/resume-builder"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "resume-builder",
+    "name": "ATS Resume Builder",
+    "url": "/tools/resume-builder",
+    "canonicalPath": "/tools/resume-builder",
+    "functionality": "Local draft storage, PDF/DOCX generation and optional AI API requests; AI provider may be unavailable.",
+    "audience": "Job applicants",
+    "primaryQueryHypothesis": "ats resume builder online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Resume Builder with PDF Export",
+    "description": "Build and edit a single-column resume in your browser, save a local draft and export PDF. Optional AI writing and resume review use online processing.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/upi-qr-generator",
+      "/tools/exam-photo-resizer",
+      "/tools/passport-photo-maker",
+      "/tools/biodata-maker",
+      "/tools/age-calculator",
+      "/tools/doc-to-pdf",
+      "/tools/ats-checker",
+      "/tools/pdf-editor",
+      "/tools/qr-code-generator",
+      "/tools/image-resizer",
+      "/tools/word-counter",
+      "/tools/invoice-generator",
+      "/tools/pdf-suite",
+      "/tools/recruiter-matcher",
+      "/tools/file-converter",
+      "/tools/case-converter",
+      "/tools/json-formatter",
+      "/tools/password-generator",
+      "/tools/diff-checker",
+      "/tools/domain-checker",
+      "/tools/og-preview",
+      "/tools/json-to-ts",
+      "/tools/playground",
+      "/tools/dev-utils",
+      "/tools/bulk-mailer",
+      "/tools/hd-background-remover",
+      "/tools/quiz-maker",
+      "/tools/link-shortener",
+      "/tools/does-not-exist-seo-check",
+      "/tools/quiz-maker/seo-check/edit"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/lib/resumePdfGenerator"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "pdf-editor",
+    "name": "PDF Editor",
+    "url": "/tools/pdf-editor",
+    "canonicalPath": "/tools/pdf-editor",
+    "functionality": "PDF rendering and visual annotations; underlying PDF content remains. Secure redaction is not implemented.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "pdf editor online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Edit PDF Online Free (No Sign-Up, No Watermark)",
+    "description": "Edit PDF online free with zero sign-up and no watermarks. Add text, sign, and modify files directly in your browser with 100% privacy. Try ToolOut now.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/upi-qr-generator",
+      "/tools/exam-photo-resizer",
+      "/tools/passport-photo-maker",
+      "/tools/biodata-maker",
+      "/tools/age-calculator",
+      "/tools/doc-to-pdf",
+      "/tools/ats-checker",
+      "/tools/resume-builder",
+      "/tools/qr-code-generator",
+      "/tools/image-resizer",
+      "/tools/word-counter",
+      "/tools/invoice-generator",
+      "/tools/pdf-suite",
+      "/tools/recruiter-matcher",
+      "/tools/file-converter",
+      "/tools/case-converter",
+      "/tools/json-formatter",
+      "/tools/password-generator",
+      "/tools/diff-checker",
+      "/tools/domain-checker",
+      "/tools/og-preview",
+      "/tools/json-to-ts",
+      "/tools/playground",
+      "/tools/dev-utils",
+      "/tools/bulk-mailer",
+      "/tools/hd-background-remover",
+      "/tools/quiz-maker",
+      "/tools/link-shortener",
+      "/tools/does-not-exist-seo-check",
+      "/tools/quiz-maker/seo-check/edit"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/AdSlot",
+      "@/lib/pdfEditorCore",
+      "@/lib/pdfFontLibrary",
+      "@/lib/pdfFontLoader",
+      "@/lib/pdfFontMatcher",
+      "@/components/pdf-editor/FontPicker"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "qr-code-generator",
+    "name": "QR Code Studio",
+    "url": "/tools/qr-code-generator",
+    "canonicalPath": "/tools/qr-code-generator",
+    "functionality": "QR rendering and downloads for multiple payload types; real-device scan tests pending.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "qr code studio online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free QR Code Generator with Logo &amp; Colors — Vector SVG &amp; PNG | ToolOut",
+    "description": "Create high-resolution custom QR codes for websites, Wi-Fi networks, text, email, phone numbers, and vCards. Customize colors, add logos, and export in PNG or SVG with zero server uploads.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/upi-qr-generator"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "qrcode",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "image-resizer",
+    "name": "Image Compressor",
+    "url": "/tools/image-resizer",
+    "canonicalPath": "/tools/image-resizer",
+    "functionality": "Canvas resizing/conversion; new input limits, decode errors and stale-result protection. Raster output loses animation/vector structure.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "image compressor online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Image Compressor &amp; Resizer Online | ToolOut",
+    "description": "Compress and resize images online for free with adjustable quality. Custom dimensions, social media presets, quality sliders, and instant WebP/JPG/PNG downloads. 100% private in-browser.",
+    "content": "Reviewed task instructions, worked example and explicit limitations added below workspace",
+    "internalLinkOpportunities": [
+      "/tools/upi-qr-generator",
+      "/tools/exam-photo-resizer",
+      "/tools/passport-photo-maker",
+      "/tools/biodata-maker",
+      "/tools/age-calculator",
+      "/tools/doc-to-pdf",
+      "/tools/ats-checker",
+      "/tools/resume-builder",
+      "/tools/pdf-editor",
+      "/tools/qr-code-generator",
+      "/tools/word-counter",
+      "/tools/invoice-generator",
+      "/tools/pdf-suite",
+      "/tools/recruiter-matcher",
+      "/tools/file-converter",
+      "/tools/case-converter",
+      "/tools/json-formatter",
+      "/tools/password-generator",
+      "/tools/diff-checker",
+      "/tools/domain-checker",
+      "/tools/og-preview",
+      "/tools/json-to-ts",
+      "/tools/playground",
+      "/tools/dev-utils",
+      "/tools/bulk-mailer",
+      "/tools/hd-background-remover",
+      "/tools/quiz-maker",
+      "/tools/link-shortener",
+      "/tools/does-not-exist-seo-check",
+      "/tools/quiz-maker/seo-check/edit"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/AdSlot",
+      "@/components/EmptyState",
+      "@/lib/imageValidation",
+      "@/lib/toolAnalytics"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 2,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 7,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "word-counter",
+    "name": "Word Counter",
+    "url": "/tools/word-counter",
+    "canonicalPath": "/tools/word-counter",
+    "functionality": "Whitespace-based word counts, character counts, timing estimates and TXT export; Unicode regression tests pass.",
+    "audience": "Writers and students",
+    "primaryQueryHypothesis": "word counter online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Word Counter &amp; Character Counter Online | ToolOut",
+    "description": "Count words, characters, sentences, paragraphs, reading time, and analyze keyword density in real-time. 100% free, private in-browser text analyzer with zero server uploads.",
+    "content": "Reviewed task instructions, worked example and explicit limitations added below workspace",
+    "internalLinkOpportunities": [
+      "/tools/upi-qr-generator"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/lib/wordCount",
+      "@/lib/toolAnalytics"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 2,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 7,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "invoice-generator",
+    "name": "Invoice Generator",
+    "url": "/tools/invoice-generator",
+    "canonicalPath": "/tools/invoice-generator",
+    "functionality": "Itemized invoice creation and PDF output; no accounting/tax filing integration.",
+    "audience": "Freelancers and small businesses",
+    "primaryQueryHypothesis": "invoice generator online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Invoice Generator — Create &amp; Download PDF Invoices | ToolOut",
+    "description": "Create professional, branded invoices and receipts in seconds. Itemized billing, tax calculation, multi-currency support, and instant vector PDF download. 100% free with zero watermarks.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/upi-qr-generator",
+      "/tools/pdf-editor"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "pdf-lib",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "pdf-suite",
+    "name": "PDF Suite",
+    "url": "/tools/pdf-suite",
+    "canonicalPath": "/tools/pdf-suite",
+    "functionality": "PDF merge/split/rotate/compress/watermark and text-based document conversion. OCR and exact layout reconstruction are not established.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "pdf suite online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free PDF Suite — Word to PDF, PDF to Word, Compress, Merge &amp; Split | ToolOut",
+    "description": "Complete free PDF toolbox. Convert Microsoft Word (.docx) to PDF, extract PDF to Word (.docx), compress PDF size by up to 70%, merge multiple PDF files, and split pages. 100% private in-browser.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/pdf-editor",
+      "/tools/image-resizer",
+      "/tools/file-converter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/lib/pdfSuiteCore",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "recruiter-matcher",
+    "name": "Resume Matcher",
+    "url": "/tools/recruiter-matcher",
+    "canonicalPath": "/tools/recruiter-matcher",
+    "functionality": "Local keyword/skills comparison against a job description; scores are heuristics, not hiring predictions.",
+    "audience": "Job applicants",
+    "primaryQueryHypothesis": "resume matcher online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Recruiter JD Matcher &amp; ATS Resume Scorecard | ToolOut",
+    "description": "Evaluate job descriptions against required engineering competencies. Calculate instant ATS percentage match scores, identify missing keywords, and generate high-converting outreach pitches.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "file-converter",
+    "name": "File Converter",
+    "url": "/tools/file-converter",
+    "canonicalPath": "/tools/file-converter",
+    "functionality": "Canvas images, browser-decodable audio to WAV, CSV/JSON/text. MP3 output was mislabeled WAV and is now rejected.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "file converter online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Universal File Converter — JPG to PNG, Audio to WAV, WebP | ToolOut",
+    "description": "Convert supported audio to WAV, JPG to PNG, PNG to JPG, WebP, and audio files directly in your browser. 100% free with instant client-side conversion and browser-dependent format support.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/image-resizer",
+      "/tools/pdf-suite"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/AdSlot",
+      "@/components/EmptyState",
+      "@/lib/fileConverterCore"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "case-converter",
+    "name": "Case Converter",
+    "url": "/tools/case-converter",
+    "canonicalPath": "/tools/case-converter",
+    "functionality": "Local capitalization and naming-case transforms; language-specific casing requires review.",
+    "audience": "Writers and students",
+    "primaryQueryHypothesis": "case converter online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Case Converter Online — Uppercase, Lowercase, Title Case | ToolOut",
+    "description": "Instantly transform text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and PascalCase. 100% free with 1-click clipboard copy.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/word-counter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "json-formatter",
+    "name": "JSON Formatter",
+    "url": "/tools/json-formatter",
+    "canonicalPath": "/tools/json-formatter",
+    "functionality": "Native JSON parse/stringify, sorting and tree output; large-number precision and duplicate-key limitations are documented.",
+    "audience": "Developers",
+    "primaryQueryHypothesis": "json formatter online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free JSON Formatter &amp; Validator — Beautify &amp; Minify JSON | ToolOut",
+    "description": "Format, validate, beautify, and minify JSON online in real-time. Interactive collapsible tree view, syntax error diagnostics, and 1-click clipboard export. 100% private in-browser.",
+    "content": "Reviewed task instructions, worked example and explicit limitations added below workspace",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 2,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 7,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "password-generator",
+    "name": "Password Generator",
+    "url": "/tools/password-generator",
+    "canonicalPath": "/tools/password-generator",
+    "functionality": "Web Crypto randomness and a small passphrase dictionary; review entropy claims before promotion.",
+    "audience": "Developers and general users",
+    "primaryQueryHypothesis": "password generator online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Ultra-Secure Password Generator — Strong Random Passwords | ToolOut",
+    "description": "Generate cryptographically secure passwords and memorable passphrases with custom length, symbols, and entropy strength meters. 100% client-side Web Crypto API with zero logging.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "diff-checker",
+    "name": "Diff Checker",
+    "url": "/tools/diff-checker",
+    "canonicalPath": "/tools/diff-checker",
+    "functionality": "Local text comparison; not a semantic code or JSON comparison.",
+    "audience": "Developers",
+    "primaryQueryHypothesis": "diff checker online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Online Diff Checker — Compare Text &amp; Code Differences | ToolOut",
+    "description": "Find differences between two text files, code snippets, or documents in real-time. Side-by-side split view and unified view with character and word diff highlighting. 100% private.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/word-counter",
+      "/tools/json-formatter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "domain-checker",
+    "name": "Domain Checker",
+    "url": "/tools/domain-checker",
+    "canonicalPath": "/tools/domain-checker",
+    "functionality": "API-backed RDAP/registration lookup; provider results may be unavailable. Invalid-input HTTP checks pass.",
+    "audience": "Site owners",
+    "primaryQueryHypothesis": "domain checker online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Domain WHOIS &amp; DNS Lookup Tool — IANA RDAP Protocol | ToolOut",
+    "description": "Check domain registrar ownership, authoritative IANA RDAP protocol records, nameservers, DNS propagation, and SSL certificate expiration status in real time.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/lib/domainLookupCore",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "og-preview",
+    "name": "Social Preview",
+    "url": "/tools/og-preview",
+    "canonicalPath": "/tools/og-preview",
+    "functionality": "Manual social-card previews and metadata generation; not a guarantee of platform crawler output.",
+    "audience": "Site owners",
+    "primaryQueryHypothesis": "social preview online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free OpenGraph Social Card Previewer &amp; Meta Tag Studio | ToolOut",
+    "description": "Live visualizer and meta tag generator for Twitter / X summary cards, Discord embeds, and Facebook previews. Generate standard HTML meta tags in seconds.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/image-resizer"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "json-to-ts",
+    "name": "JSON to TypeScript",
+    "url": "/tools/json-to-ts",
+    "canonicalPath": "/tools/json-to-ts",
+    "functionality": "Example-based interface inference; mixed arrays, null roots and unusual property names need stronger tests.",
+    "audience": "Developers",
+    "primaryQueryHypothesis": "json to typescript online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free JSON to TypeScript Converter — Strict Type Generator | ToolOut",
+    "description": "Instantly transform nested JSON payloads into strictly-typed TypeScript interfaces. Supports deep objects, array union types, and nullable values with 1-click clipboard export.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/json-formatter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "playground",
+    "name": "Code Playground",
+    "url": "/tools/playground",
+    "canonicalPath": "/tools/playground",
+    "functionality": "HTML/CSS/JS preview workspace; inspect sandbox behavior before expanding distribution.",
+    "audience": "Developers",
+    "primaryQueryHypothesis": "code playground online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Frontend Code Playground — HTML, CSS &amp; JS Sandbox | ToolOut",
+    "description": "Live interactive web prototyping canvas. Write and execute HTML5, CSS3, and modern JavaScript with real-time rendered preview in an isolated client sandbox.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "dev-utils",
+    "name": "Developer Utilities",
+    "url": "/tools/dev-utils",
+    "canonicalPath": "/tools/dev-utils",
+    "functionality": "UUID, Base64 and SHA-256 via browser APIs; Unicode Base64 handling and large-input limits need regression tests.",
+    "audience": "Developers and general users",
+    "primaryQueryHypothesis": "developer utilities online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Developer Utilities — UUID v4, SHA-256 Hasher &amp; Base64 | ToolOut",
+    "description": "Generate RFC 4122 compliant UUID v4 identifiers in batches, encode and decode Base64 strings, and compute cryptographic SHA-256 hashes using browser Web Crypto API.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "@/components/AdSlot"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "bulk-mailer",
+    "name": "Bulk Mailer",
+    "url": "/tools/bulk-mailer",
+    "canonicalPath": "/tools/bulk-mailer",
+    "functionality": "CSV contacts and Gmail OAuth delivery; no live send performed. Consent, quotas and quoted CSV handling need review.",
+    "audience": "Consent-based campaign operators",
+    "primaryQueryHypothesis": "bulk mailer online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Bulk Mail Sender Online — Official Gmail OAuth2 API | ToolOut",
+    "description": "Send personalized bulk cold emails and automated outreach campaigns safely through Google&#x27;s official Gmail API with dynamic CSV variables. Free to use; Gmail sending limits and account permissions apply.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/components/AdSlot",
+      "@/components/EmptyState",
+      "@/lib/firebase",
+      "@/lib/bulkMailCore"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "pdf-compressor",
+    "name": "PDF Compressor",
+    "url": "/tools/pdf-suite?tab=compress",
+    "canonicalPath": "/tools/pdf-suite",
+    "functionality": "PDF merge/split/rotate/compress/watermark and text-based document conversion. OCR and exact layout reconstruction are not established.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "pdf compressor online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free PDF Suite — Word to PDF, PDF to Word, Compress, Merge &amp; Split | ToolOut",
+    "description": "Complete free PDF toolbox. Convert Microsoft Word (.docx) to PDF, extract PDF to Word (.docx), compress PDF size by up to 70%, merge multiple PDF files, and split pages. 100% private in-browser.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/pdf-editor",
+      "/tools/image-resizer",
+      "/tools/file-converter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/lib/pdfSuiteCore",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "word-to-pdf",
+    "name": "Word to PDF",
+    "url": "/tools/pdf-suite?tab=word-to-pdf",
+    "canonicalPath": "/tools/pdf-suite",
+    "functionality": "PDF merge/split/rotate/compress/watermark and text-based document conversion. OCR and exact layout reconstruction are not established.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "word to pdf online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free PDF Suite — Word to PDF, PDF to Word, Compress, Merge &amp; Split | ToolOut",
+    "description": "Complete free PDF toolbox. Convert Microsoft Word (.docx) to PDF, extract PDF to Word (.docx), compress PDF size by up to 70%, merge multiple PDF files, and split pages. 100% private in-browser.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/pdf-editor",
+      "/tools/image-resizer",
+      "/tools/file-converter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/lib/pdfSuiteCore",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "pdf-to-word",
+    "name": "PDF to Word",
+    "url": "/tools/pdf-suite?tab=pdf-to-word",
+    "canonicalPath": "/tools/pdf-suite",
+    "functionality": "PDF merge/split/rotate/compress/watermark and text-based document conversion. OCR and exact layout reconstruction are not established.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "pdf to word online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free PDF Suite — Word to PDF, PDF to Word, Compress, Merge &amp; Split | ToolOut",
+    "description": "Complete free PDF toolbox. Convert Microsoft Word (.docx) to PDF, extract PDF to Word (.docx), compress PDF size by up to 70%, merge multiple PDF files, and split pages. 100% private in-browser.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [
+      "/tools/pdf-editor",
+      "/tools/image-resizer",
+      "/tools/file-converter"
+    ],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "lucide-react",
+      "canvas-confetti",
+      "@/lib/pdfSuiteCore",
+      "@/components/AdSlot",
+      "@/components/EmptyState"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "hd-background-remover",
+    "name": "HD Background Remover",
+    "url": "/tools/hd-background-remover",
+    "canonicalPath": "/tools/hd-background-remover",
+    "functionality": "Client matting model and mask editing; model download, device memory and output quality require browser testing.",
+    "audience": "Creators and document users",
+    "primaryQueryHypothesis": "hd background remover online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free HD Background Remover — Remove Image Background Online | ToolOut",
+    "description": "Remove image backgrounds instantly with AI, right in your browser. Free HD background remover for product photos, portraits, and social media. 100% private — no uploads, no sign-up, no watermark.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "next/link",
+      "react",
+      "lucide-react",
+      "@/components/AdSlot",
+      "@/hooks/hd-background-remover/useBgRemover",
+      "@/components/hd-background-remover/UploadPanel",
+      "@/components/hd-background-remover/PreviewStage",
+      "@/components/hd-background-remover/EditActionsBar",
+      "@/components/hd-background-remover/EditToolbar",
+      "@/components/hd-background-remover/BackgroundPanel",
+      "@/components/hd-background-remover/OutputPanel",
+      "@/components/hd-background-remover/HowItWorks",
+      "@/components/hd-background-remover/RelatedTools"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "quiz-maker",
+    "name": "MCQ Quiz Maker",
+    "url": "/tools/quiz-maker",
+    "canonicalPath": "/tools/quiz-maker",
+    "functionality": "Supabase-backed quiz creation, sharing, scoring and results; authentication and RLS integration tests require a test account.",
+    "audience": "Teachers and trainers",
+    "primaryQueryHypothesis": "mcq quiz maker online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free Online Quiz Maker — Create, Share &amp; Auto-Grade MCQ Quizzes | ToolOut",
+    "description": "Free online MCQ quiz maker for teachers, trainers and students. Create multiple-choice quizzes, share one link, and get automatic server-side scoring with per-question analytics. Timed tests, instant results, live responses dashboard — no credit card.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "next/link",
+      "next/navigation",
+      "lucide-react",
+      "@/components/AuthProvider",
+      "@/components/AdSlot",
+      "@/components/quiz-maker/QuizDashboard",
+      "./faq"
+    ],
+    "priority": "High",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  },
+  {
+    "id": "link-shortener",
+    "name": "URL Shortener",
+    "url": "/tools/link-shortener",
+    "canonicalPath": "/tools/link-shortener",
+    "functionality": "Supabase-backed short links and QR export; auth/database configuration and abuse controls need integration review.",
+    "audience": "Site owners",
+    "primaryQueryHypothesis": "url shortener online",
+    "secondaryIntents": [
+      "how to use",
+      "supported formats and limitations",
+      "privacy and processing"
+    ],
+    "title": "Free URL Shortener — Create Custom Short Links with QR Codes | ToolOut",
+    "description": "Free URL shortener with custom aliases and QR codes. Turn long links into short toolout.online/s/ links, pick your own branded alias, and download a QR code for each one. Sign in free — no credit card.",
+    "content": "Existing bespoke interface and copy; editorial/runtime review still needed",
+    "internalLinkOpportunities": [],
+    "sourceImports": [
+      "react",
+      "next/link",
+      "next/navigation",
+      "lucide-react",
+      "qrcode",
+      "@/components/AuthProvider",
+      "@/components/AdSlot",
+      "@/lib/shortLinks/client",
+      "./faq"
+    ],
+    "priority": "Medium",
+    "score": {
+      "functionality": 1,
+      "usefulness": 1,
+      "uniqueness": 1,
+      "crawlability": 2,
+      "performance": 0,
+      "experience": 1
+    },
+    "total": 6,
+    "verification": "HTTP + source inspection; not an end-to-end browser certification"
+  }
+]

@@ -5,8 +5,8 @@ const description = "Build and edit a single-column resume in your browser, save
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://toolout.online/tools/resume-builder" },
-  openGraph: { title, description, url: "https://toolout.online/tools/resume-builder", type: "website" },
+  alternates: { canonical: "https://www.toolout.online/tools/resume-builder" },
+  openGraph: { title, description, url: "https://www.toolout.online/tools/resume-builder", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };
 

@@ -1531,9 +1531,9 @@ export default function ResumeBuilderPage() {
             
             {/* Header / Contact Info */}
             <div className={`text-center ${template === "modern" ? "text-left" : "text-center"} mb-5`}>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-950 uppercase mb-1">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-950 uppercase mb-1">
                 {resume.fullName || "Your Full Name"}
-              </h1>
+              </h2>
               {resume.title && (
                 <div className="text-sm font-semibold text-gray-700 tracking-wide mb-2">
                   {resume.title}

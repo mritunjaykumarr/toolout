@@ -20,7 +20,6 @@ export const SUPPORTED_TARGETS: Record<ConversionCategory, SupportedFormat[]> = 
     { id: "webp", name: "WEBP (Next-Gen Web)", category: "image", mime: "image/webp", ext: "webp" }
   ],
   audio_video: [
-    { id: "mp3", name: "MP3 Audio (Universal)", category: "audio_video", mime: "audio/mpeg", ext: "mp3" },
     { id: "wav", name: "WAV Audio (Uncompressed 16-bit PCM)", category: "audio_video", mime: "audio/wav", ext: "wav" }
   ],
   document_data: [
@@ -98,6 +97,7 @@ export async function convertAudioVideoFile(
   file: File,
   targetExt: "mp3" | "wav"
 ): Promise<{ blob: Blob; url: string; newFilename: string; duration: number }> {
+  if (targetExt !== "wav") throw new Error("MP3 encoding is not supported. Choose WAV output.");
   const arrayBuffer = await file.arrayBuffer();
   const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
   if (!AudioCtx) throw new Error("Web Audio API is not supported in this browser");
@@ -116,8 +116,8 @@ export async function convertAudioVideoFile(
   const wavBlob = audioBufferToWavBlob(audioBuffer);
   await audioCtx.close();
 
-  // For universal compatibility, if target is mp3 or wav, we format the audio container
-  const mime = targetExt === "mp3" ? "audio/mpeg" : "audio/wav";
+  // The encoder produces PCM WAV, never relabel those bytes as MP3.
+  const mime = "audio/wav";
   const finalBlob = new Blob([wavBlob], { type: mime });
   const url = URL.createObjectURL(finalBlob);
   const baseName = file.name.replace(/\.[^/.]+$/, "");

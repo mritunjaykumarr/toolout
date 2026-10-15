@@ -1,0 +1,3854 @@
+{
+  "checkedAt": "2026-10-13T07:45:35.073Z",
+  "base": "http://localhost:3100",
+  "note": "Single HTTP samples, not Core Web Vitals or Lighthouse. No authenticated content fetched.",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/",
+      "elapsedMs": 43,
+      "htmlBytes": 116096,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "ToolOut - Free Online PDF, Image, Resume &amp; Developer Tools",
+      "description": "Find free online tools for PDFs, images, resumes, text, and code. Save favorites and finish everyday tasks in your browser.",
+      "canonical": "https://www.toolout.online",
+      "h1": [
+        "Everyday toolsfor real work."
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms",
+        "/tools/upi-qr-generator",
+        "/tools/exam-photo-resizer",
+        "/tools/passport-photo-maker",
+        "/tools/biodata-maker",
+        "/tools/age-calculator",
+        "/tools/doc-to-pdf",
+        "/tools/ats-checker",
+        "/tools/qr-code-generator",
+        "/tools/word-counter",
+        "/tools/invoice-generator",
+        "/tools/pdf-suite",
+        "/tools/recruiter-matcher",
+        "/tools/file-converter",
+        "/tools/case-converter",
+        "/tools/json-formatter",
+        "/tools/password-generator",
+        "/tools/diff-checker",
+        "/tools/domain-checker",
+        "/tools/og-preview",
+        "/tools/json-to-ts",
+        "/tools/playground",
+        "/tools/dev-utils",
+        "/tools/bulk-mailer",
+        "/tools/pdf-suite?tab=compress",
+        "/tools/pdf-suite?tab=word-to-pdf",
+        "/tools/pdf-suite?tab=pdf-to-word",
+        "/tools/hd-background-remover",
+        "/tools/quiz-maker",
+        "/tools/link-shortener"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/26epxa60y9308.js",
+        "/_next/static/chunks/2l_vgt-jr-spl.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools",
+      "elapsedMs": 23,
+      "htmlBytes": 64077,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Browse Free Online Tools by Task | ToolOut",
+      "description": "Find tools for PDFs, images, resumes, text, code, quizzes and everyday work. Browse by task and open the workspace you need.",
+      "canonical": "https://www.toolout.online/tools",
+      "h1": [
+        "Find the right tool for your task"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/passport-photo-maker",
+        "/tools/doc-to-pdf",
+        "/tools/pdf-editor",
+        "/tools/qr-code-generator",
+        "/tools/image-resizer",
+        "/tools/pdf-suite",
+        "/tools/file-converter",
+        "/tools/pdf-suite?tab=compress",
+        "/tools/pdf-suite?tab=word-to-pdf",
+        "/tools/pdf-suite?tab=pdf-to-word",
+        "/tools/hd-background-remover",
+        "/tools/exam-photo-resizer",
+        "/tools/biodata-maker",
+        "/tools/age-calculator",
+        "/tools/ats-checker",
+        "/tools/resume-builder",
+        "/tools/recruiter-matcher",
+        "/tools/word-counter",
+        "/tools/case-converter",
+        "/tools/json-formatter",
+        "/tools/diff-checker",
+        "/tools/json-to-ts",
+        "/tools/playground",
+        "/tools/upi-qr-generator",
+        "/tools/invoice-generator",
+        "/tools/domain-checker",
+        "/tools/og-preview",
+        "/tools/link-shortener",
+        "/tools/password-generator",
+        "/tools/dev-utils",
+        "/tools/bulk-mailer",
+        "/tools/quiz-maker",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/sitemap",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/sitemap",
+      "elapsedMs": 21,
+      "htmlBytes": 95119,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Sitemap — Explore ToolOut",
+      "description": "Browse every ToolOut page and online utility from one clear, organized sitemap.",
+      "canonical": "https://www.toolout.online/sitemap",
+      "h1": [
+        "Everything in one clear view."
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/privacy",
+        "/terms",
+        "/tools/pdf-editor",
+        "/tools/pdf-suite",
+        "/tools/doc-to-pdf",
+        "/tools/pdf-suite?tab=compress",
+        "/tools/pdf-suite?tab=word-to-pdf",
+        "/tools/pdf-suite?tab=pdf-to-word",
+        "/tools/file-converter",
+        "/tools/passport-photo-maker",
+        "/tools/qr-code-generator",
+        "/tools/image-resizer",
+        "/tools/hd-background-remover",
+        "/tools/resume-builder",
+        "/tools/ats-checker",
+        "/tools/recruiter-matcher",
+        "/tools/exam-photo-resizer",
+        "/tools/age-calculator",
+        "/tools/biodata-maker",
+        "/tools/json-formatter",
+        "/tools/json-to-ts",
+        "/tools/diff-checker",
+        "/tools/playground",
+        "/tools/dev-utils",
+        "/tools/invoice-generator",
+        "/tools/upi-qr-generator",
+        "/tools/bulk-mailer",
+        "/tools/domain-checker",
+        "/tools/og-preview",
+        "/tools/word-counter",
+        "/tools/case-converter",
+        "/tools/password-generator",
+        "/tools",
+        "/account",
+        "/sitemap"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/about",
+      "elapsedMs": 17,
+      "htmlBytes": 36507,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "About ToolOut — Tools for Everyday Work",
+      "description": "Meet ToolOut, a collection of free tools for documents, images, resumes, text, and code, built by Mritunjay Kumar.",
+      "canonical": "https://www.toolout.online/about",
+      "h1": [
+        "Small tools.More room for real work."
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/privacy",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/contact",
+      "elapsedMs": 27,
+      "htmlBytes": 37952,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Contact ToolOut — Support &amp; Feedback",
+      "description": "Contact ToolOut for tool support, feature requests, bug reports, and privacy questions.",
+      "canonical": "https://www.toolout.online/contact",
+      "h1": [
+        "A better toolbox starts with you."
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/privacy",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/2abrpmpcytsgo.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Contact ToolOut",
+          "url": "https://www.toolout.online/contact",
+          "description": "Contact page for ToolOut online utilities: technical support, bug reports, tool suggestions, and privacy questions.",
+          "mainEntity": {
+            "@type": "Organization",
+            "name": "ToolOut",
+            "url": "https://www.toolout.online",
+            "logo": "https://www.toolout.online/icon.svg",
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "email": "support@toolout.online",
+                "contactType": "customer support",
+                "availableLanguage": [
+                  "English"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/privacy",
+      "elapsedMs": 33,
+      "htmlBytes": 47246,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Privacy Policy | ToolOut",
+      "description": "How ToolOut handles local files, accounts, contact messages, online tools, cookies, and advertising.",
+      "canonical": "https://www.toolout.online/privacy",
+      "h1": [
+        "Privacy, explained clearly."
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/terms",
+      "elapsedMs": 30,
+      "htmlBytes": 38579,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Terms of Service | ToolOut",
+      "description": "Usage terms, tool limitations, account responsibilities, and contact information for ToolOut.",
+      "canonical": "https://www.toolout.online/terms",
+      "h1": [
+        "Using ToolOut."
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/privacy",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/upi-qr-generator",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/upi-qr-generator",
+      "elapsedMs": 23,
+      "htmlBytes": 87366,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Dynamic UPI QR Code Generator with Amount — Instant &amp; Free | ToolOut",
+      "description": "Create dynamic UPI QR codes with custom amount, payee name, and note. Supports Google Pay, PhonePe, Paytm, BHIM, and CRED. Download high-res PNG/SVG or printable merchant standee with 100% privacy.",
+      "canonical": "https://www.toolout.online/tools/upi-qr-generator",
+      "h1": [
+        "Dynamic UPI QR Code Generator"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/invoice-generator",
+        "/tools/qr-code-generator",
+        "/tools/word-counter",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/29deff4jajc2o.js",
+        "/_next/static/chunks/2253jh6eu-tzr.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/upi-qr-generator#software",
+              "name": "ToolOut Dynamic UPI QR Code Studio",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "INR",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Generate NPCI-compliant dynamic UPI QR codes with embedded amount, transaction note, and reference ID. Works with Google Pay, PhonePe, Paytm, BHIM, and CRED."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "UPI QR Code Generator",
+                  "item": "https://www.toolout.online/tools/upi-qr-generator"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a dynamic UPI QR code?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A dynamic UPI QR code embeds both the recipient's UPI VPA and a specific transaction amount (and optional order note). When a customer scans it using Google Pay, PhonePe, or Paytm, the amount is automatically pre-filled and locked, preventing incorrect manual entry."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does ToolOut charge any commission or processing fee?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. ToolOut is 100% free and client-side. The money flows directly between the customer's bank account and your bank account via the NPCI UPI payment rail. ToolOut never touches your funds."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can this QR code be scanned with any UPI app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It follows the standard NPCI specification (`upi://pay?pa=...&pn=...&am=...&cu=INR`). Any valid UPI app including Google Pay, PhonePe, Paytm, BHIM, CRED, Amazon Pay, and official bank apps can scan it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the 'Pay via UPI App' mobile button work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When accessed on a mobile phone (Android or iOS), tapping the 'Pay via UPI App' button triggers a native intent. The phone prompts the user to select their installed UPI app (such as GPay or PhonePe) with the recipient and amount already populated."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I generate a QR code without a fixed amount?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Simply switch the toggle to 'Open Amount'. The generated QR code will only include your UPI ID and payee name, allowing the payer to enter whatever amount they choose upon scanning."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my financial or UPI information stored on your servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The entire QR code rendering and image generation happen locally in your web browser. Nothing is sent to, stored on, or logged by any remote server."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/exam-photo-resizer",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/exam-photo-resizer",
+      "elapsedMs": 30,
+      "htmlBytes": 70590,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Govt Exam Photo &amp; Signature Resizer Online (SSC, UPSC, IBPS, Police) | ToolOut",
+      "description": "Free online photo and signature resizer for government exams (SSC, UPSC, IBPS, Railway, NEET, State Police). Compress to exact 20KB–50KB or 10KB–20KB, add Candidate Name and Date of Photo (DOP) stamp. 100% private in-browser.",
+      "canonical": "https://www.toolout.online/tools/exam-photo-resizer",
+      "h1": [
+        "Govt Exam Photo &amp; Signature Resizer"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/passport-photo-maker",
+        "/tools/doc-to-pdf",
+        "/tools/age-calculator",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/18mekgwihj_kq.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the standard photo and signature size for SSC exams?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For SSC (CGL, CHSL, MTS, GD), the photograph must be in JPEG format between 20 KB and 50 KB with dimensions 3.5 cm (width) x 4.5 cm (height). The signature must be between 10 KB and 20 KB with dimensions 4.0 cm x 2.0 cm."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do exam portals reject photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The top 3 reasons for application rejection are: (1) File size is above 50 KB or below 20 KB, (2) Dimensions do not match portal specifications, or (3) Signature has dark grey paper shadows or illegible ink. This tool prevents all three issues."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I add Name and Date of Photo (DOP)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Simply enable the 'Add Candidate Name & Date Stamp' toggle under the Photo Resizer tab, type your name, and choose the photo date. The tool automatically adds a neat, standardized white banner at the bottom."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it safe to upload my signature here?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, 100%. ToolOut operates completely on client-side Web APIs (HTML5 Canvas). Neither your photo nor your signature is ever transmitted, uploaded, or stored on any server."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/passport-photo-maker",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/passport-photo-maker",
+      "elapsedMs": 21,
+      "htmlBytes": 67555,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Passport Size Photo Maker Online (Printable 4x6 &amp; A4 Sheets) | ToolOut",
+      "description": "Free online passport size photo maker. Crop to 35x45mm or 2x2 inch, change background to white/blue, and generate printable 4x6 (8 photos) or A4 sheets with cutting borders. Print ready PDF &amp; JPEG download.",
+      "canonical": "https://www.toolout.online/tools/passport-photo-maker",
+      "h1": [
+        "Passport Size Photo Maker &amp; Grid Sheet"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/exam-photo-resizer",
+        "/tools/doc-to-pdf",
+        "/tools/biodata-maker",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/20rt6x3ishr13.js",
+        "/_next/static/chunks/2dwej5j1nyu6i.js",
+        "/_next/static/chunks/0ry0fqwtdwpvz.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How many passport photos fit on a 4x6 inch paper?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A standard 4x6 inch photo sheet comfortably fits 8 passport size photos (35x45 mm) arranged in 2 columns and 4 rows with cutting borders, or 6 photos in 2x3 grid with extra margins."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What paper should I use to print passport photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For best results, use glossy or matte 4x6 inch inkjet photo paper (180 to 250 GSM) on an Epson, Canon, or HP color printer, or standard A4 paper at cyber cafes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is the standard passport photo size in India and the US?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In India, standard passport, visa, and competitive exam photos are 3.5 cm x 4.5 cm (35 mm x 45 mm). For US Visas, Green Cards, and OCI applications, the standard size is 2 x 2 inches (51 mm x 51 mm) square."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/biodata-maker",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/biodata-maker",
+      "elapsedMs": 17,
+      "htmlBytes": 76012,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Biodata Maker Online (Marriage &amp; Job Biodata PDF) | ToolOut",
+      "description": "Create beautiful marriage (matrimonial/shaadi) biodata and simple job biodata online for free. Elegant traditional Vedic, Islamic, and modern themes with photo upload. Download 1-page print-ready PDF &amp; WhatsApp image instantly.",
+      "canonical": "https://www.toolout.online/tools/biodata-maker",
+      "h1": [
+        "Matrimonial &amp; Job Biodata Maker"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/passport-photo-maker",
+        "/tools/exam-photo-resizer",
+        "/tools/doc-to-pdf",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/2mrp2xktzpe6n.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is included in a traditional Indian marriage biodata?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A standard marriage biodata typically includes: (1) Personal Details (DOB, Height, Complexion), (2) Astrology/Birth details (Time/Place of birth, Gotra, Rashi, Manglik status), (3) Education and Employment details, (4) Family Background (Parents' occupations and siblings), and (5) Contact information."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I save the biodata as a PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! Simply click 'Print / Save as A4 PDF' and select 'Save as PDF' in the print dialog. The document is pre-styled to fit strictly on one single A4 page."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my personal biodata information safe?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, 100%. ToolOut does not store, log, or send your biodata or photos to any database. Everything stays inside your web browser."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/age-calculator",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/age-calculator",
+      "elapsedMs": 15,
+      "htmlBytes": 69129,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Govt Job Age Calculator Online (Cut-off Date &amp; Exam Eligibility) | ToolOut",
+      "description": "Calculate your exact age in years, months, and days as on any recruitment cut-off date. Instant eligibility checker for SSC CGL, UPSC, Banking (IBPS), Railway, and Police exams with category age relaxation (OBC, SC/ST, PwD).",
+      "canonical": "https://www.toolout.online/tools/age-calculator",
+      "h1": [
+        "Govt Job Age Eligibility Calculator"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/exam-photo-resizer",
+        "/tools/passport-photo-maker",
+        "/tools/doc-to-pdf",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/2oz_rvjkx2uil.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is an 'Age As On' date in government recruitment exams?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The 'Age As On' date is the reference cut-off date decided by the exam commission (e.g., 1st August or 1st January of the exam year). Your age on that exact day determines whether you qualify under the minimum and maximum age criteria."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does category age relaxation work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "According to central government recruitment norms: OBC candidates receive a 3-year relaxation above the general upper age limit; SC/ST candidates receive a 5-year relaxation; and PwD (Persons with Disabilities) receive a 10-year relaxation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which certificate is used as proof of date of birth?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Government recruitment portals and document verification committees exclusively accept the Date of Birth mentioned on your 10th Class (Matriculation/Secondary School Examination) certificate or marksheet."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/doc-to-pdf",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/doc-to-pdf",
+      "elapsedMs": 14,
+      "htmlBytes": 63692,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Document to 100KB / 200KB PDF (Aadhaar &amp; Marksheet Compressor) | ToolOut",
+      "description": "Convert multiple photos of documents, Aadhaar cards, and marksheets into a single PDF strictly under 100 KB, 200 KB, or 500 KB. Scanner-quality contrast enhancement with side-by-side card layout. 100% free &amp; client-side.",
+      "canonical": "https://www.toolout.online/tools/doc-to-pdf",
+      "h1": [
+        "Document to 100KB / 200KB PDF Converter"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/exam-photo-resizer",
+        "/tools/passport-photo-maker",
+        "/tools/age-calculator",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/35hw42f8f6ijd.js",
+        "/_next/static/chunks/2dwej5j1nyu6i.js",
+        "/_next/static/chunks/0ry0fqwtdwpvz.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why do government scholarship and job portals require PDFs under 200 KB?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Government portals handle millions of applications and enforce strict server storage limits. Large smartphone photos (3MB to 8MB) cause portal errors and server timeouts. A PDF compressed under 200 KB uploads instantly and complies with all state and central guidelines."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I put Aadhaar Card front and back on a single PDF page?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload both the front and back photos of your Aadhaar card, then select '2-in-1 Compact (2 Cards on 1 Page)'. The tool automatically scales and positions both sides neatly on a single A4 sheet."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will my text remain readable when compressed under 100 KB or 200 KB?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! Our 'Magic Document Scan' filter removes background pixel noise and grey shadows while retaining high-contrast dark ink on text lines, ensuring all roll numbers and names remain 100% legible."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/ats-checker",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/ats-checker",
+      "elapsedMs": 15,
+      "htmlBytes": 54228,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free ATS Resume Checker",
+      "description": "Review resume text for contact details, sections, keywords and writing clarity. Upload PDF, DOCX or TXT. Online analysis produces a review aid, not an employer ATS result.",
+      "canonical": "https://www.toolout.online/tools/ats-checker",
+      "h1": [
+        "Free AI ATS Resume Checker &amp; Scanner"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/resume-builder",
+        "/privacy",
+        "/tools/pdf-editor",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/0nmaa2ekgylex.js",
+        "/_next/static/chunks/2a5t3tsqinczs.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/resume-builder",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/resume-builder",
+      "elapsedMs": 17,
+      "htmlBytes": 107630,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Resume Builder with PDF Export",
+      "description": "Build and edit a single-column resume in your browser, save a local draft and export PDF. Optional AI writing and resume review use online processing.",
+      "canonical": "https://www.toolout.online/tools/resume-builder",
+      "h1": [
+        "Free ATS Friendly Resume Builder"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/ats-checker",
+        "/privacy",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/10rtzhugrckva.js",
+        "/_next/static/chunks/2eb5ln2fh0-ax.js",
+        "/_next/static/chunks/2dwej5j1nyu6i.js",
+        "/_next/static/chunks/0ry0fqwtdwpvz.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/pdf-editor",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/pdf-editor",
+      "elapsedMs": 20,
+      "htmlBytes": 59107,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Edit PDF Online Free (No Sign-Up, No Watermark)",
+      "description": "Edit PDF online free with zero sign-up and no watermarks. Add text, sign, and modify files directly in your browser with 100% privacy. Try ToolOut now.",
+      "canonical": "https://www.toolout.online/tools/pdf-editor",
+      "h1": [
+        "Free Online PDF Editor &amp; Signer"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/resume-builder",
+        "/tools/pdf-suite",
+        "/tools/invoice-generator",
+        "/tools/image-resizer",
+        "/tools/pdf-editor",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3hb4ts-3-xmnj.js",
+        "/_next/static/chunks/1pgizitna7aqj.js",
+        "/_next/static/chunks/2dwej5j1nyu6i.js",
+        "/_next/static/chunks/0ry0fqwtdwpvz.js",
+        "/_next/static/chunks/2b3_hxfjppwyy.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "@id": "https://www.toolout.online/tools/pdf-editor#app",
+              "url": "https://www.toolout.online/tools/pdf-editor",
+              "name": "ToolOut Free Online PDF Editor & Signer",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "All modern browsers",
+              "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas support.",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Free in-browser PDF editor and electronic signature tool. Edit, sign, annotate, whiteout, and add visual overlays to PDF documents with zero server uploads and no watermark.",
+              "featureList": [
+                "Client-side processing (100% private)",
+                "Zero server file uploads",
+                "No registration or email required",
+                "No export watermarks",
+                "Digital and drawn signature support",
+                "Direct text editing and annotations",
+                "Visual overlaysion and whiteout tools"
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://www.toolout.online/tools/pdf-editor#breadcrumbs",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "PDF Editor & Signer",
+                  "item": "https://www.toolout.online/tools/pdf-editor"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/qr-code-generator",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/qr-code-generator",
+      "elapsedMs": 25,
+      "htmlBytes": 52387,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free QR Code Generator with Logo &amp; Colors — Vector SVG &amp; PNG | ToolOut",
+      "description": "Create high-resolution custom QR codes for websites, Wi-Fi networks, text, email, phone numbers, and vCards. Customize colors, add logos, and export in PNG or SVG with zero server uploads.",
+      "canonical": "https://www.toolout.online/tools/qr-code-generator",
+      "h1": [
+        "Custom QR Code Studio &amp; Vector Maker"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/1sh2kegzh4-3j.js",
+        "/_next/static/chunks/2253jh6eu-tzr.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/qr-code-generator#software",
+              "name": "ToolOut Free Custom QR Code Studio",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Generate permanent, non-expiring QR codes with color palettes, embedded logo icons, and vector SVG downloads."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Custom QR Code Studio",
+                  "item": "https://www.toolout.online/tools/qr-code-generator"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/image-resizer",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/image-resizer",
+      "elapsedMs": 22,
+      "htmlBytes": 52232,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Image Compressor &amp; Resizer Online | ToolOut",
+      "description": "Compress and resize images online for free with adjustable quality. Custom dimensions, social media presets, quality sliders, and instant WebP/JPG/PNG downloads. 100% private in-browser.",
+      "canonical": "https://www.toolout.online/tools/image-resizer",
+      "h1": [
+        "Image Compressor &amp; Resizer"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/file-converter",
+        "/tools/pdf-suite?tab=images-to-pdf",
+        "/tools/og-preview",
+        "/tools/exam-photo-resizer",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/1sr5r6hcyg4b8.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/word-counter",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/word-counter",
+      "elapsedMs": 29,
+      "htmlBytes": 54679,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Word Counter &amp; Character Counter Online | ToolOut",
+      "description": "Count words, characters, sentences, paragraphs, reading time, and analyze keyword density in real-time. 100% free, private in-browser text analyzer with zero server uploads.",
+      "canonical": "https://www.toolout.online/tools/word-counter",
+      "h1": [
+        "Online Word Counter &amp; Text Studio"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/case-converter",
+        "/tools/diff-checker",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3iq53v_74wbj_.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/word-counter#software",
+              "name": "ToolOut Online Word Counter & Text Studio",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Calculate words, characters, reading duration, speaking time, and keyword density 100% locally in your browser."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Word & Text Counter",
+                  "item": "https://www.toolout.online/tools/word-counter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/invoice-generator",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/invoice-generator",
+      "elapsedMs": 28,
+      "htmlBytes": 55985,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Invoice Generator — Create &amp; Download PDF Invoices | ToolOut",
+      "description": "Create professional, branded invoices and receipts in seconds. Itemized billing, tax calculation, multi-currency support, and instant vector PDF download. 100% free with zero watermarks.",
+      "canonical": "https://www.toolout.online/tools/invoice-generator",
+      "h1": [
+        "Free Online Invoice &amp; Receipt Generator"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3f70r_p5yloti.js",
+        "/_next/static/chunks/2dwej5j1nyu6i.js",
+        "/_next/static/chunks/0ry0fqwtdwpvz.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/invoice-generator#software",
+              "name": "ToolOut Free Invoice & Receipt Generator",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Create professional itemized invoices and download vector PDF bills with zero watermarks and zero account registration."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Invoice Generator",
+                  "item": "https://www.toolout.online/tools/invoice-generator"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/pdf-suite",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/pdf-suite",
+      "elapsedMs": 12,
+      "htmlBytes": 58656,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free PDF Suite — Word to PDF, PDF to Word, Compress, Merge &amp; Split | ToolOut",
+      "description": "Complete free PDF toolbox. Convert Microsoft Word (.docx) to PDF, extract PDF to Word (.docx), compress PDF size by up to 70%, merge multiple PDF files, and split pages. 100% private in-browser.",
+      "canonical": "https://www.toolout.online/tools/pdf-suite",
+      "h1": [
+        "All-in-One PDF Cloud Suite"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/image-resizer",
+        "/tools/file-converter",
+        "/tools/resume-builder",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3hb4ts-3-xmnj.js",
+        "/_next/static/chunks/0ry0fqwtdwpvz.js",
+        "/_next/static/chunks/0jzyvvit5--76.js",
+        "/_next/static/chunks/22r5t0dhhumu8.js",
+        "/_next/static/chunks/0dmf3twlw964g.js",
+        "/_next/static/chunks/2dwej5j1nyu6i.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/recruiter-matcher",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/recruiter-matcher",
+      "elapsedMs": 15,
+      "htmlBytes": 58614,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Recruiter JD Matcher &amp; ATS Resume Scorecard | ToolOut",
+      "description": "Evaluate job descriptions against required engineering competencies. Calculate instant ATS percentage match scores, identify missing keywords, and generate high-converting outreach pitches.",
+      "canonical": "https://www.toolout.online/tools/recruiter-matcher",
+      "h1": [
+        "Job Description &amp; Resume ATS Matcher"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/resume-builder",
+        "/tools/pdf-editor",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/160xpdrt7gli7.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/file-converter",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/file-converter",
+      "elapsedMs": 25,
+      "htmlBytes": 47176,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Universal File Converter — JPG to PNG, Audio to WAV, WebP | ToolOut",
+      "description": "Convert supported audio to WAV, JPG to PNG, PNG to JPG, WebP, and audio files directly in your browser. 100% free with instant client-side conversion and browser-dependent format support.",
+      "canonical": "https://www.toolout.online/tools/file-converter",
+      "h1": [
+        "Universal File Extension &amp; Media Converter"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-suite",
+        "/tools/image-resizer",
+        "/tools/pdf-suite?tab=word-to-pdf",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/2wt5sykmj92d-.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/case-converter",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/case-converter",
+      "elapsedMs": 16,
+      "htmlBytes": 47159,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Case Converter Online — Uppercase, Lowercase, Title Case | ToolOut",
+      "description": "Instantly transform text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and PascalCase. 100% free with 1-click clipboard copy.",
+      "canonical": "https://www.toolout.online/tools/case-converter",
+      "h1": [
+        "Case Converter &amp; Code Casing Formatter"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/2hgv1ne5y8edb.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/case-converter#software",
+              "name": "ToolOut Case Converter & Code Casing Formatter",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Convert text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, and snake_case instantly."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Case Converter",
+                  "item": "https://www.toolout.online/tools/case-converter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/json-formatter",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/json-formatter",
+      "elapsedMs": 18,
+      "htmlBytes": 52526,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free JSON Formatter &amp; Validator — Beautify &amp; Minify JSON | ToolOut",
+      "description": "Format, validate, beautify, and minify JSON online in real-time. Interactive collapsible tree view, syntax error diagnostics, and 1-click clipboard export. 100% private in-browser.",
+      "canonical": "https://www.toolout.online/tools/json-formatter",
+      "h1": [
+        "JSON Formatter, Validator &amp; Beautifier"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/json-to-ts",
+        "/tools/diff-checker",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/2iu61fp7xx9if.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/json-formatter#software",
+              "name": "ToolOut JSON Formatter, Validator & Beautifier",
+              "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Real-time JSON syntax validation with line/column pointers, indentation formatting, minify mode, and interactive collapsible tree view."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "JSON Formatter",
+                  "item": "https://www.toolout.online/tools/json-formatter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/password-generator",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/password-generator",
+      "elapsedMs": 23,
+      "htmlBytes": 49066,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Ultra-Secure Password Generator — Strong Random Passwords | ToolOut",
+      "description": "Generate cryptographically secure passwords and memorable passphrases with custom length, symbols, and entropy strength meters. 100% client-side Web Crypto API with zero logging.",
+      "canonical": "https://www.toolout.online/tools/password-generator",
+      "h1": [
+        "Ultra-Secure Random Password &amp; Passphrase Generator"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/06n6348_zthyu.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/password-generator#software",
+              "name": "ToolOut Ultra-Secure Password Generator",
+              "applicationCategory": "SecurityApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Generate cryptographically secure random passwords and Diceware passphrases with zero server network transmission."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Password Generator",
+                  "item": "https://www.toolout.online/tools/password-generator"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/diff-checker",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/diff-checker",
+      "elapsedMs": 16,
+      "htmlBytes": 52290,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Online Diff Checker — Compare Text &amp; Code Differences | ToolOut",
+      "description": "Find differences between two text files, code snippets, or documents in real-time. Side-by-side split view and unified view with character and word diff highlighting. 100% private.",
+      "canonical": "https://www.toolout.online/tools/diff-checker",
+      "h1": [
+        "Online Diff Checker &amp; Text Comparator"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/0tt4l6_cvdbc-.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/diff-checker#software",
+              "name": "ToolOut Online Diff Checker & Text Comparator",
+              "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "description": "Side-by-side and unified text comparison tool highlighting line-level and inline differences locally in browser memory."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Diff Checker",
+                  "item": "https://www.toolout.online/tools/diff-checker"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/domain-checker",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/domain-checker",
+      "elapsedMs": 17,
+      "htmlBytes": 41537,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Domain WHOIS &amp; DNS Lookup Tool — IANA RDAP Protocol | ToolOut",
+      "description": "Check domain registrar ownership, authoritative IANA RDAP protocol records, nameservers, DNS propagation, and SSL certificate expiration status in real time.",
+      "canonical": "https://www.toolout.online/tools/domain-checker",
+      "h1": [
+        "Domain WHOIS &amp; DNS Checker"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/096ivd-9wc6vy.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/og-preview",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/og-preview",
+      "elapsedMs": 13,
+      "htmlBytes": 44818,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free OpenGraph Social Card Previewer &amp; Meta Tag Studio | ToolOut",
+      "description": "Live visualizer and meta tag generator for Twitter / X summary cards, Discord embeds, and Facebook previews. Generate standard HTML meta tags in seconds.",
+      "canonical": "https://www.toolout.online/tools/og-preview",
+      "h1": [
+        "OpenGraph Social Card Studio"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3no8dhhypa5k6.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/json-to-ts",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/json-to-ts",
+      "elapsedMs": 19,
+      "htmlBytes": 42102,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free JSON to TypeScript Converter — Strict Type Generator | ToolOut",
+      "description": "Instantly transform nested JSON payloads into strictly-typed TypeScript interfaces. Supports deep objects, array union types, and nullable values with 1-click clipboard export.",
+      "canonical": "https://www.toolout.online/tools/json-to-ts",
+      "h1": [
+        "JSON to TypeScript Interface Generator"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3yqurf8ygi2zp.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/playground",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/playground",
+      "elapsedMs": 28,
+      "htmlBytes": 46022,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Frontend Code Playground — HTML, CSS &amp; JS Sandbox | ToolOut",
+      "description": "Live interactive web prototyping canvas. Write and execute HTML5, CSS3, and modern JavaScript with real-time rendered preview in an isolated client sandbox.",
+      "canonical": "https://www.toolout.online/tools/playground",
+      "h1": [
+        "Interactive Code Playground &amp; Sandbox"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/0ktmyxa_4578k.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/dev-utils",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/dev-utils",
+      "elapsedMs": 27,
+      "htmlBytes": 40529,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Developer Utilities — UUID v4, SHA-256 Hasher &amp; Base64 | ToolOut",
+      "description": "Generate RFC 4122 compliant UUID v4 identifiers in batches, encode and decode Base64 strings, and compute cryptographic SHA-256 hashes using browser Web Crypto API.",
+      "canonical": "https://www.toolout.online/tools/dev-utils",
+      "h1": [
+        "Developer Micro-Utilities Suite"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3lt3q4xnf1jun.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/bulk-mailer",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/bulk-mailer",
+      "elapsedMs": 14,
+      "htmlBytes": 51020,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Bulk Mail Sender Online — Official Gmail OAuth2 API | ToolOut",
+      "description": "Send personalized bulk cold emails and automated outreach campaigns safely through Google&#x27;s official Gmail API with dynamic CSV variables. Free to use; Gmail sending limits and account permissions apply.",
+      "canonical": "https://www.toolout.online/tools/bulk-mailer",
+      "h1": [
+        "Bulk Mail Sender &amp; Campaign Suite"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/26x4tea3mpipn.js",
+        "/_next/static/chunks/3xzld-oyp5h2j.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/hd-background-remover",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/hd-background-remover",
+      "elapsedMs": 20,
+      "htmlBytes": 47355,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free HD Background Remover — Remove Image Background Online | ToolOut",
+      "description": "Remove image backgrounds instantly with AI, right in your browser. Free HD background remover for product photos, portraits, and social media. 100% private — no uploads, no sign-up, no watermark.",
+      "canonical": "https://www.toolout.online/tools/hd-background-remover",
+      "h1": [
+        "HD Background Remover"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/image-resizer",
+        "/tools/passport-photo-maker",
+        "/tools/exam-photo-resizer",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/17xi5g-h9bf24.js",
+        "/_next/static/chunks/1a_netdkzus13.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/quiz-maker",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/quiz-maker",
+      "elapsedMs": 17,
+      "htmlBytes": 58299,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free Online Quiz Maker — Create, Share &amp; Auto-Grade MCQ Quizzes | ToolOut",
+      "description": "Free online MCQ quiz maker for teachers, trainers and students. Create multiple-choice quizzes, share one link, and get automatic server-side scoring with per-question analytics. Timed tests, instant results, live responses dashboard — no credit card.",
+      "canonical": "https://www.toolout.online/tools/quiz-maker",
+      "h1": [
+        "MCQ Quiz Maker"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/3em04bsfg0_l2.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/quiz-maker#software",
+              "name": "ToolOut MCQ Quiz Maker",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "featureList": [
+                "Create single-answer multiple-choice quizzes",
+                "Set marks per question",
+                "Server-enforced time limits",
+                "Automatic server-side scoring",
+                "Per-question correct-rate analytics",
+                "Shareable public quiz link",
+                "Choose when participants see results"
+              ],
+              "description": "Free online MCQ quiz maker: create multiple-choice quizzes, share a public link, and get automatic server-side scoring with per-question analytics and timed tests. A free alternative to Google Forms quizzes and Kahoot for teachers, trainers and students."
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.toolout.online/tools/quiz-maker#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is the MCQ Quiz Maker free?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Creating, sharing, and auto-grading multiple-choice quizzes is completely free with no credit card and no trial limit. The tool is supported by ads on this page only."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need an account to make a quiz?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You need a free ToolOut account to build quizzes and view responses, so your quizzes are saved to you. Participants also sign in when they attempt a quiz, which lets each person submit exactly once."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is this a good free alternative to Google Forms or Kahoot?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is a focused free alternative for single-answer multiple-choice quizzes. You write questions, mark the correct option, publish one shareable link, and get automatic scoring plus a per-question correct-rate breakdown — without a spreadsheet or a paid plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I set a time limit for the quiz?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Add a time limit in minutes and the countdown is enforced on the server, so refreshing the page or tampering with the clock gains no extra time. Leave it blank for an untimed quiz."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How is the quiz graded?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Grading is automatic and happens on the server the moment a participant submits. Correct answers are never sent to a participant's browser before grading, so the answer key stays private."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "When can participants see their results?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You choose per quiz: immediately after submitting, only after you close the quiz, or never (only you see the scores). You can change how much marks each question is worth as well."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is the quiz maker for?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Teachers and trainers running classroom or online tests, students making practice quizzes, recruiters screening candidates, and teams building knowledge checks or onboarding assessments."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "MCQ Quiz Maker",
+                  "item": "https://www.toolout.online/tools/quiz-maker"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/link-shortener",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/link-shortener",
+      "elapsedMs": 15,
+      "htmlBytes": 56000,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Free URL Shortener — Create Custom Short Links with QR Codes | ToolOut",
+      "description": "Free URL shortener with custom aliases and QR codes. Turn long links into short toolout.online/s/ links, pick your own branded alias, and download a QR code for each one. Sign in free — no credit card.",
+      "canonical": "https://www.toolout.online/tools/link-shortener",
+      "h1": [
+        "URL Shortener"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/12m65kfb98ghq.js",
+        "/_next/static/chunks/2253jh6eu-tzr.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/link-shortener#software",
+              "name": "ToolOut URL Shortener",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "featureList": [
+                "Shorten any http(s) URL",
+                "Custom branded aliases",
+                "Downloadable QR code for every link",
+                "Manage and delete your links",
+                "No link expiry"
+              ],
+              "description": "Free URL shortener: turn long links into short toolout.online/s/ links, choose a custom alias, and download a QR code for each link."
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.toolout.online/tools/link-shortener#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is the ToolOut link shortener free?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Creating short links is completely free with a ToolOut account. There are no limits on clicks and no credit card required."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Why do I need to sign in to create a link?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A short link redirects visitors anywhere on the web, so each one has to be tied to an account. Requiring a free sign-in keeps the service accountable and spam-free, which protects everyone who clicks a toolout.online/s/ link."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I choose my own custom alias?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. You can set a custom alias like toolout.online/s/my-brand (3–32 letters, numbers, or hyphens). If it is already taken or reserved, pick another. Leave it blank and we generate a short random code for you."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do short links expire?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Your links keep working until you delete them. You can remove any link from the Your links list at any time, and it stops resolving immediately."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I get a QR code for my short link?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Every link you create comes with a downloadable QR code, so you can drop it on a poster, slide, or product label and let people scan straight through to your destination."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What can I shorten?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Any public http:// or https:// web address. You cannot shorten another ToolOut short link, and links are rate-limited per account to prevent abuse."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "URL Shortener",
+                  "item": "https://www.toolout.online/tools/link-shortener"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools/does-not-exist-seo-check",
+      "status": 404,
+      "finalUrl": "http://localhost:3100/tools/does-not-exist-seo-check",
+      "elapsedMs": 20,
+      "htmlBytes": 33957,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "xRobots": null,
+      "title": "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor &amp; QR Generator",
+      "description": "Free online tools for PDFs, images, resumes, text, and code. Find a useful workspace, save your favorites, and finish everyday tasks in your browser.",
+      "canonical": "https://www.toolout.online",
+      "h1": [
+        "Page not found"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools",
+      "elapsedMs": 14,
+      "htmlBytes": 64077,
+      "cacheControl": "s-maxage=31536000",
+      "xRobots": null,
+      "title": "Browse Free Online Tools by Task | ToolOut",
+      "description": "Find tools for PDFs, images, resumes, text, code, quizzes and everyday work. Browse by task and open the workspace you need.",
+      "canonical": "https://www.toolout.online/tools",
+      "h1": [
+        "Find the right tool for your task"
+      ],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/passport-photo-maker",
+        "/tools/doc-to-pdf",
+        "/tools/pdf-editor",
+        "/tools/qr-code-generator",
+        "/tools/image-resizer",
+        "/tools/pdf-suite",
+        "/tools/file-converter",
+        "/tools/pdf-suite?tab=compress",
+        "/tools/pdf-suite?tab=word-to-pdf",
+        "/tools/pdf-suite?tab=pdf-to-word",
+        "/tools/hd-background-remover",
+        "/tools/exam-photo-resizer",
+        "/tools/biodata-maker",
+        "/tools/age-calculator",
+        "/tools/ats-checker",
+        "/tools/resume-builder",
+        "/tools/recruiter-matcher",
+        "/tools/word-counter",
+        "/tools/case-converter",
+        "/tools/json-formatter",
+        "/tools/diff-checker",
+        "/tools/json-to-ts",
+        "/tools/playground",
+        "/tools/upi-qr-generator",
+        "/tools/invoice-generator",
+        "/tools/domain-checker",
+        "/tools/og-preview",
+        "/tools/link-shortener",
+        "/tools/password-generator",
+        "/tools/dev-utils",
+        "/tools/bulk-mailer",
+        "/tools/quiz-maker",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/robots.txt",
+      "elapsedMs": 13,
+      "htmlBytes": 88,
+      "cacheControl": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+      "xRobots": null,
+      "h1": [],
+      "links": [],
+      "scripts": [],
+      "schemas": []
+    },
+    {
+      "path": "/tools/quiz-maker/seo-check/edit",
+      "status": 200,
+      "finalUrl": "http://localhost:3100/tools/quiz-maker/seo-check/edit",
+      "elapsedMs": 55,
+      "htmlBytes": 45163,
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "xRobots": null,
+      "title": "Manage your quiz | ToolOut",
+      "description": "Private quiz editing and results workspace.",
+      "h1": [],
+      "links": [
+        "/",
+        "/?category=saved",
+        "/about",
+        "/login",
+        "/contact",
+        "/tools/pdf-editor",
+        "/tools/resume-builder",
+        "/tools/image-resizer",
+        "/tools",
+        "/account",
+        "/sitemap",
+        "/privacy",
+        "/terms"
+      ],
+      "scripts": [
+        "/_next/static/chunks/19mx3mg6lkumu.js",
+        "/_next/static/chunks/149m-0jlxq7s4.js",
+        "/_next/static/chunks/1yar7zk534rb1.js",
+        "/_next/static/chunks/turbopack-05td_03vyb_2d.js",
+        "/_next/static/chunks/1xbun7lwc1hob.js",
+        "/_next/static/chunks/1o7isv-4-g0wn.js",
+        "/_next/static/chunks/0v8ti7gako07b.js",
+        "/_next/static/chunks/380t0p7naop3w.js",
+        "/_next/static/chunks/3cy37api31e4a.js",
+        "/_next/static/chunks/1u29hol-yj0l2.js",
+        "/_next/static/chunks/2zidq7dvzj8_r.js",
+        "/_next/static/chunks/0w63zrl0wd9dm.js",
+        "/_next/static/chunks/1e2zx_ir0oi10.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/0jvhpaew_uadu.js"
+      ],
+      "schemas": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.toolout.online/#website",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "description": "Free online tools for everyday tasks.",
+              "publisher": {
+                "@id": "https://www.toolout.online/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://www.toolout.online/#organization",
+              "name": "ToolOut",
+              "url": "https://www.toolout.online",
+              "logo": "https://www.toolout.online/icon.svg"
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              "@id": "https://www.toolout.online/tools/quiz-maker#software",
+              "name": "ToolOut MCQ Quiz Maker",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "All modern browsers",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+              },
+              "featureList": [
+                "Create single-answer multiple-choice quizzes",
+                "Set marks per question",
+                "Server-enforced time limits",
+                "Automatic server-side scoring",
+                "Per-question correct-rate analytics",
+                "Shareable public quiz link",
+                "Choose when participants see results"
+              ],
+              "description": "Free online MCQ quiz maker: create multiple-choice quizzes, share a public link, and get automatic server-side scoring with per-question analytics and timed tests. A free alternative to Google Forms quizzes and Kahoot for teachers, trainers and students."
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.toolout.online/tools/quiz-maker#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Is the MCQ Quiz Maker free?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Creating, sharing, and auto-grading multiple-choice quizzes is completely free with no credit card and no trial limit. The tool is supported by ads on this page only."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I need an account to make a quiz?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You need a free ToolOut account to build quizzes and view responses, so your quizzes are saved to you. Participants also sign in when they attempt a quiz, which lets each person submit exactly once."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is this a good free alternative to Google Forms or Kahoot?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It is a focused free alternative for single-answer multiple-choice quizzes. You write questions, mark the correct option, publish one shareable link, and get automatic scoring plus a per-question correct-rate breakdown — without a spreadsheet or a paid plan."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I set a time limit for the quiz?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Add a time limit in minutes and the countdown is enforced on the server, so refreshing the page or tampering with the clock gains no extra time. Leave it blank for an untimed quiz."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How is the quiz graded?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Grading is automatic and happens on the server the moment a participant submits. Correct answers are never sent to a participant's browser before grading, so the answer key stays private."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "When can participants see their results?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You choose per quiz: immediately after submitting, only after you close the quiz, or never (only you see the scores). You can change how much marks each question is worth as well."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Who is the quiz maker for?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Teachers and trainers running classroom or online tests, students making practice quizzes, recruiters screening candidates, and teams building knowledge checks or onboarding assessments."
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.toolout.online"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.toolout.online/#tool-directory"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "MCQ Quiz Maker",
+                  "item": "https://www.toolout.online/tools/quiz-maker"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

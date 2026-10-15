@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dynamic UPI QR Code Generator with Amount — Instant & Free | ToolOut",
-  description: "Create dynamic UPI QR codes with custom amount, payee name, and note. Supports Google Pay, PhonePe, Paytm, BHIM, and CRED. Download high-res PNG/SVG or printable merchant standee with 100% privacy.",
+  ...pageMetadata("/tools/upi-qr-generator", "Dynamic UPI QR Code Generator with Amount — Instant & Free | ToolOut", "Create dynamic UPI QR codes with custom amount, payee name, and note. Supports Google Pay, PhonePe, Paytm, BHIM, and CRED. Download high-res PNG/SVG or printable merchant standee with 100% privacy."),
   keywords: [
     "upi qr code generator",
     "dynamic upi qr code",
@@ -15,24 +15,7 @@ export const metadata: Metadata = {
     "printable upi standee",
     "free upi qr code",
     "toolout upi"
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/upi-qr-generator",
-  },
-  openGraph: {
-    title: "Dynamic UPI QR Code Generator with Amount | ToolOut",
-    description: "Generate instant scannable UPI QR codes with custom amounts for GPay, PhonePe, Paytm, and BHIM. 100% free and in-browser.",
-    url: "https://toolout.online/tools/upi-qr-generator",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dynamic UPI QR Code Generator | ToolOut",
-    description: "Create scannable UPI QR codes with pre-filled amounts and payee notes. Zero fees, zero server tracking.",
-    images: ["https://toolout.online/og-image.png"],
-  }
+  ]
 };
 
 const jsonLd = {
@@ -40,7 +23,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/upi-qr-generator#software",
+      "@id": "https://www.toolout.online/tools/upi-qr-generator#software",
       "name": "ToolOut Dynamic UPI QR Code Studio",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All modern browsers",
@@ -55,9 +38,9 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 3, "name": "UPI QR Code Generator", "item": "https://toolout.online/tools/upi-qr-generator" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 3, "name": "UPI QR Code Generator", "item": "https://www.toolout.online/tools/upi-qr-generator" }
       ]
     }
   ]

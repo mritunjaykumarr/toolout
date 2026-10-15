@@ -11,28 +11,10 @@ import AdSlot from "@/components/AdSlot";
 import EmptyState from "@/components/EmptyState";
 
 const SAMPLE_JSON = `{
-  "api": "ToolOut Suite",
-  "version": "2.4.0",
-  "status": 200,
-  "data": {
-    "organization": "ToolOut Labs",
-    "verified": true,
-    "metrics": {
-      "activeUsers": 482910,
-      "uptime": 99.98,
-      "responseTimeMs": 18
-    },
-    "features": [
-      "Client-side processing",
-      "Zero server uploads",
-      "Vector PDF generators",
-      "TypeScript type engines"
-    ],
-    "contact": {
-      "support": "support@toolout.online",
-      "location": "Global / Browser-Native"
-    }
-  }
+  "example": true,
+  "project": "Demo project",
+  "tasks": ["format", "validate", "minify"],
+  "settings": {"indent": 2}
 }`;
 
 export default function JsonFormatterPage() {
@@ -209,7 +191,7 @@ export default function JsonFormatterPage() {
         </h1>
         <p className="text-zinc-400 text-sm max-w-2xl">
           Validate JSON syntax in real-time, pinpoint parse errors, format with custom indentation,
-          minify payloads, or explore with a collapsible interactive tree view.
+          minify payloads, or explore with a nested tree view.
         </p>
       </div>
 
@@ -422,7 +404,7 @@ export default function JsonFormatterPage() {
           <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
             <h3 className="text-white font-semibold mb-2">Is it safe to format sensitive JSON data with ToolOut?</h3>
             <p className="text-zinc-400 leading-relaxed text-xs">
-              Yes, 100%. ToolOut executes the parser inside your client's web browser JavaScript engine. Your API keys, auth payloads, and database records are never transmitted across the internet.
+              JSON formatting runs in your browser. Use sanitized examples and avoid pasting API keys, authentication tokens, or personal records into online tools.
             </p>
           </div>
         </div>

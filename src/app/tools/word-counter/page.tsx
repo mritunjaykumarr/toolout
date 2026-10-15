@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   ArrowLeft, Copy, Check, Trash2, Download,
@@ -8,10 +8,19 @@ import {
   Sparkles, AlignLeft, BookOpen, Volume2
 } from "lucide-react";
 import AdSlot from "@/components/AdSlot";
+import { countWords } from "@/lib/wordCount";
+import { trackToolEvent } from "@/lib/toolAnalytics";
 
 export default function WordCounterPage() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
+  const [fileError, setFileError] = useState("");
+  const measured = useRef(false);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!opened.current) { trackToolEvent("tool_opened", "word-counter"); opened.current = true; }
+    if (countWords(text) > 0 && !measured.current) { trackToolEvent("tool_processing_completed", "word-counter"); measured.current = true; }
+  }, [text]);
 
   // Statistics calculation
   const stats = useMemo(() => {
@@ -30,8 +39,7 @@ export default function WordCounterPage() {
       };
     }
 
-    const wordsArray = trimmed.match(/\b[^\s]+\b/g) || [];
-    const words = wordsArray.length;
+    const words = countWords(trimmed);
     const charsWithSpaces = text.length;
     const charsNoSpaces = text.replace(/\s+/g, "").length;
     
@@ -92,11 +100,16 @@ export default function WordCounterPage() {
       }));
   }, [text]);
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!text) return;
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setFileError("");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setFileError("Copy failed. Select the text and copy it manually.");
+    }
   };
 
   const handleClear = () => {
@@ -111,16 +124,21 @@ export default function WordCounterPage() {
     a.href = url;
     a.download = `toolout-document-${Date.now()}.txt`;
     a.click();
+    trackToolEvent("output_downloaded", "word-counter");
     URL.revokeObjectURL(url);
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".txt") || file.size > 2 * 1024 * 1024) { setFileError("Choose a plain-text .txt file up to 2 MB."); trackToolEvent("tool_processing_failed", "word-counter"); return; }
+    setFileError("");
+    trackToolEvent("file_upload_started", "word-counter");
     const reader = new FileReader();
     reader.onload = (event) => {
       setText(String(event.target?.result || ""));
     };
+    reader.onerror = () => { setFileError("This text file could not be read. Try another file."); trackToolEvent("tool_processing_failed", "word-counter"); };
     reader.readAsText(file);
   };
 
@@ -154,6 +172,7 @@ export default function WordCounterPage() {
 
   return (
     <div className="tool-screen">
+      {fileError && <p role="alert" className="mb-4 text-red-600 dark:text-red-300">{fileError}</p>}
       <AdSlot id="toolout-word-counter-top" format="horizontal" />
 
       {/* Breadcrumb Navigation */}

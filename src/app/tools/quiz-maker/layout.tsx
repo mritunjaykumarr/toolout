@@ -1,10 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { QUIZ_FAQS } from "./faq";
 
 export const metadata: Metadata = {
-  title: "Free Online Quiz Maker — Create, Share & Auto-Grade MCQ Quizzes | ToolOut",
-  description:
-    "Free online MCQ quiz maker for teachers, trainers and students. Create multiple-choice quizzes, share one link, and get automatic server-side scoring with per-question analytics. Timed tests, instant results, live responses dashboard — no credit card.",
+  ...pageMetadata("/tools/quiz-maker", "Free Online Quiz Maker — Create, Share & Auto-Grade MCQ Quizzes | ToolOut", "Free online MCQ quiz maker for teachers, trainers and students. Create multiple-choice quizzes, share one link, and get automatic server-side scoring with per-question analytics. Timed tests, instant results, live responses dashboard — no credit card."),
   keywords: [
     "quiz maker",
     "free quiz maker",
@@ -33,26 +32,7 @@ export const metadata: Metadata = {
     "shareable quiz link",
     "assessment tool",
     "toolout quiz maker",
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/quiz-maker",
-  },
-  openGraph: {
-    title: "Free Online Quiz Maker — Create, Share & Auto-Grade MCQ Quizzes | ToolOut",
-    description:
-      "Free MCQ quiz maker for teachers, trainers and students. Build a quiz, share one link, and get automatic scoring with per-question analytics. Timed tests, instant results.",
-    url: "https://toolout.online/tools/quiz-maker",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free Online Quiz Maker | ToolOut",
-    description:
-      "Create, share, and auto-grade multiple-choice quizzes with per-question analytics. A free Google Forms / Kahoot alternative.",
-    images: ["https://toolout.online/og-image.png"],
-  },
+  ]
 };
 
 const jsonLd = {
@@ -60,7 +40,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/quiz-maker#software",
+      "@id": "https://www.toolout.online/tools/quiz-maker#software",
       name: "ToolOut MCQ Quiz Maker",
       applicationCategory: "EducationalApplication",
       operatingSystem: "All modern browsers",
@@ -84,7 +64,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://toolout.online/tools/quiz-maker#faq",
+      "@id": "https://www.toolout.online/tools/quiz-maker#faq",
       mainEntity: QUIZ_FAQS.map((f) => ({
         "@type": "Question",
         name: f.q,
@@ -94,18 +74,18 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://toolout.online" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.toolout.online" },
         {
           "@type": "ListItem",
           position: 2,
           name: "Tools",
-          item: "https://toolout.online/#tool-directory",
+          item: "https://www.toolout.online/#tool-directory",
         },
         {
           "@type": "ListItem",
           position: 3,
           name: "MCQ Quiz Maker",
-          item: "https://toolout.online/tools/quiz-maker",
+          item: "https://www.toolout.online/tools/quiz-maker",
         },
       ],
     },

@@ -1,12 +1,13 @@
 "use client";
 
 import { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { useAuth } from "./AuthProvider";
 
 const STORAGE_KEY = "toolout-toolbox";
+const loadMotionFeatures = () => import("@/lib/motionFeatures").then(module => module.default);
 type Preferences = { saved: string[]; recent: string[] };
 type Toolbox = Preferences & { toggleSaved: (id: string) => void; recordVisit: (id: string) => void; storageNotice: string };
 const Context = createContext<Toolbox | null>(null);
@@ -94,7 +95,7 @@ export default function ToolPreferences({ children }: { children: React.ReactNod
   const toggleSaved = useCallback((id: string) => persist(current => ({ ...current, saved: current.saved.includes(id) ? current.saved.filter(item => item !== id) : [...current.saved, id] })), [persist]);
   const recordVisit = useCallback((id: string) => persist(current => ({ ...current, recent: [id, ...current.recent.filter(item => item !== id)].slice(0, 6) })), [persist]);
 
-  return <Context.Provider value={{ ...preferences, toggleSaved, recordVisit, storageNotice }}><LazyMotion features={domAnimation}><MotionConfig reducedMotion="user">{children}</MotionConfig></LazyMotion></Context.Provider>;
+  return <Context.Provider value={{ ...preferences, toggleSaved, recordVisit, storageNotice }}><LazyMotion features={loadMotionFeatures}><MotionConfig reducedMotion="user">{children}</MotionConfig></LazyMotion></Context.Provider>;
 }
 
 export function useToolbox() {

@@ -10,6 +10,8 @@ import {
 import confetti from "canvas-confetti";
 import AdSlot from "@/components/AdSlot";
 import EmptyState from "@/components/EmptyState";
+import { imageFileError, imageDimensionsError } from "@/lib/imageValidation";
+import { trackToolEvent } from "@/lib/toolAnalytics";
 
 interface DimensionPreset {
   label: string;
@@ -49,6 +51,8 @@ export default function ImageResizerPage() {
   // Output Result State
   const [processedBlob, setProcessedBlob] = useState<Blob | null>(null);
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
+  const [processedKey, setProcessedKey] = useState("");
+  const outputIsCurrent = processedKey === `${targetWidth}:${targetHeight}:${quality}:${outputFormat}`;
   const [processedSize, setProcessedSize] = useState<number>(0);
   const [processing, setProcessing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,27 +60,54 @@ export default function ImageResizerPage() {
   const imageElementRef = useRef<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Load selected image file
+  const generation = useRef(0);
+  const completed = useRef(false);
+  const inputUrl = useRef<string | null>(null);
+  const outputUrl = useRef<string | null>(null);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!opened.current) { trackToolEvent("tool_opened", "image-resizer"); opened.current = true; }
+    return () => {
+      generation.current++;
+      if (inputUrl.current) URL.revokeObjectURL(inputUrl.current);
+      if (outputUrl.current) URL.revokeObjectURL(outputUrl.current);
+    };
+  }, []);
+
+  // Selecting another file invalidates pending decodes/encodes and old downloads.
   const handleFileChange = (selectedFile: File) => {
-    if (!selectedFile.type.startsWith("image/")) {
-      setError("Please select a valid image file (JPG, PNG, WEBP, SVG, etc.)");
-      return;
-    }
-    setError(null);
-    setFile(selectedFile);
-    setOriginalSize(selectedFile.size);
-
+    const job = ++generation.current;
+    completed.current = false;
+    imageElementRef.current = null;
+    if (inputUrl.current) URL.revokeObjectURL(inputUrl.current);
+    if (outputUrl.current) URL.revokeObjectURL(outputUrl.current);
+    inputUrl.current = outputUrl.current = null;
+    setFile(null); setPreviewUrl(null); setProcessedUrl(null); setProcessedBlob(null);
+    setProcessedSize(0); setOriginalSize(0); setProcessing(false);
+    const validationError = imageFileError(selectedFile);
+    setError(validationError);
+    if (validationError) { trackToolEvent("tool_processing_failed", "image-resizer"); return; }
+    trackToolEvent("file_upload_started", "image-resizer");
     const objectUrl = URL.createObjectURL(selectedFile);
-    setPreviewUrl(objectUrl);
-
+    inputUrl.current = objectUrl;
     const img = new Image();
+    img.onerror = () => {
+      if (job !== generation.current) return;
+      URL.revokeObjectURL(objectUrl); inputUrl.current = null;
+      setError("This image could not be decoded. Try another JPG, PNG or WebP file.");
+      trackToolEvent("tool_processing_failed", "image-resizer");
+    };
     img.onload = () => {
+      if (job !== generation.current) return;
+      const dimensionError = imageDimensionsError(img.naturalWidth, img.naturalHeight);
+      if (dimensionError) {
+        URL.revokeObjectURL(objectUrl); inputUrl.current = null;
+        setError(dimensionError); trackToolEvent("tool_processing_failed", "image-resizer"); return;
+      }
       imageElementRef.current = img;
-      setOriginalWidth(img.naturalWidth);
-      setOriginalHeight(img.naturalHeight);
-      setTargetWidth(img.naturalWidth);
-      setTargetHeight(img.naturalHeight);
-      setResizePercent(100);
+      setFile(selectedFile); setOriginalSize(selectedFile.size); setPreviewUrl(objectUrl);
+      setOriginalWidth(img.naturalWidth); setOriginalHeight(img.naturalHeight);
+      setTargetWidth(img.naturalWidth); setTargetHeight(img.naturalHeight); setResizePercent(100);
       processImage(img, img.naturalWidth, img.naturalHeight, quality, outputFormat);
     };
     img.src = objectUrl;
@@ -125,7 +156,10 @@ export default function ImageResizerPage() {
     q = quality,
     fmt = outputFormat
   ) => {
-    if (!img || w <= 0 || h <= 0) return;
+    if (!img) return;
+    const job = ++generation.current;
+    const dimensionError = imageDimensionsError(w, h);
+    if (dimensionError) { setError(dimensionError); setProcessedUrl(null); setProcessedBlob(null); setProcessing(false); return; }
     setProcessing(true);
     setError(null);
 
@@ -154,15 +188,19 @@ export default function ImageResizerPage() {
 
       canvas.toBlob(
         (blob) => {
-          if (!blob) {
-            setError("Failed to compress image");
+          if (job !== generation.current) return;
+          if (!blob || blob.type !== fmt) {
+            setError("Failed to compress image. Try smaller dimensions.");
+            setProcessedUrl(null); setProcessedBlob(null);
+            trackToolEvent("tool_processing_failed", "image-resizer");
             setProcessing(false);
             return;
           }
-          if (processedUrl) {
-            URL.revokeObjectURL(processedUrl);
-          }
+          if (outputUrl.current) URL.revokeObjectURL(outputUrl.current);
           const newUrl = URL.createObjectURL(blob);
+          outputUrl.current = newUrl;
+          if (!completed.current) { trackToolEvent("tool_processing_completed", "image-resizer"); completed.current = true; }
+          setProcessedKey(`${w}:${h}:${q}:${fmt}`);
           setProcessedBlob(blob);
           setProcessedUrl(newUrl);
           setProcessedSize(blob.size);
@@ -171,15 +209,18 @@ export default function ImageResizerPage() {
         fmt,
         qNormalized
       );
-    } catch (err: any) {
-      setError(err.message || "Failed to process image");
+    } catch {
+      setProcessedUrl(null); setProcessedBlob(null);
+      trackToolEvent("tool_processing_failed", "image-resizer");
+      setError("Failed to process image. Try smaller dimensions or another file.");
       setProcessing(false);
     }
   };
 
   // Trigger re-processing when controls change
   useEffect(() => {
-    if (imageElementRef.current && targetWidth > 0 && targetHeight > 0) {
+    if (imageElementRef.current) {
+      generation.current++;
       const debounceTimer = setTimeout(() => {
         processImage();
       }, 150);
@@ -196,13 +237,14 @@ export default function ImageResizerPage() {
   };
 
   const handleDownload = () => {
-    if (!processedUrl || !file) return;
+    if (!processedUrl || !file || processing || error || !outputIsCurrent) return;
     const ext = outputFormat === "image/jpeg" ? "jpg" : outputFormat === "image/png" ? "png" : "webp";
     const baseName = file.name.replace(/\.[^/.]+$/, "");
     const link = document.createElement("a");
     link.href = processedUrl;
     link.download = `${baseName}_${targetWidth}x${targetHeight}.${ext}`;
     link.click();
+    trackToolEvent("output_downloaded", "image-resizer");
     celebrate();
   };
 
@@ -239,10 +281,11 @@ export default function ImageResizerPage() {
           Image Compressor &amp; Resizer
         </h1>
         <p className="text-zinc-400 text-sm max-w-2xl">
-          Shrink image weights by up to 90%, resize to exact pixel dimensions, and convert to WebP, JPG, or PNG. 100% processed locally on your CPU with zero file uploads.
+          Adjust image file size, resize to exact pixel dimensions, and convert to WebP, JPG, or PNG. 100% processed locally on your CPU with zero file uploads.
         </p>
       </div>
 
+      {error && <p role="alert" className="mb-5 rounded-lg border border-red-400 p-4 text-red-600 dark:text-red-300">{error}</p>}
       {/* Main Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
@@ -259,14 +302,14 @@ export default function ImageResizerPage() {
             <label className="border border-dashed border-white/20 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-white/40 hover:bg-white/[0.02] transition-colors">
               <ImageIcon className="w-8 h-8 text-zinc-400 mb-2" />
               <span className="text-xs font-medium text-zinc-200 mb-1">
-                {file ? file.name : "Click or drop image file"}
+                {file ? file.name : "Click to choose an image"}
               </span>
               <span className="text-[11px] text-zinc-500 font-mono">
-                {file ? `${formatBytes(originalSize)} • ${originalWidth}×${originalHeight}px` : "Supports JPG, PNG, WEBP, GIF, SVG"}
+                {file ? `${formatBytes(originalSize)} • ${originalWidth}×${originalHeight}px` : "JPG, PNG, WebP, GIF, SVG - up to 20 MB / 24 MP"}
               </span>
               <input
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) handleFileChange(f);
@@ -385,7 +428,7 @@ export default function ImageResizerPage() {
                   ].map((fmt) => (
                     <button
                       key={fmt.id}
-                      onClick={() => setOutputFormat(fmt.id as any)}
+                      onClick={() => setOutputFormat(fmt.id as "image/webp" | "image/jpeg" | "image/png")}
                       className={`p-2.5 rounded-xl border text-center transition-all ${
                         outputFormat === fmt.id
                           ? "bg-white text-black border-white font-semibold"
@@ -486,7 +529,7 @@ export default function ImageResizerPage() {
               </div>
               <button
                 onClick={handleDownload}
-                disabled={!processedUrl || processing}
+                disabled={!processedUrl || processing || !!error || !outputIsCurrent}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
               >
                 <Download className="w-4 h-4" />
@@ -562,7 +605,7 @@ export default function ImageResizerPage() {
                 Universal File Converter
               </div>
               <p className="text-[11px] text-zinc-400 leading-relaxed">
-                Transcode video to MP3, JPG to PNG, and CSV to JSON with instant local processing.
+                Transcode supported audio to WAV, JPG to PNG, and CSV to JSON with instant local processing.
               </p>
             </div>
             <div className="text-xs font-semibold text-sky-400 mt-3 inline-flex items-center gap-1">

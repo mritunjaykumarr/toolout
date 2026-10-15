@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Online Diff Checker — Compare Text & Code Differences | ToolOut",
-  description: "Find differences between two text files, code snippets, or documents in real-time. Side-by-side split view and unified view with character and word diff highlighting. 100% private.",
+  ...pageMetadata("/tools/diff-checker", "Free Online Diff Checker — Compare Text & Code Differences | ToolOut", "Find differences between two text files, code snippets, or documents in real-time. Side-by-side split view and unified view with character and word diff highlighting. 100% private."),
   keywords: [
     "diff checker",
     "text compare",
@@ -13,24 +13,7 @@ export const metadata: Metadata = {
     "find differences in text",
     "side by side text diff",
     "toolout diff checker"
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/diff-checker",
-  },
-  openGraph: {
-    title: "Free Online Diff Checker — Compare Text & Code Differences | ToolOut",
-    description: "Compare two pieces of text side-by-side and highlight additions and deletions in real-time.",
-    url: "https://toolout.online/tools/diff-checker",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free Online Diff Checker | ToolOut",
-    description: "Side-by-side text and code comparator with zero server upload.",
-    images: ["https://toolout.online/og-image.png"],
-  }
+  ]
 };
 
 const jsonLd = {
@@ -38,7 +21,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/diff-checker#software",
+      "@id": "https://www.toolout.online/tools/diff-checker#software",
       "name": "ToolOut Online Diff Checker & Text Comparator",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "All modern browsers",
@@ -53,9 +36,9 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 3, "name": "Diff Checker", "item": "https://toolout.online/tools/diff-checker" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 3, "name": "Diff Checker", "item": "https://www.toolout.online/tools/diff-checker" }
       ]
     }
   ]

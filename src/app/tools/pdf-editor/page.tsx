@@ -97,7 +97,7 @@ const TOOL_GROUPS: {
       { id: "sign", label: "Digital Signature", icon: PenTool },
       { id: "forms", label: "Check & Symbols", icon: CheckSquare },
       { id: "whiteout", label: "Whiteout", icon: Square },
-      { id: "redact", label: "Blackout Redact", icon: ShieldCheck },
+      { id: "redact", label: "Blackout Overlay", icon: ShieldCheck },
     ],
   },
   {
@@ -825,6 +825,7 @@ export default function PdfEditorPage() {
   return (
     <div className="pdf-editor-page min-h-screen bg-black text-white selection:bg-white/20 selection:text-white flex flex-col w-full max-w-full overflow-x-clip">
       
+      <p role="note" className="p-4 text-sm bg-amber-950 text-amber-100">Blackout and whiteout are visual overlays. Underlying text and images remain in the exported PDF and may be recovered. Do not use these tools to securely redact sensitive information.</p>
       {/* Top Header / Breadcrumbs Bar */}
       <header className="relative z-20 border-b border-white/[0.08] bg-[#070707] py-2.5 sm:py-3 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -839,7 +840,7 @@ export default function PdfEditorPage() {
           <span className="text-zinc-600 hidden sm:inline">/</span>
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <h1 className="text-xs sm:text-sm font-bold text-white tracking-tight truncate">
-              PDF Studio
+              PDF Editor &amp; Signer
             </h1>
             <span className="text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 font-mono shrink-0">
               Pro Studio
@@ -923,7 +924,7 @@ export default function PdfEditorPage() {
                   { id: "text", label: "Text", icon: Type },
                   { id: "sign", label: "Sign", icon: PenTool },
                   { id: "highlight", label: "Highlight", icon: Highlighter },
-                  { id: "redact", label: "Redact", icon: ShieldCheck },
+                  { id: "redact", label: "Blackout", icon: ShieldCheck },
                 ].map((tool) => {
                   const Icon = tool.icon;
                   const isActive = activeTool === tool.id;
@@ -1214,7 +1215,7 @@ export default function PdfEditorPage() {
                     <span className="text-slate-300">
                       {activeTool === "whiteout"
                         ? "Whiteout: Click and drag over text or areas to cover with clean white"
-                        : "Redact: Click and drag over confidential records to blackout permanently"}
+                        : "Blackout overlay: underlying text remains recoverable. Do not use this to redact sensitive information."}
                     </span>
                   </div>
                 )}
@@ -1425,7 +1426,7 @@ export default function PdfEditorPage() {
                     { id: "text", label: "Direct Text Edit", desc: "Edit or add PDF text", icon: Type },
                     { id: "sign", label: "Digital Signature", desc: "Sign or draw signature", icon: PenTool },
                     { id: "highlight", label: "Highlighter", desc: "Highlight text sections", icon: Highlighter },
-                    { id: "redact", label: "Blackout Redact", desc: "Cover confidential data", icon: ShieldCheck },
+                    { id: "redact", label: "Blackout Overlay", desc: "Visually cover an area", icon: ShieldCheck },
                   ].map((t) => {
                     const Icon = t.icon;
                     const isActive = activeTool === t.id;
@@ -1501,11 +1502,11 @@ export default function PdfEditorPage() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>100% Client-Side • Zero Server Uploads • No Watermarks</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
                 Free Online PDF Editor &amp; Signer
-              </h1>
+              </h2>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xl mx-auto">
-                Edit PDF online free with zero sign-up and no watermarks. Modify existing text, draw digital signatures, whiteout outdated sections, and blackout confidential records directly in your browser.
+                Edit PDF online free with zero sign-up and no watermarks. Modify existing text, draw digital signatures, whiteout outdated sections, and add visual blackout overlays directly in your browser.
               </p>
             </div>
 
@@ -1998,9 +1999,9 @@ export default function PdfEditorPage() {
               <div className="w-10 h-10 rounded-xl bg-purple-400/10 border border-purple-400/20 flex items-center justify-center text-purple-400">
                 <PenTool className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-white">Sign, Redact &amp; Annotate</h3>
+              <h3 className="text-base font-bold text-white">Sign, Cover &amp; Annotate</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Draw digital signatures, blackout confidential personal data, whiteout outdated terms, add stamps, or edit existing text lines in-place.
+                Draw digital signatures, add visual blackout overlays, whiteout outdated terms, add stamps, or edit existing text lines in-place.
               </p>
             </div>
           </div>
@@ -2025,7 +2026,7 @@ export default function PdfEditorPage() {
                 <span>How It Works: 100% Client-Side Privacy</span>
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Conventional online converters transmit your files across the internet to store and render them on third-party cloud servers. ToolOut eliminates this vulnerability entirely: our engine processes your document inside your local browser memory sandbox. No PDF bytes are ever sent over a network. That makes ToolOut the trusted <strong className="text-zinc-200">pdf editor no sign up</strong> platform for lawyers, financial analysts, students, and remote teams handling confidential agreements, tax records, and medical forms under strict GDPR or NDA terms.
+                PDF rendering and editing run in your browser. Review the exported document before sharing it. Local processing does not establish GDPR, HIPAA, or NDA compliance; assess your own requirements and device security.
               </p>
             </div>
 
@@ -2098,7 +2099,7 @@ export default function PdfEditorPage() {
                   <span>Is it safe to edit confidential PDFs with ToolOut?</span>
                 </h3>
                 <p className="text-xs text-zinc-400 leading-relaxed pl-6">
-                  Yes. ToolOut operates on a strict zero-server architecture. Your document is processed strictly within your web browser’s local sandbox memory. Because no data is transmitted to an external server or cloud database, your files remain completely private and compliant with GDPR, HIPAA, and corporate confidentiality policies.
+                  Yes. ToolOut operates on a strict zero-server architecture. Your document is processed strictly within your web browser’s local sandbox memory. Because no data is transmitted to an external server or cloud database, your document is processed locally. Browser processing alone does not establish regulatory compliance.
                 </p>
               </div>
 

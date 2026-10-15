@@ -1,29 +1,19 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Universal File Converter — JPG to PNG, MP4 to MP3, WebP | ToolOut",
-  description: "Convert video to MP3, JPG to PNG, PNG to JPG, WebP, and audio files directly in your browser. 100% free with instant client-side conversion and zero file limits.",
+  ...pageMetadata("/tools/file-converter", "Free Universal File Converter — JPG to PNG, Audio to WAV, WebP | ToolOut", "Convert supported audio to WAV, JPG to PNG, PNG to JPG, WebP, and audio files directly in your browser. 100% free with instant client-side conversion and browser-dependent format support."),
   keywords: [
     "file converter",
     "universal file converter",
     "jpg to png converter",
     "png to jpg",
-    "mp4 to mp3 converter",
+    "audio to wav converter",
     "video to audio converter",
     "convert to webp",
     "cloudconvert free alternative",
     "toolout file converter"
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/file-converter",
-  },
-  openGraph: {
-    title: "Free Universal File Converter — JPG to PNG, MP4 to MP3, WebP | ToolOut",
-    description: "Convert video, audio, and images online with instant local processing.",
-    url: "https://toolout.online/tools/file-converter",
-    siteName: "ToolOut",
-    type: "website",
-  }
+  ]
 };
 
 export default function FileConverterLayout({

@@ -9,7 +9,7 @@ export default function OgPreviewPage() {
   const [title, setTitle] = useState("ToolOut — Next-Gen Developer Utilities Suite");
   const [description, setDescription] = useState("Free, lightning-fast developer utilities: OpenGraph visualizer, JSON to TypeScript generator, UUID v4 generator, and Domain WHOIS lookup.");
   const [image, setImage] = useState("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80");
-  const [url, setUrl] = useState("https://toolout.online");
+  const [url, setUrl] = useState("https://www.toolout.online");
   const [siteName, setSiteName] = useState("ToolOut");
   const [copied, setCopied] = useState(false);
   const [previewTab, setPreviewTab] = useState<"twitter" | "facebook" | "discord">("twitter");

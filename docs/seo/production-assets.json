@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-10-13T07:36:42.719Z",
+  "base": "https://www.toolout.online",
+  "note": "Decoded bytes of initial first-party script tags only; excludes lazy imports, third parties and model downloads. Not compressed transfer bytes, execution time or field CWV.",
+  "measurements": [
+    {
+      "path": "/",
+      "htmlBytes": 118327,
+      "initialScriptCount": 12,
+      "initialScriptDecodedBytes": 991496,
+      "failures": []
+    },
+    {
+      "path": "/tools/image-resizer",
+      "htmlBytes": 48018,
+      "initialScriptCount": 13,
+      "initialScriptDecodedBytes": 1004594,
+      "failures": []
+    },
+    {
+      "path": "/tools/word-counter",
+      "htmlBytes": 51114,
+      "initialScriptCount": 13,
+      "initialScriptDecodedBytes": 987887,
+      "failures": []
+    },
+    {
+      "path": "/tools/pdf-editor",
+      "htmlBytes": 64356,
+      "initialScriptCount": 17,
+      "initialScriptDecodedBytes": 1513216,
+      "failures": []
+    },
+    {
+      "path": "/tools/hd-background-remover",
+      "htmlBytes": 47426,
+      "initialScriptCount": 14,
+      "initialScriptDecodedBytes": 1038563,
+      "failures": []
+    }
+  ]
+}

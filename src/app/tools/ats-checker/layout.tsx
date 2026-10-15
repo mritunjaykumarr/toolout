@@ -5,8 +5,8 @@ const description = "Review resume text for contact details, sections, keywords 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://toolout.online/tools/ats-checker" },
-  openGraph: { title, description, url: "https://toolout.online/tools/ats-checker", type: "website" },
+  alternates: { canonical: "https://www.toolout.online/tools/ats-checker" },
+  openGraph: { title, description, url: "https://www.toolout.online/tools/ats-checker", type: "website" },
   twitter: { card: "summary_large_image", title, description },
 };
 

@@ -1,10 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LINK_FAQS } from "./faq";
 
 export const metadata: Metadata = {
-  title: "Free URL Shortener — Create Custom Short Links with QR Codes | ToolOut",
-  description:
-    "Free URL shortener with custom aliases and QR codes. Turn long links into short toolout.online/s/ links, pick your own branded alias, and download a QR code for each one. Sign in free — no credit card.",
+  ...pageMetadata("/tools/link-shortener", "Free URL Shortener — Create Custom Short Links with QR Codes | ToolOut", "Free URL shortener with custom aliases and QR codes. Turn long links into short toolout.online/s/ links, pick your own branded alias, and download a QR code for each one. Sign in free — no credit card."),
   keywords: [
     "url shortener",
     "free url shortener",
@@ -23,26 +22,7 @@ export const metadata: Metadata = {
     "bitly alternative",
     "tinyurl alternative",
     "toolout url shortener",
-  ],
-  alternates: {
-    canonical: "https://toolout.online/tools/link-shortener",
-  },
-  openGraph: {
-    title: "Free URL Shortener — Custom Short Links with QR Codes | ToolOut",
-    description:
-      "Turn long URLs into short, branded toolout.online/s/ links with a custom alias and a downloadable QR code for every link. Free with a ToolOut account.",
-    url: "https://toolout.online/tools/link-shortener",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free URL Shortener with Custom Links & QR Codes | ToolOut",
-    description:
-      "Shorten long URLs into branded short links with custom aliases and QR codes. A free Bitly / TinyURL alternative.",
-    images: ["https://toolout.online/og-image.png"],
-  },
+  ]
 };
 
 const jsonLd = {
@@ -50,7 +30,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/link-shortener#software",
+      "@id": "https://www.toolout.online/tools/link-shortener#software",
       name: "ToolOut URL Shortener",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "All modern browsers",
@@ -72,7 +52,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://toolout.online/tools/link-shortener#faq",
+      "@id": "https://www.toolout.online/tools/link-shortener#faq",
       mainEntity: LINK_FAQS.map((f) => ({
         "@type": "Question",
         name: f.q,
@@ -82,13 +62,13 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://toolout.online" },
-        { "@type": "ListItem", position: 2, name: "Tools", item: "https://toolout.online/#tool-directory" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.toolout.online" },
+        { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.toolout.online/#tool-directory" },
         {
           "@type": "ListItem",
           position: 3,
           name: "URL Shortener",
-          item: "https://toolout.online/tools/link-shortener",
+          item: "https://www.toolout.online/tools/link-shortener",
         },
       ],
     },

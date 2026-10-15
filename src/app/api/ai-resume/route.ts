@@ -292,7 +292,7 @@ Return a single valid JSON object strictly matching this schema:
         headers: {
           Authorization: `Bearer ${OPENROUTER_API_KEY.trim()}`,
           "Content-Type": "application/json",
-          "HTTP-Referer": "https://toolout.online",
+          "HTTP-Referer": "https://www.toolout.online",
           "X-Title": "ToolOut Free ATS Resume Builder",
         },
         body: JSON.stringify({

@@ -33,7 +33,7 @@ interface ConvertedFile {
 const PRESET_CONVERSIONS = [
   { label: "JPG to PNG", ext: "png", cat: "image" as const },
   { label: "PNG to JPG", ext: "jpeg", cat: "image" as const },
-  { label: "MP4 to MP3", ext: "mp3", cat: "audio_video" as const },
+  { label: "Audio to WAV", ext: "wav", cat: "audio_video" as const },
   { label: "WEBP to PNG", ext: "png", cat: "image" as const },
   { label: "CSV to JSON", ext: "json", cat: "document_data" as const },
   { label: "JSON to CSV", ext: "csv", cat: "document_data" as const }
@@ -94,7 +94,7 @@ export default function FileConverterPage() {
           previewUrl: output.url
         });
       } else if (category === "audio_video") {
-        const ext = (targetFormat === "wav" ? "wav" : "mp3") as "mp3" | "wav";
+        const ext = "wav";
         const output = await convertAudioVideoFile(selectedFile, ext);
         setResult({
           originalFile: selectedFile,
@@ -163,7 +163,7 @@ export default function FileConverterPage() {
           Universal File Extension &amp; Media Converter
         </h1>
         <p className="text-zinc-400 text-sm max-w-2xl">
-          Convert JPG to PNG, PNG to JPG, WEBP, extract MP4 video to MP3 audio, transform CSV to JSON, and convert files 100% locally in your browser with zero server uploads and zero privacy risks.
+          Convert JPG to PNG, PNG to JPG, WEBP, extract browser-decodable audio to WAV, transform CSV to JSON, and convert files 100% locally in your browser with zero server uploads and local file processing.
         </p>
       </div>
 
@@ -296,7 +296,6 @@ export default function FileConverterPage() {
                       </>
                     ) : category === "audio_video" ? (
                       <>
-                        <option value="mp3">MP3 — Universal Audio Stream</option>
                         <option value="wav">WAV — High-Fidelity 16-bit PCM Audio</option>
                       </>
                     ) : (
@@ -420,7 +419,7 @@ export default function FileConverterPage() {
                   <div className="p-3 rounded-xl bg-[#111111] border border-white/10">
                     <div className="text-[11px] text-zinc-400 font-mono mb-1.5">Extracted Audio Preview:</div>
                     <audio controls className="w-full h-10">
-                      <source src={result.previewUrl} type={result.targetFormat === "mp3" ? "audio/mpeg" : "audio/wav"} />
+                      <source src={result.previewUrl} type="audio/wav" />
                       Your browser does not support audio playback.
                     </audio>
                   </div>
@@ -468,7 +467,7 @@ export default function FileConverterPage() {
                 Image Compressor &amp; Resizer
               </div>
               <p className="text-[11px] text-zinc-400 leading-relaxed">
-                Resize exact dimensions and compress JPG, PNG, and WebP with 80% size savings.
+                Resize exact dimensions and compress JPG, PNG, and WebP with adjustable quality.
               </p>
             </div>
             <div className="text-xs font-semibold text-purple-400 mt-3 inline-flex items-center gap-1">

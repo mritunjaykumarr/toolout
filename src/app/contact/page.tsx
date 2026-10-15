@@ -1,21 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact ToolOut — Support & Feedback",
-  description:
-    "Contact ToolOut for tool support, feature requests, bug reports, and privacy questions.",
-  alternates: {
-    canonical: "https://toolout.online/contact",
-  },
-  openGraph: {
-    title: "Contact ToolOut Support",
-    description:
-      "Send ToolOut a support request through the contact form or email support@toolout.online.",
-    url: "https://toolout.online/contact",
-    siteName: "ToolOut",
-    type: "website",
-  },
+  ...pageMetadata("/contact", "Contact ToolOut — Support & Feedback", "Contact ToolOut for tool support, feature requests, bug reports, and privacy questions."),
 };
 
 export default function ContactPage() {
@@ -23,14 +11,14 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: "Contact ToolOut",
-    url: "https://toolout.online/contact",
+    url: "https://www.toolout.online/contact",
     description:
       "Contact page for ToolOut online utilities: technical support, bug reports, tool suggestions, and privacy questions.",
     mainEntity: {
       "@type": "Organization",
       name: "ToolOut",
-      url: "https://toolout.online",
-      logo: "https://toolout.online/icon.svg",
+      url: "https://www.toolout.online",
+      logo: "https://www.toolout.online/icon.svg",
       contactPoint: [
         {
           "@type": "ContactPoint",

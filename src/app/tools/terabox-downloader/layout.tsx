@@ -1,8 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free TeraBox Downloader & Direct Link Generator — Play & Download Without App | ToolOut",
-  description: "Download TeraBox files and stream videos directly in your browser without installing the TeraBox mobile or desktop app. Fast direct download links, in-browser video player, IDM acceleration, and 100% free.",
+  ...pageMetadata("/tools/terabox-downloader", "Free TeraBox Downloader & Direct Link Generator — Play & Download Without App | ToolOut", "Download TeraBox files and stream videos directly in your browser without installing the TeraBox mobile or desktop app. Fast direct download links, in-browser video player, IDM acceleration, and 100% free."),
   keywords: [
     "terabox downloader",
     "terabox direct download link",
@@ -30,23 +30,6 @@ export const metadata: Metadata = {
       follow: false,
       noimageindex: true,
     },
-  },
-  alternates: {
-    canonical: "https://toolout.online/tools/terabox-downloader",
-  },
-  openGraph: {
-    title: "Free TeraBox Downloader & Direct Link Generator | ToolOut",
-    description: "Stream videos in-browser and download TeraBox files at full speed without installing any apps. 100% free.",
-    url: "https://toolout.online/tools/terabox-downloader",
-    siteName: "ToolOut",
-    type: "website",
-    images: [{ url: "https://toolout.online/og-image.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Free TeraBox Downloader & Video Player | ToolOut",
-    description: "Fast in-browser access for shared TeraBox links. Direct high-speed download links and in-browser video streaming.",
-    images: ["https://toolout.online/og-image.png"],
   }
 };
 
@@ -55,7 +38,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://toolout.online/tools/terabox-downloader#software",
+      "@id": "https://www.toolout.online/tools/terabox-downloader#software",
       "name": "ToolOut TeraBox Direct Link Downloader & Video Player",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All modern browsers (Chrome, Edge, Safari, Firefox, Mobile)",
@@ -70,9 +53,9 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://toolout.online/#tool-directory" },
-        { "@type": "ListItem", "position": 3, "name": "TeraBox Downloader", "item": "https://toolout.online/tools/terabox-downloader" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 3, "name": "TeraBox Downloader", "item": "https://www.toolout.online/tools/terabox-downloader" }
       ]
     },
     {

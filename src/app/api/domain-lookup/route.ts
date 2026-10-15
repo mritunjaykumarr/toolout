@@ -4,7 +4,7 @@ import { lookupDomain, DomainLookupError } from "@/lib/domainLookupCore";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { domain } = body;
+    const domain = body && typeof body === "object" ? body.domain : undefined;
 
     if (!domain) {
       return NextResponse.json(
@@ -15,7 +15,10 @@ export async function POST(request: Request) {
 
     const data = await lookupDomain(domain);
     return NextResponse.json(data);
-  } catch (error: any) {
+  } catch (error: unknown) {
+    if (error instanceof SyntaxError) {
+      return NextResponse.json({ error: "Send a valid JSON request body." }, { status: 400 });
+    }
     if (error instanceof DomainLookupError) {
       return NextResponse.json(
         { error: error.message, code: error.code },
@@ -24,7 +27,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json(
-      { error: error.message || "Failed to lookup domain." },
+      { error: "Domain lookup is temporarily unavailable. Please try again." },
       { status: 500 }
     );
   }

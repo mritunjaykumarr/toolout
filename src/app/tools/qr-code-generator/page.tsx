@@ -16,7 +16,7 @@ export default function QrCodeGeneratorPage() {
   const [qrType, setQrType] = useState<QrType>("url");
 
   // Input states
-  const [urlInput, setUrlInput] = useState("https://toolout.online");
+  const [urlInput, setUrlInput] = useState("https://www.toolout.online");
   const [textInput, setTextInput] = useState("Hello from ToolOut!");
   
   // WiFi states
@@ -60,7 +60,7 @@ export default function QrCodeGeneratorPage() {
   const getRawPayload = (): string => {
     switch (qrType) {
       case "url":
-        return urlInput.trim() || "https://toolout.online";
+        return urlInput.trim() || "https://www.toolout.online";
       case "text":
         return textInput || " ";
       case "wifi":
@@ -89,7 +89,7 @@ export default function QrCodeGeneratorPage() {
           .filter(Boolean)
           .join("\n");
       default:
-        return "https://toolout.online";
+        return "https://www.toolout.online";
     }
   };
 

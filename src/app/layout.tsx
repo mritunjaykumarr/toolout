@@ -72,12 +72,12 @@ export const metadata: Metadata = {
     "remove background online",
     "background remover free"
   ],
-  authors: [{ name: "ToolOut", url: "https://toolout.online" }],
+  authors: [{ name: "ToolOut", url: "https://www.toolout.online" }],
   creator: "ToolOut",
   publisher: "ToolOut",
-  metadataBase: new URL("https://toolout.online"),
+  metadataBase: new URL("https://www.toolout.online"),
   alternates: {
-    canonical: "https://toolout.online",
+    canonical: "https://www.toolout.online",
   },
   icons: {
     icon: [
@@ -104,14 +104,14 @@ export const metadata: Metadata = {
     title: "ToolOut — Free Online Tools: ATS Resume Builder, PDF Editor & QR Generator",
     description:
       "Free PDF, image, resume, QR code, text, and developer tools. Simple workspaces for everyday tasks.",
-    url: "https://toolout.online",
+    url: "https://www.toolout.online",
     siteName: "ToolOut",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://toolout.online/og-image.png",
-        secureUrl: "https://toolout.online/og-image.png",
+        url: "https://www.toolout.online/og-image.png",
+        secureUrl: "https://www.toolout.online/og-image.png",
         width: 1200,
         height: 630,
         type: "image/png",
@@ -128,7 +128,7 @@ export const metadata: Metadata = {
       "Free browser tools for resumes, PDFs, images, QR codes, and everyday developer tasks.",
     images: [
       {
-        url: "https://toolout.online/og-image.png",
+        url: "https://www.toolout.online/og-image.png",
         alt: "ToolOut Online Tools Suite",
       },
     ],
@@ -170,8 +170,8 @@ export const metadata: Metadata = {
 const globalJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": "https://toolout.online/#website", name: "ToolOut", url: "https://toolout.online", description: "Free online tools for everyday tasks.", publisher: { "@id": "https://toolout.online/#organization" } },
-    { "@type": "Organization", "@id": "https://toolout.online/#organization", name: "ToolOut", url: "https://toolout.online", logo: "https://toolout.online/icon.svg" }
+    { "@type": "WebSite", "@id": "https://www.toolout.online/#website", name: "ToolOut", url: "https://www.toolout.online", description: "Free online tools for everyday tasks.", publisher: { "@id": "https://www.toolout.online/#organization" } },
+    { "@type": "Organization", "@id": "https://www.toolout.online/#organization", name: "ToolOut", url: "https://www.toolout.online", logo: "https://www.toolout.online/icon.svg" }
   ],
 };
 
