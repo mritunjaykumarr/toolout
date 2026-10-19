@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, HelpCircle, Lock, ShieldCheck, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import AdSlot from "./AdSlot";
-import DirectAdSlots from "./DirectAdSlots";
 
 export interface ToolStep { step: number; title: string; desc: string; }
 export interface ToolFeature { icon?: LucideIcon; title: string; desc: string; }
@@ -40,7 +39,7 @@ export default function ToolPageWrapper({ toolName, categoryName, tagline, descr
           <h1 className="mt-4 text-3xl font-semibold tracking-[-.045em] text-slate-900 dark:text-white sm:text-4xl">{toolName}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400 sm:text-[.95rem]">{description}</p>
         </div>
-        <div className="tool-confidence"><div className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="h-4 w-4" />Ready when you are</div><p className="mt-1.5 text-xs leading-5">No account required to get started.</p><DirectAdSlots placement="rail" /></div>
+        <div className="tool-confidence"><div className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="h-4 w-4" />Ready when you are</div><p className="mt-1.5 text-xs leading-5">No account required to get started.</p></div>
       </section>
 
       <section aria-label={`${toolName} workspace`} className="tool-workspace mt-8">
@@ -58,7 +57,7 @@ export default function ToolPageWrapper({ toolName, categoryName, tagline, descr
 
       {faqs?.length ? <section className="mt-12 border-t border-slate-200 dark:border-slate-700/70 pt-10"><div className="max-w-2xl"><p className="section-kicker"><HelpCircle className="h-3.5 w-3.5" />Helpful answers</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">Questions about {toolName}</h2></div><div className="mt-6 max-w-3xl divide-y divide-slate-200 dark:divide-slate-700/70 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900/45 shadow-xs">{faqs.map(faq => <details key={faq.q} className="tool-faq"><summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-slate-900 dark:text-slate-100">{faq.q}<ChevronDown className="h-4 w-4 shrink-0" /></summary><p className="px-5 pb-5 text-xs leading-5 text-slate-600 dark:text-slate-400">{faq.a}</p></details>)}</div></section> : null}
 
-      <div className="mt-12"><AdSlot format="horizontal" /><DirectAdSlots placement="horizontal" /></div>
+      <div className="mt-12"><AdSlot format="horizontal" /></div>
       <section className="mt-8 flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-900/30 p-4 text-xs text-slate-600 dark:text-slate-400 shadow-xs"><Zap className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" /><span>Need something else? Browse the directory for another focused workspace.</span><Link href="/#tool-directory" className="ml-auto shrink-0 font-semibold text-sky-700 dark:text-sky-200 hover:text-sky-900 dark:hover:text-white">Browse tools</Link></section>
     </div>
   );
