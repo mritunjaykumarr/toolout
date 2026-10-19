@@ -27,7 +27,9 @@ export default function LoginPage() {
   const [nextPath, setNextPath] = useState("/account");
   useEffect(() => {
     const raw = new URLSearchParams(window.location.search).get("next");
-    if (raw && raw.startsWith("/")) setNextPath(raw);
+    // The URL is a browser-only external source; initialize its value after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (raw?.startsWith("/") && !raw.startsWith("//")) setNextPath(raw);
   }, []);
 
   const [signInState, signInAction, signInPending] = useActionState<LoginState, FormData>(
@@ -50,6 +52,15 @@ export default function LoginPage() {
   useEffect(() => {
     if (!loading && user) router.replace(nextPath);
   }, [loading, user, router, nextPath]);
+
+  // signInWithUsername authenticates on the server, so the browser auth provider does not
+  // receive an onAuthStateChange event. Navigate from the successful action result so the
+  // destination reads the newly written session cookies immediately.
+  useEffect(() => {
+    if (signInState.success) {
+      window.location.replace(signInState.redirectTo ?? nextPath);
+    }
+  }, [signInState.success, signInState.redirectTo, nextPath]);
 
   const handleSignUp = async (event: React.FormEvent) => {
     event.preventDefault();

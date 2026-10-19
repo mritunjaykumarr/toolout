@@ -1,11 +1,15 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
-export type LoginState = { error?: string; needsConfirmation?: boolean };
+export type LoginState = {
+  error?: string;
+  needsConfirmation?: boolean;
+  success?: boolean;
+  redirectTo?: string;
+};
 export type ResetState = { error?: string; sent?: boolean };
 
 const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -34,7 +38,9 @@ export async function signInWithUsername(_prev: LoginState, formData: FormData):
 
   // Only relative paths are honored, so an attacker can't turn login into an open redirect.
   const nextParamRaw = String(formData.get("next") ?? "");
-  const nextPath = nextParamRaw.startsWith("/") ? nextParamRaw : "/account";
+  const nextPath = nextParamRaw.startsWith("/") && !nextParamRaw.startsWith("//")
+    ? nextParamRaw
+    : "/account";
 
   let email: string | null;
   try {
@@ -52,7 +58,11 @@ export async function signInWithUsername(_prev: LoginState, formData: FormData):
     }
     return { error: "Incorrect username or password." };
   }
-  redirect(nextPath);
+  // Return a success signal instead of redirecting from the server action. The session is
+  // created server-side, so the browser Supabase client does not emit an auth-change event.
+  // The login page performs a full navigation after this response, ensuring the new cookies
+  // are read immediately without requiring the user to refresh manually.
+  return { success: true, redirectTo: nextPath };
 }
 
 export async function requestPasswordReset(_prev: ResetState, formData: FormData): Promise<ResetState> {

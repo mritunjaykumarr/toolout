@@ -2975,7 +2975,13 @@ html.dark .hv-chip {
   gap: 40px;
   padding: 56px clamp(32px, 5vw, 80px);
   color: #fff;
-  background: radial-gradient(120% 120% at 0% 0%, #6f6ae6 0%, #4b45c4 55%, #3a3499 100%);
+  background-color: #111867;
+  background-image:
+    linear-gradient(90deg, rgba(10, 15, 73, .88) 0%, rgba(15, 21, 91, .68) 48%, rgba(19, 20, 92, .2) 100%),
+    url("/images/login-toolbox-bg.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .auth-brand::after {
@@ -2984,8 +2990,8 @@ html.dark .hv-chip {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 55% at 85% 15%, rgba(255, 255, 255, .22), transparent 60%),
-    radial-gradient(50% 50% at 15% 90%, rgba(255, 255, 255, .14), transparent 60%);
+    radial-gradient(70% 60% at 12% 8%, rgba(117, 122, 255, .26), transparent 68%),
+    linear-gradient(180deg, rgba(5, 9, 47, .02), rgba(5, 9, 47, .24));
 }
 
 .auth-brand > * {
