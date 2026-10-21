@@ -11,11 +11,11 @@ export interface SidebarNavItem {
 }
 
 export const SIDEBAR_NAV: SidebarNavItem[] = [
-  { title: "My Workspace", href: "/dashboard", icon: User, description: "Your personal workspace" },
-  { title: "Saved Tools", href: "/dashboard/saved", icon: Folder, description: "Your saved and favorited tools" },
-  { title: "Recently Used", href: "/dashboard/recent", icon: Timer, description: "Tools you've used recently" },
-  { title: "My Collections", href: "/dashboard/collections", icon: Mail, description: "Organized tool collections" },
-  { title: "Settings", href: "/dashboard/settings", icon: Settings, description: "Account and preferences" },
+  { title: "My Workspace", href: "/account#workspace", icon: User, description: "Your personal workspace" },
+  { title: "Saved Tools", href: "/account#saved-tools", icon: Folder, description: "Your saved and favorited tools" },
+  { title: "Recently Used", href: "/account#recently-used", icon: Timer, description: "Tools you've used recently" },
+  { title: "My Collections", href: "/account#collections", icon: Mail, description: "Organized tool collections" },
+  { title: "Settings", href: "/account#settings", icon: Settings, description: "Account and preferences" },
 ];
 
 export default function Sidebar() {

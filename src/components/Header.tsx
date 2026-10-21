@@ -26,7 +26,7 @@ export default function Header() {
   const closeMenu = () => { dialog.current?.close(); menuButton.current?.focus(); };
   const submit = (event: React.FormEvent) => { event.preventDefault(); if (!query.trim()) return; closeMenu(); router.push(`/?q=${encodeURIComponent(query.trim())}#tool-directory`); };
   // Auth screens (login / password reset) are full-bleed and carry their own branding — no site chrome.
-  if (pathname === "/login" || pathname.startsWith("/auth")) return null;
+  if (pathname === "/login" || pathname.startsWith("/auth") || pathname === "/account" || pathname.startsWith("/dashboard")) return null;
   return <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
     <a href="#main-content" className="skip-link">Skip to content</a>
     <div className="safe-container header-inner">
