@@ -97,14 +97,15 @@ create policy "contact_insert_any" on public.contact_messages
 -- ========================= DASHBOARD STEPS =========================
 -- Authentication -> Sign In / Providers -> Email:  keep "Confirm email" = ON.
 -- Authentication -> URL Configuration:
---   Site URL           = http://localhost:3000   (use https://toolout.online in production)
---   Redirect URLs      add: http://localhost:3000/auth/confirm , http://localhost:3000/auth/reset
---                      and the production equivalents on toolout.online
--- Authentication -> Emails -> Templates:  point the link in BOTH the "Confirm signup" and
---   "Reset Password" templates at our handler (token_hash flow used by @supabase/ssr):
+--   Site URL           = https://www.toolout.online
+--   Redirect URLs      add: https://www.toolout.online/auth/confirm
+--                      https://www.toolout.online/auth/reset
+--                      (add localhost URLs only for local development)
+-- Authentication -> Emails -> Templates: use ConfirmationURL. It preserves the redirectTo URL
+-- supplied by the app and prevents emails from falling back to the old localhost Site URL.
 --
 --   Confirm signup:
---     <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/account">Confirm your email</a>
+--     <a href="{{ .ConfirmationURL }}">Confirm your email</a>
 --
 --   Reset Password:
---     <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/auth/reset">Reset your password</a>
+--     <a href="{{ .ConfirmationURL }}">Reset your password</a>

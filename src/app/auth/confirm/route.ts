@@ -9,12 +9,17 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const tokenHash = searchParams.get("token_hash");
+  const code = searchParams.get("code");
   const type = searchParams.get("type") as EmailOtpType | null;
   const next = searchParams.get("next") ?? "/account";
-  const safeNext = next.startsWith("/") ? next : "/account";
+  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/account";
 
-  if (tokenHash && type) {
-    const supabase = await createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
+  if (code) {
+    // Supabase's standard ConfirmationURL uses PKCE and appends a one-time code.
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) return NextResponse.redirect(new URL(safeNext, origin));
+  } else if (tokenHash && type) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
     if (!error) return NextResponse.redirect(new URL(safeNext, origin));
   }

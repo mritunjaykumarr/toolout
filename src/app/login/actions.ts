@@ -13,6 +13,16 @@ export type LoginState = {
 export type ResetState = { error?: string; sent?: boolean };
 
 const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const DEFAULT_SITE_ORIGIN = "https://www.toolout.online";
+
+function getSiteOrigin(host: string, proto: string) {
+  // Hosting proxies sometimes forward their internal localhost address to a
+  // Server Action, so production must not derive email links from Host alone.
+  const configured = process.env.SITE_URL?.trim();
+  if (configured) return configured.replace(/\/$/, "");
+  if (process.env.NODE_ENV === "production") return DEFAULT_SITE_ORIGIN;
+  return host ? `${proto}://${host}` : "http://localhost:3000";
+}
 
 // Sign-in accepts a username OR an email. An email signs in directly (no secret needed). A
 // username must be mapped to its email, which means reading auth.users — done here with the
@@ -72,7 +82,7 @@ export async function requestPasswordReset(_prev: ResetState, formData: FormData
   const store = await headers();
   const host = store.get("x-forwarded-host") ?? store.get("host") ?? "";
   const proto = store.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  const origin = host ? `${proto}://${host}` : "";
+  const origin = getSiteOrigin(host, proto);
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {

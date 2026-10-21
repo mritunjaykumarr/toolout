@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Command, Eye, EyeOff, Loader2 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import type { Session } from "@supabase/supabase-js";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -20,12 +19,24 @@ export default function ResetPasswordPage() {
   // Arriving from the reset email, /auth/confirm has already exchanged the token for a
   // recovery session — so updateUser() below is authorised to set a new password.
   useEffect(() => {
-    getSupabaseBrowserClient()
-      .auth.getSession()
-      .then(({ data }: { data: { session: Session | null } }) => {
-        setHasSession(!!data.session);
-        setReady(true);
-      });
+    const loadRecoverySession = async () => {
+      const supabase = getSupabaseBrowserClient();
+      const code = new URLSearchParams(window.location.search).get("code");
+      if (code) {
+        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+        if (exchangeError) {
+          setError("This reset link has expired or has already been used.");
+          setReady(true);
+          return;
+        }
+        // Do not leave the single-use credential in browser history.
+        window.history.replaceState({}, "", "/auth/reset");
+      }
+      const { data } = await supabase.auth.getSession();
+      setHasSession(!!data.session);
+      setReady(true);
+    };
+    void loadRecoverySession();
   }, []);
 
   const submit = async (event: React.FormEvent) => {
