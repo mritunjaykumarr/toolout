@@ -1,13 +1,13 @@
 "use client";
 
-import { NavMenu as Menu, Settings, LogOut, User, Search, Mail, Folder, Heart, Timer, ChevronDown, ChevronUp } from "lucide-react";
-import { useAirtable } from "@/hooks/useAirtable";
+import Link from "next/link";
+import { Settings, User, Mail, Folder, Timer, type LucideIcon } from "lucide-react";
 
 export interface SidebarNavItem {
   title: string;
   href: string;
   description?: string;
-  icon: typeof Menu | typeof Settings | typeof LogOut | typeof User | typeof Search | typeof Mail | typeof Folder | typeof Heart | typeof Timer;
+  icon: LucideIcon;
 }
 
 export const SIDEBAR_NAV: SidebarNavItem[] = [
@@ -23,7 +23,7 @@ export default function Sidebar() {
     <nav className="sidebar bg-[color:var(--surface-raised)] border-y border border-[var(--border)] flex-shrink-0 w-64 h-full flex flex-col pt-6">
       <div className="flex flex-col gap-4 px-3">
         {SIDEBAR_NAV.map((item) => (
-          <button
+          <Link
             key={item.title}
             href={item.href}
             className="flex items-start gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-[color:var(--surface-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-soft)]"
@@ -31,7 +31,7 @@ export default function Sidebar() {
           >
             <item.icon className="shrink-0 flex-shrink-0 size-4" />
             <span className="hidden sm:inline">{item.title}</span>
-          </button>
+          </Link>
         ))}
       </div>
     </nav>

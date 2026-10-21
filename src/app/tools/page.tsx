@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
 
