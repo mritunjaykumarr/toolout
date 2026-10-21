@@ -24,17 +24,18 @@ export default function AccountPage() {
 
   useEffect(() => { if (!loading && !user) router.replace("/login"); }, [loading, user, router]);
 
-  if (loading || !user) return <div className="dashboard-loading"><p>Loading your workspace...</p></div>;
-
   const savedTools = lookup(saved);
   const recentTools = lookup(recent);
-  const handle = username ?? user.email?.split("@")[0] ?? "there";
-  const initial = handle.charAt(0).toUpperCase();
-  const memberSince = user.created_at ? new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" }) : "Recently";
   const visibleTools = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     return [...savedTools].filter((tool) => !normalized || `${tool.title} ${tool.categoryLabel} ${tool.desc}`.toLowerCase().includes(normalized)).sort((a, b) => sort === "name" ? a.title.localeCompare(b.title) : sort === "category" ? a.categoryLabel.localeCompare(b.categoryLabel) : saved.indexOf(a.id) - saved.indexOf(b.id));
   }, [query, savedTools, sort, saved]);
+
+  if (loading || !user) return <div className="dashboard-loading"><p>Loading your workspace...</p></div>;
+
+  const handle = username ?? user.email?.split("@")[0] ?? "there";
+  const initial = handle.charAt(0).toUpperCase();
+  const memberSince = user.created_at ? new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" }) : "Recently";
   const handleSignOut = async () => { await signOut(); router.replace("/"); };
 
   return <div className="dashboard-shell">
