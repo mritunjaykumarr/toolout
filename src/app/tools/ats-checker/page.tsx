@@ -300,13 +300,15 @@ ${report.improvements.join("\n")}`;
   };
 
   const wordCount = resumeText.trim() ? resumeText.trim().split(/\s+/).length : 0;
+  const analyzedWords = wordCount;
+  const analyzedResults = report ? [{ pageIndex: 0, aiLikelihood: report.score }] : [];
   const charCount = resumeText.length;
 
   return (
     <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-200">
       {/* Background Accent Gradients */}
       <div className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-card)]/50 pb-12 pt-8 sm:pb-16 sm:pt-12">
-        <div className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[100px] dark:bg-emerald-500/15" />
+        <div className="pointer-events-none absolute -top-30 left-1/2 -z-10 h-[380px] w-[600px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[100px] dark:bg-emerald-500/15" />
         
         <div className="safe-container max-w-5xl">
           {/* Breadcrumb & Privacy Badge */}
@@ -333,26 +335,26 @@ ${report.improvements.join("\n")}`;
             <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl text-[var(--color-text)]">
               Free AI ATS Resume Checker & Scanner
             </h1>
-            <p className="mt-3 text-base sm:text-lg leading-relaxed text-[var(--color-text-muted)]">
+            <p className="mt-1.5 text-base sm:text-lg leading-relaxed text-[var(--color-text-muted)]">
               Review your PDF, DOCX or text resume for structure, keywords and clear descriptions of your work. The score is a writing aid, not an employer ATS result or a guarantee of interviews.
             </p>
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-3">
+            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-3">
               <div className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">PDF / DOCX</div>
               <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Supported Resume Files</div>
             </div>
-            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
+            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-3">
               <div className="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400">Online</div>
               <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Server-Based Analysis</div>
             </div>
-            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
+            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-3">
               <div className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400">Google XYZ</div>
               <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Impact Metric Auditor</div>
             </div>
-            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-4">
+            <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-3 text-center sm:p-3">
               <div className="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400">100% Free</div>
               <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Zero Signup, No Watermark</div>
             </div>
@@ -361,10 +363,10 @@ ${report.improvements.join("\n")}`;
       </div>
 
       {/* Main Workspace Container */}
-      <main className="safe-container max-w-5xl py-10">
+      <main className="safe-container max-w-5xl py-6">
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left Column: Upload / Paste Resume Input */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-8 space-y-6">
             {/* Input Method Tabs */}
             <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-6 shadow-sm">
               <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
@@ -402,7 +404,7 @@ ${report.improvements.join("\n")}`;
                   {!resumeText ? (
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border)] bg-[var(--color-bg)]/60 px-6 py-10 text-center transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5"
+                      className="group relative flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border)] bg-[var(--color-bg)]/60 px-6 py-6 text-center transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5"
                     >
                       <input
                         ref={fileInputRef}
@@ -411,32 +413,32 @@ ${report.improvements.join("\n")}`;
                         onChange={handleFileUpload}
                         className="hidden"
                       />
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
                         {isExtracting ? (
                           <RefreshCw className="h-6 w-6 animate-spin" />
                         ) : (
                           <Upload className="h-6 w-6" />
                         )}
                       </div>
-                      <div className="mt-3">
-                        <span className="text-sm font-semibold text-[var(--color-text)]">
+                      <div className="mt-1.5">
+                        <span className="text-xs font-medium text-[var(--color-text)]">
                           {isExtracting ? "Extracting text locally in browser..." : "Click to upload or drag and drop"}
                         </span>
-                        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                        <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">
                           Supports PDF, DOCX, or TXT (Max 15MB)
                         </p>
                       </div>
                     </div>
                   ) : (
                     /* Uploaded File Pill & Preview */
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                             <FileCheck className="h-5 w-5" />
                           </div>
                           <div className="min-w-0">
-                            <div className="text-sm font-semibold truncate text-[var(--color-text)]">
+                            <div className="text-xs font-medium truncate text-[var(--color-text)]">
                               {fileName || "Extracted Resume Document"}
                             </div>
                             <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
@@ -454,7 +456,7 @@ ${report.improvements.join("\n")}`;
                         </button>
                       </div>
                       {/* Text Excerpt */}
-                      <div className="mt-3 max-h-36 overflow-y-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-xs font-mono leading-relaxed text-[var(--color-text-muted)]">
+                      <div className="mt-1.5 max-h-36 overflow-y-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-3 text-xs font-mono leading-relaxed text-[var(--color-text-muted)]">
                         {resumeText.slice(0, 450)}...
                       </div>
                     </div>
@@ -595,7 +597,7 @@ ${report.improvements.join("\n")}`;
                   </>
                 )}
               </button>
-              <div className="mt-2.5 flex items-center justify-center gap-4 text-xs text-[var(--color-text-muted)]">
+              <div className="mt-2.5 flex items-center justify-center gap-3 text-xs text-[var(--color-text-muted)]">
                 <span className="flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                   Text sent for analysis
@@ -615,7 +617,7 @@ ${report.improvements.join("\n")}`;
           </div>
 
           {/* Right Column: Scan Explainer or Quick Score Preview */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-4 space-y-6">
             <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-6 shadow-sm">
               <h3 className="font-semibold text-[var(--color-text)] flex items-center gap-2">
                 <Award className="h-4 w-4 text-emerald-500" />
@@ -661,17 +663,17 @@ ${report.improvements.join("\n")}`;
               </ul>
 
               {/* Cross-Link Card to Harvard Resume Builder */}
-              <div className="mt-6 rounded-xl border border-purple-500/30 bg-purple-500/5 p-4">
+              <div className="mt-6 rounded-xl border border-purple-500/30 bg-purple-500/5 p-3">
                 <div className="flex items-center gap-2 text-xs font-semibold text-purple-600 dark:text-purple-400">
                   <Sparkles className="h-4 w-4" />
                   Need to Build from Scratch?
                 </div>
-                <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">
                   Use our free single-column resume builder with optional AI writing assistance and PDF export.
                 </p>
                 <Link
                   href="/tools/resume-builder"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline"
                 >
                   Open Resume Builder <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -688,14 +690,40 @@ ${report.improvements.join("\n")}`;
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-b border-[var(--color-border)] pb-8">
                 <div className="flex items-center gap-6">
                   {/* Score Dial */}
-                  <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10">
-                    <div className="text-center">
-                      <span className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
-                        {report.score}
-                      </span>
-                      <span className="text-xs block font-medium text-[var(--color-text-muted)]">/ 100</span>
+                  <div className="flex items-center gap-6">
+                  {/* Score Donut Chart */}
+                  <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10">
+                    <div className="grid size-24 place-items-center rounded-full" style={{ background: `conic-gradient(#f45b67 ${report.score}%, #22c993 ${report.score}% 100%)` }} aria-label={`${report.score}% AI-likelihood estimate`}>
+                      <strong className="text-2xl font-bold">{report.score}%</strong>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">AI estimate</span>
                     </div>
                   </div>
+
+                  {/* AI Likelihood & Human Estimate */}
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="h-3 w-3" /> {report.rating}
+                    </div>
+                    <span className="text-xs text-[var(--color-text-muted)]">{analyzedResults.length} pages analyzed</span>
+                    <span className="text-xs text-[var(--color-text-muted)]">•</span>
+                    <span className="text-xs text-[var(--color-text-muted)]">{analyzedWords} words reviewed</span>
+                  </div>
+                </div>
+
+                {/* Per-Page Breakdown */}
+                {analyzedResults.length > 0 && (
+                  <div className="mt-4 flex flex-col sm:flex-row gap-2">
+                    {analyzedResults.slice(0, 5).map((result, i) => (
+                      <div key={i} className="flex items-center gap-1.5 rounded-sm bg-[var(--color-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text)]">
+                        <span className="w-2 h-2 rounded-full" style={{ background: (result.aiLikelihood ?? report.score) > 50 ? '#f45b67' : '#22c993' }} />
+                        Page {(result.pageIndex ?? i + 1)}: {(result.aiLikelihood ?? report.score)}%
+                      </div>
+                    ))}
+                    {analyzedResults.length > 5 && (
+                      <span className="text-[10px] text-[var(--color-text-muted)] sm:hidden">+{analyzedResults.length - 5} more pages</span>
+                    )}
+                  </div>
+                )}
 
                   <div>
                     <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -705,7 +733,7 @@ ${report.improvements.join("\n")}`;
                     <h2 className="mt-2 text-xl sm:text-2xl font-bold text-[var(--color-text)]">
                       ATS Readability Verdict
                     </h2>
-                    <p className="mt-1 text-xs sm:text-sm text-[var(--color-text-muted)] max-w-xl leading-relaxed">
+                    <p className="mt-0.5 text-[10px] sm:text-sm text-[var(--color-text-muted)] max-w-xl leading-relaxed">
                       {report.summary}
                     </p>
                   </div>
@@ -731,55 +759,55 @@ ${report.improvements.join("\n")}`;
               </div>
 
               {/* 4 Dimension Sub-Scores Grid */}
-              <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+              <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-4">
+                <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg)] p-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[var(--color-text-muted)]">Keyword Match</span>
-                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">{report.breakdown.keywords.score}%</span>
+                    <span className="text-[10px] font-medium text-[var(--color-text-muted)]">Keyword Match</span>
+                    <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">{report.breakdown.keywords.score}%</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-[var(--color-border)] overflow-hidden">
-                    <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${report.breakdown.keywords.score}%` }} />
+                  <div className="h-1 rounded-full bg-[var(--color-border)] overflow-hidden">
+                    <div className="h-full rounded-full bg-emerald-500" style={{ width: `${report.breakdown.keywords.score}%` }} />
                   </div>
-                  <div className="mt-2 text-[11px] text-[var(--color-text-muted)]">
+                  <div className="text-[10px] text-[var(--color-text-muted)]">
                     {report.breakdown.keywords.found.length} skills found
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg)] p-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[var(--color-text-muted)]">Impact & Metrics</span>
-                    <span className="text-xs font-bold text-sky-600 dark:text-sky-400">{report.breakdown.impact.score}%</span>
+                    <span className="text-[10px] font-medium text-[var(--color-text-muted)]">Impact & Metrics</span>
+                    <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400">{report.breakdown.impact.score}%</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-[var(--color-border)] overflow-hidden">
-                    <div className="h-full bg-sky-500 rounded-full" style={{ width: `${report.breakdown.impact.score}%` }} />
+                  <div className="h-1 rounded-full bg-[var(--color-border)] overflow-hidden">
+                    <div className="h-full rounded-full bg-sky-500" style={{ width: `${report.breakdown.impact.score}%` }} />
                   </div>
-                  <div className="mt-2 text-[11px] text-[var(--color-text-muted)]">
+                  <div className="text-[10px] text-[var(--color-text-muted)]">
                     Google XYZ alignment
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg)] p-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[var(--color-text-muted)]">Action Verbs</span>
-                    <span className="text-xs font-bold text-purple-600 dark:text-purple-400">{report.breakdown.actionVerbs.score}%</span>
+                    <span className="text-[10px] font-medium text-[var(--color-text-muted)]">Action Verbs</span>
+                    <span className="text-[10px] font-bold text-purple-600 dark:text-purple-400">{report.breakdown.actionVerbs.score}%</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-[var(--color-border)] overflow-hidden">
-                    <div className="h-full bg-purple-500 rounded-full" style={{ width: `${report.breakdown.actionVerbs.score}%` }} />
+                  <div className="h-1 rounded-full bg-[var(--color-border)] overflow-hidden">
+                    <div className="h-full rounded-full bg-purple-500" style={{ width: `${report.breakdown.actionVerbs.score}%` }} />
                   </div>
-                  <div className="mt-2 text-[11px] text-[var(--color-text-muted)]">
+                  <div className="text-[10px] text-[var(--color-text-muted)]">
                     {report.breakdown.actionVerbs.strong.length} power verbs used
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg)] p-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[var(--color-text-muted)]">ATS Layout</span>
-                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400">{report.breakdown.formatting.score}%</span>
+                    <span className="text-[10px] font-medium text-[var(--color-text-muted)]">ATS Layout</span>
+                    <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">{report.breakdown.formatting.score}%</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full rounded-full bg-[var(--color-border)] overflow-hidden">
-                    <div className="h-full bg-amber-500 rounded-full" style={{ width: `${report.breakdown.formatting.score}%` }} />
+                  <div className="h-1 rounded-full bg-[var(--color-border)] overflow-hidden">
+                    <div className="h-full rounded-full bg-amber-500" style={{ width: `${report.breakdown.formatting.score}%` }} />
                   </div>
-                  <div className="mt-2 text-[11px] text-[var(--color-text-muted)]">
+                  <div className="text-[10px] text-[var(--color-text-muted)]">
                     Parsable chronological format
                   </div>
                 </div>
@@ -844,11 +872,11 @@ ${report.improvements.join("\n")}`;
                 {/* Tab 1: Overview */}
                 {activeTab === "overview" && (
                   <div className="grid gap-6 md:grid-cols-2">
-                    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+                    <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
                         <CheckCircle2 className="h-4 w-4" /> Detected Strengths
                       </h4>
-                      <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--color-text)]">
+                      <ul className="mt-1.5 space-y-2 text-xs sm:text-sm text-[var(--color-text)]">
                         {report.strengths.map((str, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-emerald-500 font-bold">✓</span>
@@ -858,11 +886,11 @@ ${report.improvements.join("\n")}`;
                       </ul>
                     </div>
 
-                    <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4">
+                    <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 flex items-center gap-1.5">
                         <TrendingUp className="h-4 w-4" /> Recommended Optimizations
                       </h4>
-                      <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[var(--color-text)]">
+                      <ul className="mt-1.5 space-y-2 text-xs sm:text-sm text-[var(--color-text)]">
                         {report.improvements.map((imp, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-sky-500 font-bold">→</span>
@@ -882,10 +910,10 @@ ${report.improvements.join("\n")}`;
                       <h4 className="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                         <AlertCircle className="h-4 w-4" /> High-Value Keywords Missing from Your Resume:
                       </h4>
-                      <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                      <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">
                         Applicant tracking algorithms heavily weigh these terms. Click any keyword to copy it to your clipboard:
                       </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-1.5 flex flex-wrap gap-2">
                         {report.breakdown.keywords.missing.length > 0 ? (
                           report.breakdown.keywords.missing.map((kw, i) => (
                             <button
@@ -912,7 +940,7 @@ ${report.improvements.join("\n")}`;
                       <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                         <CheckCircle className="h-4 w-4" /> Successfully Parsed Skills:
                       </h4>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {report.breakdown.keywords.found.map((kw, i) => (
                           <span
                             key={i}
@@ -929,11 +957,11 @@ ${report.improvements.join("\n")}`;
                 {/* Tab 3: Impact */}
                 {activeTab === "impact" && (
                   <div className="space-y-4">
-                    <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4">
+                    <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3">
                       <h4 className="text-xs font-bold text-sky-700 dark:text-sky-300">
                         Recruiter Formula: Accomplished [X], as measured by [Y], by doing [Z]
                       </h4>
-                      <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                      <p className="mt-0.5 text-[10px] text-[var(--color-text-muted)]">
                         {report.breakdown.impact.feedback}
                       </p>
                     </div>
@@ -967,7 +995,7 @@ ${report.improvements.join("\n")}`;
                       report.criticalIssues.map((iss, i) => (
                         <div
                           key={i}
-                          className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-800 dark:text-amber-200"
+                          className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs sm:text-sm text-amber-800 dark:text-amber-200"
                         >
                           <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500 mt-0.5" />
                           <div>
@@ -976,7 +1004,7 @@ ${report.improvements.join("\n")}`;
                         </div>
                       ))
                     ) : (
-                      <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:text-emerald-300">
+                      <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
                         <CheckCircle2 className="h-5 w-5 text-emerald-500" />
                         <span>No issues flagged by this review. Check the exported file and the employer requirements yourself.</span>
                       </div>
