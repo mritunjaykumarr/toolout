@@ -28,7 +28,7 @@ function docxSections(text: string) {
 }
 
 export default function AiHumanizerPage() {
-  const [mode, setMode] = useState<Mode>("humanize");
+  const [mode, setMode] = useState<Mode | string>("humanize");
   const [level, setLevel] = useState(8);
   const [model, setModel] = useState("Ghost 5.2 Mini");
   const [text, setText] = useState("");
