@@ -264,7 +264,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
             title="No matching job opportunities found"
             description="Try adjusting your search keywords, clearing filters, or exploring all corporate and remote vacancies."
             actionText="View All Vacancies"
-            onAction={() => {}}
+            actionHref="/jobs"
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
