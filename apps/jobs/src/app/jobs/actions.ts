@@ -40,6 +40,21 @@ export async function applyInternalAction(
   if (result.success) {
     revalidatePath("/candidate");
     revalidatePath("/candidate/applications");
+
+    // Phase 08: Send confirmation email asynchronously without blocking the user response
+    if (user.email && result.applicationId) {
+      import("@/lib/email/mailer")
+        .then(({ sendApplicationReceivedEmail }) => {
+          sendApplicationReceivedEmail({
+            candidateEmail: user.email!,
+            candidateName: (user.user_metadata?.full_name as string) || "Candidate",
+            jobTitle: "the requested position",
+            companyName: "the hiring organization",
+            applicationId: result.applicationId!,
+          }).catch((err) => console.error("[Mailer] Application email trigger failed:", err));
+        })
+        .catch(() => {});
+    }
   }
 
   return result;
@@ -48,24 +63,27 @@ export async function applyInternalAction(
 /**
  * Logs an external application outbound click without falsifying a submission.
  */
-export async function trackExternalApplyAction(
+export async function logExternalClickAction(
   jobId: string,
   destinationUrl: string
-): Promise<ApplyActionResult> {
-  const user = await getServerUser();
-  if (user) {
-    await recordApplication({
-      jobId,
-      userId: user.id,
-      applicationType: "external_click",
-      candidateEmail: user.email,
-      candidateName: (user.user_metadata?.full_name as string) || "Candidate",
-    });
-    revalidatePath("/candidate/applications");
+): Promise<{ success: boolean; url: string }> {
+  try {
+    const user = await getServerUser();
+    if (user) {
+      await recordApplication({
+        jobId,
+        userId: user.id,
+        applicationType: "external_click",
+        candidateEmail: user.email,
+        candidateName: (user.user_metadata?.full_name as string) || "Candidate",
+      });
+    }
+  } catch {
+    // Non-blocking telemetry
   }
 
-  return {
-    success: true,
-    redirectUrl: destinationUrl,
-  };
+  return { success: true, url: destinationUrl };
 }
+
+// Alias for backwards compatibility with ApplySection
+export const trackExternalApplyAction = logExternalClickAction;
