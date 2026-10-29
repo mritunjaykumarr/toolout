@@ -21,10 +21,14 @@ async function getRequestOrigin(): Promise<string> {
   const host = headerStore.get("x-forwarded-host") || headerStore.get("host") || "";
   const proto = headerStore.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
 
+  if (host && !host.includes("localhost")) {
+    return `${proto}://${host}`;
+  }
+
   if (process.env.NEXT_PUBLIC_APP_URL) {
     return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
   }
-  return host ? `${proto}://${host}` : "http://localhost:3000";
+  return host ? `${proto}://${host}` : "https://jobs.toolout.online";
 }
 
 function sanitizeUsername(input: string, fallbackEmail: string): string {
