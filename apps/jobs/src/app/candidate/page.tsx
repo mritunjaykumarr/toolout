@@ -325,7 +325,7 @@ export default async function CandidatePage({ searchParams }: CandidatePageProps
                           : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                       }`}
                     >
-                      {s.is_primary && "★ "}
+                      {s.is_primary && "* "}
                       {s.name}
                       <span className="opacity-70 text-[10px] capitalize">({s.proficiency})</span>
                     </span>
@@ -357,7 +357,7 @@ export default async function CandidatePage({ searchParams }: CandidatePageProps
                         {primaryResume.resume_title}
                       </h4>
                       <p className="text-xs text-slate-500">
-                        {primaryResume.file_name} • {(primaryResume.file_size_bytes / (1024 * 1024)).toFixed(2)} MB
+                        {primaryResume.file_name} &bull; {primaryResume.file_size_bytes ? (primaryResume.file_size_bytes / (1024 * 1024)).toFixed(2) : "0.00"} MB
                       </p>
                     </div>
                     <Badge variant="default">Primary</Badge>
