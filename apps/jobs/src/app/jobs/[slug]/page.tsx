@@ -16,6 +16,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { CandidateResume } from "@/types/candidate";
 import { ApplySection } from "./ApplySection";
 import ReportJobButton from "@/components/jobs/ReportJobButton";
+import { AiJobMatcher } from "@/components/jobs/AiJobMatcher";
 
 interface JobDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -194,6 +195,8 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Description Column */}
           <div className="lg:col-span-2 space-y-8">
+            {/* Phase 09: AI Job Matcher */}
+            <AiJobMatcher jobTitle={job.title} jobSkills={job.skills || []} jobDescription={job.description} />
             {/* Job Description Card */}
             <Card className="p-6 sm:p-8 space-y-6">
               <div>

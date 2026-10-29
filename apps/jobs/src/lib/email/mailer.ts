@@ -1,3 +1,4 @@
+import type { Transporter } from "nodemailer";
 import nodemailer from "nodemailer";
 
 export interface EmailPayload {
@@ -7,9 +8,9 @@ export interface EmailPayload {
   text?: string;
 }
 
-let cachedTransporter: nodemailer.Transporter | null = null;
+let cachedTransporter: Transporter | null = null;
 
-function getTransporter(): nodemailer.Transporter | null {
+function getTransporter(): Transporter | null {
   const host = process.env.SMTP_HOST || "mail.smtp2go.com";
   const port = parseInt(process.env.SMTP_PORT || "2525", 10);
   const user = process.env.SMTP_USER || process.env.SMTP_USERNAME;
