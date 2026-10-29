@@ -3,7 +3,7 @@ export type WorkArrangement = "remote" | "hybrid" | "onsite";
 export type EmploymentType = "full_time" | "part_time" | "contract" | "internship" | "freelance";
 export type ExperienceLevel = "entry" | "mid" | "senior" | "lead" | "executive";
 export type JobStatus = "draft" | "active" | "paused" | "expired" | "closed";
-export type SourceProvider = "internal" | "arbeitnow" | "remoteok" | "corporate_feed" | "manual_import";
+export type SourceProvider = "internal" | "arbeitnow" | "remoteok" | "remotive" | "corporate_feed" | "manual_import";
 export type ApplicationStatus = 
   | "submitted" 
   | "reviewing" 
