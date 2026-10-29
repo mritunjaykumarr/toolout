@@ -63,6 +63,8 @@ export interface Job {
   apply_url: string | null;
   last_verified_at: string;
   status: JobStatus;
+  is_featured?: boolean;
+  featured_until?: string | null;
   expires_at: string | null;
   created_at: string;
   updated_at: string;
