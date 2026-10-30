@@ -3,6 +3,7 @@ import { getServerUser } from "@/lib/auth/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { uploadToR2 } from "@/lib/storage/r2";
 import { sanitizeFileName } from "@/lib/utils/candidateValidation";
+import { extractResumeText, parseResumeWithAI } from "@/lib/resume/parser";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -32,6 +33,7 @@ export async function POST(request: NextRequest) {
     const file = formData.get("file");
     const resumeTitle = (formData.get("title") as string)?.trim() || "My Resume";
     const makePrimary = formData.get("is_primary") === "true";
+    const autoFillProfile = formData.get("auto_fill") !== "false"; // Auto-fill profile by default
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "Please choose a valid resume file." }, { status: 400 });
@@ -88,16 +90,6 @@ export async function POST(request: NextRequest) {
         .from("candidate_resumes")
         .update({ is_primary: false })
         .eq("user_id", user.id);
-    } else {
-      // If candidate has 0 resumes, make this first resume primary by default
-      const { count } = await supabase
-        .from("candidate_resumes")
-        .select("id", { count: "exact", head: true })
-        .eq("user_id", user.id);
-
-      if ((count ?? 0) === 0) {
-        // First resume becomes primary
-      }
     }
 
     // Check if any primary resume exists
@@ -133,9 +125,164 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // 8. Auto-parse resume text and auto-populate candidate profile
+    let parsedProfile = null;
+    let autoFilledFields: string[] = [];
+
+    if (autoFillProfile) {
+      try {
+        const rawText = await extractResumeText(fileBuffer, mimeType);
+        if (rawText && rawText.trim().length > 20) {
+          parsedProfile = await parseResumeWithAI(rawText);
+
+          // Prepare updates for candidate_profiles table
+          const profileUpdates: Record<string, unknown> = {
+            updated_at: new Date().toISOString(),
+          };
+
+          if (parsedProfile.full_name) {
+            profileUpdates.full_name = parsedProfile.full_name;
+            autoFilledFields.push("Full Name");
+          }
+          if (parsedProfile.headline) {
+            profileUpdates.headline = parsedProfile.headline;
+            autoFilledFields.push("Headline");
+          }
+          if (parsedProfile.phone) {
+            profileUpdates.phone = parsedProfile.phone;
+            autoFilledFields.push("Phone");
+          }
+          if (parsedProfile.city) {
+            profileUpdates.city = parsedProfile.city;
+            autoFilledFields.push("City");
+          }
+          if (parsedProfile.state) {
+            profileUpdates.state = parsedProfile.state;
+            autoFilledFields.push("State");
+          }
+          if (parsedProfile.country) {
+            profileUpdates.country = parsedProfile.country;
+            autoFilledFields.push("Country");
+          }
+          if (typeof parsedProfile.experience_years === "number") {
+            profileUpdates.experience_years = parsedProfile.experience_years;
+            autoFilledFields.push("Years of Experience");
+          }
+          if (parsedProfile.primary_role) {
+            profileUpdates.primary_role = parsedProfile.primary_role;
+            autoFilledFields.push("Primary Role");
+          }
+          if (parsedProfile.skills && parsedProfile.skills.length > 0) {
+            profileUpdates.skills = parsedProfile.skills;
+            autoFilledFields.push("Skills");
+          }
+          if (parsedProfile.bio) {
+            profileUpdates.bio = parsedProfile.bio;
+            autoFilledFields.push("Bio / Summary");
+          }
+          if (parsedProfile.linkedin_url) {
+            profileUpdates.linkedin_url = parsedProfile.linkedin_url;
+            autoFilledFields.push("LinkedIn");
+          }
+          if (parsedProfile.github_url) {
+            profileUpdates.github_url = parsedProfile.github_url;
+            autoFilledFields.push("GitHub");
+          }
+          if (parsedProfile.portfolio_url) {
+            profileUpdates.portfolio_url = parsedProfile.portfolio_url;
+            autoFilledFields.push("Portfolio");
+          }
+          if (parsedProfile.current_company) {
+            profileUpdates.current_company = parsedProfile.current_company;
+          }
+          if (parsedProfile.current_job_title) {
+            profileUpdates.current_job_title = parsedProfile.current_job_title;
+          }
+
+          // Upsert candidate profile
+          await supabase.from("candidate_profiles").upsert(
+            {
+              user_id: user.id,
+              ...profileUpdates,
+            },
+            { onConflict: "user_id" }
+          );
+
+          // Insert extracted skills to candidate_skills table
+          if (parsedProfile.skills && parsedProfile.skills.length > 0) {
+            const skillRows = parsedProfile.skills.slice(0, 15).map((skillName, idx) => ({
+              user_id: user.id,
+              skill_name: skillName,
+              is_primary: idx < 5,
+            }));
+            await supabase.from("candidate_skills").upsert(skillRows, {
+              onConflict: "user_id,skill_name",
+              ignoreDuplicates: true,
+            });
+          }
+
+          // Insert extracted experiences if provided
+          if (parsedProfile.experiences && parsedProfile.experiences.length > 0) {
+            for (const exp of parsedProfile.experiences.slice(0, 5)) {
+              if (exp.company_name && exp.job_title) {
+                // Ensure valid start_date format YYYY-MM-DD
+                let startDate = exp.start_date;
+                if (/^\d{4}$/.test(startDate)) startDate = `${startDate}-01-01`;
+                else if (/^\d{4}-\d{2}$/.test(startDate)) startDate = `${startDate}-01`;
+
+                let endDate = exp.end_date;
+                if (endDate && /^\d{4}$/.test(endDate)) endDate = `${endDate}-01-01`;
+                else if (endDate && /^\d{4}-\d{2}$/.test(endDate)) endDate = `${endDate}-01`;
+
+                await supabase.from("candidate_experiences").insert({
+                  user_id: user.id,
+                  company_name: exp.company_name,
+                  job_title: exp.job_title,
+                  start_date: startDate || new Date().toISOString().slice(0, 10),
+                  end_date: exp.is_current ? null : endDate,
+                  is_current: exp.is_current,
+                  responsibilities: exp.responsibilities || null,
+                  technologies: Array.isArray(exp.technologies) ? exp.technologies : [],
+                });
+              }
+            }
+          }
+
+          // Insert extracted education if provided
+          if (parsedProfile.education && parsedProfile.education.length > 0) {
+            for (const edu of parsedProfile.education.slice(0, 3)) {
+              if (edu.institution_name && edu.degree) {
+                let startDate = edu.start_date;
+                if (/^\d{4}$/.test(startDate)) startDate = `${startDate}-01-01`;
+                else if (/^\d{4}-\d{2}$/.test(startDate)) startDate = `${startDate}-01`;
+
+                let endDate = edu.end_date;
+                if (endDate && /^\d{4}$/.test(endDate)) endDate = `${endDate}-01-01`;
+                else if (endDate && /^\d{4}-\d{2}$/.test(endDate)) endDate = `${endDate}-01`;
+
+                await supabase.from("candidate_education").insert({
+                  user_id: user.id,
+                  institution_name: edu.institution_name,
+                  degree: edu.degree,
+                  field_of_study: edu.field_of_study || null,
+                  start_date: startDate || new Date().toISOString().slice(0, 10),
+                  end_date: edu.is_current ? null : endDate,
+                  is_current: edu.is_current,
+                });
+              }
+            }
+          }
+        }
+      } catch (parseError) {
+        console.warn("[Resume Auto-Fill Non-Fatal Error]:", parseError);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       resume: resumeRow,
+      parsedProfile,
+      autoFilledFields,
     });
   } catch (err: unknown) {
     console.error("Resume upload exception:", err);
