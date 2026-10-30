@@ -187,20 +187,7 @@ export default async function EmployerPage({ searchParams }: EmployerPageProps) 
               </div>
             </Card>
 
-            <Card className="p-6 bg-slate-50/50 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                <User className="w-4 h-4 text-blue-600" />
-                Switch to Candidate Workspace
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                If you also apply to jobs, you can switch to your candidate profile.
-              </p>
-              <Link href="/candidate">
-                <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                  Visit Candidate Workspace →
-                </span>
-              </Link>
-            </Card>
+            <SwitchWorkspaceCard currentRole="employer" />
           </div>
         </div>
       </Container>

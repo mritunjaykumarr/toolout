@@ -45,3 +45,4 @@ export function resolveUserRole(user: User): UserRole {
   return "candidate";
 }
 
+

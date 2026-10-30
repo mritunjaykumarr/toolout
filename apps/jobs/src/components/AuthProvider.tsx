@@ -12,6 +12,7 @@ interface AuthContextValue {
   role: UserRole | null;
   username: string | null;
   fullName: string | null;
+  avatarUrl: string | null;
   companyName: string | null;
   loading: boolean;
   signOut: () => Promise<void>;
@@ -143,6 +144,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     );
   }, [user, username]);
 
+  const avatarUrl = React.useMemo(() => {
+    if (!user) return null;
+    return (
+      (user.user_metadata?.avatar_url as string) ||
+      (user.user_metadata?.picture as string) ||
+      null
+    );
+  }, [user]);
+
   const companyName = React.useMemo(() => {
     if (!user) return null;
     return (user.user_metadata?.company_name as string) || null;
@@ -154,12 +164,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       role,
       username,
       fullName,
+      avatarUrl,
       companyName,
       loading,
       signOut,
       refreshSession,
     }),
-    [user, role, username, fullName, companyName, loading, signOut, refreshSession]
+    [user, role, username, fullName, avatarUrl, companyName, loading, signOut, refreshSession]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

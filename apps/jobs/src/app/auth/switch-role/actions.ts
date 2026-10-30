@@ -73,3 +73,4 @@ export async function switchActiveRoleAction(targetRole: "candidate" | "employer
     return { success: false, error: msg };
   }
 }
+

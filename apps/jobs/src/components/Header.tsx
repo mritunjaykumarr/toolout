@@ -22,7 +22,7 @@ import { useAuth } from "@/components/AuthProvider";
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [userMenuOpen, setUserMenuOpen] = React.useState(false);
-  const { user, role, fullName, loading, signOut } = useAuth();
+  const { user, role, fullName, avatarUrl, loading, signOut } = useAuth();
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 transition-colors">
@@ -110,8 +110,19 @@ export function Header() {
                     className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors text-xs font-medium text-slate-800 dark:text-slate-200"
                     aria-expanded={userMenuOpen}
                   >
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">
-                      {(fullName || "U").charAt(0).toUpperCase()}
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-[10px] font-bold overflow-hidden flex-shrink-0">
+                      {avatarUrl ? (
+                        <img
+                          src={avatarUrl}
+                          alt={fullName || "User"}
+                          className="w-full h-full object-cover rounded-full"
+                          onError={(e) => {
+                            (e.currentTarget as HTMLElement).style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        (fullName || "U").charAt(0).toUpperCase()
+                      )}
                     </div>
                     <span className="max-w-[120px] truncate">{fullName}</span>
                     <Badge variant={role === "employer" ? "accent" : "default"} className="capitalize text-[10px] py-0 px-1">
@@ -125,13 +136,26 @@ export function Header() {
                       className="absolute right-0 mt-2 w-52 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                       onMouseLeave={() => setUserMenuOpen(false)}
                     >
-                      <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800">
-                        <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                          {fullName}
-                        </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                          {user.email}
-                        </p>
+                      <div className="px-3.5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xs font-bold overflow-hidden flex-shrink-0">
+                          {avatarUrl ? (
+                            <img
+                              src={avatarUrl}
+                              alt={fullName || "User"}
+                              className="w-full h-full object-cover rounded-full"
+                            />
+                          ) : (
+                            (fullName || "U").charAt(0).toUpperCase()
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                            {fullName}
+                          </p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            {user.email}
+                          </p>
+                        </div>
                       </div>
 
                       <div className="py-1">
