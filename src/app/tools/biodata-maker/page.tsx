@@ -62,7 +62,15 @@ export default function BiodataMakerPage() {
   };
 
   const handlePrint = () => {
-    window.print();
+    const originalTitle = document.title;
+    const cleanName = fullName.trim().replace(/[^a-zA-Z0-9]/g, "_") || "Candidate";
+    document.title = `${cleanName}_Biodata`;
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 1500);
+    }, 100);
     confetti({
       particleCount: 40,
       spread: 60,
@@ -159,9 +167,58 @@ export default function BiodataMakerPage() {
       relatedTools={relatedTools}
       faqs={faqs}
     >
+      <style jsx global>{`
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+          }
+          html, body {
+            background: #ffffff !important;
+            color: #000000 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+          }
+          header, footer, nav, aside, button, .site-header, .site-footer, .no-print {
+            display: none !important;
+          }
+          main, .tool-screen, .tool-workspace, .tool-workspace__content, .biodata-preview-col {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+          }
+          #biodata-sheet {
+            display: block !important;
+            visibility: visible !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 8mm 10mm !important;
+            box-shadow: none !important;
+            border: 1px solid #cbd5e1 !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          #biodata-sheet * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+        }
+      `}</style>
+
       <div className="space-y-6">
         {/* Top Type & Theme Selector */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
+        <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-3">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -242,7 +299,7 @@ export default function BiodataMakerPage() {
         {/* Main Grid: Form Left, Preview Right */}
         <div className="grid gap-6 lg:grid-cols-12 items-start">
           {/* Form Controls (Left 6 Cols) */}
-          <div className="lg:col-span-6 space-y-5 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6 max-h-[850px] overflow-y-auto">
+          <div className="no-print lg:col-span-6 space-y-5 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-6 max-h-[850px] overflow-y-auto">
             {/* Photo upload section */}
             <div className="rounded-xl border border-slate-800 bg-slate-800/40 p-4">
               <label className="text-xs font-semibold text-white flex items-center gap-2">
@@ -558,8 +615,8 @@ export default function BiodataMakerPage() {
           </div>
 
           {/* Live A4 Document Preview (Right 6 Cols) */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="lg:col-span-6 space-y-4 biodata-preview-col">
+            <div className="flex items-center justify-between no-print">
               <h3 className="text-sm font-semibold text-white flex items-center gap-2">
                 <FileText className="h-4 w-4 text-emerald-400" />
                 Live 1-Page A4 Sheet Preview
@@ -771,7 +828,7 @@ export default function BiodataMakerPage() {
             </div>
 
             {/* Bottom Print / Share Banner */}
-            <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div className="no-print rounded-xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
               <span>Ready for physical printing on A4 sheet or sharing on WhatsApp.</span>
               <button
                 type="button"

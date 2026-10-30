@@ -443,10 +443,57 @@ export default function UpiQrGeneratorPage() {
       relatedTools={relatedTools}
       faqs={faqs}
     >
+      <style jsx global>{`
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 15mm 20mm;
+          }
+          html, body {
+            background: #ffffff !important;
+            color: #000000 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+          }
+          header, footer, nav, aside, button, .site-header, .site-footer, .no-print {
+            display: none !important;
+          }
+          main, .tool-screen, .tool-workspace, .tool-workspace__content, .upi-preview-col {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+          }
+          #upi-standee-card {
+            display: block !important;
+            visibility: visible !important;
+            width: 100% !important;
+            max-width: 140mm !important;
+            margin: 20mm auto !important;
+            box-shadow: none !important;
+            border: 2px solid #0f172a !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+          #upi-standee-card * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+        }
+      `}</style>
+
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         
         {/* Left Column: Form & Configuration (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="no-print lg:col-span-7 space-y-6">
           
           {/* Main Card: Configuration */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 shadow-xs">
@@ -728,10 +775,10 @@ export default function UpiQrGeneratorPage() {
         </div>
 
         {/* Right Column: Live Standee / QR Preview & Actions (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-6 upi-preview-col">
 
           {/* Merchant Counter Standee Card (Printable) */}
-          <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md overflow-hidden text-center transition-all">
+          <div id="upi-standee-card" className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md overflow-hidden text-center transition-all">
             
             {/* Indian Flag Accent Bar */}
             <div className="h-1.5 w-full bg-gradient-to-r from-amber-500 via-white to-emerald-600" />
@@ -841,7 +888,7 @@ export default function UpiQrGeneratorPage() {
           </div>
 
           {/* Action Buttons: Downloads & Print */}
-          <div className="space-y-2.5">
+          <div className="no-print space-y-2.5">
             <button
               type="button"
               onClick={handleDownloadStandee}
@@ -887,7 +934,7 @@ export default function UpiQrGeneratorPage() {
 
           {/* Live UPI URI Payload Preview */}
           {isValidUpi && (
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5">
+            <div className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                   Encoded UPI URI

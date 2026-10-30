@@ -183,6 +183,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
         {/* Resource hints for Core Web Vitals speed & SEO */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -236,14 +241,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <ThemeProvider>
           <AuthProvider>
-          <ToolPreferences>
-          <SmoothScroll />
-          <Header />
-          <main id="main-content" className="flex-1 w-full max-w-full">
-            {children}
-          </main>
-          <Footer />
-          </ToolPreferences>
+            <ToolPreferences>
+              <SmoothScroll />
+              <Header />
+              <main id="main-content" className="flex-1 w-full max-w-full">
+                {children}
+              </main>
+              <Footer />
+            </ToolPreferences>
           </AuthProvider>
         </ThemeProvider>
       </body>

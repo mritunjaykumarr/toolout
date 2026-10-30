@@ -3228,8 +3228,15 @@ html.dark .hv-chip {
 }
 
 @keyframes dropdownIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .dashboard-topnav .dropdown-user-info {
@@ -3741,7 +3748,7 @@ html.dark .hv-chip {
   transition: all 0.15s ease;
 }
 
-.saved-view-toggle button + button {
+.saved-view-toggle button+button {
   border-left: 1px solid var(--dash-border);
 }
 
@@ -4011,26 +4018,32 @@ html.dark .hv-chip {
     width: 68px;
     padding: 20px 8px;
   }
+
   .dashboard-body .sidebar-item-label,
   .dashboard-body .sidebar-pro-card {
     display: none;
   }
+
   .dashboard-body .sidebar-nav-item {
     justify-content: center;
     padding: 12px;
   }
+
   .dashboard-main {
     padding: 24px 20px 48px;
   }
+
   .dashboard-profile {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
   }
+
   .dashboard-profile-meta {
     width: 100%;
     justify-content: space-between;
   }
+
   .dashboard-stat-grid {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -4041,33 +4054,41 @@ html.dark .hv-chip {
   .dashboard-topnav .header-inner {
     padding: 0 16px;
   }
+
   .dashboard-topnav .header-search {
     width: auto;
     flex: 1;
   }
+
   .dashboard-topnav .search-kbd,
   .dashboard-topnav .header-user-name,
   .dashboard-topnav .header-chevron {
     display: none;
   }
+
   .saved-tools-heading {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
   }
+
   .saved-tools-controls {
     flex-direction: column;
     align-items: stretch;
   }
+
   .controls-right-group {
     justify-content: space-between;
   }
+
   .saved-tool-category {
     display: none;
   }
+
   .saved-tool-list.is-grid {
     grid-template-columns: 1fr;
   }
+
   .dashboard-recent-cards {
     grid-template-columns: 1fr;
   }
@@ -4136,4 +4157,74 @@ html.dark .hv-chip {
 
 .social-auth-divider:not(:empty)::after {
   margin-left: 12px;
+}
+
+/* ========================================================================= */
+/* UNIVERSAL PRINT ENGINE                                                    */
+/* Isolates document previews (A4 sheets, standees, resumes) & hides chrome   */
+/* ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header,
+  footer,
+  nav,
+  aside,
+  button,
+  .site-header,
+  .site-footer,
+  .no-print,
+  .dashboard-topnav,
+  .dashboard-body .sidebar,
+  .ad-slot-wrapper,
+  .tool-intro,
+  .tool-confidence,
+  .tool-privacy,
+  .tool-workspace__heading {
+    display: none !important;
+  }
+
+  main,
+  .tool-screen,
+  .tool-workspace,
+  .tool-workspace__content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Target preview cards */
+  #biodata-sheet,
+  #upi-standee-card,
+  .print-area {
+    display: block !important;
+    visibility: visible !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 }
