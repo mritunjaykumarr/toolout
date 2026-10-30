@@ -3,35 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, Command, Menu, Search, X, User } from "lucide-react";
+import { ArrowUpRight, Bell, Command, Menu, Search, X, ChevronDown, User, LogOut } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
-
-const navLinks = [
-  { href: "/dashboard", label: "My Workspace" },
-  { href: "/dashboard/saved", label: "Saved Tools" },
-  { href: "/dashboard/recent", label: "Recently Used" },
-  { href: "/dashboard/collections", label: "My Collections" },
-  { href: "/dashboard/settings", label: "Settings" },
-];
 
 export default function TopNav() {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, username, avatarUrl } = useAuth();
+  const { user, username, avatarUrl, signOut } = useAuth();
   const [query, setQuery] = useState("");
-  const [scrolled, setScrolled] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 16);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  const closeMenu = () => { dialog.current?.close(); menuButton.current?.focus(); };
+  const closeMenu = () => {
+    dialog.current?.close();
+    menuButton.current?.focus();
+  };
 
   const handleSearch = (event: React.FormEvent) => {
     event.preventDefault();
@@ -40,40 +28,110 @@ export default function TopNav() {
     router.push(`/?q=${encodeURIComponent(query.trim())}`);
   };
 
+  const handleSignOut = async () => {
+    setUserDropdownOpen(false);
+    await signOut();
+    router.replace("/");
+  };
+
   // Auth screens (login / password reset) are full-bleed and carry their own branding — no site chrome.
   if (pathname === "/login" || pathname.startsWith("/auth")) return null;
 
+  const displayName = username || (user?.email ? user.email.split("@")[0] : "Account");
+
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <a href="#main-content" className="skip-link" />
-      <div className="safe-container header-inner">
+    <header className="dashboard-topnav site-header">
+      <div className="header-inner">
+        {/* Brand */}
         <Link href="/" className="site-brand" aria-label="ToolOut home">
-          <span className="brand-mark"><Command size={21} strokeWidth={2.3} /></span>
-          <span>toolout<span className="brand-dot">.</span></span>
+          <span className="brand-mark">
+            <Command size={18} strokeWidth={2.4} />
+          </span>
+          <span className="brand-name">
+            toolout<span className="brand-dot">.</span>
+          </span>
         </Link>
 
-        <nav className="desktop-navigation" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <Link key={link.label} href={link.href}>{link.label}</Link>
-          ))}
-        </nav>
+        {/* Global Search with shortcut badge */}
+        <form onSubmit={handleSearch} className="header-search">
+          <Search size={15} className="search-icon" />
+          <input
+            aria-label="Search tools, categories, or keywords"
+            placeholder="Find a tool, category, or anything..."
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <kbd className="search-kbd">Ctrl K</kbd>
+        </form>
 
+        {/* Right Action Icons */}
         <div className="header-actions">
-          <form onSubmit={handleSearch} className="header-search">
-            <Search size={15} />
-            <input
-              aria-label="Search tools from header"
-              placeholder="Find a tool…"
-              value={query}
-              onChange={event => setQuery(event.target.value)}
-            />
-          </form>
           <ThemeToggle />
 
+          {/* Notifications Button */}
+          <button
+            type="button"
+            className="header-icon-btn"
+            aria-label="Notifications"
+            title="Notifications"
+          >
+            <Bell size={17} />
+            <span className="notification-dot" />
+          </button>
+
+          {/* User Profile Pill & Dropdown */}
           {user ? (
-            <div className="header-user flex items-center gap-2">
-              <User size={15} />
-              <span>{username ?? "Account"}</span>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setUserDropdownOpen(!userDropdownOpen)}
+                className="header-user-pill"
+                aria-expanded={userDropdownOpen}
+              >
+                <div className="header-avatar-wrap">
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt={displayName}
+                      className="header-avatar-img"
+                    />
+                  ) : (
+                    <div className="header-avatar-fallback">
+                      {displayName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                </div>
+                <span className="header-user-name">{displayName}</span>
+                <ChevronDown size={14} className="header-chevron" />
+              </button>
+
+              {userDropdownOpen && (
+                <div
+                  className="header-user-dropdown"
+                  onMouseLeave={() => setUserDropdownOpen(false)}
+                >
+                  <div className="dropdown-user-info">
+                    <p className="dropdown-name">{displayName}</p>
+                    <p className="dropdown-email">{user.email}</p>
+                  </div>
+                  <div className="dropdown-links">
+                    <Link
+                      href="/account"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="dropdown-link"
+                    >
+                      <User size={14} /> My Workspace
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="dropdown-link is-danger"
+                    >
+                      <LogOut size={14} /> Sign out
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <Link className="header-auth" href="/login">
@@ -82,6 +140,7 @@ export default function TopNav() {
             </Link>
           )}
 
+          {/* Mobile hamburger button */}
           <button
             ref={menuButton}
             type="button"
@@ -90,33 +149,36 @@ export default function TopNav() {
             aria-label="Open navigation"
             aria-haspopup="dialog"
           >
-            <Menu size={21} />
+            <Menu size={20} />
           </button>
         </div>
       </div>
 
+      {/* Mobile drawer */}
       <dialog
         ref={dialog}
         className="mobile-navigation-dialog"
         aria-label="Site navigation"
-        onClick={event => { if (event.target === event.currentTarget) closeMenu(); }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
         onCancel={() => menuButton.current?.focus()}
       >
         <div className="mobile-menu-inner">
           <div className="mobile-menu-heading">
-            <span>Find your next tool.</span>
+            <span>Navigation</span>
             <button type="button" onClick={closeMenu} aria-label="Close navigation">
-              <X size={22} />
+              <X size={20} />
             </button>
           </div>
 
           <form onSubmit={handleSearch} className="mobile-search">
             <Search size={18} />
             <input
-              aria-label="Search tools on mobile"
-              placeholder="What do you need to do?"
+              aria-label="Search tools"
+              placeholder="Find a tool..."
               value={query}
-              onChange={event => setQuery(event.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
             />
             <button type="submit" aria-label="Search">
               <ArrowUpRight size={18} />
@@ -124,27 +186,29 @@ export default function TopNav() {
           </form>
 
           <nav aria-label="Mobile navigation">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={closeMenu}
-              >
-                {link.label}<ArrowUpRight size={18} />
-              </Link>
-            ))}
+            <Link href="/account#workspace" onClick={closeMenu}>
+              My Workspace <ArrowUpRight size={16} />
+            </Link>
+            <Link href="/account#saved-tools" onClick={closeMenu}>
+              Saved Tools <ArrowUpRight size={16} />
+            </Link>
+            <Link href="/account#recently-used" onClick={closeMenu}>
+              Recently Used <ArrowUpRight size={16} />
+            </Link>
             {user ? (
-              <Link href="/account" onClick={closeMenu}>
-                Your account<ArrowUpRight size={18} />
-              </Link>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="text-left w-full text-red-400 py-2 flex items-center justify-between"
+              >
+                Sign out <LogOut size={16} />
+              </button>
             ) : (
               <Link href="/login" onClick={closeMenu}>
-                Log in<ArrowUpRight size={18} />
+                Log in <ArrowUpRight size={16} />
               </Link>
             )}
           </nav>
-
-          <p>Useful tools. A little less busywork.</p>
         </div>
       </dialog>
     </header>

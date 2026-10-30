@@ -1,39 +1,69 @@
 "use client";
 
 import Link from "next/link";
-import { Settings, User, Mail, Folder, Timer, type LucideIcon } from "lucide-react";
+import {
+  Folder,
+  LayoutDashboard,
+  Mail,
+  Settings,
+  Timer,
+  Crown,
+  ArrowRight,
+  type LucideIcon,
+} from "lucide-react";
 
 export interface SidebarNavItem {
   title: string;
   href: string;
-  description?: string;
   icon: LucideIcon;
 }
 
 export const SIDEBAR_NAV: SidebarNavItem[] = [
-  { title: "My Workspace", href: "/account#workspace", icon: User, description: "Your personal workspace" },
-  { title: "Saved Tools", href: "/account#saved-tools", icon: Folder, description: "Your saved and favorited tools" },
-  { title: "Recently Used", href: "/account#recently-used", icon: Timer, description: "Tools you've used recently" },
-  { title: "My Collections", href: "/account#collections", icon: Mail, description: "Organized tool collections" },
-  { title: "Settings", href: "/account#settings", icon: Settings, description: "Account and preferences" },
+  { title: "My Workspace", href: "/account#workspace", icon: LayoutDashboard },
+  { title: "Saved Tools", href: "/account#saved-tools", icon: Folder },
+  { title: "Recently Used", href: "/account#recently-used", icon: Timer },
+  { title: "My Collections", href: "/account#collections", icon: Mail },
+  { title: "Settings", href: "/account#settings", icon: Settings },
 ];
 
 export default function Sidebar() {
   return (
-    <nav className="sidebar bg-[color:var(--surface-raised)] border-y border border-[var(--border)] flex-shrink-0 w-64 h-full flex flex-col pt-6">
-      <div className="flex flex-col gap-4 px-3">
-        {SIDEBAR_NAV.map((item) => (
-          <Link
-            key={item.title}
-            href={item.href}
-            className="flex items-start gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-[color:var(--surface-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-soft)]"
-            aria-label={item.title}
-          >
-            <item.icon className="shrink-0 flex-shrink-0 size-4" />
-            <span className="hidden sm:inline">{item.title}</span>
-          </Link>
-        ))}
+    <aside className="sidebar" aria-label="Dashboard Sidebar">
+      <div className="sidebar-nav-list">
+        {SIDEBAR_NAV.map((item, idx) => {
+          const Icon = item.icon;
+          const isActive = idx === 0;
+
+          return (
+            <Link
+              key={item.title}
+              href={item.href}
+              className={`sidebar-nav-item ${isActive ? "is-active" : ""}`}
+              aria-label={item.title}
+            >
+              <Icon size={18} className="sidebar-item-icon" />
+              <span className="sidebar-item-label">{item.title}</span>
+            </Link>
+          );
+        })}
       </div>
-    </nav>
+
+      {/* Pro Upgrade Callout Card */}
+      <div className="sidebar-pro-card">
+        <div className="sidebar-pro-header">
+          <div className="sidebar-pro-badge">
+            <Crown size={16} />
+          </div>
+          <div className="sidebar-pro-text">
+            <h4>Unlock More</h4>
+            <p>Get premium tools and advanced features.</p>
+          </div>
+        </div>
+        <Link href="/pricing" className="sidebar-pro-btn">
+          <span>Upgrade to Pro</span>
+          <ArrowRight size={14} />
+        </Link>
+      </div>
+    </aside>
   );
 }
