@@ -8,11 +8,13 @@ interface SocialAuthProps {
   next?: string;
 }
 
+type OAuthProvider = "google" | "github" | "twitter" | "linkedin_oidc" | "facebook";
+
 export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
-  const [loadingProvider, setLoadingProvider] = useState<"google" | "github" | "twitter" | null>(null);
+  const [loadingProvider, setLoadingProvider] = useState<OAuthProvider | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleOAuth = async (provider: "google" | "github" | "twitter") => {
+  const handleOAuth = async (provider: OAuthProvider) => {
     try {
       setLoadingProvider(provider);
       setErrorMsg(null);
@@ -21,7 +23,7 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
       const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(next)}`;
 
       const { error } = await supabase.auth.signInWithOAuth({
-        provider,
+        provider: provider as any,
         options: {
           redirectTo,
           queryParams: provider === "google" ? {
@@ -32,6 +34,19 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
       });
 
       if (error) {
+        // If linkedin_oidc isn't enabled yet, fall back to linkedin legacy provider
+        if (provider === "linkedin_oidc" && error.message?.toLowerCase().includes("provider")) {
+          const { error: fallbackError } = await supabase.auth.signInWithOAuth({
+            provider: "linkedin" as any,
+            options: { redirectTo },
+          });
+          if (fallbackError) {
+            setErrorMsg(fallbackError.message);
+            setLoadingProvider(null);
+            return;
+          }
+          return;
+        }
         setErrorMsg(error.message);
         setLoadingProvider(null);
       }
@@ -121,6 +136,42 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
             </svg>
           )}
           <span>X</span>
+        </button>
+
+        {/* LinkedIn */}
+        <button
+          type="button"
+          onClick={() => handleOAuth("linkedin_oidc")}
+          disabled={loadingProvider !== null}
+          className="social-auth-btn"
+          title="Continue with LinkedIn"
+        >
+          {loadingProvider === "linkedin_oidc" ? (
+            <Loader2 size={16} className="auth-spin" />
+          ) : (
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.81a1.65 1.65 0 0 0-1.66 1.66 1.66 1.66 0 0 0 1.66 1.66 1.66 1.66 0 0 0 1.66-1.66 1.65 1.65 0 0 0-1.66-1.66Z" />
+            </svg>
+          )}
+          <span>LinkedIn</span>
+        </button>
+
+        {/* Facebook */}
+        <button
+          type="button"
+          onClick={() => handleOAuth("facebook")}
+          disabled={loadingProvider !== null}
+          className="social-auth-btn"
+          title="Continue with Facebook"
+        >
+          {loadingProvider === "facebook" ? (
+            <Loader2 size={16} className="auth-spin" />
+          ) : (
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          )}
+          <span>Facebook</span>
         </button>
       </div>
 
