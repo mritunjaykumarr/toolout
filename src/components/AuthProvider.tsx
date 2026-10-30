@@ -7,6 +7,7 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 type AuthState = {
   user: User | null;
   username: string | null;
+  avatarUrl: string | null;
   loading: boolean;
   signOut: () => Promise<void>;
 };
@@ -42,11 +43,17 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     setUser(null);
   }, [supabase]);
 
+
+  const avatarUrl =
+    (user?.user_metadata?.avatar_url as string | undefined) ||
+    (user?.user_metadata?.picture as string | undefined) ||
+    null;
+
   const username =
     (user?.user_metadata?.username as string | undefined)?.trim() || null;
 
   return (
-    <AuthContext.Provider value={{ user, username, loading, signOut }}>
+    <AuthContext.Provider value={{ user, username, avatarUrl, loading, signOut }}>
       {children}
     </AuthContext.Provider>
   );

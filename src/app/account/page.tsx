@@ -16,7 +16,7 @@ const lookup = (ids: string[]): ToolItemData[] => ids.map((id) => byId.get(id)).
 
 export default function AccountPage() {
   const router = useRouter();
-  const { user, username, loading, signOut } = useAuth();
+  const { user, username, avatarUrl, loading, signOut } = useAuth();
   const { saved, recent, toggleSaved } = useToolbox();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"recent" | "name" | "category">("recent");
@@ -44,7 +44,16 @@ export default function AccountPage() {
       <Sidebar />
       <main className="dashboard-main" id="main-content">
         <section className="dashboard-profile" id="workspace">
-          <div className="dashboard-profile-copy"><span className="dashboard-eyebrow">MY WORKSPACE</span><div className="dashboard-identity"><span className="dashboard-avatar" aria-hidden="true">{initial}</span><div><h1>{handle}</h1><p>{user.email}</p></div></div></div>
+          <div className="dashboard-profile-copy"><span className="dashboard-eyebrow">MY WORKSPACE</span><div className="dashboard-identity">{avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={handle}
+                  className="dashboard-avatar"
+                  style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover' }}
+                />
+              ) : (
+                <span className="dashboard-avatar" aria-hidden="true">{initial}</span>
+              )}<div><h1>{handle}</h1><p>{user.email}</p></div></div></div>
           <div className="dashboard-profile-meta"><span>Member since {memberSince}</span><button type="button" className="dashboard-signout" onClick={handleSignOut}><LogOut size={15} /> Log out</button></div>
         </section>
         <section className="dashboard-stat-grid" aria-label="Workspace statistics">

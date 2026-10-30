@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Command, Eye, EyeOff, Loader2, Mail, ShieldCheck } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useAuth } from "@/components/AuthProvider";
+import SocialAuth from "@/components/SocialAuth";
 import {
   requestPasswordReset,
   signInWithUsername,
@@ -224,6 +225,7 @@ export default function LoginPage() {
                 <form action={signInAction} className="auth-form">
                   <h2>Welcome back</h2>
                   <p className="auth-sub">Sign in to reach your saved tools.</p>
+                  <SocialAuth next={nextPath} />
                   {signInState.error && (
                     <p className="auth-error" role="alert">
                       {signInState.error}
@@ -340,6 +342,7 @@ export default function LoginPage() {
                 <form onSubmit={handleSignUp} className="auth-form">
                   <h2>Create your account</h2>
                   <p className="auth-sub">Pick a username — it’s how you’ll sign in.</p>
+                  <SocialAuth next={nextPath} />
                   {signUpError && (
                     <p className="auth-error" role="alert">
                       {signUpError}

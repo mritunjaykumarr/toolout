@@ -18,7 +18,7 @@ const navLinks = [
 export default function TopNav() {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, username } = useAuth();
+  const { user, username, avatarUrl } = useAuth();
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
