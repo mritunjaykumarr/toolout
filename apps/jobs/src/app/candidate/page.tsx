@@ -1,3 +1,4 @@
+import { SwitchWorkspaceCard } from "@/components/auth/SwitchWorkspaceCard";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Card, Badge, Button } from "@/components/ui";
@@ -388,7 +389,7 @@ export default async function CandidatePage({ searchParams }: CandidatePageProps
               )}
             </Card>
 
-            {/* Job Preferences Card */}
+<SwitchWorkspaceCard currentRole="candidate" />`r`n`r`n            {/* Job Preferences Card */}
             <Card className="p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Career Preferences</h2>
