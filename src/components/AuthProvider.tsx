@@ -10,6 +10,7 @@ type AuthState = {
   avatarUrl: string | null;
   loading: boolean;
   signOut: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -43,6 +44,12 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     setUser(null);
   }, [supabase]);
 
+  const refreshUser = useCallback(async () => {
+    const { data } = await supabase.auth.getUser();
+    if (data.user) {
+      setUser(data.user);
+    }
+  }, [supabase]);
 
   const avatarUrl =
     (user?.user_metadata?.avatar_url as string | undefined) ||
@@ -50,10 +57,13 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     null;
 
   const username =
-    (user?.user_metadata?.username as string | undefined)?.trim() || null;
+    (user?.user_metadata?.username as string | undefined)?.trim() ||
+    (user?.user_metadata?.full_name as string | undefined)?.trim() ||
+    (user?.user_metadata?.name as string | undefined)?.trim() ||
+    null;
 
   return (
-    <AuthContext.Provider value={{ user, username, avatarUrl, loading, signOut }}>
+    <AuthContext.Provider value={{ user, username, avatarUrl, loading, signOut, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

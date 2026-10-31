@@ -14,36 +14,43 @@ import {
 
 export interface SidebarNavItem {
   title: string;
+  tabKey: string;
   href: string;
   icon: LucideIcon;
 }
 
 export const SIDEBAR_NAV: SidebarNavItem[] = [
-  { title: "My Workspace", href: "/account#workspace", icon: LayoutDashboard },
-  { title: "Saved Tools", href: "/account#saved-tools", icon: Folder },
-  { title: "Recently Used", href: "/account#recently-used", icon: Timer },
-  { title: "My Collections", href: "/account#collections", icon: Mail },
-  { title: "Settings", href: "/account#settings", icon: Settings },
+  { title: "My Workspace", tabKey: "workspace", href: "/account#workspace", icon: LayoutDashboard },
+  { title: "Saved Tools", tabKey: "saved-tools", href: "/account#saved-tools", icon: Folder },
+  { title: "Recently Used", tabKey: "recently-used", href: "/account#recently-used", icon: Timer },
+  { title: "My Collections", tabKey: "collections", href: "/account#collections", icon: Mail },
+  { title: "Settings", tabKey: "settings", href: "/account#settings", icon: Settings },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  activeTab?: string;
+  onSelectTab?: (tabKey: string) => void;
+}
+
+export default function Sidebar({ activeTab = "workspace", onSelectTab }: SidebarProps) {
   return (
     <aside className="sidebar" aria-label="Dashboard Sidebar">
       <div className="sidebar-nav-list">
-        {SIDEBAR_NAV.map((item, idx) => {
+        {SIDEBAR_NAV.map((item) => {
           const Icon = item.icon;
-          const isActive = idx === 0;
+          const isActive = activeTab === item.tabKey;
 
           return (
-            <Link
-              key={item.title}
-              href={item.href}
+            <button
+              key={item.tabKey}
+              type="button"
+              onClick={() => onSelectTab?.(item.tabKey)}
               className={`sidebar-nav-item ${isActive ? "is-active" : ""}`}
               aria-label={item.title}
             >
               <Icon size={18} className="sidebar-item-icon" />
               <span className="sidebar-item-label">{item.title}</span>
-            </Link>
+            </button>
           );
         })}
       </div>

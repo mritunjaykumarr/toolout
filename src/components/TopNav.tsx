@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, Bell, Command, Menu, Search, X, ChevronDown, User, LogOut } from "lucide-react";
+import { ArrowUpRight, Bell, Command, Menu, Search, X, ChevronDown, User, LogOut, Settings } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
 import NotificationsDropdown from "./NotificationsDropdown";
@@ -114,6 +114,13 @@ export default function TopNav() {
                       className="dropdown-link"
                     >
                       <User size={14} /> My Workspace
+                    </Link>
+                    <Link
+                      href="/account#settings"
+                      onClick={() => setUserDropdownOpen(false)}
+                      className="dropdown-link"
+                    >
+                      <Settings size={14} /> Account Settings
                     </Link>
                     <button
                       type="button"
