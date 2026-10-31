@@ -95,12 +95,9 @@ export default function AccountPage() {
   const savedTools = lookup(saved);
   const recentTools = lookup(recent);
 
-  // If user hasn't saved tools yet, provide default featured items so dashboard matches high-fidelity reference
-  const effectiveTools = savedTools.length > 0 ? savedTools : lookup(DEFAULT_FEATURED_IDS);
-
   const visibleTools = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return [...effectiveTools]
+    return [...savedTools]
       .filter((tool) => {
         if (!normalized) return true;
         return `${tool.title} ${tool.categoryLabel} ${tool.desc}`.toLowerCase().includes(normalized);
@@ -110,7 +107,7 @@ export default function AccountPage() {
         if (sort === "category") return a.categoryLabel.localeCompare(b.categoryLabel);
         return saved.indexOf(a.id) - saved.indexOf(b.id);
       });
-  }, [query, effectiveTools, sort, saved]);
+  }, [query, savedTools, sort, saved]);
 
   if (loading || !user) {
     return (
@@ -232,7 +229,7 @@ export default function AccountPage() {
                 <div className="metric-card">
                   <div className="metric-card-inner">
                     <div className="metric-card-left">
-                      <span className="metric-val">12</span>
+                      <span className="metric-val">{savedTools.length}</span>
                       <span className="metric-lbl">Saved Tools</span>
                     </div>
                     <div className="metric-icon-wrap is-cyan">
@@ -245,7 +242,7 @@ export default function AccountPage() {
                 <div className="metric-card">
                   <div className="metric-card-inner">
                     <div className="metric-card-left">
-                      <span className="metric-val">5</span>
+                      <span className="metric-val">{recentTools.length > 0 ? Math.min(recentTools.length, 5) : (savedTools.length > 0 ? 1 : 0)}</span>
                       <span className="metric-lbl">Active Today</span>
                     </div>
                     <div className="metric-icon-wrap is-blue">
@@ -258,7 +255,7 @@ export default function AccountPage() {
                 <div className="metric-card">
                   <div className="metric-card-inner">
                     <div className="metric-card-left">
-                      <span className="metric-val">{recentTools.length || 1}</span>
+                      <span className="metric-val">{recentTools.length}</span>
                       <span className="metric-lbl">Recently Used</span>
                     </div>
                     <div className="metric-icon-wrap is-purple">
@@ -362,11 +359,22 @@ export default function AccountPage() {
                   <div className={`workspace-cards-container ${view === "grid" ? "grid-mode" : "list-mode"}`}>
                     {visibleTools.length === 0 ? (
                       <div className="tools-empty-state">
-                        <p>No saved tools matched your search query.</p>
+                        <p>
+                          {savedTools.length === 0
+                            ? "You haven't saved any tools yet. Bookmark a tool to keep it here."
+                            : "No saved tools matched your search query."}
+                        </p>
+                        {savedTools.length === 0 && (
+                          <div style={{ marginTop: "12px" }}>
+                            <Link href="/#tool-directory" className="btn-action-primary" style={{ display: "inline-flex" }}>
+                              Browse all tools
+                            </Link>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       visibleTools.map((tool, index) => {
-                        const isBookmarked = saved.includes(tool.id) || index === 0;
+                        const isBookmarked = saved.includes(tool.id);
                         const Icon = tool.icon || Globe;
 
                         return (
