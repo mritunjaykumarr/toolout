@@ -5459,9 +5459,15 @@ html.dark .flow-step.is-active {
   margin-bottom: 20px;
 }
 
+.social-auth-creative-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .social-auth-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
@@ -5470,15 +5476,78 @@ html.dark .flow-step.is-active {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: 9px;
+  padding: 10px 14px;
+  border-radius: 10px;
   border: 1px solid var(--page-line);
   background: var(--page-bg);
   color: var(--page-ink);
   font-size: 13px;
   font-weight: 550;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  text-decoration: none;
+}
+
+.social-auth-btn--google {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--page-card, var(--page-bg));
+  border-color: color-mix(in srgb, var(--page-line) 80%, #4285F4 25%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.social-auth-btn--google:hover:not(:disabled) {
+  border-color: #4285F4;
+  box-shadow: 0 4px 14px -3px rgba(66, 133, 244, 0.25);
+  transform: translateY(-1px);
+}
+
+.social-auth-secondary-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 440px) {
+  .social-auth-secondary-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.social-auth-btn--secondary {
+  padding: 9px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.social-auth-btn--secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.social-auth-btn--github:hover:not(:disabled) {
+  border-color: var(--page-ink);
+  background: color-mix(in srgb, var(--page-ink) 8%, var(--page-bg));
+}
+
+.social-auth-btn--linkedin:hover:not(:disabled) {
+  border-color: #0A66C2;
+  box-shadow: 0 3px 12px -3px rgba(10, 102, 194, 0.25);
+  background: color-mix(in srgb, #0A66C2 8%, var(--page-bg));
+}
+
+.social-auth-btn--facebook:hover:not(:disabled) {
+  border-color: #1877F2;
+  box-shadow: 0 3px 12px -3px rgba(24, 119, 242, 0.25);
+  background: color-mix(in srgb, #1877F2 8%, var(--page-bg));
+}
+
+.social-auth-btn--x:hover:not(:disabled) {
+  border-color: var(--page-ink);
+  background: color-mix(in srgb, var(--page-ink) 8%, var(--page-bg));
 }
 
 .social-auth-btn:hover:not(:disabled) {
@@ -5489,6 +5558,110 @@ html.dark .flow-step.is-active {
 .social-auth-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Hero Social Login Announcement Bar */
+.hero-social-login-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 24px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--page-line);
+  background: color-mix(in srgb, var(--page-card) 60%, transparent);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.05);
+}
+
+.hero-social-login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 15%, transparent);
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.hero-social-login-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 8px var(--brand);
+  animation: hero-pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes hero-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+.hero-social-login-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--page-muted);
+}
+
+.hero-social-login-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hero-social-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--page-line);
+  background: var(--page-bg);
+  color: var(--page-ink);
+  font-size: 11.5px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-social-badge:hover {
+  transform: translateY(-1px);
+}
+
+.hero-social-badge--google:hover {
+  border-color: #4285F4;
+  box-shadow: 0 3px 10px -2px rgba(66, 133, 244, 0.3);
+}
+
+.hero-social-badge--github:hover {
+  border-color: var(--page-ink);
+  background: color-mix(in srgb, var(--page-ink) 8%, var(--page-bg));
+}
+
+.hero-social-badge--linkedin:hover {
+  border-color: #0A66C2;
+  box-shadow: 0 3px 10px -2px rgba(10, 102, 194, 0.3);
+  background: color-mix(in srgb, #0A66C2 8%, var(--page-bg));
+}
+
+.hero-social-badge--facebook:hover {
+  border-color: #1877F2;
+  box-shadow: 0 3px 10px -2px rgba(24, 119, 242, 0.3);
+  background: color-mix(in srgb, #1877F2 8%, var(--page-bg));
+}
+
+.hero-social-badge--x:hover {
+  border-color: var(--page-ink);
+  background: color-mix(in srgb, var(--page-ink) 8%, var(--page-bg));
 }
 
 .social-auth-divider {
