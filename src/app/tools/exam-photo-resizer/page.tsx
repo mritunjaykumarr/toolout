@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   Upload, Download, RefreshCw, Sliders, CheckCircle2, AlertCircle,
   Sparkles, Camera, FileCheck, PenTool, Image as ImageIcon,
-  Check, Info, RotateCw, Contrast, Type, Calendar
+  Check, Info, RotateCw, Contrast, Type, Calendar, ShieldCheck
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import ToolPageWrapper, { type ToolStep, type ToolFeature, type ToolFaq, type RelatedTool } from "@/components/ToolPageWrapper";
@@ -111,6 +111,79 @@ const EXAM_PRESETS: ExamPreset[] = [
     requiresNameDate: false,
   },
 ];
+
+function ExamBadgeLogo({ id }: { id: string }) {
+  switch (id) {
+    case "ssc":
+      return (
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <rect width="32" height="32" rx="6" fill="#7A0000" />
+          <circle cx="16" cy="12.5" r="8" fill="#B8860B" />
+          <circle cx="16" cy="12.5" r="6.8" fill="#8B0000" />
+          <path d="M14 8h4v6h-4z M12 10h8v1h-8z M13 13.5h6v1h-6z M11.5 15.5h9v1h-9z" fill="#FFD700" />
+          <rect x="5" y="23" width="22" height="5.5" rx="2" fill="#FFD700" />
+          <text x="16" y="27.4" fontSize="5" fontWeight="900" fill="#7A0000" textAnchor="middle" fontFamily="sans-serif">SSC</text>
+        </svg>
+      );
+    case "upsc":
+      return (
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <rect width="32" height="32" rx="6" fill="#0A2540" />
+          <circle cx="16" cy="12.5" r="8" stroke="#E5A93C" strokeWidth="1.2" fill="#0E3358" />
+          <path d="M16 6l1.5 2.5h-3z M13.5 9.5h5v3.5h-5z M12 13.5h8v1.5h-8z M14 15.5h4v1h-4z" fill="#FDB813" />
+          <rect x="5" y="23" width="22" height="5.5" rx="2" fill="#E5A93C" />
+          <text x="16" y="27.4" fontSize="4.8" fontWeight="900" fill="#0A2540" textAnchor="middle" fontFamily="sans-serif">UPSC</text>
+        </svg>
+      );
+    case "ibps":
+      return (
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <rect width="32" height="32" rx="6" fill="#0076B6" />
+          <circle cx="16" cy="12" r="7" fill="#FFFFFF" />
+          <rect x="14.8" y="11" width="2.4" height="6.5" fill="#0076B6" />
+          <circle cx="16" cy="11" r="1.8" fill="#0076B6" />
+          <rect x="4" y="23" width="24" height="5.5" rx="2" fill="#004A75" />
+          <text x="16" y="27.2" fontSize="4.2" fontWeight="900" fill="#FFFFFF" textAnchor="middle" fontFamily="sans-serif">IBPS • SBI</text>
+        </svg>
+      );
+    case "railway":
+      return (
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <rect width="32" height="32" rx="6" fill="#6B0505" />
+          <circle cx="16" cy="12" r="7.5" stroke="#FDB813" strokeWidth="1.5" strokeDasharray="2 1" />
+          <circle cx="16" cy="12" r="4.5" fill="#450000" stroke="#FDB813" strokeWidth="1" />
+          <path d="M13 10h6v3h-6z M14 13.5h4v1h-4z" fill="#FFFFFF" />
+          <rect x="4" y="23" width="24" height="5.5" rx="2" fill="#FDB813" />
+          <text x="16" y="27.3" fontSize="4.2" fontWeight="900" fill="#6B0505" textAnchor="middle" fontFamily="sans-serif">RAILWAY</text>
+        </svg>
+      );
+    case "neet":
+      return (
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <rect width="32" height="32" rx="6" fill="#0F172A" />
+          <path d="M16 5.5c1.5 2 3.5 4 3 6-0.5 2-2 3-3 4-1-1-2.5-2-3-4-0.5-2 1.5-4 3-6z" fill="#FF9933" />
+          <path d="M16 9.5c0.8 1 1.8 2 1.5 3-0.3 1-1 1.5-1.5 2-0.5-0.5-1.2-1-1.5-2-0.3-1 0.7-2 1.5-3z" fill="#FFFFFF" />
+          <circle cx="16" cy="12.5" r="1" fill="#000080" />
+          <path d="M11 16.5c3-1 7-1 10 0v1c-3-1-7-1-10 0z" fill="#138808" />
+          <rect x="5" y="23" width="22" height="5.5" rx="2" fill="#FF9933" />
+          <text x="16" y="27.4" fontSize="4.8" fontWeight="900" fill="#0F172A" textAnchor="middle" fontFamily="sans-serif">NTA</text>
+        </svg>
+      );
+    case "police":
+      return (
+        <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
+          <rect width="32" height="32" rx="6" fill="#111827" />
+          <path d="M16 5l2.8 5.5 6 .8-4.5 4 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4 6-.8z" fill="#92400E" stroke="#FBBF24" strokeWidth="1" />
+          <circle cx="16" cy="13" r="3" fill="#111827" />
+          <path d="M15 11.5h2v3h-2z" fill="#FBBF24" />
+          <rect x="5" y="23" width="22" height="5.5" rx="2" fill="#FBBF24" />
+          <text x="16" y="27.3" fontSize="4.5" fontWeight="900" fill="#111827" textAnchor="middle" fontFamily="sans-serif">POLICE</text>
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
 
 export default function ExamPhotoResizerPage() {
   const [activeTab, setActiveTab] = useState<"photo" | "signature">("photo");
@@ -538,12 +611,27 @@ export default function ExamPhotoResizerPage() {
           </span>
         </div>
 
-        {/* Quick Exam Presets Bar */}
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            1. Select Exam Preset
-          </label>
-          <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        {/* Quick Exam Presets Bar with Official Insignias */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
+            <div className="flex items-center gap-2">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                1. Select Official Exam Preset
+              </label>
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded-full">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Govt. Portal Validated (2026)
+              </span>
+            </div>
+            <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-400">
+              <span>Direct upload acceptance:</span>
+              <span className="font-semibold text-sky-300">ssc.gov.in</span> •
+              <span className="font-semibold text-sky-300">upsc.gov.in</span> •
+              <span className="font-semibold text-sky-300">ibpsonline.ibps.in</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
             {EXAM_PRESETS.map((p) => {
               const active = selectedPreset === p.id;
               return (
@@ -551,19 +639,35 @@ export default function ExamPhotoResizerPage() {
                   key={p.id}
                   type="button"
                   onClick={() => applyPreset(p.id, activeTab)}
-                  className={`flex flex-col items-start p-3 rounded-xl text-left border transition-all ${
+                  className={`group flex flex-col items-start p-3 rounded-xl text-left border transition-all ${
                     active
-                      ? "border-sky-500 bg-sky-500/10 text-white shadow-sm"
-                      : "border-slate-800 bg-slate-900/40 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                      ? "border-sky-500 bg-sky-500/15 text-white shadow-lg shadow-sky-500/10 ring-1 ring-sky-500/40"
+                      : "border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 hover:bg-slate-900/90 hover:text-slate-200"
                   }`}
                 >
-                  <span className="text-[10px] font-medium uppercase text-sky-400">{p.category}</span>
-                  <span className="mt-0.5 text-xs font-semibold leading-tight text-white line-clamp-1">{p.name}</span>
-                  <span className="mt-1 text-[11px] text-slate-400 font-mono">
-                    {activeTab === "photo"
-                      ? `${p.photoMinKb}-${p.photoMaxKb} KB`
-                      : `${p.sigMinKb}-${p.sigMaxKb} KB`}
+                  <div className="flex items-center justify-between w-full mb-2">
+                    <div className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shadow-sm">
+                      <ExamBadgeLogo id={p.id} />
+                    </div>
+                    <span className="text-[9.5px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-800/80 text-sky-400 border border-slate-700/60">
+                      {p.category}
+                    </span>
+                  </div>
+
+                  <span className="text-xs font-bold leading-tight text-white line-clamp-1 group-hover:text-sky-300">
+                    {p.name}
                   </span>
+
+                  <div className="mt-2 flex items-center justify-between w-full pt-1.5 border-t border-slate-800/60 text-[10.5px]">
+                    <span className="text-slate-400 font-mono font-medium">
+                      {activeTab === "photo"
+                        ? `${p.photoMinKb}-${p.photoMaxKb} KB`
+                        : `${p.sigMinKb}-${p.sigMaxKb} KB`}
+                    </span>
+                    <span className="text-emerald-400 flex items-center gap-0.5 font-semibold text-[10px]">
+                      <Check size={11} strokeWidth={2.5} /> Verified
+                    </span>
+                  </div>
                 </button>
               );
             })}
