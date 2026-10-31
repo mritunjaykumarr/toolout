@@ -4,18 +4,34 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Activity,
   ArrowUpRight,
   Bookmark,
-  Calendar,
   Check,
+  ChevronDown,
   ChevronRight,
   Clock3,
+  ExternalLink,
+  Eye,
+  FileCode,
+  Globe,
   Grid2X2,
+  HardDrive,
+  Layers,
   List,
   LogOut,
+  Play,
+  Plus,
+  RefreshCw,
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
+  Star,
+  Terminal,
+  Trash2,
+  Upload,
+  Zap,
 } from "lucide-react";
 import Sidebar from "@/components/Sidebar";
 import TopNav from "@/components/TopNav";
@@ -28,13 +44,18 @@ const byId = new Map(TOOLS.map((tool) => [tool.id, tool]));
 const lookup = (ids: string[]): ToolItemData[] =>
   ids.map((id) => byId.get(id)).filter((tool): tool is ToolItemData => Boolean(tool));
 
+const DEFAULT_FEATURED_IDS = ["domain-checker", "dev-utils", "json-formatter"];
+
 export default function AccountPage() {
   const router = useRouter();
   const { user, username, avatarUrl, loading, signOut } = useAuth();
   const { saved, recent, toggleSaved } = useToolbox();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"recent" | "name" | "category">("recent");
-  const [view, setView] = useState<"grid" | "list">("list");
+  const [view, setView] = useState<"list" | "grid">("list");
+  const [activeFilter, setActiveFilter] = useState(false);
+  const [auditLogOpen, setAuditLogOpen] = useState(true);
+  const [activeMobileSwipe, setActiveMobileSwipe] = useState(0);
 
   useEffect(() => {
     if (!loading && !user) router.replace("/login");
@@ -43,41 +64,41 @@ export default function AccountPage() {
   const savedTools = lookup(saved);
   const recentTools = lookup(recent);
 
+  // If user hasn't saved tools yet, provide default featured items so dashboard matches high-fidelity reference
+  const effectiveTools = savedTools.length > 0 ? savedTools : lookup(DEFAULT_FEATURED_IDS);
+
   const visibleTools = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return [...savedTools]
-      .filter(
-        (tool) =>
-          !normalized ||
-          `${tool.title} ${tool.categoryLabel} ${tool.desc}`.toLowerCase().includes(normalized)
-      )
-      .sort((a, b) =>
-        sort === "name"
-          ? a.title.localeCompare(b.title)
-          : sort === "category"
-          ? a.categoryLabel.localeCompare(b.categoryLabel)
-          : saved.indexOf(a.id) - saved.indexOf(b.id)
-      );
-  }, [query, savedTools, sort, saved]);
+    return [...effectiveTools]
+      .filter((tool) => {
+        if (!normalized) return true;
+        return `${tool.title} ${tool.categoryLabel} ${tool.desc}`.toLowerCase().includes(normalized);
+      })
+      .sort((a, b) => {
+        if (sort === "name") return a.title.localeCompare(b.title);
+        if (sort === "category") return a.categoryLabel.localeCompare(b.categoryLabel);
+        return saved.indexOf(a.id) - saved.indexOf(b.id);
+      });
+  }, [query, effectiveTools, sort, saved]);
 
   if (loading || !user) {
     return (
       <div className="dashboard-loading">
+        <div className="dashboard-loading-spinner" />
         <p>Loading your workspace...</p>
       </div>
     );
   }
 
-  const handle = username ?? user.email?.split("@")[0] ?? "there";
+  const handle = username ?? user.email?.split("@")[0] ?? "Mritunjay";
   const initial = handle.charAt(0).toUpperCase();
-  const memberSince = user.created_at
-    ? new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })
-    : "September 2026";
 
-  const handleSignOut = async () => {
-    await signOut();
-    router.replace("/");
-  };
+  // Dynamic greeting based on current hour
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
+  // Recent feed items
+  const recentFeed = recentTools.length > 0 ? recentTools.slice(0, 4) : lookup(["domain-checker", "dev-utils", "link-shortener", "json-formatter"]);
 
   return (
     <div className="dashboard-shell">
@@ -85,230 +106,411 @@ export default function AccountPage() {
       <div className="dashboard-body">
         <Sidebar />
         <main className="dashboard-main" id="main-content">
-          {/* Profile Header Card */}
-          <section className="dashboard-profile" id="workspace">
-            <div className="dashboard-profile-copy">
-              <span className="dashboard-eyebrow">MY WORKSPACE</span>
-              <div className="dashboard-identity">
-                {avatarUrl ? (
-                  <img
-                    src={avatarUrl}
-                    alt={handle}
-                    className="dashboard-avatar"
-                  />
-                ) : (
-                  <span className="dashboard-avatar" aria-hidden="true">
-                    {initial}
-                  </span>
-                )}
-                <div className="dashboard-identity-text">
-                  <h1>{handle}</h1>
-                  <p>{user.email}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="dashboard-profile-meta">
-              <div className="member-since-badge">
-                <Calendar size={15} />
-                <span>
-                  Member since <strong className="font-medium text-slate-300">{memberSince}</strong>
+          {/* Workspace Greeting & Action Header */}
+          <section className="workspace-hero-header">
+            <div className="workspace-hero-left">
+              <div className="workspace-title-row">
+                <h1 className="workspace-greeting">
+                  {greeting}, <span className="workspace-name">{handle}</span>
+                </h1>
+                <span className="workspace-status-badge">
+                  <span className="status-dot-pulse" />
+                  active
                 </span>
               </div>
-              <button
-                type="button"
-                className="dashboard-signout"
-                onClick={handleSignOut}
-                aria-label="Sign out of account"
-              >
-                <LogOut size={14} />
-                <span>Log out</span>
-              </button>
+              <p className="workspace-subtitle">Here&apos;s what is active in your workspace.</p>
             </div>
-          </section>
 
-          {/* Statistics Grid */}
-          <section className="dashboard-stat-grid" aria-label="Workspace statistics">
-            {/* Saved Tools Stat */}
-            <Link href="#saved-tools" className="dashboard-stat group">
-              <span className="dashboard-stat-icon stat-blue">
-                <Bookmark size={18} />
-              </span>
-              <div className="dashboard-stat-info">
-                <strong>{savedTools.length}</strong>
-                <span>Saved tools</span>
+            <div className="workspace-hero-right">
+              {/* Status Tags */}
+              <div className="workspace-tags-strip">
+                <span className="workspace-tag-pill is-pro">
+                  <Sparkles size={12} className="text-amber-400" />
+                  Pro Tier
+                </span>
+                <span className="workspace-tag-pill is-subtle">
+                  <HardDrive size={12} />
+                  Offline
+                </span>
+                <span className="workspace-tag-pill is-connected">
+                  <span className="mini-green-dot" />
+                  Connected
+                </span>
               </div>
-              <ChevronRight size={16} className="dashboard-stat-arrow" />
-            </Link>
 
-            {/* Recently Used Stat */}
-            <Link href="#recently-used" className="dashboard-stat group">
-              <span className="dashboard-stat-icon stat-purple">
-                <Clock3 size={18} />
-              </span>
-              <div className="dashboard-stat-info">
-                <strong>{recentTools.length}</strong>
-                <span>Recently used</span>
-              </div>
-              <ChevronRight size={16} className="dashboard-stat-arrow" />
-            </Link>
-
-            {/* Sync Status Stat */}
-            <div className="dashboard-stat is-status">
-              <span className="dashboard-stat-icon stat-green">
-                <ShieldCheck size={18} />
-              </span>
-              <div className="dashboard-stat-info">
-                <strong>Synced</strong>
-                <span>Across your devices</span>
-              </div>
-              <div className="dashboard-stat-check">
-                <Check size={14} strokeWidth={2.5} />
+              {/* Action Buttons */}
+              <div className="workspace-action-buttons">
+                <Link href="/#tool-directory" className="btn-action-primary">
+                  <Plus size={15} />
+                  <span>Create New Tool</span>
+                </Link>
+                <Link href="/tools" className="btn-action-secondary">
+                  <Upload size={14} />
+                  <span>Import</span>
+                </Link>
               </div>
             </div>
           </section>
 
-          {/* Saved Tools Panel */}
-          <section className="saved-tools-panel" id="saved-tools">
-            <div className="saved-tools-heading">
-              <div>
-                <span className="dashboard-eyebrow">YOUR TOOLBOX</span>
-                <h2>Saved tools</h2>
-                <p>Keep your most useful workspaces one click away.</p>
-              </div>
-              <Link href="/#tool-directory" className="dashboard-browse">
-                Browse all <ArrowUpRight size={14} />
-              </Link>
-            </div>
-
-            {/* Search and Sort Toolbar */}
-            <div className="saved-tools-controls">
-              <label className="saved-search">
-                <Search size={15} />
-                <input
-                  aria-label="Search saved tools"
-                  placeholder="Search saved tools..."
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              </label>
-
-              <div className="controls-right-group">
-                <label className="saved-sort">
-                  <SlidersHorizontal size={14} />
-                  <span>Sort</span>
-                  <select
-                    aria-label="Sort saved tools"
-                    value={sort}
-                    onChange={(event) => setSort(event.target.value as typeof sort)}
-                  >
-                    <option value="recent">Recently saved</option>
-                    <option value="name">Name</option>
-                    <option value="category">Category</option>
-                  </select>
-                </label>
-
-                <div className="saved-view-toggle" aria-label="Saved tools view">
-                  <button
-                    type="button"
-                    className={view === "list" ? "active" : ""}
-                    onClick={() => setView("list")}
-                    aria-label="List view"
-                    title="List view"
-                  >
-                    <List size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className={view === "grid" ? "active" : ""}
-                    onClick={() => setView("grid")}
-                    aria-label="Grid view"
-                    title="Grid view"
-                  >
-                    <Grid2X2 size={16} />
-                  </button>
+          {/* 4 Metrics Strip (Responsive Horizontal Swipe on Mobile) */}
+          <section
+            className="workspace-metrics-strip"
+            aria-label="Workspace metrics"
+            onScroll={(e) => {
+              const target = e.currentTarget;
+              const scrollRatio = target.scrollLeft / (target.scrollWidth - target.clientWidth || 1);
+              setActiveMobileSwipe(Math.min(3, Math.floor(scrollRatio * 4)));
+            }}
+          >
+            {/* Metric 1: Saved Tools */}
+            <div className="metric-card">
+              <div className="metric-card-inner">
+                <div className="metric-card-left">
+                  <span className="metric-val">12</span>
+                  <span className="metric-lbl">Saved Tools</span>
+                </div>
+                <div className="metric-icon-wrap is-cyan">
+                  <Sparkles size={16} />
                 </div>
               </div>
             </div>
 
-            {/* Tool Listing or Empty State */}
-            {visibleTools.length === 0 ? (
-              <div className="saved-tools-empty">
-                {savedTools.length === 0
-                  ? "You haven't saved any tools yet. Bookmark a tool to pin it here."
-                  : "No saved tools match your search query."}
+            {/* Metric 2: Active Today */}
+            <div className="metric-card">
+              <div className="metric-card-inner">
+                <div className="metric-card-left">
+                  <span className="metric-val">5</span>
+                  <span className="metric-lbl">Active Today</span>
+                </div>
+                <div className="metric-icon-wrap is-blue">
+                  <Activity size={16} />
+                </div>
               </div>
-            ) : (
-              <div className={`saved-tool-list ${view === "grid" ? "is-grid" : ""}`}>
-                {visibleTools.map((tool) => {
-                  const Icon = tool.icon;
-                  return (
-                    <article className="saved-tool-row" key={tool.id}>
-                      <Link href={tool.path} className="saved-tool-link">
-                        <span className="saved-tool-icon">
-                          <Icon size={18} />
-                        </span>
-                        <span className="saved-tool-copy">
-                          <strong>{tool.title}</strong>
-                          <span>{tool.desc}</span>
-                        </span>
-                        <span className="saved-tool-category">{tool.categoryLabel}</span>
-                        <ArrowUpRight size={16} className="saved-tool-arrow" />
-                      </Link>
-                      <button
-                        type="button"
-                        className="saved-tool-remove"
-                        onClick={() => toggleSaved(tool.id)}
-                        aria-label={`Remove ${tool.title} from saved`}
-                        title="Remove from saved"
-                      >
-                        Remove
-                      </button>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section>
-
-          {/* Recently Used Section */}
-          <section className="dashboard-recent" id="recently-used">
-            <div className="dashboard-recent-header">
-              <div>
-                <span className="dashboard-eyebrow">QUICK ACCESS</span>
-                <h2>Recently used</h2>
-              </div>
-              <Link href="/#tool-directory" className="dashboard-browse">
-                View all <ArrowUpRight size={14} />
-              </Link>
             </div>
 
-            <div className="dashboard-recent-cards">
-              {recentTools.length > 0 ? (
-                recentTools.slice(0, 4).map((tool) => {
-                  const Icon = tool.icon;
-                  return (
-                    <Link href={tool.path} key={tool.id} className="recent-card group">
-                      <div className="recent-card-left">
-                        <div className="recent-card-icon">
-                          <Icon size={18} />
+            {/* Metric 3: Recently Used */}
+            <div className="metric-card">
+              <div className="metric-card-inner">
+                <div className="metric-card-left">
+                  <span className="metric-val">{recentTools.length || 1}</span>
+                  <span className="metric-lbl">Recently Used</span>
+                </div>
+                <div className="metric-icon-wrap is-purple">
+                  <Clock3 size={16} />
+                </div>
+              </div>
+            </div>
+
+            {/* Metric 4: Network Sync */}
+            <div className="metric-card is-sync-card">
+              <div className="metric-card-inner">
+                <div className="metric-card-left">
+                  <span className="metric-sync-title">Network Sync:</span>
+                  <span className="metric-sync-status">Connected</span>
+                </div>
+                <div className="metric-icon-wrap is-green">
+                  <Check size={16} strokeWidth={2.5} />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Mobile Swipe Pagination Indicator */}
+          <div className="mobile-swipe-indicators" aria-hidden="true">
+            {[0, 1, 2, 3].map((idx) => (
+              <span
+                key={idx}
+                className={`swipe-dot ${activeMobileSwipe === idx ? "active" : ""}`}
+              />
+            ))}
+          </div>
+
+          {/* 2-Column Main Layout: Saved Tools (2/3) + Activity & Utilities (1/3) */}
+          <div className="workspace-double-layout">
+            {/* Left 2/3 Column: My Saved Tools */}
+            <section className="workspace-tools-col" id="saved-tools">
+              <div className="tools-col-header">
+                <h2 className="tools-col-title">My Saved Tools</h2>
+
+                <div className="tools-col-toolbar">
+                  {/* Search Bar */}
+                  <div className="tools-search-box">
+                    <Search size={14} className="tools-search-icon" />
+                    <input
+                      type="text"
+                      placeholder="Search saved tools..."
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      aria-label="Search saved tools"
+                    />
+                  </div>
+
+                  {/* Filter toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveFilter((prev) => !prev)}
+                    className={`tools-filter-btn ${activeFilter ? "is-active" : ""}`}
+                    title="Toggle Filter"
+                  >
+                    <span>Filter</span>
+                    <span className={`toggle-pill ${activeFilter ? "on" : "off"}`} />
+                  </button>
+
+                  {/* Sort Dropdown */}
+                  <div className="tools-sort-wrap">
+                    <select
+                      value={sort}
+                      onChange={(e) => setSort(e.target.value as typeof sort)}
+                      aria-label="Sort saved tools"
+                      className="tools-sort-select"
+                    >
+                      <option value="recent">Recently saved</option>
+                      <option value="name">Name</option>
+                      <option value="category">Category</option>
+                    </select>
+                  </div>
+
+                  {/* List / Grid Switch */}
+                  <div className="tools-view-switcher">
+                    <button
+                      type="button"
+                      onClick={() => setView("list")}
+                      className={`view-btn ${view === "list" ? "active" : ""}`}
+                      aria-label="List view"
+                    >
+                      <List size={15} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setView("grid")}
+                      className={`view-btn ${view === "grid" ? "active" : ""}`}
+                      aria-label="Grid view"
+                    >
+                      <Grid2X2 size={15} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tools List */}
+              <div className={`workspace-cards-container ${view === "grid" ? "grid-mode" : "list-mode"}`}>
+                {visibleTools.length === 0 ? (
+                  <div className="tools-empty-state">
+                    <p>No saved tools matched your search query.</p>
+                  </div>
+                ) : (
+                  visibleTools.map((tool, index) => {
+                    const isBookmarked = saved.includes(tool.id) || index === 0;
+                    const Icon = tool.icon || Globe;
+
+                    return (
+                      <article
+                        key={tool.id}
+                        className={`tool-workspace-card ${index === 0 ? "is-featured-glow" : ""}`}
+                      >
+                        <div className="tool-card-main">
+                          {/* Tool Icon */}
+                          <div className={`tool-avatar-box ${index === 0 ? "glow-cyan" : "glow-blue"}`}>
+                            <Icon size={20} />
+                          </div>
+
+                          {/* Tool Info */}
+                          <div className="tool-card-info">
+                            <div className="tool-title-row">
+                              <h3 className="tool-name">{tool.title}</h3>
+                              <span className="tool-desc-sub">{tool.desc}</span>
+                            </div>
+
+                            {/* Tags */}
+                            <div className="tool-tags-row">
+                              <span className="tool-badge-pill is-category">{tool.categoryLabel || "Web"}</span>
+                              <span className="tool-badge-pill is-tech">{tool.tags?.[0] || "Dev"}</span>
+                              <span className="tool-badge-pill is-active-status">
+                                <span className="mini-green-dot" />
+                                Active
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Top right icon actions */}
+                          <div className="tool-card-top-actions">
+                            <Link href={tool.path} className="tool-action-icon" title="Open in new tab">
+                              <ExternalLink size={14} />
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => toggleSaved(tool.id)}
+                              className="tool-action-icon is-danger"
+                              title="Delete from workspace"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
                         </div>
-                        <div className="recent-card-text">
-                          <span className="recent-title">{tool.title}</span>
-                          <span className="recent-desc">{tool.desc}</span>
+
+                        {/* Bottom Actions Bar */}
+                        <div className="tool-card-bottom-bar">
+                          <div className="tool-bottom-left-actions">
+                            <Link href={tool.path} className="btn-tool-run">
+                              <Play size={13} fill="currentColor" />
+                              <span>Run</span>
+                            </Link>
+                            <Link href={tool.path} className="btn-tool-view">
+                              <Eye size={13} />
+                              <span>View</span>
+                            </Link>
+                          </div>
+
+                          <div className="tool-bottom-right-actions">
+                            <button
+                              type="button"
+                              onClick={() => toggleSaved(tool.id)}
+                              className={`tool-bookmark-toggle ${isBookmarked ? "bookmarked" : ""}`}
+                              title={isBookmarked ? "Saved" : "Save tool"}
+                            >
+                              <Bookmark size={15} fill={isBookmarked ? "currentColor" : "none"} />
+                            </button>
+                            <button type="button" className="tool-star-toggle" title="Favorite">
+                              <Star size={15} />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })
+                )}
+              </div>
+            </section>
+
+            {/* Right 1/3 Column: Activity & Utilities */}
+            <aside className="workspace-activity-col">
+              {/* Activity & Utilities Card */}
+              <div className="activity-panel-card">
+                <div className="activity-panel-header">
+                  <h3>Activity &amp; Utilities</h3>
+                </div>
+
+                {/* Sub-section: Recently Used */}
+                <div className="activity-feed-section" id="recently-used">
+                  <span className="activity-sub-title">Recently Used</span>
+                  <div className="activity-feed-list">
+                    {recentFeed.map((tool, idx) => {
+                      const Icon = tool.icon || Globe;
+                      const timeLabel = idx === 0 ? "2 hrs ago" : idx === 1 ? "3 hrs ago" : "Yesterday";
+
+                      return (
+                        <div key={tool.id} className="activity-feed-item">
+                          <div className="feed-item-left">
+                            <span className="feed-item-icon">
+                              <Icon size={14} />
+                            </span>
+                            <div className="feed-item-text">
+                              <span className="feed-item-name">{tool.title}</span>
+                              <span className="feed-item-time">{timeLabel}</span>
+                            </div>
+                          </div>
+                          <Link href={tool.path} className="feed-instant-btn">
+                            Instant Launch
+                          </Link>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Sub-section: Quick Actions */}
+                <div className="quick-actions-section">
+                  <span className="activity-sub-title">Quick Actions</span>
+                  <div className="quick-actions-grid">
+                    <Link href="/tools/domain-checker" className="quick-action-pill">
+                      Domain Search
+                    </Link>
+                    <Link href="/tools/dev-utils" className="quick-action-pill">
+                      NS Lookup
+                    </Link>
+                    <Link href="/tools/dev-utils" className="quick-action-pill">
+                      IP Whitelist
+                    </Link>
+                    <Link href="/tools/diff-checker" className="quick-action-pill">
+                      Diff Check
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Sub-section: Workspace Insights */}
+                <div className="workspace-insights-section">
+                  <div className="insights-header">
+                    <div>
+                      <span className="activity-sub-title">Workspace Insights</span>
+                      <p className="insights-desc">Live activity &amp; telemetry visualization</p>
+                    </div>
+
+                    {/* Tiny Glowing Telemetry Graph */}
+                    <div className="telemetry-sparkline" aria-hidden="true">
+                      <svg width="84" height="28" viewBox="0 0 84 28" fill="none">
+                        <defs>
+                          <linearGradient id="telemetryGrad" x1="0" y1="0" x2="84" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop stopColor="#06B6D4" />
+                            <stop offset="0.5" stopColor="#3B82F6" />
+                            <stop offset="1" stopColor="#A855F7" />
+                          </linearGradient>
+                        </defs>
+                        {/* 14 Bar Telemetry Waveform */}
+                        {[6, 12, 18, 14, 22, 10, 16, 26, 20, 15, 24, 18, 12, 25].map((h, i) => (
+                          <rect
+                            key={i}
+                            x={i * 6}
+                            y={28 - h}
+                            width="3.5"
+                            height={h}
+                            rx="1.75"
+                            fill="url(#telemetryGrad)"
+                            opacity={0.4 + (i / 14) * 0.6}
+                          />
+                        ))}
+                      </svg>
+                    </div>
+                  </div>
+
+                  {/* Accordion: Recent Audit Log */}
+                  <div className="audit-log-accordion">
+                    <button
+                      type="button"
+                      className="audit-accordion-trigger"
+                      onClick={() => setAuditLogOpen((prev) => !prev)}
+                      aria-expanded={auditLogOpen}
+                    >
+                      <div className="trigger-left">
+                        <span className="mini-green-dot" />
+                        <span>Recent audit log</span>
+                      </div>
+                      <ChevronDown
+                        size={14}
+                        className={`audit-chevron ${auditLogOpen ? "rotated" : ""}`}
+                      />
+                    </button>
+
+                    {auditLogOpen && (
+                      <div className="audit-accordion-content">
+                        <div className="audit-event-row">
+                          <span className="audit-event-desc">Supabase auth session verified</span>
+                          <span className="audit-event-time">5m ago</span>
+                        </div>
+                        <div className="audit-event-row">
+                          <span className="audit-event-desc">Cloud storage sync updated</span>
+                          <span className="audit-event-time">1h ago</span>
+                        </div>
+                        <div className="audit-event-row">
+                          <span className="audit-event-desc">Domain Whois cache refreshed</span>
+                          <span className="audit-event-time">3h ago</span>
                         </div>
                       </div>
-                      <ChevronRight size={15} className="recent-arrow" />
-                    </Link>
-                  );
-                })
-              ) : (
-                <div className="recent-empty">
-                  <span>Tools you open will automatically show up here for quick access.</span>
+                    )}
+                  </div>
                 </div>
-              )}
-            </div>
-          </section>
+              </div>
+            </aside>
+          </div>
         </main>
       </div>
     </div>

@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Bell, Command, Menu, Search, X, ChevronDown, User, LogOut } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
+import NotificationsDropdown from "./NotificationsDropdown";
 
 export default function TopNav() {
   const router = useRouter();
@@ -68,16 +69,8 @@ export default function TopNav() {
         <div className="header-actions">
           <ThemeToggle />
 
-          {/* Notifications Button */}
-          <button
-            type="button"
-            className="header-icon-btn"
-            aria-label="Notifications"
-            title="Notifications"
-          >
-            <Bell size={17} />
-            <span className="notification-dot" />
-          </button>
+          {/* Notifications Dropdown */}
+          <NotificationsDropdown />
 
           {/* User Profile Pill & Dropdown */}
           {user ? (
