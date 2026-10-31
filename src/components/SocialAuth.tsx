@@ -9,12 +9,12 @@ interface SocialAuthProps {
   next?: string;
 }
 
-type OAuthProvider = "google" | "github" | "twitter" | "linkedin_oidc" | "facebook";
+type OAuthProvider = "google" | "github" | "x" | "linkedin_oidc" | "facebook";
 
 const PROVIDER_NAMES: Record<OAuthProvider, string> = {
   google: "Google",
   github: "GitHub",
-  twitter: "X (Twitter)",
+  x: "X (Twitter)",
   linkedin_oidc: "LinkedIn",
   facebook: "Facebook",
 };
@@ -65,6 +65,31 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
               return;
             }
             window.location.assign(fallbackData.url);
+            return;
+          }
+        }
+
+        // Fallback for Twitter (OAuth 1.0 vs 2.0)
+        if (provider === "x" && error.message?.toLowerCase().includes("provider")) {
+          const { data: fbData, error: fbErr } = await supabase.auth.signInWithOAuth({
+            provider: "twitter" as any,
+            options: { redirectTo, skipBrowserRedirect: true },
+          });
+
+          if (fbErr) {
+            setErrorMsg(fbErr.message);
+            setLoadingProvider(null);
+            return;
+          }
+
+          if (fbData?.url) {
+            const check = await checkOAuthProviderAction(fbData.url, "X (Twitter)");
+            if (!check.ok) {
+              setErrorMsg(check.error || "X (Twitter) authentication is not enabled.");
+              setLoadingProvider(null);
+              return;
+            }
+            window.location.assign(fbData.url);
             return;
           }
         }
@@ -162,12 +187,12 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
         {/* X / Twitter */}
         <button
           type="button"
-          onClick={() => handleOAuth("twitter")}
+          onClick={() => handleOAuth("x")}
           disabled={loadingProvider !== null}
           className="social-auth-btn"
           title="Continue with X"
         >
-          {loadingProvider === "twitter" ? (
+          {loadingProvider === "x" ? (
             <Loader2 size={16} className="auth-spin" />
           ) : (
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

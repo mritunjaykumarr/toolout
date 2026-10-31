@@ -19,6 +19,13 @@ export async function checkOAuthProviderAction(
 
     // 302/303 redirect indicates provider is valid and configured
     if (res.status === 302 || res.status === 303 || res.status === 307 || res.status === 308) {
+      const location = res.headers.get("location");
+      if (location === "/" || location === "" || !location) {
+        return {
+          ok: false,
+          error: `${providerDisplayName} configuration returned an invalid redirect. Please verify your OAuth 2.0 Client credentials.`,
+        };
+      }
       return { ok: true, redirectUrl: authUrl };
     }
 
@@ -43,4 +50,3 @@ export async function checkOAuthProviderAction(
     return { ok: true, redirectUrl: authUrl };
   }
 }
-
