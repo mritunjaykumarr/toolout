@@ -3,12 +3,21 @@
 import { useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Loader2 } from "lucide-react";
+import { checkOAuthProviderAction } from "@/app/actions/oauth";
 
 interface SocialAuthProps {
   next?: string;
 }
 
 type OAuthProvider = "google" | "github" | "twitter" | "linkedin_oidc" | "facebook";
+
+const PROVIDER_NAMES: Record<OAuthProvider, string> = {
+  google: "Google",
+  github: "GitHub",
+  twitter: "X (Twitter)",
+  linkedin_oidc: "LinkedIn",
+  facebook: "Facebook",
+};
 
 export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
   const [loadingProvider, setLoadingProvider] = useState<OAuthProvider | null>(null);
@@ -22,10 +31,11 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
       const origin = typeof window !== "undefined" ? window.location.origin : "https://www.toolout.online";
       const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(next)}`;
 
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { data, error } = await supabase.auth.signInWithOAuth({
         provider: provider as any,
         options: {
           redirectTo,
+          skipBrowserRedirect: true,
           queryParams: provider === "google" ? {
             access_type: "offline",
             prompt: "consent",
@@ -34,20 +44,49 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
       });
 
       if (error) {
-        // If linkedin_oidc isn't enabled yet, fall back to linkedin legacy provider
+        // Fallback for legacy LinkedIn provider configuration if needed
         if (provider === "linkedin_oidc" && error.message?.toLowerCase().includes("provider")) {
-          const { error: fallbackError } = await supabase.auth.signInWithOAuth({
+          const { data: fallbackData, error: fallbackError } = await supabase.auth.signInWithOAuth({
             provider: "linkedin" as any,
-            options: { redirectTo },
+            options: { redirectTo, skipBrowserRedirect: true },
           });
+
           if (fallbackError) {
             setErrorMsg(fallbackError.message);
             setLoadingProvider(null);
             return;
           }
+
+          if (fallbackData?.url) {
+            const check = await checkOAuthProviderAction(fallbackData.url, "LinkedIn");
+            if (!check.ok) {
+              setErrorMsg(check.error || "LinkedIn authentication is not enabled.");
+              setLoadingProvider(null);
+              return;
+            }
+            window.location.assign(fallbackData.url);
+            return;
+          }
+        }
+
+        setErrorMsg(error.message);
+        setLoadingProvider(null);
+        return;
+      }
+
+      if (data?.url) {
+        // Pre-flight check to prevent raw JSON {"code":400,"error_code":"validation_failed"}
+        const check = await checkOAuthProviderAction(data.url, PROVIDER_NAMES[provider] || provider);
+        if (!check.ok) {
+          setErrorMsg(check.error || `${PROVIDER_NAMES[provider]} is not enabled in Supabase.`);
+          setLoadingProvider(null);
           return;
         }
-        setErrorMsg(error.message);
+
+        // Safe to navigate
+        window.location.assign(data.url);
+      } else {
+        setErrorMsg("Failed to initiate authentication session.");
         setLoadingProvider(null);
       }
     } catch (err: unknown) {
@@ -181,4 +220,3 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
     </div>
   );
 }
-
