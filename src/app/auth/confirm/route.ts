@@ -12,16 +12,29 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const type = searchParams.get("type") as EmailOtpType | null;
   const next = searchParams.get("next") ?? "/account";
+  const provider = searchParams.get("provider");
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+
+  const createSuccessRedirect = () => {
+    const res = NextResponse.redirect(new URL(safeNext, origin));
+    if (provider) {
+      res.cookies.set("toolout_active_auth_provider", provider, {
+        path: "/",
+        maxAge: 31536000,
+        sameSite: "lax",
+      });
+    }
+    return res;
+  };
 
   const supabase = await createSupabaseServerClient();
   if (code) {
     // Supabase's standard ConfirmationURL uses PKCE and appends a one-time code.
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(safeNext, origin));
+    if (!error) return createSuccessRedirect();
   } else if (tokenHash && type) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
-    if (!error) return NextResponse.redirect(new URL(safeNext, origin));
+    if (!error) return createSuccessRedirect();
   }
   return NextResponse.redirect(new URL("/login?error=link", origin));
 }

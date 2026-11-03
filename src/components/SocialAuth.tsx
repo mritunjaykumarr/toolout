@@ -27,9 +27,26 @@ export default function SocialAuth({ next = "/account" }: SocialAuthProps) {
     try {
       setLoadingProvider(provider);
       setErrorMsg(null);
+
+      const norm =
+        provider === "linkedin_oidc"
+          ? "linkedin"
+          : provider === "x"
+          ? "x"
+          : provider;
+
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.setItem("toolout_active_auth_provider", norm);
+          document.cookie = `toolout_active_auth_provider=${norm}; path=/; max-age=31536000; SameSite=Lax`;
+        } catch {
+          // ignore
+        }
+      }
+
       const supabase = getSupabaseBrowserClient();
       const origin = typeof window !== "undefined" ? window.location.origin : "https://www.toolout.online";
-      const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(next)}`;
+      const redirectTo = `${origin}/auth/confirm?provider=${encodeURIComponent(norm)}&next=${encodeURIComponent(next)}`;
 
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: provider as any,

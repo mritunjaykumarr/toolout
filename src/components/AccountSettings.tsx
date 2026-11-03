@@ -16,8 +16,8 @@ import {
   User,
 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import { useAuth } from "./AuthProvider";
-import { ProviderBadge, ProviderIcon, PROVIDER_LABELS } from "./AuthProviderIcon";
+import { useAuth, normalizeProviderName } from "./AuthProvider";
+import { ProviderBadge, ProviderIcon, PROVIDER_LABELS, type AuthProviderType } from "./AuthProviderIcon";
 
 const AVATAR_PRESETS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
@@ -28,8 +28,17 @@ const AVATAR_PRESETS = [
 ];
 
 export default function AccountSettings() {
-  const { user, username, avatarUrl, authProvider, refreshUser } = useAuth();
+  const { user, username, avatarUrl, authProvider, setActiveProvider, refreshUser } = useAuth();
   const supabase = getSupabaseBrowserClient();
+
+  const linkedProviders: AuthProviderType[] = Array.from(
+    new Set(
+      (user?.identities || [])
+        .map((id) => normalizeProviderName(id.provider))
+        .concat(authProvider)
+        .filter((p): p is AuthProviderType => Boolean(p) && p !== "email")
+    )
+  );
 
   const currentFullName =
     (user?.user_metadata?.full_name as string) ||
@@ -243,6 +252,26 @@ export default function AccountSettings() {
                   ? "Your account is secured with email and password."
                   : `Your account and profile picture are linked through ${PROVIDER_LABELS[authProvider]}.`}
               </span>
+
+              {linkedProviders.length > 1 && (
+                <div className="provider-switch-row">
+                  <span className="switch-label">Linked sign-in providers:</span>
+                  <div className="provider-switch-buttons">
+                    {linkedProviders.map((lp) => (
+                      <button
+                        key={lp}
+                        type="button"
+                        onClick={() => setActiveProvider(lp)}
+                        className={`provider-switch-btn ${lp === authProvider ? "is-active" : ""}`}
+                        title={`Switch active display to ${PROVIDER_LABELS[lp]}`}
+                      >
+                        <ProviderIcon provider={lp} size={13} />
+                        <span>{PROVIDER_LABELS[lp]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
             <span className="connected-provider-pill">Connected</span>
           </div>
