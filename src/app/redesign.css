@@ -4622,6 +4622,209 @@ html.dark .flow-step.is-active {
   margin-top: 2px;
 }
 
+/* Avatar container with provider badge */
+.header-avatar-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-avatar-provider-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #0d1526;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.header-avatar-provider-badge svg {
+  display: block;
+}
+
+.header-avatar-container-sm {
+  width: 20px;
+  height: 20px;
+}
+
+.header-avatar-wrap-sm {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.header-avatar-wrap-sm .header-avatar-fallback {
+  font-size: 10px;
+}
+
+/* Dropdown user info */
+.dashboard-topnav .dropdown-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dashboard-topnav .dropdown-avatar-container .header-avatar-wrap {
+  width: 36px;
+  height: 36px;
+}
+
+.dashboard-topnav .dropdown-avatar-container .header-avatar-provider-badge {
+  bottom: -2px;
+  right: -2px;
+  border-width: 2px;
+}
+
+.dashboard-topnav .dropdown-user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-topnav .dropdown-provider-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #93c5fd;
+  max-width: 100%;
+}
+
+.dashboard-topnav .dropdown-provider-tag span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mobile user card in navigation drawer */
+.mobile-user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.mobile-user-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mobile-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-user-provider {
+  font-size: 11px;
+  color: #8493a8;
+}
+
+/* Account Settings avatar & provider */
+.avatar-preview-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.avatar-preview-wrapper .settings-avatar-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  border: 2px solid #0d1526;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.connected-provider-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: rgba(13, 21, 38, 0.7);
+  border: 1px solid var(--dash-border);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.connected-provider-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.connected-provider-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.connected-provider-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.connected-provider-sub {
+  font-size: 11.5px;
+  color: #8493a8;
+}
+
+.connected-provider-pill {
+  padding: 3px 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #34d399;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.workspace-tag-pill.is-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
 .dashboard-topnav .dropdown-link {
   display: flex;
   align-items: center;

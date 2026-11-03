@@ -6,12 +6,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Bell, Command, Menu, Search, X, ChevronDown, User, LogOut, Settings } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
+import { ProviderBadge, ProviderIcon, PROVIDER_LABELS } from "./AuthProviderIcon";
 import NotificationsDropdown from "./NotificationsDropdown";
 
 export default function TopNav() {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, username, avatarUrl, signOut } = useAuth();
+  const { user, username, avatarUrl, authProvider, signOut } = useAuth();
   const [query, setQuery] = useState("");
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -80,19 +81,23 @@ export default function TopNav() {
                 onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                 className="header-user-pill"
                 aria-expanded={userDropdownOpen}
+                aria-label={`User account menu for ${displayName}`}
               >
-                <div className="header-avatar-wrap">
-                  {avatarUrl ? (
-                    <img
-                      src={avatarUrl}
-                      alt={displayName}
-                      className="header-avatar-img"
-                    />
-                  ) : (
-                    <div className="header-avatar-fallback">
-                      {displayName.charAt(0).toUpperCase()}
-                    </div>
-                  )}
+                <div className="header-avatar-container">
+                  <div className="header-avatar-wrap">
+                    {avatarUrl ? (
+                      <img
+                        src={avatarUrl}
+                        alt={displayName}
+                        className="header-avatar-img"
+                      />
+                    ) : (
+                      <div className="header-avatar-fallback">
+                        {displayName.charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
+                  <ProviderBadge provider={authProvider} size={13} iconSize={8} />
                 </div>
                 <span className="header-user-name">{displayName}</span>
                 <ChevronDown size={14} className="header-chevron" />
@@ -104,8 +109,32 @@ export default function TopNav() {
                   onMouseLeave={() => setUserDropdownOpen(false)}
                 >
                   <div className="dropdown-user-info">
-                    <p className="dropdown-name">{displayName}</p>
-                    <p className="dropdown-email">{user.email}</p>
+                    <div className="dropdown-user-row">
+                      <div className="header-avatar-container dropdown-avatar-container">
+                        <div className="header-avatar-wrap dropdown-avatar-wrap">
+                          {avatarUrl ? (
+                            <img
+                              src={avatarUrl}
+                              alt={displayName}
+                              className="header-avatar-img"
+                            />
+                          ) : (
+                            <div className="header-avatar-fallback">
+                              {displayName.charAt(0).toUpperCase()}
+                            </div>
+                          )}
+                        </div>
+                        <ProviderBadge provider={authProvider} size={15} iconSize={9} />
+                      </div>
+                      <div className="dropdown-user-details">
+                        <p className="dropdown-name">{displayName}</p>
+                        <p className="dropdown-email">{user.email}</p>
+                      </div>
+                    </div>
+                    <div className="dropdown-provider-tag">
+                      <ProviderIcon provider={authProvider} size={12} />
+                      <span>Signed in with {PROVIDER_LABELS[authProvider]}</span>
+                    </div>
                   </div>
                   <div className="dropdown-links">
                     <Link
@@ -186,6 +215,30 @@ export default function TopNav() {
           </form>
 
           <nav aria-label="Mobile navigation">
+            {user && (
+              <div className="mobile-user-card">
+                <div className="header-avatar-container">
+                  <div className="header-avatar-wrap">
+                    {avatarUrl ? (
+                      <img
+                        src={avatarUrl}
+                        alt={displayName}
+                        className="header-avatar-img"
+                      />
+                    ) : (
+                      <div className="header-avatar-fallback">
+                        {displayName.charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
+                  <ProviderBadge provider={authProvider} size={13} iconSize={8} />
+                </div>
+                <div className="mobile-user-details">
+                  <span className="mobile-user-name">{displayName}</span>
+                  <span className="mobile-user-provider">Signed in via {PROVIDER_LABELS[authProvider]}</span>
+                </div>
+              </div>
+            )}
             <Link href="/account#workspace" onClick={closeMenu}>
               My Workspace <ArrowUpRight size={16} />
             </Link>

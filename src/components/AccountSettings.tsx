@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useAuth } from "./AuthProvider";
+import { ProviderBadge, ProviderIcon, PROVIDER_LABELS } from "./AuthProviderIcon";
 
 const AVATAR_PRESETS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
@@ -27,7 +28,7 @@ const AVATAR_PRESETS = [
 ];
 
 export default function AccountSettings() {
-  const { user, username, avatarUrl, refreshUser } = useAuth();
+  const { user, username, avatarUrl, authProvider, refreshUser } = useAuth();
   const supabase = getSupabaseBrowserClient();
 
   const currentFullName =
@@ -121,12 +122,20 @@ export default function AccountSettings() {
           <p className="settings-card-sub">This picture is shown in the header, workspace, and public tools.</p>
 
           <div className="settings-avatar-row">
-            <div className="avatar-preview-box">
-              {avatar ? (
-                <img src={avatar} alt="Profile preview" className="avatar-preview-img" />
-              ) : (
-                <div className="avatar-preview-fallback">{initial}</div>
-              )}
+            <div className="avatar-preview-wrapper">
+              <div className="avatar-preview-box">
+                {avatar ? (
+                  <img src={avatar} alt="Profile preview" className="avatar-preview-img" />
+                ) : (
+                  <div className="avatar-preview-fallback">{initial}</div>
+                )}
+              </div>
+              <ProviderBadge
+                provider={authProvider}
+                size={22}
+                iconSize={13}
+                className="settings-avatar-badge"
+              />
             </div>
 
             <div className="avatar-actions">
@@ -221,6 +230,22 @@ export default function AccountSettings() {
             </div>
             <span className="field-hint">Email is linked to your authentication provider.</span>
           </label>
+
+          {/* Connected Authentication Provider Card */}
+          <div className="connected-provider-banner">
+            <div className="connected-provider-icon">
+              <ProviderIcon provider={authProvider} size={20} />
+            </div>
+            <div className="connected-provider-text">
+              <span className="connected-provider-title">Authenticated via {PROVIDER_LABELS[authProvider]}</span>
+              <span className="connected-provider-sub">
+                {authProvider === "email"
+                  ? "Your account is secured with email and password."
+                  : `Your account and profile picture are linked through ${PROVIDER_LABELS[authProvider]}.`}
+              </span>
+            </div>
+            <span className="connected-provider-pill">Connected</span>
+          </div>
 
           <label className="settings-field">
             <span className="field-label">Bio / Headline</span>

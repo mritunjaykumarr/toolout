@@ -6,13 +6,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Menu, Search, X, Command, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
+import { ProviderBadge, PROVIDER_LABELS } from "./AuthProviderIcon";
 
 const links = [{ href: "/#tool-directory", label: "All tools" }, { href: "/blog", label: "Blog" }, { href: "/#workflows", label: "Collections" }, { href: "/?category=saved#tool-directory", label: "Saved tools" }, { href: "/about", label: "Our story" }];
 
 export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, username, avatarUrl } = useAuth();
+  const { user, username, avatarUrl, authProvider } = useAuth();
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -34,16 +35,22 @@ export default function Header() {
       <nav className="desktop-navigation" aria-label="Main navigation">{links.map(link => <Link key={link.label} href={link.href}>{link.label}</Link>)}</nav>
       <div className="header-actions"><form onSubmit={submit} className="header-search"><Search size={15} /><input aria-label="Search tools from header" placeholder="Find a tool…" value={query} onChange={event => setQuery(event.target.value)} /></form><ThemeToggle />{user ? (
           <Link className="header-auth is-account" href="/account" aria-label="Your account">
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={username ?? "Account"}
-                className="w-4 h-4 rounded-full object-cover inline-block"
-                style={{ width: 18, height: 18, borderRadius: "50%", objectFit: "cover" }}
-              />
-            ) : (
-              <User size={15} />
-            )}
+            <div className="header-avatar-container header-avatar-container-sm">
+              <div className="header-avatar-wrap header-avatar-wrap-sm">
+                {avatarUrl ? (
+                  <img
+                    src={avatarUrl}
+                    alt={username ?? "Account"}
+                    className="header-avatar-img"
+                  />
+                ) : (
+                  <div className="header-avatar-fallback">
+                    {(username || "A").charAt(0).toUpperCase()}
+                  </div>
+                )}
+              </div>
+              <ProviderBadge provider={authProvider} size={11} iconSize={7} />
+            </div>
             <span>{username ?? "Account"}</span>
           </Link>
         ) : (
@@ -55,14 +62,23 @@ export default function Header() {
     </div>
     <dialog ref={dialog} className="mobile-navigation-dialog" aria-label="Site navigation" onClick={event => { if (event.target === event.currentTarget) closeMenu(); }} onCancel={() => menuButton.current?.focus()}><div className="mobile-menu-inner"><div className="mobile-menu-heading"><span>Find your next tool.</span><button type="button" onClick={closeMenu} aria-label="Close navigation"><X size={22} /></button></div><form onSubmit={submit} className="mobile-search"><Search size={18} /><input aria-label="Search tools on mobile" placeholder="What do you need to do?" value={query} onChange={event => setQuery(event.target.value)} /><button type="submit" aria-label="Search"><ArrowUpRight size={18} /></button></form><nav aria-label="Mobile navigation">{links.map(link => <Link key={link.label} href={link.href} onClick={closeMenu}>{link.label}<ArrowUpRight size={18} /></Link>)}<Link href="/contact" onClick={closeMenu}>Get in touch<ArrowUpRight size={18} /></Link>{user ? (
             <Link href="/account" onClick={closeMenu} className="flex items-center gap-2">
-              {avatarUrl ? (
-                <img
-                  src={avatarUrl}
-                  alt={username ?? "Account"}
-                  style={{ width: 20, height: 20, borderRadius: "50%", objectFit: "cover" }}
-                />
-              ) : null}
-              <span>Your account</span>
+              <div className="header-avatar-container header-avatar-container-sm">
+                <div className="header-avatar-wrap header-avatar-wrap-sm">
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt={username ?? "Account"}
+                      className="header-avatar-img"
+                    />
+                  ) : (
+                    <div className="header-avatar-fallback">
+                      {(username || "A").charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                </div>
+                <ProviderBadge provider={authProvider} size={11} iconSize={7} />
+              </div>
+              <span>Your account ({PROVIDER_LABELS[authProvider]})</span>
               <ArrowUpRight size={18} />
             </Link>
           ) : (

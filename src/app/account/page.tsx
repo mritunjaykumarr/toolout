@@ -40,6 +40,7 @@ import Sidebar from "@/components/Sidebar";
 import TopNav from "@/components/TopNav";
 import AccountSettings from "@/components/AccountSettings";
 import { useAuth } from "@/components/AuthProvider";
+import { ProviderIcon, PROVIDER_LABELS } from "@/components/AuthProviderIcon";
 import { useToolbox } from "@/components/ToolPreferences";
 import { type ToolItemData } from "@/components/ToolCard";
 import { TOOLS } from "@/lib/tools";
@@ -52,7 +53,7 @@ const DEFAULT_FEATURED_IDS = ["domain-checker", "dev-utils", "json-formatter"];
 
 export default function AccountPage() {
   const router = useRouter();
-  const { user, username, avatarUrl, loading, signOut } = useAuth();
+  const { user, username, avatarUrl, authProvider, loading, signOut } = useAuth();
   const { saved, recent, toggleSaved } = useToolbox();
   const [activeTab, setActiveTab] = useState<string>("workspace");
   const [query, setQuery] = useState("");
@@ -187,6 +188,10 @@ export default function AccountPage() {
                 <div className="workspace-hero-right">
                   {/* Status Tags */}
                   <div className="workspace-tags-strip">
+                    <span className="workspace-tag-pill is-provider" title={`Authenticated via ${PROVIDER_LABELS[authProvider]}`}>
+                      <ProviderIcon provider={authProvider} size={13} />
+                      <span>{PROVIDER_LABELS[authProvider]}</span>
+                    </span>
                     <span className="workspace-tag-pill is-pro">
                       <Sparkles size={12} className="text-amber-400" />
                       Pro Tier
