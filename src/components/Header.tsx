@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, Search, X, Command, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
 
-const links = [{ href: "/#tool-directory", label: "All tools" }, { href: "/#workflows", label: "Collections" }, { href: "/?category=saved#tool-directory", label: "Saved tools" }, { href: "/about", label: "Our story" }];
+const links = [{ href: "/#tool-directory", label: "All tools" }, { href: "/blog", label: "Blog" }, { href: "/#workflows", label: "Collections" }, { href: "/?category=saved#tool-directory", label: "Saved tools" }, { href: "/about", label: "Our story" }];
 
 export default function Header() {
   const router = useRouter();

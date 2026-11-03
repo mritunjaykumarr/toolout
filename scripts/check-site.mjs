@@ -36,7 +36,7 @@ const sitemap = await fetchText("/sitemap.xml");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap URLs must be unique");
 assert.ok(!sitemap.includes("<lastmod>"), "Do not invent modification dates");
-const paths = new Set(["/", ...[...expectedLinks].map(link => link.split("?")[0]), "/about", "/contact", "/privacy", "/terms", "/sitemap"]);
+const paths = new Set(["/", "/blog", ...[...expectedLinks].map(link => link.split("?")[0]), "/about", "/contact", "/privacy", "/terms", "/sitemap"]);
 const titles = new Map();
 const descriptions = new Map();
 const internalLinks = new Set();

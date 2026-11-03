@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Command } from "lucide-react";
 const groups = [
   { title: "THE TOOLBOX", links: [{ label: "PDF Editor", href: "/tools/pdf-editor" }, { label: "Resume Builder", href: "/tools/resume-builder" }, { label: "Image Compressor", href: "/tools/image-resizer" }, { label: "All tools", href: "/tools" }] },
-  { title: "A LITTLE MORE", links: [{ label: "Our story", href: "/about" }, { label: "Collections", href: "/#workflows" }, { label: "Saved tools", href: "/?category=saved#tool-directory" }, { label: "Your account", href: "/account" }, { label: "Sitemap", href: "/sitemap" }] },
+  { title: "A LITTLE MORE", links: [{ label: "Blog & Guides", href: "/blog" }, { label: "Our story", href: "/about" }, { label: "Collections", href: "/#workflows" }, { label: "Saved tools", href: "/?category=saved#tool-directory" }, { label: "Your account", href: "/account" }, { label: "Sitemap", href: "/sitemap" }] },
   { title: "HERE TO HELP", links: [{ label: "Contact & feedback", href: "/contact" }, { label: "Privacy policy", href: "/privacy" }, { label: "Terms of use", href: "/terms" }] },
 ];
 export default function Footer() {

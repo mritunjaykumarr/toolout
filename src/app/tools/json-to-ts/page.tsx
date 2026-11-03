@@ -79,7 +79,7 @@ export default function JsonToTsPage() {
 
   return (
     <div className="tool-screen">
-      
+
       {/* Breadcrumb Navigation */}
       <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
         <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
@@ -104,7 +104,7 @@ export default function JsonToTsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         {/* Left Input Pane */}
         <div className="lg:col-span-6 space-y-4">
           <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-6">
@@ -189,3 +189,4 @@ export default function JsonToTsPage() {
     </div>
   );
 }
+
