@@ -163,7 +163,6 @@ export const metadata: Metadata = {
     "distribution": "Global",
     "target": "all",
     "HandheldFriendly": "True",
-    "MobileOptimized": "320",
   },
 };
 
