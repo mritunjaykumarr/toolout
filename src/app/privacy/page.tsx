@@ -32,7 +32,6 @@ export default function PrivacyPage() {
           <li>AI resume features send the input you submit to ToolOut&apos;s API, which may forward it to OpenRouter and the selected model provider. This can include resume text, job descriptions, and instructions.</li>
           <li>Domain lookups send the domain you enter to online lookup services.</li>
           <li>Connecting Gmail uses Google and Firebase authentication. When you send a campaign, recipients and message contents are sent through the Gmail API with your authorization. You can revoke ToolOut&apos;s access in your <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google account connections</a>.</li>
-          <li>The TeraBox tool sends a submitted share link or identifier to ToolOut&apos;s API and external link-resolution services to request file information. Only submit links you are permitted to share with those services.</li>
         </ul>
         <p>Providers apply their own privacy and retention practices. See <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase&apos;s privacy policy</a>, <a href="https://openrouter.ai/privacy" target="_blank" rel="noopener noreferrer">OpenRouter&apos;s privacy policy</a>, and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s privacy policy</a>.</p>
       </section>

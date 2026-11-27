@@ -10,7 +10,7 @@ export const ADSENSE_ENABLED = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true
 export function isAdSupportedPath(pathname: string) {
   return pathname === "/" || (
     pathname.startsWith("/tools/") &&
-    !["/tools/irctc", "/tools/terabox-downloader"].some(
+    !["/tools/irctc"].some(
       path => pathname === path || pathname.startsWith(`${path}/`),
     )
   );

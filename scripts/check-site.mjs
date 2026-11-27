@@ -78,7 +78,7 @@ for (const path of paths) {
 for (const path of internalLinks) {
   if (!paths.has(path)) await fetchResponse(path);
 }
-for (const path of ["/tools/does-not-exist-seo-check", "/does-not-exist-seo-check"]) {
+for (const path of ["/tools/does-not-exist-seo-check", "/does-not-exist-seo-check", "/tools/terabox-downloader"]) {
   const response = await fetch(`${base}${path}`);
   assert.equal(response.status, 404, `${path} must be a real 404`);
 }
