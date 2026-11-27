@@ -144,12 +144,12 @@ export function ToolShell({
         {/* 3. Main Workspace: Two-column grid (Left 55% inputs, Right 45% preview) */}
         <main className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Form & Configuration (7 cols on lg) */}
-          <section className="lg:col-span-7 flex flex-col gap-6" aria-label="Tool configuration">
+          <section className="lg:col-span-7 flex flex-col gap-6 min-w-0 w-full" aria-label="Tool configuration">
             {inputsArea}
           </section>
 
           {/* Right Column: Live Output / Preview & Validation (5 cols on lg) */}
-          <aside className="lg:col-span-5 flex flex-col gap-6 sticky top-24" aria-label="Live preview and results">
+          <aside className="lg:col-span-5 flex flex-col gap-6 static lg:sticky lg:top-24 min-w-0 w-full" aria-label="Live preview and results">
             {previewArea}
           </aside>
         </main>
