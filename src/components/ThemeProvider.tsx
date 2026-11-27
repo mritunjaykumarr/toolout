@@ -1,8 +1,8 @@
 "use client";
 
-import React, { createContext, startTransition, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, startTransition } from "react";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme;
@@ -12,14 +12,15 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-function applyThemeClass(newTheme: Theme) {
+function applyTheme(newTheme: Theme) {
   const root = document.documentElement;
-  if (newTheme === "light") {
-    root.classList.remove("dark");
-    root.classList.add("light");
-  } else {
-    root.classList.remove("light");
+  root.setAttribute("data-theme", newTheme);
+  if (newTheme === "dark") {
     root.classList.add("dark");
+    root.classList.remove("light");
+  } else {
+    root.classList.add("light");
+    root.classList.remove("dark");
   }
 }
 
@@ -28,32 +29,40 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const storedTheme = localStorage.getItem("toolout-theme") as Theme | null;
-      if (storedTheme === "light" || storedTheme === "dark") {
-        startTransition(() => setThemeState(storedTheme));
-        applyThemeClass(storedTheme);
+      const stored = localStorage.getItem("toolout-theme") as Theme | null;
+      if (stored === "dark" || stored === "light") {
+        startTransition(() => setThemeState(stored));
+        applyTheme(stored);
       } else {
-        startTransition(() => setThemeState("light"));
-        applyThemeClass("light");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const initialTheme: Theme = prefersDark ? "dark" : "light";
+        startTransition(() => setThemeState(initialTheme));
+        applyTheme(initialTheme);
       }
     } catch {
-      applyThemeClass("light");
+      applyTheme("light");
     }
   }, []);
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    applyThemeClass(newTheme);
+  const toggleTheme = () => {
+    const nextTheme: Theme = theme === "light" ? "dark" : "light";
+    setThemeState(nextTheme);
+    applyTheme(nextTheme);
     try {
-      localStorage.setItem("toolout-theme", newTheme);
+      localStorage.setItem("toolout-theme", nextTheme);
     } catch {
-      // Ignore write errors (e.g. private mode quota)
+      // Ignore private mode quota error
     }
   };
 
-  const toggleTheme = () => {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
+  const setTheme = (newTheme: Theme) => {
+    setThemeState(newTheme);
+    applyTheme(newTheme);
+    try {
+      localStorage.setItem("toolout-theme", newTheme);
+    } catch {
+      // Ignore private mode quota error
+    }
   };
 
   return (

@@ -1,0 +1,1602 @@
+[
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 250,
+    "offending": "bg-slate-900/60",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-2xl border border-slate-200 dark:border-slate-800 bg-whi"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 250,
+    "offending": "border-slate-200",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-2xl border border-slate-200 dark:border-slate-800 bg-whi"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 250,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-2xl border border-slate-200 dark:border-slate-800 bg-whi"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 254,
+    "offending": "text-slate-700",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 254,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 255,
+    "offending": "text-sky-600",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Calendar className=\"h-4 w-4 text-sky-600 dark:text-sky-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 255,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Calendar className=\"h-4 w-4 text-sky-600 dark:text-sky-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 262,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 262,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 262,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 262,
+    "offending": "border-slate-300",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 262,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 262,
+    "offending": "border-sky-500",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 268,
+    "offending": "text-slate-700",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 268,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 269,
+    "offending": "text-emerald-600",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Clock className=\"h-4 w-4 text-emerald-600 dark:text-emerald-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 269,
+    "offending": "text-emerald-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Clock className=\"h-4 w-4 text-emerald-600 dark:text-emerald-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 276,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 276,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 276,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 276,
+    "offending": "border-slate-300",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 276,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 276,
+    "offending": "border-sky-500",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 282,
+    "offending": "text-slate-700",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 282,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 283,
+    "offending": "text-amber-500",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Award className=\"h-4 w-4 text-amber-500 dark:text-amber-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 283,
+    "offending": "text-amber-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Award className=\"h-4 w-4 text-amber-500 dark:text-amber-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 289,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 289,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 289,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 289,
+    "offending": "border-slate-300",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 289,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 289,
+    "offending": "border-sky-500",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 291,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"gen\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 291,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"gen\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 291,
+    "offending": "bg-slate-900",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<option value=\"gen\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 292,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"obc\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 292,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"obc\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 292,
+    "offending": "bg-slate-900",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<option value=\"obc\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 293,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"sc-st\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 293,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"sc-st\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 293,
+    "offending": "bg-slate-900",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<option value=\"sc-st\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 294,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"pwd\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 294,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option value=\"pwd\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 294,
+    "offending": "bg-slate-900",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<option value=\"pwd\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 300,
+    "offending": "border-slate-800/80",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 301,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-slate-400 font-medium\">Quick Cut-Off Presets:</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 308,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 308,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 308,
+    "offending": "bg-slate-700",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 308,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 315,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 315,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 315,
+    "offending": "bg-slate-700",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 315,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 322,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 322,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 322,
+    "offending": "bg-slate-700",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 322,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 329,
+    "offending": "text-slate-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 329,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 329,
+    "offending": "bg-slate-700",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 329,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 340,
+    "offending": "bg-slate-900/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"lg:col-span-7 space-y-5 rounded-2xl border border-slate-800 bg-s"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 340,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"lg:col-span-7 space-y-5 rounded-2xl border border-slate-800 bg-s"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 342,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<span className=\"text-xs font-semibold text-sky-400 uppercase tracking-wider\">"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 348,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-4xl sm:text-5xl font-black text-white\">{calculation.years}"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 349,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-sm font-semibold text-slate-400\">Years</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 351,
+    "offending": "text-slate-600",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-2xl text-slate-600 font-light\">,</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 353,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<span className=\"text-4xl sm:text-5xl font-black text-sky-400\">{calculation.mont"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 354,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-sm font-semibold text-slate-400\">Months</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 356,
+    "offending": "text-slate-600",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-2xl text-slate-600 font-light\">,</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 358,
+    "offending": "text-emerald-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<span className=\"text-4xl sm:text-5xl font-black text-emerald-400\">{calculation."
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 359,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-sm font-semibold text-slate-400\">Days</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 366,
+    "offending": "bg-slate-950/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 366,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 367,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"text-[11px] text-slate-400\">Total Months</p>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 368,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-white\">{calculation.total"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 370,
+    "offending": "bg-slate-950/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 370,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 371,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"text-[11px] text-slate-400\">Total Weeks</p>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 372,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-white\">{calculation.total"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 374,
+    "offending": "bg-slate-950/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 374,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 375,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"text-[11px] text-slate-400\">Total Days</p>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 376,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-sky-400\">{calculation.tot"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 378,
+    "offending": "bg-slate-950/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 378,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 379,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"text-[11px] text-slate-400\">Total Hours</p>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 380,
+    "offending": "text-emerald-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-emerald-400\">{calculation"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 386,
+    "offending": "bg-slate-800/30",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 386,
+    "offending": "border-slate-800/80",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 387,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Compass className=\"h-4 w-4 text-sky-400 shrink-0\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 389,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-slate-400 block text-[10px]\">Born on a</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 390,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"font-semibold text-white\">{calculation.bornDay}</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 393,
+    "offending": "bg-slate-800/30",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 393,
+    "offending": "border-slate-800/80",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 396,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-slate-400 block text-[10px]\">Next Birthday in</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 397,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"font-semibold text-white\">{calculation.daysToNextBday} Days ({c"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 400,
+    "offending": "bg-slate-800/30",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 400,
+    "offending": "border-slate-800/80",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 401,
+    "offending": "text-amber-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<Star className=\"h-4 w-4 text-amber-400 shrink-0\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 403,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-slate-400 block text-[10px]\">Zodiac Sign</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 404,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"font-semibold text-white\">{calculation.zodiac}</span>"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 411,
+    "offending": "bg-slate-900/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"lg:col-span-5 space-y-5 rounded-2xl border border-slate-800 bg-s"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 411,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"lg:col-span-5 space-y-5 rounded-2xl border border-slate-800 bg-s"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 413,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h3 className=\"text-sm font-semibold text-white flex items-center gap-2\">"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 414,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<UserCheck className=\"h-4 w-4 text-sky-400\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 420,
+    "offending": "text-slate-600",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs text-slate-600 dark:text-slate-400\">Select Exam to Tes"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 420,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<label className=\"text-xs text-slate-600 dark:text-slate-400\">Select Exam to Tes"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 424,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 424,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 424,
+    "offending": "bg-slate-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 424,
+    "offending": "border-slate-300",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 424,
+    "offending": "border-slate-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 424,
+    "offending": "border-sky-500",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 427,
+    "offending": "text-slate-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option key={e.id} value={e.id} className=\"bg-white dark:bg-slate-900 text-slate"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 427,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<option key={e.id} value={e.id} className=\"bg-white dark:bg-slate-900 text-slate"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 427,
+    "offending": "bg-slate-900",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<option key={e.id} value={e.id} className=\"bg-white dark:bg-slate-900 text-slate"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 440,
+    "offending": "bg-emerald-950/40",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "? \"bg-emerald-950/40 border-emerald-500/50 text-emerald-200\""
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 440,
+    "offending": "border-emerald-500/50",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "? \"bg-emerald-950/40 border-emerald-500/50 text-emerald-200\""
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 440,
+    "offending": "text-emerald-200",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "? \"bg-emerald-950/40 border-emerald-500/50 text-emerald-200\""
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 445,
+    "offending": "text-emerald-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<CheckCircle2 className=\"h-5 w-5 text-emerald-400 shrink-0 mt-0.5\" />"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 464,
+    "offending": "bg-slate-950/40",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/40 p-3.5 space-y"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 464,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/40 p-3.5 space-y"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 465,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<div className=\"flex justify-between text-slate-400\">"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 467,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<span className=\"text-white font-mono\">{examEligibility.exam.minAge} – {examElig"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 469,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<div className=\"flex justify-between text-slate-400\">"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 471,
+    "offending": "text-sky-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<span className=\"text-sky-400 font-mono\">+{examEligibility.relaxationYears} Year"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 473,
+    "offending": "text-slate-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<div className=\"flex justify-between text-slate-400 border-t border-slate-800 pt"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 473,
+    "offending": "border-slate-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"flex justify-between text-slate-400 border-t border-slate-800 pt"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 475,
+    "offending": "text-emerald-400",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<span className=\"text-emerald-400 font-bold font-mono\">{examEligibility.effectiv"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 483,
+    "offending": "border-amber-900/50",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<div className=\"rounded-xl border border-amber-900/50 bg-amber-950/20 p-4 text-x"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 483,
+    "offending": "bg-amber-950/20",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<div className=\"rounded-xl border border-amber-900/50 bg-amber-950/20 p-4 text-x"
+  },
+  {
+    "file": "src/app/tools/age-calculator/page.tsx",
+    "line": 483,
+    "offending": "text-amber-300",
+    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
+    "replacement": "var(--accent), var(--info), var(--success) tokens",
+    "sample": "<div className=\"rounded-xl border border-amber-900/50 bg-amber-950/20 p-4 text-x"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 63,
+    "offending": "text-zinc-300",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<section className=\"safe-container py-12 text-zinc-300\" aria-label=\"AI Humanizer"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 66,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h2 className=\"text-xl font-semibold text-white\">How the AI Text Humanizer Works"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 67,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-2 text-sm leading-6 text-zinc-400\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 73,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 73,
+    "offending": "#141416",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 74,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h3 className=\"font-semibold text-white text-sm\">1. Paste or Upload</h3>"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 75,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-2 text-xs leading-5 text-zinc-400\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 79,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 79,
+    "offending": "#141416",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 80,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h3 className=\"font-semibold text-white text-sm\">2. Choose Intensity</h3>"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 81,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-2 text-xs leading-5 text-zinc-400\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 85,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 85,
+    "offending": "#141416",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 86,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h3 className=\"font-semibold text-white text-sm\">3. Review &amp; Export</h3>"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 87,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-2 text-xs leading-5 text-zinc-400\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 93,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"border-t border-zinc-800 pt-8\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 94,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h2 className=\"text-xl font-semibold text-white\">Frequently Asked Questions</h2>"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 96,
+    "offending": "border-zinc-800/80",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 96,
+    "offending": "#111113",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 97,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h4 className=\"text-sm font-medium text-white\">Does this tool guarantee passing "
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 98,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-1 text-xs leading-5 text-zinc-400\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 102,
+    "offending": "border-zinc-800/80",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 102,
+    "offending": "#111113",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 103,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<h4 className=\"text-sm font-medium text-white\">Are my uploaded documents stored "
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "line": 104,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "<p className=\"mt-1 text-xs leading-5 text-zinc-400\">"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 16,
+    "offending": "#fb7185",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "const color = value >= 60 ? \"#fb7185\" : value >= 30 ? \"#fbbf24\" : \"#2dd4bf\";"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 16,
+    "offending": "#fbbf24",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "const color = value >= 60 ? \"#fb7185\" : value >= 30 ? \"#fbbf24\" : \"#2dd4bf\";"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 16,
+    "offending": "#2dd4bf",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "const color = value >= 60 ? \"#fb7185\" : value >= 30 ? \"#fbbf24\" : \"#2dd4bf\";"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "bg-zinc-900",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "#101010",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "#151515",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "#2b2b2b",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 17,
+    "offending": "#151515",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-100",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-white",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-900",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-600",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-500",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-400",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "text-zinc-600",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "bg-zinc-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "bg-zinc-100",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "bg-zinc-900/50",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "bg-zinc-800",
+    "reason": "Hardcoded dark surface/container color fails in light mode",
+    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-700",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 116,
+    "offending": "border-zinc-800",
+    "reason": "Hardcoded dark border color invisible or harsh in light mode",
+    "replacement": "border-[var(--border-soft)]",
+    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 118,
+    "offending": "text-zinc-100",
+    "reason": "Hardcoded text color ignores light/dark theme contrast",
+    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
+    "sample": "return <main className=\"min-h-screen bg-[#0e0e0f] text-zinc-100\"><div className="
+  },
+  {
+    "file": "src/app/tools/ai-humanizer/page.tsx",
+    "line": 118,
+    "offending": "#0e0e0f",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "return <main className=\"min-h-screen bg-[#0e0e0f] text-zinc-100\"><div className="
+  }
+]

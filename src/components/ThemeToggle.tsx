@@ -3,12 +3,13 @@
 import { useTheme } from "./ThemeProvider";
 import { Sun, Moon } from "lucide-react";
 
-interface ThemeToggleProps {
+export default function ThemeToggle({
+  className = "",
+  showLabel = false,
+}: {
   className?: string;
   showLabel?: boolean;
-}
-
-export default function ThemeToggle({ className = "", showLabel = false }: ThemeToggleProps) {
+}) {
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
 
@@ -16,22 +17,18 @@ export default function ThemeToggle({ className = "", showLabel = false }: Theme
     <button
       type="button"
       onClick={toggleTheme}
-      className={`theme-toggle inline-flex items-center justify-center gap-2 rounded-lg border transition-all duration-200 cursor-pointer ${
-        isLight
-          ? "border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200 hover:border-slate-400"
-          : "border-slate-700 bg-slate-900/90 text-slate-200 hover:bg-slate-800 hover:border-slate-600 hover:text-white"
-      } ${showLabel ? "px-3 py-2 text-xs font-semibold" : "h-9 w-9"} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-2)] shadow-[2px_2px_0_var(--border)] transition-transform duration-150 cursor-pointer ${
+        showLabel ? "px-3 py-2 text-xs font-semibold" : "h-9 w-9"
+      } ${className}`}
       aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
       title={isLight ? "Switch to dark mode" : "Switch to light mode"}
     >
       {isLight ? (
-        <Moon className="h-4 w-4 text-sky-600 transition-transform duration-200" />
+        <Moon className="h-4 w-4 text-[var(--accent)]" />
       ) : (
-        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200" />
+        <Sun className="h-4 w-4 text-[var(--warning)]" />
       )}
-      {showLabel && (
-        <span>{isLight ? "Dark mode" : "Light mode"}</span>
-      )}
+      {showLabel && <span>{isLight ? "Dark mode" : "Light mode"}</span>}
     </button>
   );
 }
