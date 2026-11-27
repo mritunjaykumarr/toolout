@@ -22,10 +22,51 @@ export default function ToolCard({ tool }: { tool: ToolItemData }) {
   const { saved, toggleSaved } = useToolbox();
   const reduced = useReducedMotion();
   const isSaved = saved.includes(tool.id);
+
+  // Derive badge text matching the screenshot ("Most used", "New")
+  const badgeText = tool.id === "exam-photo-resizer" || tool.badge === "Trending"
+    ? "Most used"
+    : tool.id === "doc-to-pdf" || tool.badge === "New"
+    ? "New"
+    : tool.badge === "Popular"
+    ? undefined // In the screenshot, passport and age calc don't show badge to keep it clean
+    : undefined;
+
   return (
-    <m.article initial={false} whileHover={reduced ? undefined : { y: -4 }} className="directory-card" data-category={tool.category}>
-      <div className="directory-card-top"><span className="tool-icon"><Icon size={22} strokeWidth={1.7} /></span><button type="button" className={`save-tool ${isSaved ? "is-saved" : ""}`} onClick={() => toggleSaved(tool.id)} aria-pressed={isSaved} aria-label={`${isSaved ? "Unsave" : "Save"} ${tool.title}`}><Bookmark size={17} fill={isSaved ? "currentColor" : "none"} /></button></div>
-      <Link href={tool.path} prefetch={false} className="directory-card-link"><h3>{tool.title}</h3><p>{tool.desc}</p><div className="directory-card-bottom"><span>{tool.categoryLabel}</span><span>Open tool <ArrowUpRight size={15} /></span></div></Link>
+    <m.article
+      initial={false}
+      whileHover={reduced ? undefined : { y: -4 }}
+      className="directory-card"
+      data-category={tool.category}
+      data-tool-id={tool.id}
+    >
+      <div className="directory-card-top">
+        <div className="directory-card-top-left">
+          <span className="tool-icon">
+            <Icon size={20} strokeWidth={1.8} />
+          </span>
+          {badgeText && <span className="tool-badge">{badgeText}</span>}
+        </div>
+        <button
+          type="button"
+          className={`save-tool ${isSaved ? "is-saved" : ""}`}
+          onClick={() => toggleSaved(tool.id)}
+          aria-pressed={isSaved}
+          aria-label={`${isSaved ? "Unsave" : "Save"} ${tool.title}`}
+        >
+          <Bookmark size={16} fill={isSaved ? "currentColor" : "none"} />
+        </button>
+      </div>
+      <Link href={tool.path} prefetch={false} className="directory-card-link">
+        <h3>{tool.title}</h3>
+        <p>{tool.desc}</p>
+        <div className="directory-card-bottom">
+          <span className="tool-tag">{tool.categoryLabel}</span>
+          <span className="tool-action">
+            Open tool <ArrowUpRight size={14} />
+          </span>
+        </div>
+      </Link>
     </m.article>
   );
 }
