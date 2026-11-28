@@ -1,117 +1,134 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useRef, useMemo } from "react";
-import Link from "next/link";
+import React, { useState, useEffect, useMemo } from 'react';
 import {
-  IndianRupee, QrCode, Copy, Check, Download, RefreshCw,
-  Smartphone, ShieldCheck, Share2, Sparkles, Printer,
-  Store, CheckCircle2, AlertCircle, ArrowUpRight, ArrowRight, ArrowLeft, HelpCircle
-} from "lucide-react";
-import QRCodeLib from "qrcode";
-import ToolPageWrapper, {
-  type ToolStep,
-  type ToolFeature,
-  type ToolFaq,
-  type RelatedTool
-} from "@/components/ToolPageWrapper";
-import IndiaFlag from "@/components/IndiaFlag";
+  IndianRupee,
+  QrCode,
+  Copy,
+  Check,
+  Download,
+  RefreshCw,
+  Smartphone,
+  ShieldCheck,
+  Share2,
+  Sparkles,
+  Printer,
+  Store,
+  CheckCircle2,
+  AlertCircle,
+  ArrowUpRight,
+} from 'lucide-react';
+import QRCodeLib from 'qrcode';
+import {
+  ToolShell,
+  StepHeader,
+  FieldGroup,
+  Input,
+  PrivacyNote,
+  Badge,
+} from '@/components/tool-shell';
 
 const POPULAR_HANDLES = [
-  "@okaxis",
-  "@okhdfcbank",
-  "@oksbi",
-  "@paytm",
-  "@ybl",
-  "@ibl",
-  "@apl",
-  "@upi"
+  '@okaxis',
+  '@okhdfcbank',
+  '@oksbi',
+  '@paytm',
+  '@ybl',
+  '@ibl',
+  '@apl',
+  '@upi',
 ];
 
 const PRESET_AMOUNTS = [50, 100, 250, 500, 1000, 2000, 5000];
 
-const SUPPORTED_APPS = [
-  { name: "Google Pay", color: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-800/60" },
-  { name: "PhonePe", color: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200 dark:border-purple-800/60" },
-  { name: "Paytm", color: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300 border-sky-200 dark:border-sky-800/60" },
-  { name: "BHIM", color: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60" },
-  { name: "CRED", color: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800/60" },
-];
+const SUPPORTED_APPS = ['Google Pay', 'PhonePe', 'Paytm', 'BHIM', 'CRED'];
+
+function normalizeSvgForDisplay(rawSvg: string): string {
+  // Strip any hardcoded width/height attributes from qrcode output so SVG scales 100% via CSS
+  return rawSvg.replace(
+    /<svg\b([^>]*)>/i,
+    (match, attrs) => {
+      const cleanedAttrs = attrs
+        .replace(/\s+width="[^"]*"/gi, '')
+        .replace(/\s+height="[^"]*"/gi, '');
+      return `<svg${cleanedAttrs} preserveAspectRatio="xMidYMid meet">`;
+    }
+  );
+}
 
 export default function UpiQrGeneratorPage() {
   // Input states
-  const [upiId, setUpiId] = useState("apexstore@okhdfcbank");
-  const [payeeName, setPayeeName] = useState("Apex Store");
+  const [upiId, setUpiId] = useState('apexstore@okhdfcbank');
+  const [payeeName, setPayeeName] = useState('Apex Store');
   const [isFixedAmount, setIsFixedAmount] = useState(true);
-  const [amount, setAmount] = useState("250");
-  const [note, setNote] = useState("Order Payment");
-  const [refId, setRefId] = useState(() => `TXN${Math.floor(100000 + Math.random() * 900000)}`);
+  const [amount, setAmount] = useState('250');
+  const [note, setNote] = useState('Order Payment');
+  const [refId, setRefId] = useState('TXN482910');
 
   // UI & feedback states
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [svgString, setSvgString] = useState("");
-    const [canShare, setCanShare] = useState(false);
+  const [displaySvg, setDisplaySvg] = useState('');
+  const [exportSvg, setExportSvg] = useState('');
+  const [canShare, setCanShare] = useState(false);
 
   useEffect(() => {
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    setRefId(`TXN${Math.floor(100000 + Math.random() * 900000)}`);
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       setCanShare(true);
     }
   }, []);
 
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
   // Validation
   const isValidUpi = useMemo(() => {
     if (!upiId.trim()) return false;
-    const parts = upiId.trim().split("@");
+    const parts = upiId.trim().split('@');
     return parts.length === 2 && parts[0].length >= 2 && parts[1].length >= 2;
   }, [upiId]);
 
   // Compute official NPCI UPI Deep Link URI
   const upiUri = useMemo(() => {
     const trimmedUpi = upiId.trim();
-    if (!trimmedUpi) return "";
+    if (!trimmedUpi) return '';
 
     const params = new URLSearchParams();
-    params.set("pa", trimmedUpi);
+    params.set('pa', trimmedUpi);
 
     if (payeeName.trim()) {
-      params.set("pn", payeeName.trim());
+      params.set('pn', payeeName.trim());
     }
 
     if (isFixedAmount && amount && Number(amount) > 0) {
-      params.set("am", Number(amount).toFixed(2));
+      params.set('am', Number(amount).toFixed(2));
     }
 
-    params.set("cu", "INR");
+    params.set('cu', 'INR');
 
     if (note.trim()) {
-      params.set("tn", note.trim());
+      params.set('tn', note.trim());
     }
 
     if (refId.trim()) {
-      params.set("tr", refId.trim());
+      params.set('tr', refId.trim());
     }
 
     return `upi://pay?${params.toString()}`;
   }, [upiId, payeeName, isFixedAmount, amount, note, refId]);
 
-  // Handle Bank Handle quick clicks
   const handleBankHandleClick = (handle: string) => {
     if (!upiId) {
       setUpiId(`username${handle}`);
       return;
     }
-    if (upiId.includes("@")) {
-      const prefix = upiId.split("@")[0] || "username";
+    if (upiId.includes('@')) {
+      const prefix = upiId.split('@')[0] || 'username';
       setUpiId(`${prefix}${handle}`);
     } else {
       setUpiId(`${upiId}${handle}`);
     }
   };
 
-  // Add preset amount
   const handleAddAmount = (addVal: number) => {
     setIsFixedAmount(true);
     const curr = Number(amount) || 0;
@@ -123,66 +140,66 @@ export default function UpiQrGeneratorPage() {
     setAmount(String(val));
   };
 
-  // Regenerate Ref ID
   const handleRegenerateRef = () => {
     setRefId(`TXN${Math.floor(100000 + Math.random() * 900000)}`);
   };
 
-  // Render QR Code onto Canvas & generate SVG
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  const handleReset = () => {
+    setUpiId('apexstore@okhdfcbank');
+    setPayeeName('Apex Store');
+    setIsFixedAmount(true);
+    setAmount('250');
+    setNote('Order Payment');
+    handleRegenerateRef();
+  };
 
-    if (!upiUri) {
-      const ctx = canvas.getContext("2d");
-      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-      setSvgString("");
+  // Generate crisp inline SVG for display (with 4-module quiet zone) and high-res SVG string for export
+  useEffect(() => {
+    if (!upiUri || !isValidUpi) {
+      setDisplaySvg('');
+      setExportSvg('');
       return;
     }
 
+    let cancelled = false;
     setIsGenerating(true);
-
-    QRCodeLib.toCanvas(
-      canvas,
-      upiUri,
-      {
-        width: 320,
-        margin: 2,
-        color: {
-          dark: "#090d16",
-          light: "#ffffff",
-        },
-        errorCorrectionLevel: "H",
-      },
-      (err) => {
-        setIsGenerating(false);
-        if (err) {
-          console.error("UPI QR Code generation error:", err);
-        }
-      }
-    );
 
     QRCodeLib.toString(
       upiUri,
       {
-        type: "svg",
-        width: 320,
-        margin: 2,
+        type: 'svg',
+        margin: 4, // 4-module quiet zone inside tile
         color: {
-          dark: "#090d16",
-          light: "#ffffff",
+          dark: '#17140F',
+          light: '#FFFFFF',
         },
-        errorCorrectionLevel: "H",
+        errorCorrectionLevel: 'H',
       },
       (err, svg) => {
+        if (cancelled) return;
+        setIsGenerating(false);
         if (!err && svg) {
-          setSvgString(svg);
+          setDisplaySvg(normalizeSvgForDisplay(svg));
+          // High-res export SVG explicitly sized to 1024x1024
+          const sizedExport = svg.replace(
+            /<svg\b([^>]*)>/i,
+            (_m, attrs) => {
+              const cleaned = attrs
+                .replace(/\s+width="[^"]*"/gi, '')
+                .replace(/\s+height="[^"]*"/gi, '');
+              return `<svg${cleaned} width="1024" height="1024">`;
+            }
+          );
+          setExportSvg(sizedExport);
         }
       }
     );
-  }, [upiUri]);
 
-  // Copy Deep Link
+    return () => {
+      cancelled = true;
+    };
+  }, [upiUri, isValidUpi]);
+
   const handleCopyLink = async () => {
     if (!upiUri) return;
     try {
@@ -194,8 +211,6 @@ export default function UpiQrGeneratorPage() {
     }
   };
 
-
-  // Copy UPI ID
   const handleCopyUpiId = async () => {
     if (!upiId) return;
     try {
@@ -207,38 +222,49 @@ export default function UpiQrGeneratorPage() {
     }
   };
 
-  // Download Raw QR Code (PNG)
-  const handleDownloadRawQr = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const link = document.createElement("a");
-    const sanitizedUpi = (upiId.split("@")[0] || "upi").replace(/[^a-zA-Z0-9]/g, "_");
-    link.download = `UPI-QR-${sanitizedUpi}-${amount || "open"}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+  // Generate fixed 1024px high-resolution PNG on demand (separated from screen display size)
+  const handleDownloadRawQr = async () => {
+    if (!upiUri || !isValidUpi) return;
+    try {
+      const exportCanvas = document.createElement('canvas');
+      await QRCodeLib.toCanvas(exportCanvas, upiUri, {
+        width: 1024,
+        margin: 4,
+        color: {
+          dark: '#17140F',
+          light: '#FFFFFF',
+        },
+        errorCorrectionLevel: 'H',
+      });
+      const link = document.createElement('a');
+      const sanitizedUpi = (upiId.split('@')[0] || 'upi').replace(/[^a-zA-Z0-9]/g, '_');
+      link.download = `UPI-QR-${sanitizedUpi}-${isFixedAmount && amount ? amount : 'open'}-1024px.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+    } catch (e) {
+      console.error('QR PNG export failed:', e);
+    }
   };
 
-  // Download Vector SVG
   const handleDownloadSvg = () => {
-    if (!svgString) return;
-    const blob = new Blob([svgString], { type: "image/svg+xml" });
+    if (!exportSvg) return;
+    const blob = new Blob([exportSvg], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    const sanitizedUpi = (upiId.split("@")[0] || "upi").replace(/[^a-zA-Z0-9]/g, "_");
+    const link = document.createElement('a');
+    const sanitizedUpi = (upiId.split('@')[0] || 'upi').replace(/[^a-zA-Z0-9]/g, '_');
     link.download = `UPI-QR-${sanitizedUpi}.svg`;
     link.href = url;
     link.click();
     URL.revokeObjectURL(url);
   };
 
-  // Native Web Share
   const handleShare = async () => {
     if (!upiUri) return;
-    if (typeof navigator !== "undefined" && navigator.share) {
+    if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: `UPI Payment - ${payeeName || "Merchant"}`,
-          text: `Pay ${isFixedAmount && amount ? `₹${amount}` : "via UPI"} to ${payeeName || upiId} using Google Pay, PhonePe, or Paytm:`,
+          title: `UPI Payment - ${payeeName || 'Merchant'}`,
+          text: `Pay ${isFixedAmount && amount ? `₹${amount}` : 'via UPI'} to ${payeeName || upiId} using Google Pay, PhonePe, or Paytm:`,
           url: upiUri,
         });
       } catch {
@@ -249,226 +275,189 @@ export default function UpiQrGeneratorPage() {
     }
   };
 
-  // Download Branded Merchant Standee Poster (PNG)
-  const handleDownloadStandee = () => {
-    const qrCanvas = canvasRef.current;
-    if (!qrCanvas) return;
+  // Generate high-res 1200x1650 print poster with 1024px QR core
+  const handleDownloadStandee = async () => {
+    if (!upiUri || !isValidUpi) return;
+    try {
+      const qrCanvas = document.createElement('canvas');
+      await QRCodeLib.toCanvas(qrCanvas, upiUri, {
+        width: 1024,
+        margin: 4,
+        color: {
+          dark: '#17140F',
+          light: '#FFFFFF',
+        },
+        errorCorrectionLevel: 'H',
+      });
 
-    // Create high-res offscreen canvas for poster (600 x 850 px)
-    const card = document.createElement("canvas");
-    const width = 600;
-    const height = 850;
-    card.width = width;
-    card.height = height;
-    const ctx = card.getContext("2d");
-    if (!ctx) return;
+      const card = document.createElement('canvas');
+      const width = 900;
+      const height = 1240;
+      card.width = width;
+      card.height = height;
+      const ctx = card.getContext('2d');
+      if (!ctx) return;
 
-    // Card background
-    ctx.fillStyle = "#ffffff";
-    ctx.roundRect(0, 0, width, height, 24);
-    ctx.fill();
-
-    // Top Header Banner (Deep Navy Gradient)
-    const grad = ctx.createLinearGradient(0, 0, width, 140);
-    grad.addColorStop(0, "#0f172a");
-    grad.addColorStop(1, "#1e293b");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.roundRect(0, 0, width, 150, [24, 24, 0, 0]);
-    ctx.fill();
-
-    // Saffron & Green Accent Lines (Indian tricolor accent)
-    ctx.fillStyle = "#f97316";
-    ctx.fillRect(0, 144, width, 3);
-    ctx.fillStyle = "#16a34a";
-    ctx.fillRect(0, 147, width, 3);
-
-    // Header Title
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 26px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("SCAN & PAY WITH ANY UPI APP", width / 2, 60);
-
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "500 15px sans-serif";
-    ctx.fillText("GPay  •  PhonePe  •  Paytm  •  BHIM  •  CRED", width / 2, 98);
-
-    // Draw QR Code
-    const qrSize = 340;
-    const qrX = (width - qrSize) / 2;
-    const qrY = 190;
-
-    // QR Border Card
-    ctx.fillStyle = "#f8fafc";
-    ctx.strokeStyle = "#e2e8f0";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32, 16);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
-
-    // Payee Name & Amount
-    const textStartY = qrY + qrSize + 55;
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 28px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(payeeName.trim() || "Merchant Store", width / 2, textStartY);
-
-    ctx.fillStyle = "#475569";
-    ctx.font = "500 17px sans-serif";
-    ctx.fillText(`UPI ID: ${upiId.trim()}`, width / 2, textStartY + 30);
-
-    // Amount Pill
-    if (isFixedAmount && Number(amount) > 0) {
-      const amtPillY = textStartY + 60;
-      const amtStr = `₹ ${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
-
-      ctx.fillStyle = "#ecfdf5";
-      ctx.strokeStyle = "#10b981";
-      ctx.lineWidth = 1.5;
+      // Warm editorial poster card surface
+      ctx.fillStyle = '#FBF8F1';
       ctx.beginPath();
-      ctx.roundRect((width - 240) / 2, amtPillY, 240, 48, 24);
+      ctx.roundRect(0, 0, width, height, 32);
+      ctx.fill();
+
+      // Solid ink header block (no gradients)
+      ctx.fillStyle = '#17140F';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, width, 220, [32, 32, 0, 0]);
+      ctx.fill();
+
+      // Vermilion accent hairline under header
+      ctx.fillStyle = '#C73E14';
+      ctx.fillRect(0, 214, width, 6);
+
+      ctx.fillStyle = '#F4EFE6';
+      ctx.font = 'bold 38px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCAN & PAY WITH ANY UPI APP', width / 2, 95);
+
+      ctx.fillStyle = '#EFC15A';
+      ctx.font = '600 22px sans-serif';
+      ctx.fillText('GPay  •  PhonePe  •  Paytm  •  BHIM  •  CRED', width / 2, 152);
+
+      // Draw crisp white QR tile
+      const qrSize = 540;
+      const qrX = (width - qrSize) / 2;
+      const qrY = 280;
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#17140F';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(qrX - 24, qrY - 24, qrSize + 48, qrSize + 48, 24);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#047857";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText(amtStr, width / 2, amtPillY + 32);
+      ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+
+      // Payee details
+      const textStartY = qrY + qrSize + 95;
+      ctx.fillStyle = '#17140F';
+      ctx.font = 'bold 40px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText((payeeName.trim() || 'Merchant Store').slice(0, 32), width / 2, textStartY);
+
+      ctx.fillStyle = '#4A443B';
+      ctx.font = '500 24px monospace';
+      ctx.fillText(`UPI ID: ${upiId.trim().slice(0, 42)}`, width / 2, textStartY + 46);
+
+      if (isFixedAmount && Number(amount) > 0) {
+        const amtPillY = textStartY + 90;
+        const amtStr = `₹ ${Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+
+        ctx.fillStyle = '#DCEBDD';
+        ctx.strokeStyle = '#2F6B4A';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect((width - 360) / 2, amtPillY, 360, 72, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#2F6B4A';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText(amtStr, width / 2, amtPillY + 48);
+      }
+
+      ctx.fillStyle = '#5C564C';
+      ctx.font = '600 20px sans-serif';
+      ctx.fillText('BHIM UPI • Powered by NPCI', width / 2, height - 44);
+
+      const link = document.createElement('a');
+      const sanitizedUpi = (upiId.split('@')[0] || 'upi').replace(/[^a-zA-Z0-9]/g, '_');
+      link.download = `UPI-Merchant-Standee-${sanitizedUpi}.png`;
+      link.href = card.toDataURL('image/png');
+      link.click();
+    } catch (e) {
+      console.error('Standee PNG export failed:', e);
     }
-
-    // Footer
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "500 13px sans-serif";
-    ctx.fillText("BHIM UPI • Powered by NPCI", width / 2, height - 30);
-
-    // Trigger Download
-    const link = document.createElement("a");
-    const sanitizedUpi = (upiId.split("@")[0] || "upi").replace(/[^a-zA-Z0-9]/g, "_");
-    link.download = `UPI-Merchant-Standee-${sanitizedUpi}.png`;
-    link.href = card.toDataURL("image/png");
-    link.click();
   };
 
-  // Trigger Print
   const handlePrint = () => {
     window.print();
   };
 
-  // Educational & SEO sections
-  const steps: ToolStep[] = [
-    {
-      step: 1,
-      title: "Enter UPI & Payee Details",
-      desc: "Provide your Virtual Payment Address (e.g. yourname@okhdfcbank) and friendly merchant/receiver name."
-    },
-    {
-      step: 2,
-      title: "Set Dynamic or Open Amount",
-      desc: "Input the exact rupee amount for instant billing, or allow customers to enter their own amount upon scanning."
-    },
-    {
-      step: 3,
-      title: "Download or Share Instantly",
-      desc: "Download high-resolution PNG/SVG, print a counter standee, or copy the direct mobile payment intent link."
-    }
+  const breadcrumbs = [
+    { label: 'All Tools', href: '/#tool-directory' },
+    { label: 'Business & Payments', href: '/tools#business-finance' },
+    { label: 'UPI QR Code Generator' },
   ];
 
-  const features: ToolFeature[] = [
+  const howToSteps = [
     {
-      icon: IndianRupee,
-      title: "Dynamic Rupee Amount",
-      desc: "Locks the payment amount so customers don't have to type it manually, avoiding human errors and speeding up transactions."
+      title: 'Enter UPI & Payee Details',
+      description: 'Provide your Virtual Payment Address (e.g. yourname@okhdfcbank) and store/receiver name.',
     },
     {
-      icon: Smartphone,
-      title: "Universal App Support",
-      desc: "Adheres strictly to the NPCI UPI URI standard. Fully compatible with Google Pay, PhonePe, Paytm, BHIM, CRED, and all banking apps."
+      title: 'Set Dynamic or Open Amount',
+      description: 'Lock the exact rupee amount for instant billing, or switch to Open Amount for flexible customer entry.',
     },
     {
-      icon: ShieldCheck,
-      title: "100% Private & In-Browser",
-      desc: "Zero tracking, zero server logging, and 0% commission. Payments flow directly peer-to-peer into your own bank account."
+      title: 'Download or Print Standee',
+      description: 'Export crisp 1024px PNG, vector SVG, printable merchant standee, or share a one-tap payment link.',
     },
-    {
-      icon: Printer,
-      title: "Printable Merchant Standee",
-      desc: "Instantly generate and download a professional merchant counter standee ready for desktop printing or poster export."
-    },
-    {
-      icon: Share2,
-      title: "Mobile Deep Link (One-Tap Pay)",
-      desc: "Includes native upi:// deep links that automatically launch installed UPI apps when clicked on smartphones."
-    },
-    {
-      icon: Sparkles,
-      title: "Quick Bank Handles",
-      desc: "One-click shortcuts for popular banking handles (@okaxis, @okhdfcbank, @oksbi, @paytm, @ybl) for swift entry."
-    }
   ];
 
-  const faqs: ToolFaq[] = [
+  const faqs = [
     {
-      q: "What is a dynamic UPI QR code?",
-      a: "A dynamic UPI QR code embeds both the recipient's UPI VPA and a specific transaction amount (and optional order note). When a customer scans it using Google Pay, PhonePe, or Paytm, the amount is automatically pre-filled and locked, preventing incorrect manual entry."
+      question: 'What is a dynamic UPI QR code?',
+      answer:
+        'A dynamic UPI QR code embeds both the recipient UPI VPA and a specific transaction amount (plus optional order reference). When scanned in Google Pay, PhonePe, or Paytm, the amount is automatically pre-filled and locked, preventing manual typos.',
     },
     {
-      q: "Does ToolOut charge any commission or processing fee?",
-      a: "No. ToolOut is 100% free and client-side. The money flows directly between the customer's bank account and your bank account via the NPCI UPI payment rail. ToolOut never touches your funds."
+      question: 'Does ToolOut charge any commission or processing fee?',
+      answer:
+        'No. ToolOut is 100% free and runs directly in your browser. Payments go straight peer-to-peer between your customer’s bank and your bank via the official NPCI UPI protocol.',
     },
     {
-      q: "Can this QR code be scanned with any UPI app?",
-      a: "Yes. It follows the standard NPCI specification (`upi://pay?pa=...&pn=...&am=...&cu=INR`). Any valid UPI app including Google Pay, PhonePe, Paytm, BHIM, CRED, Amazon Pay, and official bank apps can scan it."
+      question: 'Can this QR code be scanned with any UPI app?',
+      answer:
+        'Yes. It follows the standard NPCI URI format (upi://pay?pa=...&pn=...&am=...&cu=INR), supported across Google Pay, PhonePe, Paytm, BHIM, CRED, Amazon Pay, and all official Indian banking apps.',
     },
     {
-      q: "How does the 'Pay via UPI App' mobile button work?",
-      a: "When accessed on a mobile phone (Android or iOS), tapping the 'Pay via UPI App' button triggers a native intent. The phone prompts the user to select their installed UPI app (such as GPay or PhonePe) with the recipient and amount already populated."
+      question: 'Can I generate a QR code without a fixed amount?',
+      answer:
+        'Yes. Switch the amount toggle to Open Amount so customers can enter their own payment value after scanning.',
     },
     {
-      q: "Can I generate a QR code without a fixed amount?",
-      a: "Yes. Simply switch the toggle to 'Open Amount'. The generated QR code will only include your UPI ID and payee name, allowing the payer to enter whatever amount they choose upon scanning."
+      question: 'Is my UPI ID or payment data sent to any server?',
+      answer:
+        'Never. All QR generation, vector creation, and standee poster rendering run locally inside your browser with zero external requests.',
     },
-    {
-      q: "Is my financial or UPI information stored on your servers?",
-      a: "No. The entire QR code rendering and image generation happen locally in your web browser. Nothing is sent to, stored on, or logged by any remote server."
-    }
   ];
 
-  const relatedTools: RelatedTool[] = [
+  const relatedTools = [
     {
-      title: "Invoice Generator",
-      desc: "Create professional itemized PDF invoices and receipts with automated tax calculations.",
-      path: "/tools/invoice-generator",
-      badge: "Featured"
+      name: 'Invoice Generator',
+      category: 'Business',
+      badge: 'Featured',
+      description: 'Create professional itemized PDF invoices and receipts with automated GST breakdown.',
+      href: '/tools/invoice-generator',
     },
     {
-      title: "QR Code Studio",
-      desc: "Create custom branded QR codes for URLs, Wi-Fi networks, vCards, and plain text.",
-      path: "/tools/qr-code-generator",
-      badge: "Trending"
+      name: 'QR Code Studio',
+      category: 'PDF & Files',
+      badge: 'Trending',
+      description: 'Create custom branded QR codes for URLs, Wi-Fi networks, vCards, and plain text.',
+      href: '/tools/qr-code-generator',
     },
     {
-      title: "Word Counter",
-      desc: "Accurately count words, characters, reading time, and keyword density.",
-      path: "/tools/word-counter"
-    }
+      name: 'Govt Exam Photo & Signature Resizer',
+      category: 'Career',
+      description: 'Resize and compress candidate photos and signatures to exact 20–50 KB exam requirements.',
+      href: '/tools/exam-photo-resizer',
+    },
   ];
 
   return (
-    <ToolPageWrapper
-      toolName="Dynamic UPI QR Code Generator"
-      categoryName="Business"
-      categorySlug="business-finance"
-      tagline="Instant Scannable UPI Payment QR with Custom Amounts"
-      description="Create NPCI-compliant dynamic UPI QR codes with custom amounts, payee names, and transaction notes. Compatible with Google Pay, PhonePe, Paytm, BHIM, and CRED."
-      privacyNote="100% Client-Side. Your UPI ID, payment details, and generated QR codes remain completely private in your browser."
-      steps={steps}
-      features={features}
-      relatedTools={relatedTools}
-      faqs={faqs}
-    >
+    <>
       <style jsx global>{`
         @media print {
           @page {
@@ -477,334 +466,105 @@ export default function UpiQrGeneratorPage() {
           }
           html, body {
             background: #ffffff !important;
-            color: #000000 !important;
+            color: #17140f !important;
             margin: 0 !important;
             padding: 0 !important;
             width: 100% !important;
             height: auto !important;
           }
-          header, footer, nav, aside, button, .site-header, .site-footer, .no-print {
+          header, footer, nav, button, .site-header, .editorial-footer, .workspace-nav-wrap, .no-print {
             display: none !important;
-          }
-          main, .tool-screen, .tool-workspace, .tool-workspace__content, .upi-preview-col {
-            display: block !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            border: none !important;
-            background: transparent !important;
-            box-shadow: none !important;
           }
           #upi-standee-card {
             display: block !important;
             visibility: visible !important;
             width: 100% !important;
             max-width: 140mm !important;
-            margin: 20mm auto !important;
+            margin: 15mm auto !important;
             box-shadow: none !important;
-            border: 2px solid #0f172a !important;
+            border: 2px solid #17140f !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-          #upi-standee-card * {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
         }
       `}</style>
 
-            <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-
-        {/* Right Column (on desktop) / TOP Column (on mobile): Live Standee & Actions */}
-        <div className="w-full order-1 lg:order-2 lg:col-span-5 space-y-4 sm:space-y-5 upi-preview-col lg:sticky lg:top-24">
-
-          {/* Merchant Counter Standee Card (Printable) */}
-          <div id="upi-standee-card" className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md overflow-hidden text-center transition-all max-w-[340px] sm:max-w-[380px] lg:max-w-none mx-auto w-full">
-
-            {/* Indian Flag Accent Bar */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-amber-500 via-white to-emerald-600" />
-
-            {/* Standee Header */}
-            <div className="bg-slate-950 px-4 sm:px-5 pt-3.5 sm:pt-4 pb-3 sm:pb-3.5 text-white">
-              <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-widest text-amber-400 uppercase">
-                <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                BHIM UPI Instant Payment
-              </div>
-              <h2 className="mt-1 text-xs sm:text-sm md:text-base font-bold tracking-tight text-white uppercase">
-                Scan & Pay with Any UPI App
-              </h2>
-
-              {/* Supported App Badges */}
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
-                {SUPPORTED_APPS.map((app) => (
-                  <span
-                    key={app.name}
-                    className={`rounded-md border px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-bold ${app.color}`}
-                  >
-                    {app.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* QR Code Container */}
-            <div className="p-4 sm:p-5 bg-slate-50/50 dark:bg-slate-950/40">
-              <div className="mx-auto flex flex-col items-center justify-center">
-                <div className="relative rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white p-3 sm:p-3.5 shadow-sm w-[170px] sm:w-[210px] lg:w-[240px] aspect-square flex items-center justify-center">
-                  {isValidUpi ? (
-                    <canvas
-                      ref={canvasRef}
-                      className="rounded-lg w-full h-full object-contain"
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center w-full h-full text-slate-400 p-3">
-                      <QrCode className="h-10 w-10 sm:h-14 sm:w-14 mb-2 stroke-[1.5] text-slate-300 dark:text-slate-600" />
-                      <p className="text-[11px] sm:text-xs text-center font-medium">
-                        Enter UPI ID below to generate QR code.
-                      </p>
-                    </div>
-                  )}
-
-                  {isGenerating && (
-                    <div className="absolute inset-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xs flex items-center justify-center rounded-xl">
-                      <RefreshCw className="h-6 w-6 animate-spin text-sky-600" />
-                    </div>
-                  )}
-                </div>
-
-                {/* Amount Display */}
-                <div className="mt-3.5 sm:mt-4 w-full">
-                  {isFixedAmount && Number(amount) > 0 ? (
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/60 px-3.5 sm:px-4 py-1 text-emerald-800 dark:text-emerald-300">
-                      <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">Amount:</span>
-                      <span className="text-sm sm:text-base md:text-lg font-bold font-mono">
-                        ₹ {Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
-                      </span>
-                    </div>
-                  ) : (
-                    <span className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                      Payer enters amount upon scanning
-                    </span>
-                  )}
-                </div>
-
-                {/* Payee Info */}
-                <div className="mt-2 sm:mt-2.5 text-center">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">
-                    {payeeName.trim() || "Merchant Store"}
-                  </p>
-
-                  <div className="mt-0.5 flex items-center justify-center gap-1.5">
-                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                      {upiId || "yourname@bank"}
-                    </span>
-                    {isValidUpi && (
-                      <button
-                        type="button"
-                        onClick={handleCopyUpiId}
-                        className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
-                        title="Copy UPI ID"
-                      >
-                        {copiedUpi ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-                      </button>
-                    )}
-                  </div>
-
-                  {note.trim() && (
-                    <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500 italic">
-                      Note: {note}
-                    </p>
-                  )}
-                </div>
-
-              </div>
-            </div>
-
-            {/* Standee Footer */}
-            <div className="border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 sm:py-2.5 flex items-center justify-between text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Ref: <strong className="font-mono text-slate-700 dark:text-slate-300">{refId}</strong></span>
-              <span className="font-semibold text-slate-600 dark:text-slate-400">BHIM UPI • NPCI</span>
-            </div>
-
-          </div>
-
-          {/* Action Buttons: Downloads & Sharing */}
-          <div className="no-print space-y-2.5 max-w-[340px] sm:max-w-[380px] lg:max-w-none mx-auto w-full">
-            <button
-              type="button"
-              onClick={handleDownloadStandee}
-              disabled={!isValidUpi}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white px-4 py-3 text-sm font-bold shadow-md transition-all disabled:opacity-50"
+      <ToolShell
+        breadcrumbs={breadcrumbs}
+        title="Dynamic UPI QR Code Generator"
+        italicTitleWord="Generator"
+        description="Create NPCI-compliant scannable UPI payment QR codes with locked rupee amounts, merchant names, and reference notes for Google Pay, PhonePe, Paytm, and BHIM."
+        icon={<IndianRupee className="w-7 h-7 text-[var(--text)]" />}
+        iconBgColor="var(--art-marigold)"
+        badges={[
+          { label: 'NPCI Standard Compliant', variant: 'success' },
+          { label: 'Zero Commission', variant: 'neutral' },
+          { label: '100% Client-Side', variant: 'neutral' },
+        ]}
+        inputsArea={
+          <div className="space-y-6 w-full min-w-0">
+            {/* Configuration Form Card */}
+            <div
+              className="p-4 sm:p-6 rounded-2xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] space-y-5 box-border min-w-0"
+              style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
             >
-              <Download className="h-4 w-4" />
-              <span>Download Standee Poster (PNG)</span>
-            </button>
+              <StepHeader
+                step={1}
+                title="Payee & Amount Details"
+                subtitle="Configure your payment parameters"
+                action={
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-1 cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Reset</span>
+                  </button>
+                }
+              />
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <a
-                href={upiUri || "#"}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-semibold shadow-xs active:scale-95 transition-all ${
-                  !isValidUpi ? "opacity-50 pointer-events-none" : ""
-                }`}
-              >
-                <Smartphone className="h-3.5 w-3.5" />
-                <span>Pay App</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-
-              {canShare ? (
-                <button
-                  type="button"
-                  onClick={handleShare}
-                  disabled={!isValidUpi}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-3 py-2 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-950/70 active:scale-95 transition-all disabled:opacity-50"
+              {/* UPI ID / VPA */}
+              <div className="space-y-2 min-w-0">
+                <FieldGroup
+                  label="UPI ID / VPA"
+                  htmlFor="upiId"
+                  required
+                  action={
+                    isValidUpi ? (
+                      <Badge variant="success" size="sm" icon={<CheckCircle2 className="w-3 h-3" />}>
+                        Valid format
+                      </Badge>
+                    ) : upiId.trim() ? (
+                      <Badge variant="warning" size="sm" icon={<AlertCircle className="w-3 h-3" />}>
+                        Needs @handle
+                      </Badge>
+                    ) : null
+                  }
                 >
-                  <Share2 className="h-3.5 w-3.5" />
-                  <span>Share</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleCopyLink}
-                  disabled={!isValidUpi}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all disabled:opacity-50"
-                >
-                  {copiedLink ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copiedLink ? "Copied" : "Copy"}</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={handleDownloadRawQr}
-                disabled={!isValidUpi}
-                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 shadow-xs transition-all disabled:opacity-50"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Raw QR</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleDownloadSvg}
-                disabled={!isValidUpi || !svgString}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 shadow-xs transition-all disabled:opacity-50"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Vector (SVG)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handlePrint}
-                disabled={!isValidUpi}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition-all disabled:opacity-50"
-              >
-                <Printer className="h-3.5 w-3.5 text-slate-500" />
-                <span>Print (A4)</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Encoded UPI URI Payload */}
-          {isValidUpi && (
-            <div className="no-print rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 sm:p-3.5 max-w-[340px] sm:max-w-[380px] lg:max-w-none mx-auto w-full">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                  Encoded UPI URI
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopyLink}
-                  className="text-[11px] text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 p-0.5"
-                >
-                  {copiedLink ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-                  <span>{copiedLink ? "Copied" : "Copy"}</span>
-                </button>
-              </div>
-              <p className="font-mono text-xs text-slate-600 dark:text-slate-400 break-all bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-800 select-all">
-                {upiUri}
-              </p>
-            </div>
-          )}
-
-        </div>
-
-        {/* Left Column (on desktop) / BOTTOM Column (on mobile): Form & Configuration */}
-        <div className="w-full order-2 lg:order-1 no-print lg:col-span-7 space-y-5">
-
-          {/* Main Card: Configuration */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-6 shadow-xs">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-4 sm:mb-5">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 shrink-0">
-                  <Store className="h-4 w-4" />
-                </span>
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Payee & Amount Details</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Configure your dynamic payment parameters</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setUpiId("apexstore@okhdfcbank");
-                  setPayeeName("Apex Store");
-                  setIsFixedAmount(true);
-                  setAmount("250");
-                  setNote("Order Payment");
-                  handleRegenerateRef();
-                }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                title="Reset to sample values"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                <span>Reset</span>
-              </button>
-            </div>
-
-            <div className="space-y-4 sm:space-y-5">
-              {/* UPI ID (VPA) */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="upiId" className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                    UPI ID / VPA <span className="text-rose-500">*</span>
-                  </label>
-                  {isValidUpi ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                      <CheckCircle2 className="h-3 w-3" /> Valid format
+                  <div className="relative flex items-center min-w-0">
+                    <span className="absolute left-3.5 font-mono text-sm font-bold text-[var(--text-3)] pointer-events-none">
+                      @
                     </span>
-                  ) : upiId.trim() ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                      <AlertCircle className="h-3 w-3" /> Needs @handle
-                    </span>
-                  ) : null}
-                </div>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400 font-semibold text-sm">
-                    @
-                  </span>
-                  <input
-                    id="upiId"
-                    type="text"
-                    value={upiId}
-                    onChange={(e) => setUpiId(e.target.value.toLowerCase().trim())}
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    placeholder="e.g. yourname@okaxis, store@paytm"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 pl-9 pr-4 py-2.5 sm:py-2.5 text-base sm:text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all font-mono"
-                  />
-                </div>
+                    <Input
+                      id="upiId"
+                      type="text"
+                      value={upiId}
+                      onChange={(e) => setUpiId(e.target.value.toLowerCase().trim())}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      placeholder="e.g. yourname@okaxis, store@paytm"
+                      className="pl-9 font-mono"
+                    />
+                  </div>
+                </FieldGroup>
 
-                {/* Popular Bank Handles (Clean Wrapping Chips) */}
-                <div className="mt-2.5">
-                  <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1.5 block">
+                {/* Quick Bank Handles (wrapping pills) */}
+                <div className="pt-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)] block mb-1.5">
                     Quick Handles:
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -813,7 +573,7 @@ export default function UpiQrGeneratorPage() {
                         key={h}
                         type="button"
                         onClick={() => handleBankHandleClick(h)}
-                        className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 px-2.5 py-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700 dark:hover:bg-slate-800 dark:hover:text-sky-300 active:scale-95 transition-all"
+                        className="rounded-lg border border-[var(--border-soft)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-mono font-medium text-[var(--text-2)] hover:border-[var(--border)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
                       >
                         {h}
                       </button>
@@ -822,35 +582,31 @@ export default function UpiQrGeneratorPage() {
                 </div>
               </div>
 
-              {/* Payee / Business Name */}
-              <div>
-                <label htmlFor="payeeName" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                  Payee / Merchant Name
-                </label>
-                <input
+              {/* Payee Name */}
+              <FieldGroup label="Payee / Merchant Name" htmlFor="payeeName">
+                <Input
                   id="payeeName"
                   type="text"
                   value={payeeName}
                   onChange={(e) => setPayeeName(e.target.value)}
                   placeholder="e.g. Apex Store or Rahul Sharma"
-                  className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all"
                 />
-              </div>
+              </FieldGroup>
 
-              {/* Amount Mode Switch */}
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              {/* Amount Mode Switch & Amount Input */}
+              <div className="pt-3 border-t border-[var(--border-soft)] space-y-3 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-2)]">
                     Payment Amount
                   </span>
-                  <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5 text-xs">
+                  <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-1 text-xs">
                     <button
                       type="button"
                       onClick={() => setIsFixedAmount(true)}
-                      className={`px-3 py-1 rounded-md font-medium transition-all ${
+                      className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                         isFixedAmount
-                          ? "bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-300 shadow-xs"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                          ? 'bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)]'
+                          : 'text-[var(--text-2)] hover:text-[var(--text)]'
                       }`}
                     >
                       Dynamic Amount
@@ -858,10 +614,10 @@ export default function UpiQrGeneratorPage() {
                     <button
                       type="button"
                       onClick={() => setIsFixedAmount(false)}
-                      className={`px-3 py-1 rounded-md font-medium transition-all ${
+                      className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                         !isFixedAmount
-                          ? "bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-300 shadow-xs"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                          ? 'bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)]'
+                          : 'text-[var(--text-2)] hover:text-[var(--text)]'
                       }`}
                     >
                       Open Amount
@@ -871,11 +627,11 @@ export default function UpiQrGeneratorPage() {
 
                 {isFixedAmount ? (
                   <div className="space-y-3">
-                    <div className="relative">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-500 dark:text-slate-400 font-semibold text-lg">
+                    <div className="relative flex items-center">
+                      <span className="absolute left-3.5 font-mono text-lg font-bold text-[var(--text-2)] pointer-events-none">
                         ₹
                       </span>
-                      <input
+                      <Input
                         type="number"
                         inputMode="decimal"
                         min="1"
@@ -883,50 +639,53 @@ export default function UpiQrGeneratorPage() {
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
                         placeholder="0.00"
-                        className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 pl-8 pr-4 py-2.5 text-lg font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all font-mono"
+                        className="pl-8 font-mono text-base font-bold"
                       />
                     </div>
 
-                    {/* Quick Amount Chips (Clean Wrapping Row) */}
                     <div>
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
-                        <span>Preset Amounts:</span>
+                      <div className="flex items-center justify-between text-xs text-[var(--text-3)] mb-1.5">
+                        <span className="font-medium">Preset Amounts:</span>
                         {amount && Number(amount) > 0 && (
                           <button
                             type="button"
-                            onClick={() => setAmount("")}
-                            className="text-rose-500 hover:underline font-semibold"
+                            onClick={() => setAmount('')}
+                            className="text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer"
                           >
                             Clear
                           </button>
                         )}
                       </div>
+
                       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        {PRESET_AMOUNTS.map((val) => (
-                          <button
-                            key={val}
-                            type="button"
-                            onClick={() => handleSetPresetAmount(val)}
-                            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold active:scale-95 transition-all ${
-                              Number(amount) === val
-                                ? "border-sky-500 bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-400 font-bold"
-                                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600"
-                            }`}
-                          >
-                            ₹{val.toLocaleString("en-IN")}
-                          </button>
-                        ))}
+                        {PRESET_AMOUNTS.map((val) => {
+                          const isSelected = Number(amount) === val;
+                          return (
+                            <button
+                              key={val}
+                              type="button"
+                              onClick={() => handleSetPresetAmount(val)}
+                              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'border-2 border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)] font-bold'
+                                  : 'border-[var(--border-soft)] bg-[var(--surface-2)] text-[var(--text-2)] hover:border-[var(--border)] hover:text-[var(--text)]'
+                              }`}
+                            >
+                              ₹{val.toLocaleString('en-IN')}
+                            </button>
+                          );
+                        })}
                         <button
                           type="button"
                           onClick={() => handleAddAmount(100)}
-                          className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white active:scale-95 transition-colors"
+                          className="rounded-lg border border-dashed border-[var(--border-soft)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-2)] hover:border-[var(--border)] hover:text-[var(--text)] cursor-pointer"
                         >
                           +₹100
                         </button>
                         <button
                           type="button"
                           onClick={() => handleAddAmount(500)}
-                          className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white active:scale-95 transition-colors"
+                          className="rounded-lg border border-dashed border-[var(--border-soft)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-2)] hover:border-[var(--border)] hover:text-[var(--text)] cursor-pointer"
                         >
                           +₹500
                         </button>
@@ -934,108 +693,332 @@ export default function UpiQrGeneratorPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-3.5 text-xs text-slate-600 dark:text-slate-400">
-                    <p className="font-medium text-slate-900 dark:text-white mb-0.5">Open Amount Mode Active</p>
-                    The payer will enter their desired amount directly on Google Pay, PhonePe, or Paytm upon scanning.
+                  <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] p-3.5 text-xs text-[var(--text-2)] leading-relaxed">
+                    <p className="font-semibold text-[var(--text)] mb-0.5">
+                      Open Amount Mode Active
+                    </p>
+                    The payer will enter their desired rupee amount directly inside Google Pay, PhonePe, or Paytm after scanning.
                   </div>
                 )}
               </div>
 
-              {/* Note & Reference ID */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div>
-                  <label htmlFor="note" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
-                    Transaction Note
-                  </label>
-                  <input
+              {/* Transaction Note & Reference ID (stack below 640px) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[var(--border-soft)]">
+                <FieldGroup label="Transaction Note" htmlFor="note">
+                  <Input
                     id="note"
                     type="text"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="e.g. Dinner, Inv #104"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all"
                   />
-                </div>
+                </FieldGroup>
 
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label htmlFor="refId" className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                      Ref / Order ID
-                    </label>
+                <FieldGroup
+                  label="Ref / Order ID"
+                  htmlFor="refId"
+                  action={
                     <button
                       type="button"
                       onClick={handleRegenerateRef}
-                      className="text-[11px] text-sky-600 dark:text-sky-400 hover:underline min-h-[28px] flex items-center"
+                      className="text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer"
                     >
                       Regenerate
                     </button>
-                  </div>
-                  <input
+                  }
+                >
+                  <Input
                     id="refId"
                     type="text"
                     value={refId}
                     onChange={(e) => setRefId(e.target.value)}
                     placeholder="e.g. TXN981240"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50 px-3.5 py-2.5 text-base sm:text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all"
+                    className="font-mono"
                   />
-                </div>
+                </FieldGroup>
               </div>
 
+              <PrivacyNote runsInBrowser={true} />
             </div>
-          </div>
 
-          {/* Direct Mobile Pay Card */}
-          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50/50 dark:border-emerald-500/20 dark:bg-emerald-950/20 p-4 sm:p-5">
-            <div className="flex items-start justify-between gap-4">
+            {/* One-Tap Mobile Intent Card */}
+            <div
+              className="no-print rounded-2xl border-[1.5px] border-[var(--border)] bg-[var(--success-soft)] p-4 sm:p-5 space-y-3 box-border min-w-0"
+              style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
+            >
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-                  <Smartphone className="h-4 w-4" /> One-Tap Mobile Intent
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--success)] mb-1">
+                  <Smartphone className="h-4 w-4" />
+                  <span>One-Tap Mobile Payment Link</span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
-                  Open this link on your smartphone or send it to customers to launch Google Pay, PhonePe, or Paytm automatically.
+                <p className="text-xs text-[var(--text-2)] leading-relaxed">
+                  Open this link on your phone or share with customers to trigger Google Pay, PhonePe, or Paytm automatically.
                 </p>
               </div>
-            </div>
 
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              <a
-                href={upiUri || "#"}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-semibold shadow-xs active:scale-95 transition-all flex-1 sm:flex-initial ${
-                  !isValidUpi ? "opacity-50 pointer-events-none" : ""
-                }`}
-              >
-                <Smartphone className="h-4 w-4" />
-                <span>Pay via UPI App</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+                <a
+                  href={upiUri || '#'}
+                  className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--success)] text-white border border-[var(--border)] px-4 py-2.5 text-sm font-semibold min-h-[44px] w-full sm:w-auto sm:flex-1 ${
+                    !isValidUpi ? 'opacity-50 pointer-events-none' : ''
+                  }`}
+                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                >
+                  <Smartphone className="h-4 w-4 shrink-0" />
+                  <span>Pay via UPI App</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
+                </a>
 
-              {canShare && (
+                {canShare && (
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    disabled={!isValidUpi}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] min-h-[44px] w-full sm:w-auto cursor-pointer disabled:opacity-50"
+                    style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                  >
+                    <Share2 className="h-4 w-4 shrink-0" />
+                    <span>Share</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={handleShare}
+                  onClick={handleCopyLink}
                   disabled={!isValidUpi}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-slate-800 active:scale-95 shadow-xs transition-all disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] min-h-[44px] w-full sm:w-auto cursor-pointer disabled:opacity-50"
+                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
                 >
-                  <Share2 className="h-4 w-4" />
-                  <span>Share</span>
+                  {copiedLink ? (
+                    <Check className="h-4 w-4 text-[var(--success)] shrink-0" />
+                  ) : (
+                    <Copy className="h-4 w-4 shrink-0" />
+                  )}
+                  <span>{copiedLink ? 'Link Copied!' : 'Copy UPI Link'}</span>
                 </button>
-              )}
-
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                disabled={!isValidUpi}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 shadow-xs transition-all disabled:opacity-50"
-              >
-                {copiedLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-slate-500" />}
-                <span>{copiedLink ? "Link Copied!" : "Copy Link"}</span>
-              </button>
+              </div>
             </div>
           </div>
+        }
+        previewArea={
+          <div className="w-full min-w-0 space-y-4">
+            {/* Merchant Counter Standee Card (scales fluidly within preview card) */}
+            <div
+              id="upi-standee-card"
+              data-testid="upi-preview-card"
+              className="w-full min-w-0 box-border rounded-[18px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden text-center"
+              style={{ boxShadow: '5px 5px 0 var(--shadow-hard)' }}
+            >
+              {/* Crisp Ink Standee Header (solid ink, no gradients) */}
+              <div className="bg-[#17140F] px-4 sm:px-6 pt-4 pb-3.5 text-[#F4EFE6] border-b-2 border-[var(--accent)]">
+                <div className="flex items-center justify-center gap-1.5 text-[10.5px] font-bold tracking-widest text-[#EFC15A] uppercase">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  <span>BHIM UPI Instant Payment</span>
+                </div>
+                <h2 className="mt-1 text-sm sm:text-base font-bold tracking-tight text-[#F4EFE6] uppercase">
+                  Scan &amp; Pay with Any UPI App
+                </h2>
 
-        </div>
+                {/* Wrapping Provider Badges */}
+                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+                  {SUPPORTED_APPS.map((name) => (
+                    <span
+                      key={name}
+                      className="rounded-md border border-[#F4EFE6]/25 bg-[#26221D] px-2 py-0.5 text-[10px] font-semibold text-[#F4EFE6]"
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
-      </div>
-</ToolPageWrapper>
+              {/* Inner Preview Body (16px mobile padding, 24px desktop padding) */}
+              <div className="p-4 sm:p-6 bg-[var(--surface-2)] min-w-0 box-border">
+                {/* White QR Tile: width 100%, max-width min(100%, 320px), aspect-ratio 1/1, centered */}
+                <div
+                  data-testid="upi-qr-tile"
+                  className="relative box-border w-full max-w-[min(100%,320px)] min-w-0 aspect-square mx-auto rounded-2xl border-[1.5px] border-[var(--border)] bg-white p-3 sm:p-4 flex items-center justify-center overflow-hidden"
+                  style={{ boxShadow: '3px 3px 0 var(--shadow-hard)' }}
+                >
+                  {isValidUpi && displaySvg ? (
+                    <div
+                      className="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:max-w-full [&>svg]:h-auto [&>svg]:aspect-square [&>svg]:block"
+                      dangerouslySetInnerHTML={{ __html: displaySvg }}
+                      aria-label={`UPI Payment QR Code for ${upiId}`}
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center w-full h-full text-[#5C564C] p-3">
+                      <QrCode className="h-12 w-12 mb-2 stroke-[1.5]" />
+                      <p className="text-xs text-center font-medium">
+                        Enter a valid UPI ID (e.g. name@bank) to generate your QR code.
+                      </p>
+                    </div>
+                  )}
+
+                  {isGenerating && (
+                    <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
+                      <RefreshCw className="h-6 w-6 animate-spin text-[#C73E14]" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Amount Pill (wraps & breaks nicely on long numbers) */}
+                <div className="mt-4 w-full min-w-0">
+                  {isFixedAmount && Number(amount) > 0 ? (
+                    <div className="inline-flex flex-wrap items-center justify-center gap-1.5 max-w-full rounded-full border border-[var(--border-soft)] bg-[var(--success-soft)] px-4 py-1 text-[var(--success)] break-words">
+                      <span className="text-[11px] uppercase tracking-wider font-semibold">
+                        Amount:
+                      </span>
+                      <span className="text-base sm:text-lg font-bold font-mono break-all">
+                        ₹ {Number(amount).toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full border border-[var(--border-soft)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--text-2)] break-words">
+                      Payer enters amount upon scanning
+                    </span>
+                  )}
+                </div>
+
+                {/* Payee Info (breaks long UPI IDs cleanly inside card bounds) */}
+                <div className="mt-3 text-center w-full min-w-0">
+                  <p className="text-sm font-bold text-[var(--text)] break-words">
+                    {payeeName.trim() || 'Merchant Store'}
+                  </p>
+
+                  <div className="mt-1 flex flex-wrap items-center justify-center gap-1.5 min-w-0">
+                    <span className="font-mono text-xs text-[var(--text-2)] break-all max-w-full">
+                      {upiId || 'yourname@bank'}
+                    </span>
+                    {isValidUpi && (
+                      <button
+                        type="button"
+                        onClick={handleCopyUpiId}
+                        className="text-[var(--accent)] hover:text-[var(--text)] p-1 shrink-0 cursor-pointer bg-transparent border-0"
+                        title="Copy UPI ID"
+                        aria-label="Copy UPI ID"
+                      >
+                        {copiedUpi ? (
+                          <Check className="h-3.5 w-3.5 text-[var(--success)]" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    )}
+                  </div>
+
+                  {note.trim() && (
+                    <p className="mt-1 text-xs text-[var(--text-3)] italic break-words">
+                      Note: {note}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Standee Card Footer */}
+              <div className="border-t border-[var(--border-soft)] bg-[var(--surface)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-3)]">
+                <span className="break-all">
+                  Ref: <strong className="font-mono text-[var(--text)]">{refId}</strong>
+                </span>
+                <span className="font-semibold text-[var(--text-2)]">BHIM UPI • NPCI</span>
+              </div>
+            </div>
+
+            {/* Download & Export Buttons (responsive wrap/stack) */}
+            <div className="no-print space-y-2.5 w-full min-w-0">
+              <button
+                type="button"
+                onClick={handleDownloadStandee}
+                disabled={!isValidUpi}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] text-[var(--accent-text-on)] border-[1.5px] border-[var(--border)] px-4 py-3 text-sm font-bold min-h-[46px] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
+                style={{ boxShadow: '3px 3px 0 var(--shadow-hard)' }}
+              >
+                <Download className="h-4 w-4 shrink-0" />
+                <span>Download Standee Poster (PNG)</span>
+              </button>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleDownloadRawQr}
+                  disabled={!isValidUpi}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
+                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                >
+                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <span>High-Res QR (1024px PNG)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadSvg}
+                  disabled={!isValidUpi || !exportSvg}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
+                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                >
+                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <span>Vector QR (SVG)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  disabled={!isValidUpi}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
+                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                >
+                  {copiedLink ? (
+                    <Check className="h-3.5 w-3.5 text-[var(--success)] shrink-0" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <span>{copiedLink ? 'Copied UPI URI' : 'Copy UPI Link'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  disabled={!isValidUpi}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
+                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                >
+                  <Printer className="h-3.5 w-3.5 shrink-0" />
+                  <span>Print (A4 Poster)</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Encoded UPI URI Display */}
+            {isValidUpi && (
+              <div className="no-print rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-3.5 box-border min-w-0">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)]">
+                    Encoded UPI URI
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer"
+                  >
+                    {copiedLink ? (
+                      <Check className="h-3 w-3 text-[var(--success)]" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                    <span>{copiedLink ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+                <p className="font-mono text-xs text-[var(--text-2)] break-all bg-[var(--surface-2)] p-2.5 rounded-xl border border-[var(--border-soft)] select-all m-0">
+                  {upiUri}
+                </p>
+              </div>
+            )}
+          </div>
+        }
+        howToSteps={howToSteps}
+        faqs={faqs}
+        relatedTools={relatedTools}
+      />
+    </>
   );
 }

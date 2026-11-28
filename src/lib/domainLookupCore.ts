@@ -1,11 +1,23 @@
+import dns from 'node:dns/promises';
+
+export interface DnsRecordsResult {
+  a: string[];
+  aaaa: string[];
+  mx: { exchange: string; priority: number }[];
+  txt: string[];
+}
+
 export interface DomainLookupResult {
   domain: string;
   registrar: string;
+  registryDomainId: string | null;
+  dnssec: 'signed' | 'unsigned' | 'unknown';
   registrationDate: string | null;
   expiryDate: string | null;
   updatedDate: string | null;
   nameservers: string[];
   status: string[];
+  dnsRecords?: DnsRecordsResult;
   cached?: boolean;
 }
 
@@ -158,6 +170,39 @@ function extractStatus(status: any): string[] {
   return ['active'];
 }
 
+function extractDnssecStatus(rdapData: any): 'signed' | 'unsigned' | 'unknown' {
+  const signed = rdapData?.secureDNS?.delegationSigned;
+  if (signed === true) return 'signed';
+  if (signed === false) return 'unsigned';
+  return 'unknown';
+}
+
+async function resolveDnsRecords(domain: string): Promise<DnsRecordsResult> {
+  const withTimeout = <T,>(promise: Promise<T>, fallback: T): Promise<T> =>
+    Promise.race([
+      promise.catch(() => fallback),
+      new Promise<T>((resolve) => setTimeout(() => resolve(fallback), 3000)),
+    ]);
+
+  const [a, aaaa, mx, txtRaw] = await Promise.all([
+    withTimeout(dns.resolve4(domain), []),
+    withTimeout(dns.resolve6(domain), []),
+    withTimeout(dns.resolveMx(domain), []),
+    withTimeout(dns.resolveTxt(domain), []),
+  ]);
+
+  return {
+    a: Array.isArray(a) ? a : [],
+    aaaa: Array.isArray(aaaa) ? aaaa : [],
+    mx: Array.isArray(mx)
+      ? [...mx].sort((x, y) => x.priority - y.priority)
+      : [],
+    txt: Array.isArray(txtRaw)
+      ? txtRaw.map((chunks) => (Array.isArray(chunks) ? chunks.join('') : String(chunks)))
+      : [],
+  };
+}
+
 async function fetchFromRDAP(domain: string): Promise<DomainLookupResult> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 8000);
@@ -199,18 +244,27 @@ async function fetchFromRDAP(domain: string): Promise<DomainLookupResult> {
 
     const rdapData = (await res.json()) as any;
     const registrar = extractRegistrarFromEntities(rdapData?.entities);
+    const registryDomainId =
+      typeof rdapData?.handle === 'string' && rdapData.handle.trim()
+        ? rdapData.handle.trim()
+        : null;
+    const dnssec = extractDnssecStatus(rdapData);
     const { registrationDate, expiryDate, updatedDate } = extractDatesFromEvents(rdapData?.events);
     const nameservers = extractNameservers(rdapData?.nameservers);
     const status = extractStatus(rdapData?.status);
+    const dnsRecords = await resolveDnsRecords(domain);
 
     return {
       domain,
       registrar,
+      registryDomainId,
+      dnssec,
       registrationDate,
       expiryDate,
       updatedDate,
       nameservers,
-      status
+      status,
+      dnsRecords,
     };
   } catch (err: any) {
     clearTimeout(timeoutId);

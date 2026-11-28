@@ -45,32 +45,32 @@ export function ToolFaqAccordion({
         {faqs.map((faq, i) => {
           const isOpen = openIndex === i;
           return (
-            <div
-              key={i}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden transition-all duration-150"
-              style={{
-                boxShadow: isOpen ? '4px 4px 0 var(--border)' : '2px 2px 0 var(--border-soft)',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => toggle(i)}
-                aria-expanded={isOpen}
-                className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm sm:text-base font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+              <div
+                key={i}
+                className="rounded-2xl border-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden transition-all duration-150"
+                style={{
+                  boxShadow: isOpen ? '4px 4px 0 var(--shadow-hard)' : '2px 2px 0 var(--shadow-hard)',
+                }}
               >
-                <span>{faq.question}</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-[var(--text-2)] transition-transform duration-200 shrink-0 ml-4 ${
-                    isOpen ? 'transform rotate-180 text-[var(--accent)]' : ''
-                  }`}
-                />
-              </button>
-              {isOpen && (
-                <div className="px-4 pb-5 sm:px-5 pt-0 text-xs sm:text-sm text-[var(--text-2)] leading-relaxed border-t border-[var(--border-soft)] bg-[var(--surface-2)]">
-                  <div className="pt-3">{faq.answer}</div>
-                </div>
-              )}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => toggle(i)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm sm:text-base font-semibold text-[var(--text)] hover:text-[var(--accent)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[var(--text-2)] transition-transform duration-200 shrink-0 ml-4 ${
+                      isOpen ? 'transform rotate-180 text-[var(--accent)]' : ''
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="px-4 pb-5 sm:px-5 pt-0 text-sm text-[var(--text-2)] leading-relaxed border-t border-[var(--border-soft)] bg-[var(--surface-2)]">
+                    <div className="pt-3">{faq.answer}</div>
+                  </div>
+                )}
+              </div>
           );
         })}
       </div>

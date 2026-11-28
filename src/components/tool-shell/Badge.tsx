@@ -28,8 +28,8 @@ export default function Badge({
   };
 
   const sizeStyles: Record<BadgeSize, string> = {
-    sm: 'px-2 py-0.5 text-[10px]',
-    md: 'px-2.5 py-0.5 text-[11px]',
+    sm: 'px-2.5 py-0.5 text-[12px]',
+    md: 'px-3 py-1 text-[12.5px]',
   };
 
   return (

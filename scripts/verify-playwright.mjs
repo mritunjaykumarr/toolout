@@ -1,0 +1,405 @@
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const APP_ROOT = path.resolve(__dirname, '..');
+
+const require = createRequire(import.meta.url);
+// Look for playwright-core or playwright in scratch or local node_modules
+let chromium;
+const pwCandidates = [
+  'playwright',
+  'playwright-core',
+  path.resolve('C:/Users/mritu/.gemini/antigravity/brain/f160e9c9-89d1-46e0-8c95-bbfad05a33b0/scratch/pw/node_modules/playwright-core'),
+];
+
+for (const candidate of pwCandidates) {
+  try {
+    const mod = require(candidate);
+    if (mod?.chromium) {
+      chromium = mod.chromium;
+      break;
+    }
+  } catch {
+    // ignore
+  }
+}
+
+if (!chromium) {
+  console.error('Could not load playwright or playwright-core. Install playwright-core in scratch first.');
+  process.exit(1);
+}
+
+const VIEWPORTS = [
+  { width: 320, height: 640 },
+  { width: 360, height: 740 },
+  { width: 393, height: 852 },
+  { width: 414, height: 896 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1440, height: 900 },
+];
+
+const THEMES = ['light', 'dark'];
+const PAGES = [
+  { name: 'upi-qr', route: '/tools/upi-qr-generator' },
+  { name: 'tools', route: '/tools' },
+  { name: 'home', route: '/' },
+];
+
+const CHROME_EXECUTABLE = fs.existsSync('C:/Users/mritu/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe')
+  ? 'C:/Users/mritu/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe'
+  : fs.existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')
+  ? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+  : undefined;
+
+const PORT = Number(process.env.QA_PORT || 3099);
+const BASE_URL = process.env.QA_BASE_URL || `http://127.0.0.1:${PORT}`;
+const SCREENSHOT_DIR = path.resolve(APP_ROOT, 'qa-screenshots');
+const ROOT_SCREENSHOT_DIR = path.resolve(APP_ROOT, '../qa-screenshots');
+
+function waitForServer(url, timeoutMs = 45000) {
+  const start = Date.now();
+  return new Promise((resolve, reject) => {
+    const tick = () => {
+      http
+        .get(url, (res) => {
+          res.resume();
+          resolve();
+        })
+        .on('error', () => {
+          if (Date.now() - start > timeoutMs) {
+            reject(new Error(`Server at ${url} did not start within ${timeoutMs}ms`));
+          } else {
+            setTimeout(tick, 500);
+          }
+        });
+    };
+    tick();
+  });
+}
+
+async function run() {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  fs.mkdirSync(ROOT_SCREENSHOT_DIR, { recursive: true });
+
+  let serverProc = null;
+  let browser = null;
+  const failures = [];
+  const summary = [];
+
+  try {
+    if (!process.env.QA_BASE_URL) {
+      console.log(`Starting Next.js production server on port ${PORT}...`);
+      const nextBin = path.resolve(APP_ROOT, 'node_modules/next/dist/bin/next');
+      serverProc = spawn(process.execPath, [nextBin, 'start', '-p', String(PORT), '-H', '127.0.0.1'], {
+        cwd: APP_ROOT,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: { ...process.env, NODE_ENV: 'production' },
+      });
+      serverProc.stderr.on('data', (d) => process.stderr.write(d));
+      await waitForServer(`${BASE_URL}/tools`);
+      console.log('Server ready!');
+    }
+
+    browser = await chromium.launch({
+      headless: true,
+      executablePath: CHROME_EXECUTABLE,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    });
+
+    for (const theme of THEMES) {
+      for (const vp of VIEWPORTS) {
+        const context = await browser.newContext({
+          viewport: vp,
+          colorScheme: theme,
+        });
+
+        await context.addInitScript((t) => {
+          window.localStorage.setItem('toolout-theme', t);
+        }, theme);
+
+        for (const pg of PAGES) {
+          const page = await context.newPage();
+          await page.goto(`${BASE_URL}${pg.route}`, { waitUntil: 'networkidle' });
+
+          // Ensure theme matches cleanly
+          await page.evaluate((t) => {
+            document.documentElement.setAttribute('data-theme', t);
+            if (t === 'dark') {
+              document.documentElement.classList.add('dark');
+              document.documentElement.classList.remove('light');
+            } else {
+              document.documentElement.classList.add('light');
+              document.documentElement.classList.remove('dark');
+            }
+          }, theme);
+          await page.waitForTimeout(150);
+
+          const check = await page.evaluate((pageName) => {
+            const innerW = window.innerWidth;
+            const scrollW = document.documentElement.scrollWidth;
+            const result = {
+              innerW,
+              scrollW,
+              noOverflow: scrollW <= innerW,
+              headerOpaque: true,
+              headerBg: '',
+              qrChecks: null,
+              cardChecks: null,
+              linkChecks: [],
+              issues: [],
+            };
+
+            if (!result.noOverflow) {
+              // Find overflowing elements for diagnostics
+              const offenders = [];
+              document.querySelectorAll('*').forEach((el) => {
+                const r = el.getBoundingClientRect();
+                if (r.width > 0 && (r.right > innerW + 1 || r.left < -1)) {
+                  offenders.push(`${el.tagName}.${el.className?.toString().slice(0, 40)} [right=${Math.round(r.right)}, left=${Math.round(r.left)}]`);
+                }
+              });
+              result.issues.push(`Horizontal overflow: scrollWidth=${scrollW} > innerWidth=${innerW}. Offenders: ${offenders.slice(0, 5).join('; ')}`);
+            }
+
+            // Header & workspace sub-nav opacity checks
+            const header = document.querySelector('.site-header');
+            if (header) {
+              const style = getComputedStyle(header);
+              result.headerBg = style.backgroundColor;
+              const match = style.backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+              if (match && match[4] !== undefined && parseFloat(match[4]) < 0.99) {
+                result.headerOpaque = false;
+                result.issues.push(`Header background not 100% opaque: ${style.backgroundColor}`);
+              }
+            }
+            const workspaceNav = document.querySelector('.workspace-nav-wrap');
+            if (workspaceNav) {
+              const style = getComputedStyle(workspaceNav);
+              const match = style.backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+              if (match && match[4] !== undefined && parseFloat(match[4]) < 0.99) {
+                result.headerOpaque = false;
+                result.issues.push(`Workspace nav background not 100% opaque: ${style.backgroundColor}`);
+              }
+            }
+
+            // UPI QR generator checks
+            if (pageName === 'upi-qr') {
+              const card = document.querySelector('[data-testid="upi-preview-card"]');
+              const tile = document.querySelector('[data-testid="upi-qr-tile"]');
+              const svg = tile?.querySelector('svg');
+              if (!card || !tile || !svg) {
+                result.issues.push('Missing UPI preview card, QR tile, or inline SVG');
+              } else {
+                const cr = card.getBoundingClientRect();
+                const tr = tile.getBoundingClientRect();
+                const sr = svg.getBoundingClientRect();
+                const inside =
+                  tr.left >= cr.left - 0.5 &&
+                  tr.right <= cr.right + 0.5 &&
+                  tr.top >= cr.top - 0.5 &&
+                  tr.bottom <= cr.bottom + 0.5;
+                result.qrChecks = {
+                  cardWidth: Math.round(cr.width),
+                  tileWidth: Math.round(tr.width),
+                  svgWidth: Math.round(sr.width),
+                  inside,
+                };
+                if (!inside) {
+                  result.issues.push(`QR tile spilled outside parent card: tile=[${tr.left},${tr.right}] card=[${cr.left},${cr.right}]`);
+                }
+                if (tr.width < 200) {
+                  result.issues.push(`QR tile width ${tr.width} < 200px`);
+                }
+              }
+
+              // Check Regenerate and Clear buttons are not default browser blue rgb(0, 0, 238)
+              document.querySelectorAll('button').forEach((btn) => {
+                const txt = (btn.textContent || '').trim();
+                if (txt === 'Regenerate' || txt === 'Clear') {
+                  const col = getComputedStyle(btn).color;
+                  result.linkChecks.push({ txt, col });
+                  if (col === 'rgb(0, 0, 238)') {
+                    result.issues.push(`Button "${txt}" uses browser-default blue!`);
+                  }
+                }
+              });
+            }
+
+            // Directory card checks (/tools and /)
+            if (pageName === 'tools' || pageName === 'home') {
+              const arts = Array.from(document.querySelectorAll('[data-testid="tool-card-art"]'));
+              const expectedAspect = 300 / 130;
+              const seenIds = new Set();
+              let duplicateIds = [];
+              let badAspects = [];
+              let badSvgBounds = [];
+              let sliceSvgs = [];
+
+              arts.forEach((art, index) => {
+                const id = art.getAttribute('data-illustration-id') || '';
+                if (seenIds.has(id)) duplicateIds.push(id);
+                seenIds.add(id);
+
+                const ar = art.getBoundingClientRect();
+                if (ar.width > 0 && ar.height > 0) {
+                  const actualAspect = ar.width / ar.height;
+                  const diffPct = Math.abs(actualAspect - expectedAspect) / expectedAspect;
+                  if (diffPct > 0.02) {
+                    badAspects.push(`${id}: ${actualAspect.toFixed(3)} vs ${expectedAspect.toFixed(3)} (${(diffPct * 100).toFixed(1)}%)`);
+                  }
+                }
+
+                const svg = art.querySelector('svg');
+                if (svg) {
+                  const par = svg.getAttribute('preserveAspectRatio') || '';
+                  if (par.includes('slice')) {
+                    sliceSvgs.push(`${id}: preserveAspectRatio="${par}"`);
+                  }
+                  const sr = svg.getBoundingClientRect();
+                  const inside =
+                    sr.left >= ar.left - 1 &&
+                    sr.right <= ar.right + 1 &&
+                    sr.top >= ar.top - 1 &&
+                    sr.bottom <= ar.bottom + 1;
+                  if (!inside) {
+                    badSvgBounds.push(`${id}: svg=[${sr.left.toFixed(1)},${sr.right.toFixed(1)}] art=[${ar.left.toFixed(1)},${ar.right.toFixed(1)}]`);
+                  }
+                }
+              });
+
+              if (pageName === 'tools' && duplicateIds.length > 0) {
+                result.issues.push(`Duplicate illustration IDs on /tools: ${duplicateIds.join(', ')}`);
+              }
+              if (badAspects.length > 0) {
+                result.issues.push(`Art container aspect ratio >2% off: ${badAspects.slice(0, 3).join('; ')}`);
+              }
+              if (badSvgBounds.length > 0) {
+                result.issues.push(`SVG overflows art container: ${badSvgBounds.slice(0, 3).join('; ')}`);
+              }
+              if (sliceSvgs.length > 0) {
+                result.issues.push(`SVG uses slice: ${sliceSvgs.slice(0, 3).join('; ')}`);
+              }
+
+              // Check responsive grid column counts
+              const grid = document.querySelector('.editorial-tool-grid');
+              let actualCols = null;
+              if (grid) {
+                const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+                actualCols = cols;
+                // Only check All Tools / grid with >= 3 cards (note some category sections in /tools only have 1-2 items, though repeat grid-template-columns tracks report column count!)
+                const expectedCols = innerW < 640 ? 1 : innerW < 1024 ? 2 : 3;
+                if (cols !== expectedCols) {
+                  result.issues.push(`Grid cols mismatch at width=${innerW}: got ${cols}, expected ${expectedCols}`);
+                }
+              }
+
+              result.cardChecks = {
+                totalCards: arts.length,
+                uniqueIds: seenIds.size,
+                cols: actualCols,
+              };
+            }
+
+            return result;
+          }, pg.name);
+
+          // Test long UPI ID on 320px UPI QR page as well
+          if (pg.name === 'upi-qr' && vp.width === 320) {
+            await page.fill('#upiId', 'verylongbusinessmerchantaccountname2026@okhdfcbank');
+            await page.waitForTimeout(150);
+            const longOverflow = await page.evaluate(() => {
+              const card = document.querySelector('[data-testid="upi-preview-card"]');
+              const tile = document.querySelector('[data-testid="upi-qr-tile"]');
+              const cr = card.getBoundingClientRect();
+              const tr = tile.getBoundingClientRect();
+              return {
+                scrollW: document.documentElement.scrollWidth,
+                innerW: window.innerWidth,
+                inside: tr.left >= cr.left - 0.5 && tr.right <= cr.right + 0.5,
+              };
+            });
+            if (longOverflow.scrollW > longOverflow.innerW || !longOverflow.inside) {
+              check.issues.push(`Long UPI ID caused overflow at 320px: scrollW=${longOverflow.scrollW}, inside=${longOverflow.inside}`);
+            }
+            // Restore default UPI ID before screenshot
+            await page.fill('#upiId', 'apexstore@okhdfcbank');
+            await page.waitForTimeout(150);
+          }
+
+          const filename = `${pg.name}-${theme}-${vp.width}x${vp.height}.png`;
+          const outPath = path.join(SCREENSHOT_DIR, filename);
+          const rootOutPath = path.join(ROOT_SCREENSHOT_DIR, filename);
+          await page.screenshot({ path: outPath, fullPage: pg.name !== 'home' });
+          fs.copyFileSync(outPath, rootOutPath);
+
+          summary.push({
+            page: pg.route,
+            theme,
+            viewport: `${vp.width}x${vp.height}`,
+            noOverflow: check.noOverflow,
+            headerOpaque: check.headerOpaque,
+            qrTileWidth: check.qrChecks?.tileWidth,
+            cardCount: check.cardChecks?.totalCards,
+            uniqueIllustrations: check.cardChecks?.uniqueIds,
+            gridCols: check.cardChecks?.cols,
+            issues: check.issues,
+          });
+
+          if (check.issues.length > 0) {
+            failures.push({
+              route: pg.route,
+              theme,
+              viewport: `${vp.width}x${vp.height}`,
+              issues: check.issues,
+            });
+          }
+
+          await page.close();
+        }
+        await context.close();
+      }
+    }
+  } finally {
+    if (browser) {
+      await browser.close();
+    }
+    if (serverProc) {
+      serverProc.kill('SIGTERM');
+    }
+  }
+
+  console.log('\n=== PLAYWRIGHT QA SUMMARY ===');
+  console.table(
+    summary.map((s) => ({
+      route: s.page,
+      theme: s.theme,
+      vp: s.viewport,
+      ok: s.issues.length === 0 ? 'PASS' : 'FAIL',
+      overflow: s.noOverflow ? 'OK' : 'OVERFLOW',
+      qrW: s.qrTileWidth ?? '-',
+      cards: s.cardCount ?? '-',
+      uniqArt: s.uniqueIllustrations ?? '-',
+      cols: s.gridCols ?? '-',
+    }))
+  );
+
+  if (failures.length > 0) {
+    console.error('\nFAILURES DETECTED:');
+    console.error(JSON.stringify(failures, null, 2));
+    process.exit(1);
+  } else {
+    console.log('\nALL PLAYWRIGHT ASSERTIONS PASSED WITH ZERO FAILURES!');
+  }
+}
+
+run().catch((err) => {
+  console.error('Fatal test runner error:', err);
+  process.exit(1);
+});

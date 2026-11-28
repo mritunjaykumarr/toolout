@@ -102,7 +102,7 @@ const ledgerPastels = [
 const editorialCollections = [
   {
     title: "Government exam kit",
-    color: "#F6D9A8", // Sand
+    color: "var(--art-sand)", // Sand
     desc: "SSC, UPSC, State PSC & Railway exams. Photo & signature resizer, cut-off age calculator with quota relaxation, and 100/200KB PDF compression.",
     tools: [
       { id: "exam-photo-resizer", label: "Govt Exam Photo & Signature Resizer", path: "/tools/exam-photo-resizer" },
@@ -113,7 +113,7 @@ const editorialCollections = [
   },
   {
     title: "Documents & ID",
-    color: "#F0C7B8", // Blush
+    color: "var(--art-blush)", // Blush
     desc: "Paperwork made calm and precise. Print 8 or 16 passport photos on standard paper, compress Aadhaar cards, and create 1-page A4 biodatas.",
     tools: [
       { id: "passport-photo-maker", label: "Passport Photo Grid Sheet", path: "/tools/passport-photo-maker" },
@@ -124,7 +124,7 @@ const editorialCollections = [
   },
   {
     title: "Payments & business",
-    color: "#EFC15A", // Marigold
+    color: "var(--art-marigold)", // Marigold
     desc: "Everyday billing and customer utilities for Indian businesses. Instant UPI payment QRs for GPay/PhonePe, clean PDF invoices, and domain checkers.",
     tools: [
       { id: "upi-qr-generator", label: "UPI QR Code Generator", path: "/tools/upi-qr-generator" },
@@ -433,7 +433,7 @@ export default function HomeDirectory() {
                       <span className="ledger-num">0{idx + 1}</span>
                       <div
                         className="ledger-icon-tile"
-                        style={{ backgroundColor: pastelBg }}
+                        style={{ backgroundColor: pastelBg, color: "#17140F" }}
                         aria-hidden="true"
                       >
                         <Icon size={20} strokeWidth={1.7} />

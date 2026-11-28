@@ -1,5 +1,3 @@
-import React from 'react';
-
 export interface ToolIllustrationConfig {
   id: string;
   bgToken: string; // e.g. 'var(--art-marigold)'
@@ -10,166 +8,166 @@ export const TOOL_ILLUSTRATIONS: Record<string, ToolIllustrationConfig> = {
   'upi-qr-generator': {
     id: 'upi-qr-generator',
     bgToken: 'var(--art-marigold)',
-    alt: 'UPI QR code with a ₹500 payment chip',
+    alt: 'UPI QR code with a Rs 500 payment chip',
   },
   'exam-photo-resizer': {
     id: 'exam-photo-resizer',
     bgToken: 'var(--art-sage)',
-    alt: 'Candidate passport photo with DOP date stamp and 20-50 KB verified checkmark',
+    alt: 'Candidate passport photo with DOP date stamp and 34 KB verified checkmark',
   },
   'passport-photo-maker': {
     id: 'passport-photo-maker',
     bgToken: 'var(--art-sky)',
-    alt: 'Grid sheet with 8 passport photos and scissor cut lines',
+    alt: '4x6 grid sheet with 8 passport photos and dashed scissor cut lines',
   },
   'biodata-maker': {
     id: 'biodata-maker',
     bgToken: 'var(--art-blush)',
-    alt: 'Matrimonial and job biodata page preview with photo and details',
+    alt: '1-page A4 matrimonial and job biodata layout with portrait frame and profile lines',
   },
   'age-calculator': {
     id: 'age-calculator',
     bgToken: 'var(--art-sand)',
-    alt: 'Government job cut-off age calculator showing exact years, months and days',
+    alt: 'Govt job age cut-off calculator showing 24 years, 8 months, and 14 days',
   },
   'doc-to-pdf': {
     id: 'doc-to-pdf',
     bgToken: 'var(--art-mint)',
-    alt: 'Aadhaar document compressed into a neat 100/200 KB PDF',
+    alt: '3.4 MB document compressed into a single PDF under 200 KB',
   },
   'ats-checker': {
     id: 'ats-checker',
     bgToken: 'var(--art-lilac)',
-    alt: 'ATS resume audit card displaying 94% score and parsed sections',
+    alt: 'ATS resume audit dial showing 94 score with keyword and layout checks',
   },
   'resume-builder': {
     id: 'resume-builder',
     bgToken: 'var(--art-sky)',
-    alt: 'Two-column polished executive resume layout with clean sections',
+    alt: 'Two-column executive resume layout ready for PDF export',
   },
   'pdf-editor': {
     id: 'pdf-editor',
     bgToken: 'var(--art-sand)',
-    alt: 'PDF document editor with pen signature overlay and highlight tools',
+    alt: 'PDF document annotation preview with highlight stroke and pen signature',
   },
   'qr-code-generator': {
     id: 'qr-code-generator',
     bgToken: 'var(--art-marigold)',
-    alt: 'Custom vector QR code with scannable anchor targets',
+    alt: 'Custom branded SVG QR code studio preview for URLs and links',
   },
   'image-resizer': {
     id: 'image-resizer',
     bgToken: 'var(--art-mint)',
-    alt: 'Image compression card showing 4.2 MB compressed down to 180 KB (-95%)',
+    alt: 'Landscape photo compressed from 4.2 MB down to 180 KB (-95%)',
   },
   'word-counter': {
     id: 'word-counter',
     bgToken: 'var(--art-blush)',
-    alt: 'Real-time text stats showing word count, character metrics, and reading time',
+    alt: 'Document notebook with real-time 1,248 words and 5.2 min read time counters',
   },
   'ai-humanizer': {
     id: 'ai-humanizer',
     bgToken: 'var(--art-stone)',
-    alt: 'AI text rewriting split comparison turning robotic phrasing into natural prose',
+    alt: 'Split comparison rewriting robotic AI draft into natural 100% human prose',
   },
   'invoice-generator': {
     id: 'invoice-generator',
     bgToken: 'var(--art-marigold)',
-    alt: 'Professional tax invoice template with line items, GST breakdown, and paid stamp',
+    alt: 'Itemized GST invoice sheet stamped Paid',
   },
   'pdf-suite': {
     id: 'pdf-suite',
     bgToken: 'var(--art-sky)',
-    alt: 'PDF Suite showing merge, split, rotate, and compress documents',
+    alt: 'Multi-page PDF toolkit combining merge, split, and sign sheets',
   },
   'recruiter-matcher': {
     id: 'recruiter-matcher',
     bgToken: 'var(--art-sage)',
-    alt: 'Resume job matcher audit comparing key skills to role requirements',
+    alt: 'Resume compared against job description showing 88% skill match',
   },
   'file-converter': {
     id: 'file-converter',
     bgToken: 'var(--art-sand)',
-    alt: 'File format converter showing seamless JPG/PNG to WebP and PDF transformation',
+    alt: 'Local file converter transforming PNG files directly to WebP format',
   },
   'case-converter': {
     id: 'case-converter',
     bgToken: 'var(--art-blush)',
-    alt: 'Text case switcher showing title case, camelCase, and UPPERCASE transformations',
+    alt: 'Text case converter switching between hello world, Title Case, and UPPER_CASE',
   },
   'json-formatter': {
     id: 'json-formatter',
     bgToken: 'var(--art-lilac)',
-    alt: 'Formatted and colorized JSON syntax tree with valid status badge',
+    alt: 'Formatted JSON object card with syntax highlighting and VALID badge',
   },
   'password-generator': {
     id: 'password-generator',
     bgToken: 'var(--art-stone)',
-    alt: 'Secure randomized password generator with entropy strength indicator',
+    alt: 'Password generator displaying high-entropy key and green STRONG meter',
   },
   'diff-checker': {
     id: 'diff-checker',
     bgToken: 'var(--art-mint)',
-    alt: 'Side-by-side file comparison with green additions and red deletions',
+    alt: 'Side-by-side code diff comparison highlighting deleted and added lines',
   },
   'domain-checker': {
     id: 'domain-checker',
     bgToken: 'var(--art-sky)',
-    alt: 'Domain WHOIS and DNS lookup card showing registry status and active nameservers',
+    alt: 'Domain WHOIS and DNS record lookup card showing active nameserver details',
   },
   'og-preview': {
     id: 'og-preview',
     bgToken: 'var(--art-sand)',
-    alt: 'Social media open graph card preview with title, image, and metadata',
+    alt: 'Social Open Graph share card preview with image banner and link title',
   },
   'json-to-ts': {
     id: 'json-to-ts',
     bgToken: 'var(--art-lilac)',
-    alt: 'JSON input converted directly into strong TypeScript interfaces',
+    alt: 'JSON payload converted into a typed TypeScript interface block',
   },
   'playground': {
     id: 'playground',
     bgToken: 'var(--art-marigold)',
-    alt: 'HTML, CSS, and JS code editor with instant live browser canvas rendering',
+    alt: 'Split HTML/CSS code pane paired with live interactive browser preview',
   },
   'dev-utils': {
     id: 'dev-utils',
     bgToken: 'var(--art-stone)',
-    alt: 'Developer toolbox showing UUID generator, Base64 encoder, and hash tools',
+    alt: 'Developer utility trio featuring UUID v4, Base64, and SHA-256 generator cards',
   },
   'bulk-mailer': {
     id: 'bulk-mailer',
     bgToken: 'var(--art-blush)',
-    alt: 'Mail campaign dispatch dashboard with CSV contact sheet and delivery queue',
+    alt: 'CSV contact spreadsheet feeding personalised emails with SENT confirmation',
   },
   'pdf-compressor': {
     id: 'pdf-compressor',
     bgToken: 'var(--art-sky)',
-    alt: 'PDF document compressor shrinking heavy PDFs down to lightweight web copies',
+    alt: 'PDF compressor squeezing an 8.5 MB document down to 420 KB',
   },
   'word-to-pdf': {
     id: 'word-to-pdf',
     bgToken: 'var(--art-mint)',
-    alt: 'Microsoft Word DOCX document converting into crisp standard PDF',
+    alt: 'DOCX document converted smoothly into a portable PDF file',
   },
   'pdf-to-word': {
     id: 'pdf-to-word',
     bgToken: 'var(--art-sand)',
-    alt: 'PDF document converting into an editable Microsoft Word document',
+    alt: 'PDF document extracted into an editable DOCX file',
   },
   'hd-background-remover': {
     id: 'hd-background-remover',
     bgToken: 'var(--art-sage)',
-    alt: 'Product photo with cutout silhouette isolated cleanly against transparent checkerboard',
+    alt: 'Before and after background removal isolating portrait over transparency grid',
   },
   'quiz-maker': {
     id: 'quiz-maker',
     bgToken: 'var(--art-marigold)',
-    alt: 'Multiple-choice quiz sheet with radio selections and instant score tally',
+    alt: 'Multiple-choice quiz card with four options and option B ticked green',
   },
   'link-shortener': {
     id: 'link-shortener',
     bgToken: 'var(--art-sky)',
-    alt: 'Long URL shortening into clean toolout.online link with QR code pill',
+    alt: 'Long URL shortened into compact toolout.online/s/go chip alongside mini QR',
   },
 };

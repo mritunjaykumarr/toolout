@@ -38,13 +38,13 @@ export function ActionBar({
 }: ActionBarProps) {
   return (
     <div
-      className={`w-full flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] ${
+      className={`w-full flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] ${
         stickyMobile
-          ? 'sticky bottom-4 z-20 shadow-lg sm:static sm:shadow-none'
+          ? 'sticky bottom-4 z-20 sm:static'
           : ''
       }`}
       style={{
-        boxShadow: '4px 4px 0 var(--border)',
+        boxShadow: '4px 4px 0 var(--shadow-hard)',
       }}
     >
       <div className="flex items-center gap-2">
@@ -89,10 +89,7 @@ export function ActionBar({
             type="button"
             onClick={onSecondaryAction}
             disabled={secondaryDisabled}
-            className="inline-flex items-center justify-center h-11 px-5 rounded-xl text-sm font-semibold bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
-            style={{
-              boxShadow: '2px 2px 0 var(--border)',
-            }}
+            className="editorial-btn-secondary inline-flex items-center justify-center h-11 px-5 rounded-xl text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] cursor-pointer"
           >
             {secondaryLabel}
           </button>
@@ -103,10 +100,7 @@ export function ActionBar({
             type="button"
             onClick={onPrimaryAction}
             disabled={primaryDisabled || primaryLoading}
-            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl text-sm font-bold bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)] hover:opacity-95 active:translate-y-0.5 transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2"
-            style={{
-              boxShadow: '3px 3px 0 var(--border)',
-            }}
+            className="editorial-btn-primary inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 cursor-pointer"
           >
             {primaryIcon || <Download className="w-4 h-4" />}
             <span>{primaryLoading ? 'Processing...' : primaryLabel}</span>

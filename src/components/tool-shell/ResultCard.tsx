@@ -144,7 +144,7 @@ export function ResultCard({
                   </span>
                 </div>
                 {v.actual && (
-                  <span className="font-mono text-[11px] text-[var(--text-3)]">
+                  <span className="font-mono text-xs text-[var(--text-3)]">
                     {v.actual} {v.expected ? `(req: ${v.expected})` : ''}
                   </span>
                 )}

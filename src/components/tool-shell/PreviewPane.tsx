@@ -31,8 +31,8 @@ export function PreviewPane({
   footer,
 }: PreviewPaneProps) {
   return (
-    <div className="w-full flex flex-col rounded-2xl bg-[var(--surface)] border border-[var(--border)] overflow-hidden"
-         style={{ boxShadow: '5px 5px 0 var(--border)' }}>
+    <div className="w-full flex flex-col rounded-2xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] overflow-hidden"
+         style={{ boxShadow: '5px 5px 0 var(--shadow-hard)' }}>
       {/* Viewport Area */}
       <div className="relative min-h-[360px] sm:min-h-[420px] flex items-center justify-center p-6 bg-[var(--surface-2)]">
         {status === 'empty' && (

@@ -42,27 +42,27 @@ export default function PresetCard({
           {preset.logo}
         </div>
         {preset.category && (
-          <Badge variant="neutral" className="text-[9.5px]">
+          <Badge variant="neutral" size="sm">
             {preset.category}
           </Badge>
         )}
       </div>
 
       {/* Preset Name */}
-      <span className="text-xs font-bold leading-tight text-[var(--text)] line-clamp-1 group-hover:text-[var(--accent)] transition-colors">
+      <span className="text-sm font-bold leading-tight text-[var(--text)] line-clamp-1 group-hover:text-[var(--accent)] transition-colors">
         {preset.name}
       </span>
 
       {/* Size Range and Verified Check */}
-      <div className="mt-2 flex items-center justify-between w-full pt-1.5 border-t border-[var(--border-soft)] text-[10.5px]">
+      <div className="mt-2 flex items-center justify-between w-full pt-1.5 border-t border-[var(--border-soft)] text-xs">
         {preset.sizeRange && (
           <span className="font-mono font-medium text-[var(--text-3)]">
             {preset.sizeRange}
           </span>
         )}
         {preset.verified && (
-          <span className="flex items-center gap-1 font-semibold text-[10px] text-[var(--success)]">
-            <Check size={11} strokeWidth={2.8} />
+          <span className="flex items-center gap-1 font-semibold text-xs text-[var(--success)]">
+            <Check size={12} strokeWidth={2.8} />
             <span>Verified</span>
           </span>
         )}
