@@ -229,7 +229,10 @@ export default function PassportPhotoMakerPage() {
 
   useEffect(() => {
     if (!imgElement) return;
-    renderPassportPhotoAndSheet();
+    const timer = setTimeout(() => {
+      renderPassportPhotoAndSheet();
+    }, 16);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     imgElement,

@@ -7,6 +7,12 @@ import { NextResponse, type NextRequest } from "next/server";
 // Anonymous requests write no cookies, so static/CDN caching for logged-out traffic is
 // untouched. If Supabase env isn't configured, this is a no-op.
 export async function proxy(request: NextRequest) {
+  const rawHost = request.headers.get("host")?.split(":")[0]?.toLowerCase();
+  if (process.env.NODE_ENV === "production" && rawHost === "toolout.online") {
+    const target = new URL(`https://www.toolout.online${request.nextUrl.pathname}${request.nextUrl.search}`);
+    return NextResponse.redirect(target, 308);
+  }
+
   let response = NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

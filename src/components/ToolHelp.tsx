@@ -6,7 +6,7 @@ const HELP = {
     steps: ["Choose a JPG, PNG, WebP, GIF or SVG file up to 20 MB. Images must fit within 8192 pixels per side and 24 megapixels total.", "Keep the aspect ratio locked, then enter a width or choose a scale. Choose WebP or JPEG for adjustable quality; PNG preserves transparency but ignores the quality slider.", "Compare the preview and output size. Download only when the result is ready. A smaller image is not guaranteed for every source."],
     example: "A 2400 × 1600 photo scaled to 50% becomes 1200 × 800 pixels. This changes dimensions, not file size by a fixed percentage. Try quality 80, inspect the result, then lower it if needed.",
     limits: "Processing happens in your browser. GIF animation and SVG vector data are not preserved in the raster output. JPEG fills transparent areas with white. Very large images can still exceed your device's available memory. This tool does not promise an exact KB target.",
-    links: [{ href: "/tools/exam-photo-resizer", label: "Prepare a photo for an application size limit" }, { href: "/tools/pdf-suite?tab=images-to-pdf", label: "Combine images into a PDF" }],
+    links: [{ href: "/tools/exam-photo-resizer", label: "Prepare a photo for an application size limit" }, { href: "/tools/pdf-suite", label: "Combine images into a PDF" }],
   },
   "word-counter": {
     title: "Check a draft's length and speaking time",
