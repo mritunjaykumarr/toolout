@@ -1,10 +1,5 @@
 "use client";
 
-// Background chooser. In V2 a background change is an instant recomposite (two
-// canvas draws, no model re-run), so these swatches drive the live preview
-// immediately. Phase 1 handles transparent + solid colours; gradient/image tabs
-// arrive in Phase 3.
-
 import { Palette } from "lucide-react";
 import {
   CHECKER_STYLE,
@@ -27,25 +22,30 @@ export default function BackgroundPanel({
   setColor,
   setCustom,
 }: BackgroundPanelProps) {
-  const activeColor = bgSpec.type === "color" ? bgSpec.color.toLowerCase() : null;
+  const activeColor =
+    bgSpec.type === "color" ? bgSpec.color.toLowerCase() : null;
   const isPresetColor =
     activeColor != null &&
     COLOR_PRESETS.some((p) => p.color.toLowerCase() === activeColor);
   const isCustomActive = activeColor != null && !isPresetColor;
 
   const swatchClass = (active: boolean) =>
-    `flex flex-col items-center gap-1.5 rounded-lg border px-2 py-2 transition-colors ${
+    `flex flex-col items-center gap-1.5 rounded-xl border-[1.5px] px-2 py-2.5 transition-all cursor-pointer ${
       active
-        ? "border-white/40 bg-white/[0.06]"
-        : "border-white/10 hover:border-white/25"
+        ? "border-[var(--border)] bg-[var(--accent-soft)] text-[var(--text)] font-bold shadow-[2px_2px_0_var(--shadow-hard)]"
+        : "border-[var(--border-soft)] bg-[var(--surface-2)] text-[var(--text-2)] hover:border-[var(--border)] hover:text-[var(--text)]"
     }`;
 
   return (
-    <div className="p-6 rounded-2xl bg-[#0a0a0a] border border-white/10 space-y-3">
-      <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-        <Palette className="w-4 h-4 text-zinc-400" /> Background
+    <div
+      className="p-5 sm:p-6 rounded-[18px] bg-[var(--surface)] border-[1.5px] border-[var(--border)] space-y-3.5"
+      style={{ boxShadow: "4px 4px 0 var(--shadow-hard)" }}
+    >
+      <h2 className="text-sm font-bold text-[var(--text)] flex items-center gap-2 m-0">
+        <Palette className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
+        <span>Background</span>
       </h2>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2.5">
         <button
           type="button"
           onClick={setTransparent}
@@ -53,10 +53,11 @@ export default function BackgroundPanel({
           className={swatchClass(bgSpec.type === "transparent")}
         >
           <span
-            className="w-6 h-6 rounded-md border border-white/15"
+            className="w-6 h-6 rounded-md border border-[var(--border)]"
             style={CHECKER_STYLE}
+            aria-hidden="true"
           />
-          <span className="text-[10px] text-zinc-300">Transparent</span>
+          <span className="text-xs">Transparent</span>
         </button>
 
         {COLOR_PRESETS.map((p) => {
@@ -70,10 +71,11 @@ export default function BackgroundPanel({
               className={swatchClass(active)}
             >
               <span
-                className="w-6 h-6 rounded-md border border-white/15"
+                className="w-6 h-6 rounded-md border border-[var(--border)]"
                 style={{ background: p.color }}
+                aria-hidden="true"
               />
-              <span className="text-[10px] text-zinc-300">{p.label}</span>
+              <span className="text-xs">{p.label}</span>
             </button>
           );
         })}
@@ -85,10 +87,11 @@ export default function BackgroundPanel({
           className={swatchClass(isCustomActive)}
         >
           <span
-            className="w-6 h-6 rounded-md border border-white/15"
+            className="w-6 h-6 rounded-md border border-[var(--border)]"
             style={{ background: customColor }}
+            aria-hidden="true"
           />
-          <span className="text-[10px] text-zinc-300">Custom</span>
+          <span className="text-xs">Custom</span>
         </button>
       </div>
 
@@ -98,7 +101,7 @@ export default function BackgroundPanel({
           value={customColor}
           onChange={(e) => setCustom(e.target.value)}
           aria-label="Custom background colour"
-          className="mt-1 h-9 w-full cursor-pointer rounded-lg border border-white/10 bg-transparent"
+          className="mt-1 h-10 w-full cursor-pointer rounded-xl border-[1.5px] border-[var(--border)] bg-[var(--input)] p-1"
         />
       )}
     </div>

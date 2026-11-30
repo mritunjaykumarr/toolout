@@ -1,20 +1,28 @@
-"use client";
+'use client';
 
-// Small presentational primitives shared across the redesigned Quiz builder. These are the closest
-// thing the project has to a form-control design system; kept local to the builder so no other tool
-// is affected. Styling lives in redesign.css (.qb-* classes / --qb-* tokens). Azure --brand is the
-// only accent per the de-AI brand direction — no violet.
+// Small presentational primitives shared across the Warm Editorial Quiz builder.
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { X } from 'lucide-react';
+
+export const QB_INPUT_CLASS =
+  'w-full rounded-xl border-[1.5px] border-[var(--border-soft)] bg-[var(--input)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--border)] focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed transition-colors';
+
+export const QB_INPUT_INVALID_CLASS =
+  'border-[var(--danger)] focus:border-[var(--danger)]';
+
+export const QB_ICON_BTN_CLASS =
+  'inline-grid place-items-center w-8 h-8 rounded-lg border border-transparent text-[var(--text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer';
+
+export const QB_ICON_BTN_DANGER_CLASS =
+  'inline-grid place-items-center w-8 h-8 rounded-lg border border-transparent text-[var(--text-2)] hover:bg-[var(--danger-soft)] hover:text-[var(--danger)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer';
 
 /* ---- Card ---------------------------------------------------------------- */
 export function Card({
   title,
   subtitle,
   right,
-  hover,
-  className = "",
+  className = '',
   children,
 }: {
   title?: string;
@@ -25,12 +33,21 @@ export function Card({
   children: ReactNode;
 }) {
   return (
-    <section className={`qb-card ${hover ? "qb-card--hover" : ""} ${className}`}>
+    <section
+      className={`rounded-[18px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] transition-colors ${className}`}
+      style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
+    >
       {(title || right) && (
-        <header className="flex items-start justify-between gap-3 border-b border-[var(--qb-line)] px-5 py-4">
-          <div>
-            {title && <h2 className="text-[16px] font-semibold text-[var(--page-ink)]">{title}</h2>}
-            {subtitle && <p className="mt-0.5 text-[13px] text-[var(--page-muted)]">{subtitle}</p>}
+        <header className="flex items-start justify-between gap-3 border-b border-[var(--border-soft)] px-5 py-4">
+          <div className="min-w-0">
+            {title && (
+              <h2 className="text-base font-semibold text-[var(--text)]">
+                {title}
+              </h2>
+            )}
+            {subtitle && (
+              <p className="mt-0.5 text-xs text-[var(--text-2)]">{subtitle}</p>
+            )}
           </div>
           {right}
         </header>
@@ -54,9 +71,12 @@ export function FieldLabel({
 }) {
   return (
     <div className="mb-1.5 flex items-center justify-between gap-2">
-      <label htmlFor={htmlFor} className="text-[13px] font-medium text-[var(--page-ink)]">
+      <label
+        htmlFor={htmlFor}
+        className="text-xs font-semibold uppercase tracking-wider text-[var(--text-2)]"
+      >
         {children}
-        {required && <span className="ml-0.5 text-[var(--brand)]">*</span>}
+        {required && <span className="ml-0.5 text-[var(--danger)]">*</span>}
       </label>
       {hint}
     </div>
@@ -66,14 +86,22 @@ export function FieldLabel({
 export function CharCounter({ value, max }: { value: number; max: number }) {
   const over = value > max;
   return (
-    <span className={`text-[12px] tabular-nums ${over ? "text-[var(--qb-danger)]" : "text-[var(--page-muted)]"}`}>
+    <span
+      className={`text-xs font-mono tabular-nums ${
+        over ? 'text-[var(--danger)] font-semibold' : 'text-[var(--text-3)]'
+      }`}
+    >
       {value} / {max}
     </span>
   );
 }
 
 export function Helper({ children }: { children: ReactNode }) {
-  return <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--page-muted)]">{children}</p>;
+  return (
+    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-3)]">
+      {children}
+    </p>
+  );
 }
 
 /* ---- Toggle -------------------------------------------------------------- */
@@ -94,11 +122,20 @@ export function Toggle({
       role="switch"
       aria-checked={on}
       aria-label={label}
-      data-on={on}
       disabled={disabled}
       onClick={() => onChange?.(!on)}
-      className="qb-toggle"
-    />
+      className={`relative w-11 h-6 rounded-full border-[1.5px] border-[var(--border)] transition-colors shrink-0 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer ${
+        on ? 'bg-[var(--accent)]' : 'bg-[var(--surface-2)]'
+      }`}
+    >
+      <span
+        className={`block w-4 h-4 rounded-full transition-transform ${
+          on
+            ? 'translate-x-5 bg-[var(--accent-text-on)]'
+            : 'translate-x-0.5 bg-[var(--text)]'
+        }`}
+      />
+    </button>
   );
 }
 
@@ -124,15 +161,14 @@ export function Modal({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === 'Escape') onClose();
     };
-    document.addEventListener("keydown", onKey);
+    document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    // Focus the dialog for screen readers / keyboard users.
+    document.body.style.overflow = 'hidden';
     const t = window.setTimeout(() => ref.current?.focus(), 0);
     return () => {
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
       window.clearTimeout(t);
     };
@@ -141,26 +177,37 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div className="qb-modal-overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div
+      className="fixed inset-0 z-50 grid place-items-center p-4 sm:p-5 bg-[var(--text)]/55"
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`qb-modal outline-none ${wide ? "qb-modal--wide" : ""}`}
+        className={`w-full ${
+          wide ? 'max-w-[620px]' : 'max-w-[480px]'
+        } max-h-[calc(100vh-40px)] overflow-y-auto rounded-[20px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] outline-none`}
+        style={{ boxShadow: '8px 8px 0 var(--shadow-hard)' }}
       >
-        <header className="flex items-center justify-between gap-3 border-b border-[var(--qb-line)] px-5 py-4">
-          <h2 id={titleId} className="text-[16px] font-semibold text-[var(--page-ink)]">
+        <header className="flex items-center justify-between gap-3 border-b-[1.5px] border-[var(--border)] px-5 py-4 bg-[var(--surface)]">
+          <h2 id={titleId} className="text-base font-semibold text-[var(--text)]">
             {title}
           </h2>
-          <button type="button" onClick={onClose} className="qb-icon-btn" aria-label="Close dialog">
-            <X size={17} />
+          <button
+            type="button"
+            onClick={onClose}
+            className={QB_ICON_BTN_CLASS}
+            aria-label="Close dialog"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </header>
         <div className="px-5 py-4">{children}</div>
         {footer && (
-          <footer className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[var(--qb-line)] px-5 py-4">
+          <footer className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[var(--border-soft)] bg-[var(--surface-2)] px-5 py-4">
             {footer}
           </footer>
         )}

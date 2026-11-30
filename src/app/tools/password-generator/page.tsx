@@ -1,13 +1,17 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import Link from "next/link";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import {
-  ArrowLeft, Copy, Check, RefreshCw, KeyRound,
-  ShieldCheck, ShieldAlert, Sliders, Sparkles,
-  Download, Layers, CheckCircle2, Lock
+  Copy,
+  Check,
+  RefreshCw,
+  ShieldCheck,
+  Download,
+  Layers,
+  KeyRound,
+  Lock,
 } from "lucide-react";
-import AdSlot from "@/components/AdSlot";
+import { ToolShell, ModeTabs, Badge } from "@/components/tool-shell";
 
 const WORDS_DICTIONARY = [
   "falcon", "orbit", "crystal", "quantum", "galaxy", "nebula", "cipher",
@@ -24,8 +28,15 @@ const WORDS_DICTIONARY = [
   "harbor", "ionic", "jupiter", "kayak", "leaf", "meteor", "native", "optic",
   "pebble", "quick", "rover", "sapphire", "thunder", "uranus", "velocity",
   "wild", "alder", "birch", "crest", "dune", "elm", "forest", "geyser",
-  "haze", "ivory", "jade", "kelp", "lava", "meadow", "north", "orbit"
+  "haze", "ivory", "jade", "kelp", "lava", "meadow", "north", "orbit",
 ];
+
+function getSecureRandomInt(max: number): number {
+  if (typeof window === "undefined" || !window.crypto || max <= 0) return 0;
+  const array = new Uint32Array(1);
+  window.crypto.getRandomValues(array);
+  return array[0] % max;
+}
 
 export default function PasswordGeneratorPage() {
   const [mode, setMode] = useState<"random" | "passphrase">("random");
@@ -46,19 +57,11 @@ export default function PasswordGeneratorPage() {
 
   // Output states
   const [currentPassword, setCurrentPassword] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [bulkCount, setBulkCount] = useState(5);
   const [bulkList, setBulkList] = useState<string[]>([]);
 
-  // Secure Random Int helper using Web Crypto API
-  const getSecureRandomInt = (max: number): number => {
-    const array = new Uint32Array(1);
-    window.crypto.getRandomValues(array);
-    return array[0] % max;
-  };
-
-  // Generate single password
-  const generatePassword = (): string => {
+  const generatePassword = useCallback((): string => {
     if (mode === "passphrase") {
       const selectedWords: string[] = [];
       for (let i = 0; i < wordCount; i++) {
@@ -94,51 +97,49 @@ export default function PasswordGeneratorPage() {
       }
       return result;
     }
-  };
-
-  // Regenerate on settings change
-  const refreshPassword = () => {
-    const pwd = generatePassword();
-    setCurrentPassword(pwd);
-  };
-
-  const generateBulk = () => {
-    const list: string[] = [];
-    for (let i = 0; i < bulkCount; i++) {
-      list.push(generatePassword());
-    }
-    setBulkList(list);
-  };
-
-  useEffect(() => {
-    refreshPassword();
-    generateBulk();
   }, [
     mode,
-    length,
+    wordCount,
+    capitalizeWords,
+    includeNumberInPassphrase,
+    separator,
     useUpper,
     useLower,
     useNumbers,
     useSymbols,
     excludeAmbiguous,
-    wordCount,
-    separator,
-    capitalizeWords,
-    includeNumberInPassphrase,
-    bulkCount,
+    length,
   ]);
 
-  // Security Strength & Entropy Evaluation
+  const refreshPassword = useCallback(() => {
+    setCurrentPassword(generatePassword());
+  }, [generatePassword]);
+
+  const generateBulk = useCallback(() => {
+    const list: string[] = [];
+    for (let i = 0; i < bulkCount; i++) {
+      list.push(generatePassword());
+    }
+    setBulkList(list);
+  }, [bulkCount, generatePassword]);
+
+  useEffect(() => {
+    refreshPassword();
+    generateBulk();
+  }, [refreshPassword, generateBulk]);
+
   const strengthInfo = useMemo(() => {
     let poolSize = 0;
     if (mode === "passphrase") {
       poolSize = WORDS_DICTIONARY.length;
       const bits = Math.round(wordCount * Math.log2(poolSize));
+      const isStrong = bits >= 60;
       return {
         bits,
         label: bits >= 60 ? "Very Strong" : bits >= 45 ? "Strong" : "Moderate",
-        color: bits >= 60 ? "text-emerald-400" : "text-amber-400",
-        barColor: bits >= 60 ? "bg-emerald-500" : "bg-amber-500",
+        badgeVariant: (isStrong ? "success" : "warning") as "success" | "warning" | "info" | "danger",
+        textColor: isStrong ? "text-[var(--success)]" : "text-[var(--warning)]",
+        barColor: isStrong ? "var(--success)" : "var(--warning)",
         crackTime: bits >= 60 ? "Millions of years" : "Several centuries",
       };
     } else {
@@ -151,35 +152,40 @@ export default function PasswordGeneratorPage() {
 
       const bits = Math.round(length * Math.log2(poolSize));
       let label = "Weak";
-      let color = "text-rose-400";
-      let barColor = "bg-rose-500";
+      let badgeVariant: "success" | "warning" | "info" | "danger" = "danger";
+      let textColor = "text-[var(--danger)]";
+      let barColor = "var(--danger)";
       let crackTime = "A few hours";
 
       if (bits >= 80) {
         label = "Invulnerable";
-        color = "text-emerald-400";
-        barColor = "bg-emerald-500";
+        badgeVariant = "success";
+        textColor = "text-[var(--success)]";
+        barColor = "var(--success)";
         crackTime = "Trillions of centuries";
       } else if (bits >= 60) {
         label = "Very Strong";
-        color = "text-cyan-400";
-        barColor = "bg-cyan-500";
+        badgeVariant = "info";
+        textColor = "text-[var(--info)]";
+        barColor = "var(--info)";
         crackTime = "Centuries";
       } else if (bits >= 45) {
         label = "Strong";
-        color = "text-amber-400";
-        barColor = "bg-amber-500";
+        badgeVariant = "warning";
+        textColor = "text-[var(--warning)]";
+        barColor = "var(--warning)";
         crackTime = "Years";
       }
 
-      return { bits, label, color, barColor, crackTime };
+      return { bits, label, badgeVariant, textColor, barColor, crackTime };
     }
   }, [mode, length, wordCount, useUpper, useLower, useNumbers, useSymbols, excludeAmbiguous]);
 
-  const copyPassword = (pwd: string) => {
+  const copyPassword = (pwd: string, key = "main") => {
+    if (!pwd) return;
     navigator.clipboard.writeText(pwd);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 2000);
   };
 
   const downloadBulk = () => {
@@ -194,337 +200,436 @@ export default function PasswordGeneratorPage() {
   };
 
   return (
-    <div className="tool-screen">
-      <AdSlot id="toolout-pwd-top" format="horizontal" />
+    <ToolShell
+      breadcrumbs={[
+        { label: "Utilities", href: "/tools" },
+        { label: "Password Generator" },
+      ]}
+      eyebrow="SECURITY UTILITY · WEB CRYPTO CSPRNG"
+      title="Ultra-Secure Password & Passphrase Generator."
+      italicTitleWord="Generator."
+      description="Create high-entropy random passwords and memorable Diceware passphrases using your browser's cryptographic random generator with zero logging."
+      processingMode="client"
+      modeTabs={
+        <ModeTabs
+          activeTab={mode}
+          onChange={(id) => setMode(id as "random" | "passphrase")}
+          helperText="Hardware-seeded window.crypto.getRandomValues()"
+          tabs={[
+            {
+              id: "random",
+              label: "Random Password (Chars & Symbols)",
+              icon: <KeyRound className="w-4 h-4" aria-hidden="true" />,
+            },
+            {
+              id: "passphrase",
+              label: "Memorable Passphrase (Diceware)",
+              icon: <Lock className="w-4 h-4" aria-hidden="true" />,
+            },
+          ]}
+        />
+      }
+      workspace={
+        <div className="space-y-6">
+          {/* Primary Generated Password Showcase */}
+          <div className="editorial-framed-workspace">
+            <div className="editorial-pane-toolbar">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[var(--success)] shrink-0" aria-hidden="true" />
+                <span className="text-sm font-semibold text-[var(--text)]">
+                  Generated Credential
+                </span>
+                <Badge variant={strengthInfo.badgeVariant} size="sm">
+                  {strengthInfo.label}
+                </Badge>
+              </div>
 
-      {/* Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Tools</span>
-        </Link>
-        <span>/</span>
-        <span className="text-zinc-200">Password Generator</span>
-      </div>
+              <div className="flex items-center gap-2 ml-auto">
+                <button
+                  type="button"
+                  onClick={refreshPassword}
+                  className="editorial-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Regenerate</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copyPassword(currentPassword, "main")}
+                  className="editorial-btn-primary inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer"
+                >
+                  {copiedKey === "main" ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy Password</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
 
-      {/* Header */}
-      <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-medium mb-3 border border-emerald-500/20">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>CSPRNG Web Crypto Engine</span>
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
-          Ultra-Secure Random Password & Passphrase Generator
-        </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
-          Create uncrackable passwords and memorable Diceware passphrases with entropy meters
-          and zero network transmission. Powered by your browser's hardware random number generator.
-        </p>
-      </div>
+            <div className="p-5 sm:p-6 bg-[var(--input)]">
+              <div
+                aria-live="polite"
+                className="p-4 rounded-xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] font-mono text-lg sm:text-2xl text-[var(--text)] break-all select-all font-semibold tracking-wide min-h-[64px] flex items-center"
+              >
+                {currentPassword || "Generating…"}
+              </div>
+            </div>
 
-      {/* Main Generator Showcase Box */}
-      <div className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6 mb-8 shadow-2xl">
-        {/* Output Row */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 bg-zinc-950 p-3 rounded-xl border border-white/10">
-          <span className="flex-1 font-mono text-lg sm:text-xl text-zinc-100 break-all px-2 select-all font-semibold tracking-wide">
-            {currentPassword}
-          </span>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={refreshPassword}
-              className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 transition"
-              title="Generate new password"
-            >
-              <RefreshCw className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => copyPassword(currentPassword)}
-              className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs flex items-center gap-1.5 transition shadow"
-            >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? "Copied!" : "Copy Password"}</span>
-            </button>
-          </div>
-        </div>
+            <div className="bg-[var(--surface-2)] border-t-[1.5px] border-[var(--border-soft)] px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <span className="block text-[var(--text-3)] font-semibold uppercase tracking-wider mb-1.5">
+                  Strength Level
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <span className={`font-bold text-sm ${strengthInfo.textColor}`}>
+                    {strengthInfo.label}
+                  </span>
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.min(100, Math.round((strengthInfo.bits / 85) * 100))}
+                    aria-label="Password strength meter"
+                    className="flex-1 h-2.5 bg-[var(--input)] border border-[var(--border)] rounded-full overflow-hidden"
+                  >
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{
+                        width: `${Math.min(100, (strengthInfo.bits / 85) * 100)}%`,
+                        backgroundColor: strengthInfo.barColor,
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
 
-        {/* Strength & Entropy Meter */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-zinc-400 pt-4 border-t border-white/5">
-          <div>
-            <span className="block text-zinc-500 mb-1">Strength Level</span>
-            <div className="flex items-center gap-2">
-              <span className={`font-semibold ${strengthInfo.color}`}>{strengthInfo.label}</span>
-              <div className="flex-1 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div
-                  className={`h-full ${strengthInfo.barColor} transition-all duration-300`}
-                  style={{ width: `${Math.min(100, (strengthInfo.bits / 85) * 100)}%` }}
-                />
+              <div>
+                <span className="block text-[var(--text-3)] font-semibold uppercase tracking-wider mb-1.5">
+                  Information Entropy
+                </span>
+                <span className="text-sm text-[var(--text)] font-mono font-bold">
+                  {strengthInfo.bits} bits{" "}
+                  <span className="text-xs font-sans font-normal text-[var(--text-2)]">
+                    of randomness
+                  </span>
+                </span>
+              </div>
+
+              <div>
+                <span className="block text-[var(--text-3)] font-semibold uppercase tracking-wider mb-1.5">
+                  Brute-Force Crack Estimate
+                </span>
+                <span className="text-sm text-[var(--text)] font-mono font-bold">
+                  {strengthInfo.crackTime}
+                </span>
               </div>
             </div>
           </div>
 
-          <div>
-            <span className="block text-zinc-500 mb-1">Information Entropy</span>
-            <span className="text-zinc-200 font-mono font-semibold">
-              {strengthInfo.bits} bits <span className="text-[10px] text-zinc-500">of randomness</span>
-            </span>
-          </div>
-
-          <div>
-            <span className="block text-zinc-500 mb-1">Brute-Force Crack Estimate</span>
-            <span className="text-zinc-200 font-mono font-semibold">{strengthInfo.crackTime}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Mode Controls & Settings */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
-        {/* Left: Customization Settings */}
-        <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-5">
-            {/* Mode Switcher */}
-            <div className="flex rounded-lg bg-zinc-950 p-1 border border-white/10 mb-6 text-xs">
-              <button
-                onClick={() => setMode("random")}
-                className={`flex-1 py-2 rounded-md font-medium transition ${
-                  mode === "random"
-                    ? "bg-white/10 text-white font-semibold"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Random Password (Chars & Symbols)
-              </button>
-              <button
-                onClick={() => setMode("passphrase")}
-                className={`flex-1 py-2 rounded-md font-medium transition ${
-                  mode === "passphrase"
-                    ? "bg-white/10 text-white font-semibold"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Memorable Passphrase (Diceware)
-              </button>
-            </div>
-
-            {mode === "random" ? (
-              <div className="space-y-5">
-                {/* Length Slider */}
-                <div>
-                  <div className="flex justify-between items-center text-xs text-zinc-300 mb-2">
-                    <span className="font-medium">Password Length</span>
-                    <span className="font-mono text-sm font-bold text-white bg-white/5 px-2 py-0.5 rounded border border-white/10">
-                      {length} characters
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min="6"
-                    max="64"
-                    value={length}
-                    onChange={(e) => setLength(Number(e.target.value))}
-                    className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                  />
-                  <div className="flex justify-between text-[10px] text-zinc-600 mt-1">
-                    <span>6</span>
-                    <span>16 (Recommended)</span>
-                    <span>32</span>
-                    <span>64</span>
-                  </div>
+          {/* Customization Controls + Bulk Generator */}
+          <div className="editorial-framed-workspace">
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y-[1.5px] lg:divide-y-0 lg:divide-x-[1.5px] divide-[var(--border)] min-w-0">
+              {/* Left: Settings */}
+              <div className="lg:col-span-7 flex flex-col min-w-0">
+                <div className="editorial-pane-toolbar">
+                  <span className="text-sm font-semibold text-[var(--text)]">
+                    {mode === "random" ? "Character Pool Settings" : "Diceware Word Settings"}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--text-3)] ml-auto">
+                    {mode === "random" ? `${length} characters` : `${wordCount} words`}
+                  </span>
                 </div>
 
-                {/* Toggles */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-950/60 border border-white/5 cursor-pointer text-zinc-200">
-                    <input
-                      type="checkbox"
-                      checked={useUpper}
-                      onChange={(e) => setUseUpper(e.target.checked)}
-                      className="rounded border-white/20 bg-zinc-900 text-emerald-500"
-                    />
-                    <span>Uppercase (A-Z)</span>
-                  </label>
+                <div className="p-5 sm:p-6 bg-[var(--surface)] flex-1 space-y-5">
+                  {mode === "random" ? (
+                    <>
+                      <div>
+                        <div className="flex justify-between items-center text-sm mb-2">
+                          <label htmlFor="pwd-length-slider" className="font-semibold text-[var(--text)]">
+                            Password Length
+                          </label>
+                          <span className="font-mono text-sm font-bold text-[var(--text)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-lg border border-[var(--border)]">
+                            {length} characters
+                          </span>
+                        </div>
+                        <input
+                          id="pwd-length-slider"
+                          type="range"
+                          min="6"
+                          max="64"
+                          value={length}
+                          onChange={(e) => setLength(Number(e.target.value))}
+                          className="w-full h-2 bg-[var(--surface-2)] rounded-lg cursor-pointer accent-[var(--accent)]"
+                        />
+                        <div className="flex justify-between text-xs text-[var(--text-3)] font-mono mt-1.5">
+                          <span>6</span>
+                          <span>16 (Recommended)</span>
+                          <span>32</span>
+                          <span>64</span>
+                        </div>
+                      </div>
 
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-950/60 border border-white/5 cursor-pointer text-zinc-200">
-                    <input
-                      type="checkbox"
-                      checked={useLower}
-                      onChange={(e) => setUseLower(e.target.checked)}
-                      className="rounded border-white/20 bg-zinc-900 text-emerald-500"
-                    />
-                    <span>Lowercase (a-z)</span>
-                  </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] pt-1">
+                        {[
+                          { label: "Uppercase (A-Z)", checked: useUpper, set: setUseUpper },
+                          { label: "Lowercase (a-z)", checked: useLower, set: setUseLower },
+                          { label: "Numbers (0-9)", checked: useNumbers, set: setUseNumbers },
+                          { label: "Symbols (!@#$%)", checked: useSymbols, set: setUseSymbols },
+                        ].map((opt) => (
+                          <label
+                            key={opt.label}
+                            className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--input)] border border-[var(--border-soft)] hover:border-[var(--border)] cursor-pointer text-[var(--text)] font-medium transition-colors"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={opt.checked}
+                              onChange={(e) => opt.set(e.target.checked)}
+                              className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                            />
+                            <span>{opt.label}</span>
+                          </label>
+                        ))}
+                      </div>
 
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-950/60 border border-white/5 cursor-pointer text-zinc-200">
-                    <input
-                      type="checkbox"
-                      checked={useNumbers}
-                      onChange={(e) => setUseNumbers(e.target.checked)}
-                      className="rounded border-white/20 bg-zinc-900 text-emerald-500"
-                    />
-                    <span>Numbers (0-9)</span>
-                  </label>
+                      <label className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-[13px] text-[var(--text-2)] pt-1">
+                        <input
+                          type="checkbox"
+                          checked={excludeAmbiguous}
+                          onChange={(e) => setExcludeAmbiguous(e.target.checked)}
+                          className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                        />
+                        <span>Exclude Ambiguous Characters (O, 0, l, 1, I, |)</span>
+                      </label>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <div className="flex justify-between items-center text-sm mb-2">
+                          <label htmlFor="pwd-words-slider" className="font-semibold text-[var(--text)]">
+                            Number of Words
+                          </label>
+                          <span className="font-mono text-sm font-bold text-[var(--text)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-lg border border-[var(--border)]">
+                            {wordCount} words
+                          </span>
+                        </div>
+                        <input
+                          id="pwd-words-slider"
+                          type="range"
+                          min="3"
+                          max="8"
+                          value={wordCount}
+                          onChange={(e) => setWordCount(Number(e.target.value))}
+                          className="w-full h-2 bg-[var(--surface-2)] rounded-lg cursor-pointer accent-[var(--accent)]"
+                        />
+                        <div className="flex justify-between text-xs text-[var(--text-3)] font-mono mt-1.5">
+                          <span>3 words</span>
+                          <span>5 words</span>
+                          <span>8 words</span>
+                        </div>
+                      </div>
 
-                  <label className="flex items-center gap-2 p-2.5 rounded-lg bg-zinc-950/60 border border-white/5 cursor-pointer text-zinc-200">
-                    <input
-                      type="checkbox"
-                      checked={useSymbols}
-                      onChange={(e) => setUseSymbols(e.target.checked)}
-                      className="rounded border-white/20 bg-zinc-900 text-emerald-500"
-                    />
-                    <span>Symbols (!@#$%)</span>
-                  </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                        <div>
+                          <label
+                            htmlFor="passphrase-separator"
+                            className="text-xs font-semibold uppercase tracking-wider text-[var(--text-2)] block mb-1.5"
+                          >
+                            Word Separator
+                          </label>
+                          <select
+                            id="passphrase-separator"
+                            value={separator}
+                            onChange={(e) => setSeparator(e.target.value)}
+                            className="w-full h-11 px-3 rounded-xl bg-[var(--input)] border border-[var(--border-soft)] focus:border-[var(--border)] text-sm font-medium text-[var(--text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] cursor-pointer"
+                          >
+                            <option value="-">Hyphen (-)</option>
+                            <option value="_">Underscore (_)</option>
+                            <option value=".">Dot (.)</option>
+                            <option value=" ">Space ( )</option>
+                          </select>
+                        </div>
+
+                        <div className="flex flex-col justify-end gap-2.5">
+                          <label className="flex items-center gap-2.5 cursor-pointer text-[var(--text)] font-medium">
+                            <input
+                              type="checkbox"
+                              checked={capitalizeWords}
+                              onChange={(e) => setCapitalizeWords(e.target.checked)}
+                              className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                            />
+                            <span>Capitalize Words</span>
+                          </label>
+
+                          <label className="flex items-center gap-2.5 cursor-pointer text-[var(--text)] font-medium">
+                            <input
+                              type="checkbox"
+                              checked={includeNumberInPassphrase}
+                              onChange={(e) => setIncludeNumberInPassphrase(e.target.checked)}
+                              className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                            />
+                            <span>Append Number</span>
+                          </label>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </div>
 
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-zinc-400 pt-2">
-                  <input
-                    type="checkbox"
-                    checked={excludeAmbiguous}
-                    onChange={(e) => setExcludeAmbiguous(e.target.checked)}
-                    className="rounded border-white/20 bg-zinc-950 text-emerald-500"
-                  />
-                  <span>Exclude Ambiguous Characters (O, 0, l, 1, I, |)</span>
-                </label>
+                <div className="editorial-pane-status">
+                  <span>Zero telemetry · Never leaves browser</span>
+                  <span className="font-mono text-xs text-[var(--text-3)]">
+                    Web Crypto CSPRNG
+                  </span>
+                </div>
               </div>
-            ) : (
-              <div className="space-y-5">
-                {/* Words Slider */}
-                <div>
-                  <div className="flex justify-between items-center text-xs text-zinc-300 mb-2">
-                    <span className="font-medium">Number of Words</span>
-                    <span className="font-mono text-sm font-bold text-white bg-white/5 px-2 py-0.5 rounded border border-white/10">
-                      {wordCount} words
+
+              {/* Right: Bulk Generator */}
+              <div className="lg:col-span-5 flex flex-col min-w-0">
+                <div className="editorial-pane-toolbar">
+                  <div className="flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
+                    <span className="text-sm font-semibold text-[var(--text)]">
+                      Bulk Batch Generator
                     </span>
                   </div>
-                  <input
-                    type="range"
-                    min="3"
-                    max="8"
-                    value={wordCount}
-                    onChange={(e) => setWordCount(Number(e.target.value))}
-                    className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                  />
-                </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div>
-                    <label className="text-zinc-400 block mb-1">Word Separator</label>
+                  <div className="flex items-center gap-2 ml-auto">
+                    <label htmlFor="bulk-count-select" className="sr-only">
+                      Bulk password count
+                    </label>
                     <select
-                      value={separator}
-                      onChange={(e) => setSeparator(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-white/10 text-zinc-200 focus:outline-none"
+                      id="bulk-count-select"
+                      value={bulkCount}
+                      onChange={(e) => setBulkCount(Number(e.target.value))}
+                      className="h-9 px-3 rounded-xl bg-[var(--input)] border-[1.5px] border-[var(--border)] text-[13px] font-medium text-[var(--text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] cursor-pointer"
                     >
-                      <option value="-">Hyphen (-)</option>
-                      <option value="_">Underscore (_)</option>
-                      <option value=".">Dot (.)</option>
-                      <option value=" ">Space ( )</option>
+                      <option value="5">5 Passwords</option>
+                      <option value="10">10 Passwords</option>
+                      <option value="20">20 Passwords</option>
                     </select>
                   </div>
+                </div>
 
-                  <div className="flex flex-col justify-end gap-2">
-                    <label className="flex items-center gap-2 cursor-pointer text-zinc-200">
-                      <input
-                        type="checkbox"
-                        checked={capitalizeWords}
-                        onChange={(e) => setCapitalizeWords(e.target.checked)}
-                        className="rounded border-white/20 bg-zinc-950 text-emerald-500"
-                      />
-                      <span>Capitalize Words</span>
-                    </label>
+                <div className="p-4 sm:p-5 bg-[var(--input)] flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                    {bulkList.map((pwd, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border-soft)] hover:border-[var(--border)] text-xs font-mono text-[var(--text)] transition-colors min-w-0"
+                      >
+                        <span className="truncate">{pwd}</span>
+                        <button
+                          type="button"
+                          onClick={() => copyPassword(pwd, `bulk-${idx}`)}
+                          aria-label={`Copy generated password ${idx + 1}`}
+                          className="p-1.5 rounded-lg text-[var(--text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] shrink-0 cursor-pointer transition-colors"
+                          title="Copy this password"
+                        >
+                          {copiedKey === `bulk-${idx}` ? (
+                            <Check className="w-3.5 h-3.5 text-[var(--success)]" aria-hidden="true" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
 
-                    <label className="flex items-center gap-2 cursor-pointer text-zinc-200">
-                      <input
-                        type="checkbox"
-                        checked={includeNumberInPassphrase}
-                        onChange={(e) => setIncludeNumberInPassphrase(e.target.checked)}
-                        className="rounded border-white/20 bg-zinc-950 text-emerald-500"
-                      />
-                      <span>Append Number</span>
-                    </label>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={downloadBulk}
+                      className="editorial-btn-secondary flex-1 py-2 px-3.5 rounded-xl text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Download All (.txt)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={generateBulk}
+                      aria-label="Regenerate bulk batch"
+                      title="Regenerate bulk batch"
+                      className="editorial-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-semibold inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </div>
 
-        {/* Right: Bulk Generator Studio */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <div className="bg-zinc-900/60 border border-white/10 rounded-xl p-5">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                <Layers className="w-4 h-4 text-emerald-400" />
-                <span>Bulk Password Generator</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <select
-                  value={bulkCount}
-                  onChange={(e) => setBulkCount(Number(e.target.value))}
-                  className="px-2 py-1 rounded bg-zinc-950 border border-white/10 text-zinc-300 text-xs focus:outline-none"
-                >
-                  <option value="5">5 Passwords</option>
-                  <option value="10">10 Passwords</option>
-                  <option value="20">20 Passwords</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="space-y-1.5 max-h-64 overflow-y-auto mb-4">
-              {bulkList.map((pwd, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between p-2 rounded-lg bg-zinc-950/70 border border-white/5 text-xs font-mono text-zinc-300 hover:border-white/20 transition group"
-                >
-                  <span className="truncate pr-2">{pwd}</span>
-                  <button
-                    onClick={() => copyPassword(pwd)}
-                    className="opacity-60 group-hover:opacity-100 hover:text-emerald-400 transition"
-                    title="Copy this password"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
+                <div className="editorial-pane-status">
+                  <span>{bulkList.length} credentials ready</span>
+                  <span className="font-mono text-xs text-[var(--text-3)]">
+                    Plaintext .txt export
+                  </span>
                 </div>
-              ))}
-            </div>
-
-            <div className="flex gap-2 text-xs">
-              <button
-                onClick={downloadBulk}
-                className="flex-1 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 flex items-center justify-center gap-1.5 border border-white/10 transition"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download All (.txt)</span>
-              </button>
-              <button
-                onClick={generateBulk}
-                className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-200 flex items-center justify-center transition"
-                title="Regenerate bulk batch"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-              </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* SEO FAQ Section */}
-      <div className="border-t border-white/10 pt-10 mt-10">
-        <h2 className="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-2">Are the passwords generated here private?</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
-              Yes, 100%. Passwords are created using your browser's native <code className="text-emerald-400">crypto.getRandomValues()</code> API. There is zero telemetry, zero server storage, and no network transmission whatsoever.
-            </p>
-          </div>
-          <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-2">What is a Diceware passphrase?</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
-              A passphrase combines multiple random English words (such as <code className="text-amber-400">Quantum-Falcon-Summit-94</code>). They are easy for humans to remember while providing massive cryptographic entropy that is nearly impossible for computers to brute-force.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <AdSlot id="toolout-pwd-bottom" format="horizontal" />
-    </div>
+      }
+      whyUseTitle="Hardware-Backed Randomness Without Telemetry"
+      whyUseIntro="Strong credentials start with unpredictable entropy. ToolOut computes every password and Diceware passphrase locally in your browser using the W3C Web Crypto API with zero network calls."
+      whyUseFeatures={[
+        {
+          title: "Cryptographic CSPRNG Entropy",
+          description:
+            "Uses native window.crypto.getRandomValues() rather than predictable Math.random(), giving uniform selection across your chosen pool.",
+        },
+        {
+          title: "Random Strings & Diceware Passphrases",
+          description:
+            "Switch seamlessly between 6–64 character mixed-symbol strings and 3–8 word Diceware passphrases you can actually type from memory.",
+        },
+        {
+          title: "Bulk Credential Batch Export",
+          description:
+            "Generate 5, 10, or 20 fresh passwords simultaneously and export them as a local .txt batch for onboarding or secret rotation.",
+        },
+      ]}
+      idealWorkflowsTitle="Ideal Security Workflows"
+      workflowsTone="sage"
+      idealWorkflows={[
+        {
+          title: "Admin & Vault Master Passwords",
+          description:
+            "Create 18+ character passwords mixing uppercase, lowercase, digits, and symbols with over 100 bits of entropy for password managers.",
+        },
+        {
+          title: "Memorable Device & Disk Passphrases",
+          description:
+            "Use capitalized 4–6 word passphrases with hyphen or dot separators for BitLocker, FileVault, and SSH keys typed by hand.",
+        },
+        {
+          title: "Staging & Team Provisioning",
+          description:
+            "Generate isolated bulk credentials offline in your browser when setting up test environments or temporary user accounts.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Are the passwords generated here private?",
+          answer:
+            "Yes, 100%. Passwords are created using your browser's native crypto.getRandomValues() API. There is zero telemetry, zero server storage, and no network transmission whatsoever.",
+        },
+        {
+          question: "What is a Diceware passphrase?",
+          answer:
+            "A passphrase combines multiple random English words (such as Quantum-Falcon-Summit-94). They are easy for humans to remember while providing strong cryptographic entropy that resists brute-force guessing.",
+        },
+        {
+          question: "When should I exclude ambiguous characters?",
+          answer:
+            "Enable Exclude Ambiguous Characters (O, 0, l, 1, I, |) whenever someone will read or transcribe a password visually from a screen or printout.",
+        },
+      ]}
+      relatedToolIds={["dev-utils", "link-shortener", "json-formatter"]}
+    />
   );
 }

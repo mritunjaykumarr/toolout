@@ -1,13 +1,17 @@
-"use client";
+'use client';
 
-// Quiz Details card: title, description (with soft char counters), and the two real quiz-level
-// settings the schema supports — time limit (minutes) and results visibility. No invented fields.
-
-import { useId } from "react";
-import { Clock, Eye } from "lucide-react";
-import { Card, FieldLabel, CharCounter, Helper } from "./primitives";
-import { TITLE_MAX, DESCRIPTION_MAX } from "./constants";
-import type { ResultsVisibility } from "@/lib/quiz/types";
+import { useId } from 'react';
+import { Clock, Eye } from 'lucide-react';
+import {
+  Card,
+  FieldLabel,
+  CharCounter,
+  Helper,
+  QB_INPUT_CLASS,
+  QB_INPUT_INVALID_CLASS,
+} from './primitives';
+import { TITLE_MAX, DESCRIPTION_MAX } from './constants';
+import type { ResultsVisibility } from '@/lib/quiz/types';
 
 export default function QuizDetailsCard({
   title,
@@ -38,15 +42,24 @@ export default function QuizDetailsCard({
   const visId = useId();
 
   return (
-    <Card title="Quiz details" subtitle="Add a title, description and basic settings for your quiz.">
+    <Card
+      title="Quiz details"
+      subtitle="Add a title, description and basic settings for your quiz."
+    >
       <div className="space-y-5">
         <div>
-          <FieldLabel htmlFor={titleId} required hint={<CharCounter value={title.length} max={TITLE_MAX} />}>
+          <FieldLabel
+            htmlFor={titleId}
+            required
+            hint={<CharCounter value={title.length} max={TITLE_MAX} />}
+          >
             Quiz title
           </FieldLabel>
           <input
             id={titleId}
-            className={`qb-input ${titleInvalid ? "qb-input--invalid" : ""}`}
+            className={`${QB_INPUT_CLASS} ${
+              titleInvalid ? QB_INPUT_INVALID_CLASS : ''
+            }`}
             value={title}
             onChange={(e) => onTitle(e.target.value)}
             placeholder="e.g. JavaScript Basics — Week 1"
@@ -59,13 +72,15 @@ export default function QuizDetailsCard({
         <div>
           <FieldLabel
             htmlFor={descId}
-            hint={<CharCounter value={description.length} max={DESCRIPTION_MAX} />}
+            hint={
+              <CharCounter value={description.length} max={DESCRIPTION_MAX} />
+            }
           >
             Description (optional)
           </FieldLabel>
           <textarea
             id={descId}
-            className="qb-input min-h-[84px] resize-y"
+            className={`${QB_INPUT_CLASS} min-h-[84px] resize-y`}
             value={description}
             onChange={(e) => onDescription(e.target.value)}
             placeholder="Shown to participants before they start."
@@ -78,33 +93,39 @@ export default function QuizDetailsCard({
           <div>
             <FieldLabel htmlFor={timeId}>
               <span className="inline-flex items-center gap-1.5">
-                <Clock size={14} className="text-[var(--page-muted)]" /> Time limit (minutes)
+                <Clock className="w-3.5 h-3.5 text-[var(--text-2)]" aria-hidden="true" />
+                <span>Time limit (minutes)</span>
               </span>
             </FieldLabel>
             <input
               id={timeId}
               type="number"
               min={0}
-              className="qb-input"
+              className={QB_INPUT_CLASS}
               value={timeLimitMin}
               onChange={(e) => onTimeLimit(e.target.value)}
               placeholder="Leave blank for untimed"
               disabled={readOnly}
             />
-            <Helper>Set a time limit for the entire quiz. Leave blank for no time limit.</Helper>
+            <Helper>
+              Set a time limit for the entire quiz. Leave blank for no time limit.
+            </Helper>
           </div>
 
           <div>
             <FieldLabel htmlFor={visId}>
               <span className="inline-flex items-center gap-1.5">
-                <Eye size={14} className="text-[var(--page-muted)]" /> Show results to participants
+                <Eye className="w-3.5 h-3.5 text-[var(--text-2)]" aria-hidden="true" />
+                <span>Show results to participants</span>
               </span>
             </FieldLabel>
             <select
               id={visId}
-              className="qb-input"
+              className={QB_INPUT_CLASS}
               value={visibility}
-              onChange={(e) => onVisibility(e.target.value as ResultsVisibility)}
+              onChange={(e) =>
+                onVisibility(e.target.value as ResultsVisibility)
+              }
               disabled={readOnly}
             >
               <option value="immediate">Immediately after submitting</option>

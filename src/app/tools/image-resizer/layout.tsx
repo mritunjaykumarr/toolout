@@ -1,9 +1,12 @@
 import { pageMetadata } from "@/lib/seo";
-import ToolHelp from "@/components/ToolHelp";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  ...pageMetadata("/tools/image-resizer", "Free Image Compressor & Resizer Online | ToolOut", "Compress and resize images online for free with adjustable quality. Custom dimensions, social media presets, quality sliders, and instant WebP/JPG/PNG downloads. 100% private in-browser."),
+  ...pageMetadata(
+    "/tools/image-resizer",
+    "Free Image Compressor & Resizer Online | ToolOut",
+    "Compress and resize images online for free with adjustable quality. Custom dimensions, social media presets, quality sliders, and instant WebP/JPG/PNG downloads. 100% private in-browser."
+  ),
   keywords: [
     "image compressor",
     "free image compressor",
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
     "convert to webp online",
     "tinypng free alternative",
     "best image compressor",
-    "toolout image compressor"
-  ]
+    "toolout image compressor",
+  ],
 };
 
 export default function ImageResizerLayout({
@@ -25,5 +28,5 @@ export default function ImageResizerLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}<ToolHelp tool="image-resizer" /></>;
+  return <>{children}</>;
 }

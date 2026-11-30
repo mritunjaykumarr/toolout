@@ -1,14 +1,22 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Copy, Check, Trash2, Download, Upload,
-  Sparkles, CheckCircle2, AlertTriangle, Minimize2,
-  Maximize2, ArrowDownAZ, RefreshCw, Code2, FileJson
+  Copy,
+  Check,
+  Trash2,
+  Download,
+  Upload,
+  CheckCircle2,
+  AlertTriangle,
+  ArrowDownAZ,
+  FileJson,
+  ShieldCheck,
+  ArrowUpRight,
 } from "lucide-react";
-import AdSlot from "@/components/AdSlot";
 import EmptyState from "@/components/EmptyState";
+import { ToolShell, Badge } from "@/components/tool-shell";
 
 const SAMPLE_JSON = `{
   "example": true,
@@ -24,7 +32,6 @@ export default function JsonFormatterPage() {
   const [copied, setCopied] = useState(false);
   const [viewMode, setViewMode] = useState<"code" | "tree">("code");
 
-  // Syntax and formatted result
   const { formattedJson, parsedObject, isValid, errorMessage, errorLine } = useMemo(() => {
     if (!inputJson.trim()) {
       return {
@@ -37,20 +44,20 @@ export default function JsonFormatterPage() {
     }
 
     try {
-      let parsed = JSON.parse(inputJson);
+      let parsed: unknown = JSON.parse(inputJson);
 
-      // Sort keys alphabetically if enabled
       if (sortKeys && typeof parsed === "object" && parsed !== null) {
-        const deepSort = (obj: any): any => {
+        const deepSort = (obj: unknown): unknown => {
           if (Array.isArray(obj)) {
             return obj.map(deepSort);
           }
           if (typeof obj === "object" && obj !== null) {
-            const sorted: Record<string, any> = {};
-            Object.keys(obj)
+            const record = obj as Record<string, unknown>;
+            const sorted: Record<string, unknown> = {};
+            Object.keys(record)
               .sort()
               .forEach((k) => {
-                sorted[k] = deepSort(obj[k]);
+                sorted[k] = deepSort(record[k]);
               });
             return sorted;
           }
@@ -75,9 +82,8 @@ export default function JsonFormatterPage() {
         errorMessage: null,
         errorLine: null,
       };
-    } catch (err: any) {
-      // Extract line & column if present in error message
-      const msg = err?.message || "Invalid JSON syntax";
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Invalid JSON syntax";
       const lineMatch = msg.match(/position\s+(\d+)/i);
       let errorLineNum: number | null = null;
       if (lineMatch) {
@@ -123,42 +129,50 @@ export default function JsonFormatterPage() {
     reader.readAsText(file);
   };
 
-  // Helper function to render collapsible JSON tree
-  const renderJsonTree = (obj: any, depth = 0): React.ReactNode => {
-    if (obj === null) return <span className="text-rose-400">null</span>;
-    if (typeof obj === "boolean") return <span className="text-amber-400">{String(obj)}</span>;
-    if (typeof obj === "number") return <span className="text-emerald-400">{obj}</span>;
-    if (typeof obj === "string") return <span className="text-cyan-300">&quot;{obj}&quot;</span>;
+  const renderJsonTree = (obj: unknown, depth = 0): React.ReactNode => {
+    if (obj === null) {
+      return <span className="text-[var(--danger)] font-semibold">null</span>;
+    }
+    if (typeof obj === "boolean") {
+      return <span className="text-[var(--warning)] font-semibold">{String(obj)}</span>;
+    }
+    if (typeof obj === "number") {
+      return <span className="text-[var(--info)] font-semibold">{obj}</span>;
+    }
+    if (typeof obj === "string") {
+      return <span className="text-[var(--success)]">&quot;{obj}&quot;</span>;
+    }
 
     if (Array.isArray(obj)) {
-      if (obj.length === 0) return <span className="text-zinc-500">[]</span>;
+      if (obj.length === 0) return <span className="text-[var(--text-3)]">[]</span>;
       return (
-        <div className="pl-4 border-l border-white/10 space-y-1">
-          <span className="text-zinc-500">[</span>
+        <div className="pl-4 border-l border-[var(--border-soft)] space-y-1 min-w-0">
+          <span className="text-[var(--text-3)]">[</span>
           {obj.map((item, idx) => (
-            <div key={idx} className="flex items-start gap-1">
-              <span className="text-zinc-600 select-none text-[10px]">{idx}:</span>
-              {renderJsonTree(item, depth + 1)}
+            <div key={idx} className="flex items-start gap-1.5 min-w-0">
+              <span className="text-[var(--text-3)] select-none text-xs shrink-0">{idx}:</span>
+              <div className="min-w-0 break-words">{renderJsonTree(item, depth + 1)}</div>
             </div>
           ))}
-          <span className="text-zinc-500">]</span>
+          <span className="text-[var(--text-3)]">]</span>
         </div>
       );
     }
 
     if (typeof obj === "object") {
-      const keys = Object.keys(obj);
-      if (keys.length === 0) return <span className="text-zinc-500">{"{}"}</span>;
+      const record = obj as Record<string, unknown>;
+      const keys = Object.keys(record);
+      if (keys.length === 0) return <span className="text-[var(--text-3)]">{"{}"}</span>;
       return (
-        <div className="pl-4 border-l border-white/10 space-y-1">
-          <span className="text-zinc-500">{"{"}</span>
+        <div className="pl-4 border-l border-[var(--border-soft)] space-y-1 min-w-0">
+          <span className="text-[var(--text-3)]">{"{"}</span>
           {keys.map((k) => (
-            <div key={k} className="flex items-start gap-1.5 flex-wrap">
-              <span className="text-indigo-300 font-semibold select-all">&quot;{k}&quot;:</span>
-              {renderJsonTree(obj[k], depth + 1)}
+            <div key={k} className="flex items-start gap-1.5 flex-wrap min-w-0">
+              <span className="text-[var(--accent)] font-semibold select-all">&quot;{k}&quot;:</span>
+              <div className="min-w-0 break-words">{renderJsonTree(record[k], depth + 1)}</div>
             </div>
           ))}
-          <span className="text-zinc-500">{"}"}</span>
+          <span className="text-[var(--text-3)]">{"}"}</span>
         </div>
       );
     }
@@ -167,250 +181,344 @@ export default function JsonFormatterPage() {
   };
 
   return (
-    <div className="tool-screen">
-      <AdSlot id="toolout-json-top" format="horizontal" />
-
-      {/* Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Tools</span>
-        </Link>
-        <span>/</span>
-        <span className="text-zinc-200">JSON Formatter & Validator</span>
-      </div>
-
-      {/* Header */}
-      <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-400 text-xs font-medium mb-3 border border-indigo-500/20">
-          <FileJson className="w-3.5 h-3.5" />
-          <span>Real-Time Syntax Validator</span>
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
-          JSON Formatter, Validator & Beautifier
-        </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
-          Validate JSON syntax in real-time, pinpoint parse errors, format with custom indentation,
-          minify payloads, or explore with a nested tree view.
-        </p>
-      </div>
-
-      {/* Formatting Controls Toolbar */}
-      <div className="bg-zinc-900/80 border border-white/10 rounded-xl p-3.5 mb-6 flex flex-wrap items-center justify-between gap-3 text-xs">
-        {/* Left: Indentation options & Sorting */}
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-1.5 text-zinc-400">
-            <span>Indent:</span>
-            <select
-              value={indentation}
-              onChange={(e) => {
-                const val = e.target.value;
-                if (val === "minify" || val === "tab") setIndentation(val);
-                else setIndentation(Number(val));
-              }}
-              className="px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-white/10 text-zinc-200 text-xs focus:outline-none"
-            >
-              <option value="2">2 Spaces</option>
-              <option value="4">4 Spaces</option>
-              <option value="tab">Tab</option>
-              <option value="minify">Minify (Compact)</option>
-            </select>
-          </div>
-
-          <label className="flex items-center gap-2 cursor-pointer text-zinc-300">
-            <input
-              type="checkbox"
-              checked={sortKeys}
-              onChange={(e) => setSortKeys(e.target.checked)}
-              className="rounded border-white/20 bg-zinc-950 text-indigo-500 focus:ring-0"
-            />
-            <span className="flex items-center gap-1">
-              <ArrowDownAZ className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Sort Keys (A-Z)</span>
-            </span>
-          </label>
-
-          <button
-            onClick={() => setInputJson(SAMPLE_JSON)}
-            className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 transition"
-          >
-            Load Sample JSON
-          </button>
-        </div>
-
-        {/* Center: Validation Status Chip */}
-        <div>
-          {isValid ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/30 text-xs">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Valid JSON Syntax</span>
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 font-semibold border border-rose-500/30 text-xs">
-              <AlertTriangle className="w-3.5 h-3.5" />
-              <span>Invalid JSON {errorLine ? `(Line ~${errorLine})` : ""}</span>
-            </span>
-          )}
-        </div>
-
-        {/* Right: Actions */}
-        <div className="flex items-center gap-2">
-          {/* View Mode Toggle */}
-          <div className="flex rounded-lg bg-zinc-950 p-1 border border-white/10">
-            <button
-              onClick={() => setViewMode("code")}
-              className={`px-2.5 py-1 rounded text-xs font-medium transition ${
-                viewMode === "code"
-                  ? "bg-indigo-500 text-white"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Raw Code
-            </button>
-            <button
-              onClick={() => setViewMode("tree")}
-              className={`px-2.5 py-1 rounded text-xs font-medium transition ${
-                viewMode === "tree"
-                  ? "bg-indigo-500 text-white"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Tree View
-            </button>
-          </div>
-
-          <label className="cursor-pointer px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center gap-1 border border-white/10 transition">
-            <Upload className="w-3.5 h-3.5" />
-            <span>Upload</span>
-            <input type="file" accept=".json,application/json" onChange={handleFileUpload} className="hidden" />
-          </label>
-
-          <button
-            onClick={handleDownload}
-            disabled={!isValid || !formattedJson}
-            className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 disabled:opacity-30 flex items-center gap-1 border border-white/10 transition"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download</span>
-          </button>
-
-          <button
-            onClick={copyFormatted}
-            disabled={!isValid || !formattedJson}
-            className="px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 disabled:opacity-30 flex items-center gap-1.5 transition font-medium"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? "Copied" : "Copy Formatted"}</span>
-          </button>
-
-          <button
-            onClick={() => setInputJson("")}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition"
-            title="Clear all"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Editor & Output Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
-        {/* Left: Input Editor */}
-        <div className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden flex flex-col">
-          <div className="bg-zinc-950/80 border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs text-zinc-400">
-            <span className="font-semibold text-white">Input JSON</span>
-            <span className="font-mono text-[11px] text-zinc-500">
-              {inputJson.length} bytes • {inputJson.split("\n").length} lines
-            </span>
-          </div>
-          <textarea
-            value={inputJson}
-            onChange={(e) => setInputJson(e.target.value)}
-            placeholder="Paste your unformatted or minified JSON here..."
-            className="w-full h-[520px] p-4 bg-transparent text-zinc-100 placeholder-zinc-600 focus:outline-none font-mono text-xs leading-relaxed resize-y"
-          />
-        </div>
-
-        {/* Right: Formatted Output / Tree */}
-        <div className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden flex flex-col">
-          <div className="bg-zinc-950/80 border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs text-zinc-400">
-            <span className="font-semibold text-indigo-400">
-              {viewMode === "code" ? "Formatted JSON Output" : "Interactive Tree View"}
-            </span>
-            <span className="font-mono text-[11px] text-zinc-500">
-              {isValid ? `${formattedJson.length} bytes` : "Syntax error"}
-            </span>
-          </div>
-
-          <div className="w-full h-[520px] p-4 bg-zinc-950/40 overflow-auto font-mono text-xs leading-relaxed">
-            {!isValid ? (
-              <div className="p-4 rounded-lg bg-rose-950/30 border border-rose-500/30 text-rose-300 space-y-2">
-                <div className="flex items-center gap-2 font-semibold">
-                  <AlertTriangle className="w-4 h-4 text-rose-400" />
-                  <span>JSON Parsing Error</span>
+    <ToolShell
+      breadcrumbs={[
+        { label: "Developer", href: "/tools" },
+        { label: "JSON Formatter" },
+      ]}
+      eyebrow="DEVELOPER TOOL · VALIDATOR & TREE VIEW"
+      title="JSON Formatter, Validator & Beautifier."
+      italicTitleWord="Beautifier."
+      description="Validate JSON syntax in real time, pinpoint parse errors, format with custom indentation, minify payloads, or inspect a nested tree view."
+      processingMode="client"
+      workspace={
+        <div className="space-y-4">
+          <div className="editorial-framed-workspace">
+            {/* Unified Top Controls Toolbar */}
+            <div className="editorial-pane-toolbar">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="inline-flex items-center gap-2">
+                  <label
+                    htmlFor="json-indent-select"
+                    className="text-xs font-semibold uppercase tracking-wider text-[var(--text-2)]"
+                  >
+                    Indent
+                  </label>
+                  <select
+                    id="json-indent-select"
+                    value={indentation}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val === "minify" || val === "tab") setIndentation(val);
+                      else setIndentation(Number(val));
+                    }}
+                    className="h-9 px-3 rounded-xl bg-[var(--input)] border-[1.5px] border-[var(--border)] text-[13px] font-medium text-[var(--text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] cursor-pointer"
+                  >
+                    <option value="2">2 Spaces</option>
+                    <option value="4">4 Spaces</option>
+                    <option value="tab">Tab</option>
+                    <option value="minify">Minify (Compact)</option>
+                  </select>
                 </div>
-                <p className="text-xs text-rose-200 font-mono">{errorMessage}</p>
-                {errorLine && (
-                  <p className="text-[11px] text-rose-400">
-                    Check around line {errorLine} for missing quotes, trailing commas, or brackets.
-                  </p>
-                )}
+
+                <label className="inline-flex items-center gap-2 cursor-pointer text-[13px] font-medium text-[var(--text)]">
+                  <input
+                    type="checkbox"
+                    checked={sortKeys}
+                    onChange={(e) => setSortKeys(e.target.checked)}
+                    className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                  />
+                  <span className="inline-flex items-center gap-1">
+                    <ArrowDownAZ className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                    <span>Sort Keys (A-Z)</span>
+                  </span>
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() => setInputJson(SAMPLE_JSON)}
+                  className="theme-link text-[13px] font-semibold bg-transparent border-0 p-0 cursor-pointer"
+                >
+                  Load Sample JSON
+                </button>
               </div>
-            ) : viewMode === "code" ? (
-              formattedJson ? (
-                <pre className="text-emerald-300/90 whitespace-pre-wrap select-all">
-                  {formattedJson}
-                </pre>
-              ) : (
-                <div className="h-full flex items-center justify-center py-12">
-                  <EmptyState
-                    icon={FileJson}
-                    badge="JSON Validator & Formatter"
-                    title="Formatted JSON will appear here"
-                    description="Paste or upload unformatted, compressed, or raw JSON on the left to validate and format."
+
+              <div className="flex flex-wrap items-center gap-2 ml-auto">
+                <label className="editorial-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Upload</span>
+                  <input
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={handleFileUpload}
+                    className="hidden"
                   />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  disabled={!isValid || !formattedJson}
+                  className="editorial-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Download</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={copyFormatted}
+                  disabled={!isValid || !formattedJson}
+                  className="editorial-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy Formatted</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Dual-Pane Editor & Output */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 divide-y-[1.5px] lg:divide-y-0 lg:divide-x-[1.5px] divide-[var(--border)] min-w-0">
+              {/* Left Pane: Input JSON */}
+              <div className="flex flex-col min-w-0">
+                <div className="px-4 py-2.5 bg-[var(--surface-2)] border-b border-[var(--border-soft)] flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[var(--text)]">Input JSON</span>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-[var(--text-3)]">
+                      {inputJson.length} chars · {inputJson ? inputJson.split("\n").length : 0} lines
+                    </span>
+                    {inputJson && (
+                      <button
+                        type="button"
+                        onClick={() => setInputJson("")}
+                        aria-label="Clear JSON input"
+                        className="theme-link inline-flex items-center gap-1 text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Clear</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
-              )
-            ) : (
-              parsedObject ? (
-                <div className="space-y-1 text-xs">
-                  {renderJsonTree(parsedObject)}
+
+                <label htmlFor="json-raw-input" className="sr-only">
+                  Raw JSON Input
+                </label>
+                <textarea
+                  id="json-raw-input"
+                  value={inputJson}
+                  onChange={(e) => setInputJson(e.target.value)}
+                  placeholder="Paste your unformatted or minified JSON here..."
+                  spellCheck={false}
+                  className="w-full h-[340px] lg:h-[480px] p-4 bg-[var(--input)] text-[var(--text)] placeholder:text-[var(--text-3)] outline-none font-mono text-[13px] leading-relaxed resize-y border-0"
+                />
+              </div>
+
+              {/* Right Pane: Formatted Output / Tree View */}
+              <div className="flex flex-col min-w-0">
+                <div className="px-4 py-2 bg-[var(--surface-2)] border-b border-[var(--border-soft)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div
+                    role="tablist"
+                    aria-label="Output format view"
+                    className="inline-flex items-center gap-1 p-0.5 rounded-xl bg-[var(--surface)] border border-[var(--border-soft)]"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={viewMode === "code"}
+                      onClick={() => setViewMode("code")}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        viewMode === "code"
+                          ? "bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)] shadow-[1px_1px_0_var(--shadow-hard)]"
+                          : "text-[var(--text-2)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      Raw Code
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={viewMode === "tree"}
+                      onClick={() => setViewMode("tree")}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        viewMode === "tree"
+                          ? "bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)] shadow-[1px_1px_0_var(--shadow-hard)]"
+                          : "text-[var(--text-2)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      Tree View
+                    </button>
+                  </div>
+
+                  {isValid ? (
+                    <Badge
+                      variant="success"
+                      size="sm"
+                      icon={<CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
+                    >
+                      Valid JSON Syntax
+                    </Badge>
+                  ) : (
+                    <Badge
+                      variant="danger"
+                      size="sm"
+                      icon={<AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />}
+                    >
+                      Invalid JSON {errorLine ? `(Line ~${errorLine})` : ""}
+                    </Badge>
+                  )}
                 </div>
-              ) : (
-                <div className="h-full flex items-center justify-center py-12">
-                  <EmptyState
-                    icon={FileJson}
-                    badge="Tree View"
-                    title="Tree structure will appear here"
-                    description="Enter valid JSON on the left to explore properties and arrays interactively."
-                  />
+
+                <div className="w-full h-[340px] lg:h-[480px] p-4 bg-[var(--input)] overflow-auto font-mono text-[13px] leading-relaxed min-w-0">
+                  {!isValid ? (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-xl bg-[var(--danger-soft)] border-[1.5px] border-[var(--danger)] text-[var(--danger)] space-y-2"
+                    >
+                      <div className="flex items-center gap-2 font-semibold text-sm">
+                        <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>JSON Parsing Error</span>
+                      </div>
+                      <p className="text-xs font-mono break-words">{errorMessage}</p>
+                      {errorLine && (
+                        <p className="text-xs">
+                          Check around line {errorLine} for missing quotes, trailing commas, or unclosed brackets.
+                        </p>
+                      )}
+                    </div>
+                  ) : viewMode === "code" ? (
+                    formattedJson ? (
+                      <pre className="m-0 text-[var(--text)] whitespace-pre select-all">
+                        <code>{formattedJson}</code>
+                      </pre>
+                    ) : (
+                      <div className="h-full flex items-center justify-center">
+                        <EmptyState
+                          icon={FileJson}
+                          badge="JSON Validator & Formatter"
+                          title="Formatted JSON will appear here"
+                          description="Paste or upload unformatted, compressed, or raw JSON on the left to validate and format."
+                        />
+                      </div>
+                    )
+                  ) : parsedObject !== null && parsedObject !== undefined ? (
+                    <div className="space-y-1 text-[13px] min-w-0">
+                      {renderJsonTree(parsedObject)}
+                    </div>
+                  ) : (
+                    <div className="h-full flex items-center justify-center">
+                      <EmptyState
+                        icon={FileJson}
+                        badge="Tree View"
+                        title="Tree structure will appear here"
+                        description="Enter valid JSON on the left to explore properties and arrays interactively."
+                      />
+                    </div>
+                  )}
                 </div>
-              )
-            )}
+              </div>
+            </div>
+
+            {/* 44px Status Strip */}
+            <div className="editorial-pane-status">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text)]">
+                <ShieldCheck className="w-4 h-4 text-[var(--success)] shrink-0" aria-hidden="true" />
+                <span>
+                  Local JSON.parse / JSON.stringify ·{" "}
+                  {isValid ? `${formattedJson.length} chars formatted` : "Syntax error"}
+                </span>
+              </span>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs">
+                <Link
+                  href="/tools/json-to-ts"
+                  className="theme-link inline-flex items-center gap-1 font-semibold"
+                >
+                  <span>Generate TypeScript types from a JSON example</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/tools/diff-checker"
+                  className="theme-link inline-flex items-center gap-1 font-semibold"
+                >
+                  <span>Compare two formatted JSON documents</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* SEO FAQ Section */}
-      <div className="border-t border-white/10 pt-10 mt-10">
-        <h2 className="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-2">Why did my JSON fail validation?</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
-              Common JSON errors include using single quotes instead of double quotes around keys and strings, trailing commas after the last element of an array or object, or unquoted keys. Valid JSON strictly requires double quotes.
-            </p>
-          </div>
-          <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-2">Is it safe to format sensitive JSON data with ToolOut?</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
-              JSON formatting runs in your browser. Use sanitized examples and avoid pasting API keys, authentication tokens, or personal records into online tools.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <AdSlot id="toolout-json-bottom" format="horizontal" />
-    </div>
+      }
+      whyUseTitle="Fix JSON syntax before formatting or exporting"
+      whyUseIntro='Try this example — Invalid: {"name":"Asha",}. Valid: {"name":"Asha"}. Removing the trailing comma fixes this example. Minification removes whitespace outside strings; it does not compress a file into ZIP or gzip.'
+      whyUseFeatures={[
+        {
+          title: "1. Paste JSON or Choose a File",
+          description:
+            "Paste JSON or choose a JSON file. The initial example is demonstration data, not ToolOut usage statistics.",
+        },
+        {
+          title: "2. Inspect Reported Parse Errors",
+          description:
+            "If validation fails, inspect the reported parse error. Use double quotes around keys and strings, remove trailing commas, and close each bracket.",
+        },
+        {
+          title: "3. Format, Sort, Minify & Inspect Tree",
+          description:
+            "Choose indentation, key sorting or minification. Copy or download only a valid result. Switch to tree view to inspect nested objects and arrays.",
+        },
+      ]}
+      idealWorkflowsTitle="Privacy and Limitations"
+      workflowsTone="sage"
+      idealWorkflows={[
+        {
+          title: "Local Browser Processing",
+          description:
+            "Formatting runs locally using JavaScript JSON.parse and JSON.stringify. Prefer sanitized samples over credentials or personal data.",
+        },
+        {
+          title: "Integer Precision & Key Handling",
+          description:
+            "Numbers beyond JavaScript's safe integer range can lose precision: keep identifiers as quoted strings. Duplicate object keys are not retained.",
+        },
+        {
+          title: "Syntax Check vs. JSON Schema",
+          description:
+            "This checks JSON syntax, not compliance with a JSON Schema. Use JSON to TypeScript or Diff Checker to continue your workflow.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Why did my JSON fail validation?",
+          answer:
+            "Common JSON errors include using single quotes instead of double quotes around keys and strings, trailing commas after the last element of an array or object, or unquoted keys. Valid JSON strictly requires double quotes.",
+        },
+        {
+          question: "Is it safe to format sensitive JSON data with ToolOut?",
+          answer:
+            "JSON formatting runs locally in your browser using JSON.parse and JSON.stringify. Prefer sanitized samples over credentials or personal data.",
+        },
+        {
+          question: "Does minifying JSON compress the file like ZIP or gzip?",
+          answer:
+            "No. Minification removes whitespace outside strings to produce compact JSON text; it does not compress a file into ZIP or gzip.",
+        },
+        {
+          question: "Why can very large integer IDs change when formatted?",
+          answer:
+            "Numbers beyond JavaScript's safe integer range (Number.MAX_SAFE_INTEGER) can lose precision during JSON.parse. Keep large numeric identifiers as quoted strings.",
+        },
+      ]}
+      relatedToolIds={["json-to-ts", "diff-checker", "dev-utils"]}
+    />
   );
 }

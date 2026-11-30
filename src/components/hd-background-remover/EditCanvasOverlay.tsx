@@ -1,11 +1,5 @@
 "use client";
 
-// The pointer surface for the erase/restore brush. It sits exactly over the
-// preview canvas (the frame preserves the image aspect ratio, so there is no
-// letterboxing to correct for) and converts each pointer sample to image-space
-// coordinates + an image-space radius before handing it to the edit engine. It
-// also draws a live brush-size cursor. It never touches pixels itself.
-
 import { useCallback, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { displayToImage } from "@/utils/hd-background-remover/geometry";
@@ -14,7 +8,7 @@ import type { EditTool } from "@/utils/hd-background-remover/types";
 interface EditCanvasOverlayProps {
   imgW: number;
   imgH: number;
-  brushSize: number; // display-px diameter
+  brushSize: number;
   editTool: EditTool;
   onStrokeBegin: (x: number, y: number, radius: number) => void;
   onStrokeMove: (x: number, y: number, radius: number) => void;
@@ -34,7 +28,6 @@ export default function EditCanvasOverlay({
   const drawingRef = useRef(false);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
 
-  // Map client coords → image-space point + image-space brush radius.
   const toImage = useCallback(
     (clientX: number, clientY: number) => {
       const rect = wrapRef.current?.getBoundingClientRect();
@@ -42,7 +35,7 @@ export default function EditCanvasOverlay({
       const { x, y, scale } = displayToImage(clientX, clientY, rect, imgW, imgH);
       return { x, y, radius: (brushSize / 2) * scale };
     },
-    [imgW, imgH, brushSize],
+    [imgW, imgH, brushSize]
   );
 
   const handleDown = useCallback(
@@ -54,7 +47,7 @@ export default function EditCanvasOverlay({
       drawingRef.current = true;
       onStrokeBegin(p.x, p.y, p.radius);
     },
-    [toImage, onStrokeBegin],
+    [toImage, onStrokeBegin]
   );
 
   const handleMove = useCallback(
@@ -65,7 +58,7 @@ export default function EditCanvasOverlay({
       const p = toImage(e.clientX, e.clientY);
       if (p) onStrokeMove(p.x, p.y, p.radius);
     },
-    [toImage, onStrokeMove],
+    [toImage, onStrokeMove]
   );
 
   const endStroke = useCallback(() => {
@@ -89,10 +82,10 @@ export default function EditCanvasOverlay({
       {cursor && (
         <span
           aria-hidden
-          className={`pointer-events-none absolute rounded-full border-2 shadow-[0_0_0_1px_rgba(0,0,0,0.5)] ${
+          className={`pointer-events-none absolute rounded-full border-2 ${
             restoring
-              ? "border-sky-400 bg-sky-400/15"
-              : "border-white bg-white/15"
+              ? "border-[var(--accent)] bg-[var(--accent)]/15"
+              : "border-[var(--border)] bg-[var(--surface)]/25"
           }`}
           style={{
             width: brushSize,

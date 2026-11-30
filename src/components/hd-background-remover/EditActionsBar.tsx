@@ -1,10 +1,5 @@
 "use client";
 
-// Compact edit toolbar shown under the preview. Three actions are real and run
-// fully client-side (Select & Erase, Restore, Replace Background); the rest are
-// honest "Soon" stubs — disabled, never faked — because they need models/tools
-// that aren't wired up. Small buttons, not oversized cards.
-
 import {
   Scissors,
   Paintbrush,
@@ -30,7 +25,7 @@ const SOON: { label: string; icon: IconType }[] = [
 ];
 
 const realBtn =
-  "inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white";
+  "editorial-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer";
 
 export default function EditActionsBar({
   onSelectErase,
@@ -41,20 +36,34 @@ export default function EditActionsBar({
     <div
       role="group"
       aria-label="Editing tools"
-      className="p-4 rounded-2xl bg-[#0a0a0a] border border-white/10"
+      className="p-4 rounded-[18px] bg-[var(--surface)] border-[1.5px] border-[var(--border)]"
+      style={{ boxShadow: "4px 4px 0 var(--shadow-hard)" }}
     >
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2.5">
         <button type="button" onClick={onSelectErase} className={realBtn}>
-          <Scissors className="w-4 h-4 text-sky-400" /> Select &amp; Erase
+          <Scissors
+            className="w-4 h-4 text-[var(--accent)]"
+            aria-hidden="true"
+          />
+          <span>Select &amp; Erase</span>
         </button>
         <button type="button" onClick={onRestore} className={realBtn}>
-          <Paintbrush className="w-4 h-4" /> Restore
+          <Paintbrush className="w-4 h-4" aria-hidden="true" />
+          <span>Restore</span>
         </button>
-        <button type="button" onClick={onReplaceBackground} className={realBtn}>
-          <ImageIcon className="w-4 h-4" /> Replace Background
+        <button
+          type="button"
+          onClick={onReplaceBackground}
+          className={realBtn}
+        >
+          <ImageIcon className="w-4 h-4" aria-hidden="true" />
+          <span>Replace Background</span>
         </button>
 
-        <span className="mx-1 hidden h-5 w-px bg-white/10 sm:inline-block" aria-hidden />
+        <span
+          className="mx-1 hidden h-5 w-px bg-[var(--border-soft)] sm:inline-block"
+          aria-hidden
+        />
 
         {SOON.map(({ label, icon: Icon }) => (
           <button
@@ -63,10 +72,11 @@ export default function EditActionsBar({
             disabled
             aria-disabled
             title="Coming soon"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/5 px-3 py-2 text-xs font-medium text-zinc-500 opacity-70 cursor-not-allowed"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text-3)] opacity-75 cursor-not-allowed"
           >
-            <Icon className="w-4 h-4" /> {label}
-            <span className="rounded-full border border-white/10 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-zinc-500">
+            <Icon className="w-4 h-4" aria-hidden="true" />
+            <span>{label}</span>
+            <span className="rounded-full border border-[var(--border-soft)] bg-[var(--surface)] px-2 py-0.5 text-xs uppercase tracking-wide text-[var(--text-3)] font-mono">
               Soon
             </span>
           </button>

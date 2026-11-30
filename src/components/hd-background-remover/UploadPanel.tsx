@@ -1,10 +1,8 @@
 "use client";
 
-// Step 1 — the drag/drop upload card. Ported verbatim from the original tool's
-// dropzone; wiring comes from the controller.
-
 import type { ChangeEvent, DragEvent, RefObject } from "react";
 import { Upload } from "lucide-react";
+import { StepHeader } from "@/components/tool-shell";
 
 interface UploadPanelProps {
   fileName: string;
@@ -24,13 +22,11 @@ export default function UploadPanel({
   onDrop,
 }: UploadPanelProps) {
   return (
-    <div className="p-6 rounded-2xl bg-[#0a0a0a] border border-white/10 space-y-4">
-      <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-        <span className="flex items-center justify-center w-5 h-5 rounded-full bg-white/10 text-[11px] text-zinc-300">
-          1
-        </span>
-        Choose an image
-      </h2>
+    <div
+      className="p-5 sm:p-6 rounded-[18px] bg-[var(--surface)] border-[1.5px] border-[var(--border)] space-y-4"
+      style={{ boxShadow: "4px 4px 0 var(--shadow-hard)" }}
+    >
+      <StepHeader step={1} title="Choose an image" subtitle="Up to 20 MB" />
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -38,10 +34,10 @@ export default function UploadPanel({
         }}
         onDragLeave={() => setDragOver(false)}
         onDrop={onDrop}
-        className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-10 text-center cursor-pointer transition-colors ${
+        className={`flex flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed px-4 py-9 text-center cursor-pointer transition-colors ${
           dragOver
-            ? "border-white/40 bg-white/[0.04]"
-            : "border-white/15 hover:border-white/30 hover:bg-white/[0.02]"
+            ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+            : "border-[var(--border-soft)] bg-[var(--surface-2)] hover:border-[var(--border)] hover:bg-[var(--surface)]"
         }`}
       >
         <input
@@ -51,11 +47,18 @@ export default function UploadPanel({
           onChange={onInputChange}
           className="hidden"
         />
-        <Upload className="w-6 h-6 text-zinc-400" />
-        <span className="text-sm text-zinc-200 font-medium">
+        <div
+          className="w-12 h-12 rounded-2xl bg-[var(--art-marigold)] border-[1.5px] border-[var(--border)] flex items-center justify-center text-[var(--text)]"
+          style={{ boxShadow: "3px 3px 0 var(--shadow-hard)" }}
+        >
+          <Upload className="w-5 h-5" aria-hidden="true" />
+        </div>
+        <span className="text-sm text-[var(--text)] font-semibold break-all max-w-full">
           {fileName || "Drop an image or click to browse"}
         </span>
-        <span className="text-xs text-zinc-500">JPG, PNG, or WebP · up to 20 MB</span>
+        <span className="text-xs text-[var(--text-3)] font-mono">
+          JPG, PNG, or WebP · up to 20 MB
+        </span>
       </label>
     </div>
   );

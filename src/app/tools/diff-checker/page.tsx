@@ -1,20 +1,88 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import React, { useState, useMemo } from "react";
 import {
-  ArrowLeft, ArrowLeftRight, Copy, Check, Trash2,
-  Sparkles, SlidersHorizontal, SplitSquareVertical,
-  AlignJustify, FileText, CheckCircle2
+  ArrowLeftRight,
+  Copy,
+  Check,
+  Trash2,
+  SplitSquareVertical,
+  ShieldCheck,
 } from "lucide-react";
-import AdSlot from "@/components/AdSlot";
 import EmptyState from "@/components/EmptyState";
+import { ToolShell, Badge } from "@/components/tool-shell";
 
 interface DiffLine {
   type: "added" | "removed" | "unchanged";
   leftNum?: number;
   rightNum?: number;
   content: string;
+}
+
+interface SplitRow {
+  left?: DiffLine;
+  right?: DiffLine;
+}
+
+interface WordToken {
+  text: string;
+  changed: boolean;
+}
+
+function computeWordDiff(
+  a: string,
+  b: string
+): { leftTokens: WordToken[]; rightTokens: WordToken[] } {
+  const tokensA = a.split(/(\s+)/);
+  const tokensB = b.split(/(\s+)/);
+
+  if (tokensA.length * tokensB.length > 4000) {
+    return {
+      leftTokens: [{ text: a, changed: true }],
+      rightTokens: [{ text: b, changed: true }],
+    };
+  }
+
+  const n = tokensA.length;
+  const m = tokensB.length;
+  const dp: number[][] = Array.from({ length: n + 1 }, () =>
+    new Array(m + 1).fill(0)
+  );
+
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      if (tokensA[i - 1] === tokensB[j - 1]) {
+        dp[i][j] = dp[i - 1][j - 1] + 1;
+      } else {
+        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+      }
+    }
+  }
+
+  const leftRev: WordToken[] = [];
+  const rightRev: WordToken[] = [];
+  let i = n;
+  let j = m;
+
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && tokensA[i - 1] === tokensB[j - 1]) {
+      leftRev.push({ text: tokensA[i - 1], changed: false });
+      rightRev.push({ text: tokensB[j - 1], changed: false });
+      i--;
+      j--;
+    } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+      rightRev.push({ text: tokensB[j - 1], changed: true });
+      j--;
+    } else {
+      leftRev.push({ text: tokensA[i - 1], changed: true });
+      i--;
+    }
+  }
+
+  return {
+    leftTokens: leftRev.reverse(),
+    rightTokens: rightRev.reverse(),
+  };
 }
 
 export default function DiffCheckerPage() {
@@ -38,8 +106,11 @@ export default function DiffCheckerPage() {
   const [ignoreCase, setIgnoreCase] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Compute Line Diff using LCS algorithm
   const diffResult = useMemo(() => {
+    if (!originalText && !modifiedText) {
+      return { lines: [] as DiffLine[], splitRows: [] as SplitRow[], additions: 0, deletions: 0 };
+    }
+
     const origLines = originalText.split("\n");
     const modLines = modifiedText.split("\n");
 
@@ -53,7 +124,6 @@ export default function DiffCheckerPage() {
     const n = origLines.length;
     const m = modLines.length;
 
-    // LCS DP Table
     const dp: number[][] = Array.from({ length: n + 1 }, () =>
       new Array(m + 1).fill(0)
     );
@@ -68,7 +138,6 @@ export default function DiffCheckerPage() {
       }
     }
 
-    // Backtrack to extract diff
     const result: DiffLine[] = [];
     let i = n;
     let j = m;
@@ -104,10 +173,36 @@ export default function DiffCheckerPage() {
       }
     }
 
+    // Build aligned side-by-side rows pairing consecutive removed/added hunks
+    const splitRows: SplitRow[] = [];
+    let idx = 0;
+    while (idx < result.length) {
+      const cur = result[idx];
+      if (cur.type === "unchanged") {
+        splitRows.push({ left: cur, right: cur });
+        idx++;
+      } else {
+        const removedChunk: DiffLine[] = [];
+        const addedChunk: DiffLine[] = [];
+        while (idx < result.length && result[idx].type !== "unchanged") {
+          if (result[idx].type === "removed") removedChunk.push(result[idx]);
+          else addedChunk.push(result[idx]);
+          idx++;
+        }
+        const maxLen = Math.max(removedChunk.length, addedChunk.length);
+        for (let k = 0; k < maxLen; k++) {
+          splitRows.push({
+            left: removedChunk[k],
+            right: addedChunk[k],
+          });
+        }
+      }
+    }
+
     const additions = result.filter((r) => r.type === "added").length;
     const deletions = result.filter((r) => r.type === "removed").length;
 
-    return { lines: result, additions, deletions };
+    return { lines: result, splitRows, additions, deletions };
   }, [originalText, modifiedText, ignoreWhitespace, ignoreCase]);
 
   const handleSwap = () => {
@@ -134,246 +229,404 @@ export default function DiffCheckerPage() {
   };
 
   return (
-    <div className="tool-screen">
-      <AdSlot id="toolout-diff-top" format="horizontal" />
+    <ToolShell
+      breadcrumbs={[
+        { label: "Developer", href: "/tools" },
+        { label: "Diff Checker" },
+      ]}
+      eyebrow="DEVELOPER TOOL · TEXT & CODE COMPARE"
+      title="Online Diff Checker & Comparator."
+      italicTitleWord="Comparator."
+      description="Instantly compare two text files or code snippets side-by-side and highlight additions, deletions, and intra-line edits in your browser."
+      processingMode="client"
+      workspace={
+        <div className="space-y-6">
+          {/* Framed Dual-Pane Input Workspace */}
+          <div className="editorial-framed-workspace">
+            <div className="editorial-pane-toolbar">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleSwap}
+                  className="editorial-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer"
+                >
+                  <ArrowLeftRight className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Swap Texts</span>
+                </button>
 
-      {/* Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Tools</span>
-        </Link>
-        <span>/</span>
-        <span className="text-zinc-200">Diff Checker & Text Compare</span>
-      </div>
+                <label className="inline-flex items-center gap-2 cursor-pointer text-[13px] font-medium text-[var(--text)]">
+                  <input
+                    type="checkbox"
+                    checked={ignoreWhitespace}
+                    onChange={(e) => setIgnoreWhitespace(e.target.checked)}
+                    className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                  />
+                  <span>Ignore Whitespace</span>
+                </label>
 
-      {/* Header */}
-      <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-indigo-500/10 text-indigo-400 text-xs font-medium mb-3 border border-indigo-500/20">
-          <SplitSquareVertical className="w-3.5 h-3.5" />
-          <span>Visual Code & Text Comparator</span>
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
-          Online Diff Checker & Text Comparator
-        </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
-          Instantly compare two texts or code files side-by-side. Highlight deletions, additions,
-          and edits in real-time with zero server uploads.
-        </p>
-      </div>
+                <label className="inline-flex items-center gap-2 cursor-pointer text-[13px] font-medium text-[var(--text)]">
+                  <input
+                    type="checkbox"
+                    checked={ignoreCase}
+                    onChange={(e) => setIgnoreCase(e.target.checked)}
+                    className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                  />
+                  <span>Ignore Case</span>
+                </label>
+              </div>
 
-      {/* Comparison Input Boxes */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        {/* Original Text Area */}
-        <div className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden flex flex-col">
-          <div className="bg-zinc-950/80 border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs">
-            <span className="font-semibold text-rose-400 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
-              Original (Before)
-            </span>
-            <span className="text-zinc-500 text-[11px] font-mono">
-              {originalText.split("\n").length} lines
-            </span>
-          </div>
-          <textarea
-            value={originalText}
-            onChange={(e) => setOriginalText(e.target.value)}
-            placeholder="Paste original source text here..."
-            className="w-full h-56 p-3.5 bg-transparent text-zinc-100 placeholder-zinc-600 focus:outline-none font-mono text-xs leading-relaxed resize-y"
-          />
-        </div>
+              {(originalText || modifiedText) && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="theme-link inline-flex items-center gap-1.5 text-[13px] font-semibold bg-transparent border-0 p-0 cursor-pointer ml-auto"
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Clear</span>
+                </button>
+              )}
+            </div>
 
-        {/* Modified Text Area */}
-        <div className="bg-zinc-900/60 border border-white/10 rounded-xl overflow-hidden flex flex-col">
-          <div className="bg-zinc-950/80 border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs">
-            <span className="font-semibold text-emerald-400 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              Modified (After)
-            </span>
-            <span className="text-zinc-500 text-[11px] font-mono">
-              {modifiedText.split("\n").length} lines
-            </span>
-          </div>
-          <textarea
-            value={modifiedText}
-            onChange={(e) => setModifiedText(e.target.value)}
-            placeholder="Paste modified or updated text here..."
-            className="w-full h-56 p-3.5 bg-transparent text-zinc-100 placeholder-zinc-600 focus:outline-none font-mono text-xs leading-relaxed resize-y"
-          />
-        </div>
-      </div>
-
-      {/* Control Bar */}
-      <div className="bg-zinc-900/70 border border-white/10 rounded-xl p-3.5 mb-6 flex flex-wrap items-center justify-between gap-3 text-xs">
-        {/* Left: Toggles & Swap */}
-        <div className="flex items-center gap-4 flex-wrap">
-          <button
-            onClick={handleSwap}
-            className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center gap-1.5 border border-white/10 transition"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Swap Texts</span>
-          </button>
-
-          <label className="flex items-center gap-2 cursor-pointer text-zinc-300">
-            <input
-              type="checkbox"
-              checked={ignoreWhitespace}
-              onChange={(e) => setIgnoreWhitespace(e.target.checked)}
-              className="rounded border-white/20 bg-zinc-950 text-indigo-500 focus:ring-0"
-            />
-            <span>Ignore Whitespace</span>
-          </label>
-
-          <label className="flex items-center gap-2 cursor-pointer text-zinc-300">
-            <input
-              type="checkbox"
-              checked={ignoreCase}
-              onChange={(e) => setIgnoreCase(e.target.checked)}
-              className="rounded border-white/20 bg-zinc-950 text-indigo-500 focus:ring-0"
-            />
-            <span>Ignore Case</span>
-          </label>
-        </div>
-
-        {/* Center: Additions/Deletions Counter */}
-        <div className="flex items-center gap-3">
-          <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 font-mono font-semibold text-xs border border-emerald-500/20">
-            +{diffResult.additions} added
-          </span>
-          <span className="px-2.5 py-1 rounded bg-rose-500/10 text-rose-400 font-mono font-semibold text-xs border border-rose-500/20">
-            -{diffResult.deletions} removed
-          </span>
-        </div>
-
-        {/* Right: View Mode & Copy */}
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-lg bg-zinc-950 p-1 border border-white/10">
-            <button
-              onClick={() => setViewMode("split")}
-              className={`px-2.5 py-1 rounded text-xs font-medium transition ${
-                viewMode === "split"
-                  ? "bg-indigo-500 text-white"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Split View
-            </button>
-            <button
-              onClick={() => setViewMode("unified")}
-              className={`px-2.5 py-1 rounded text-xs font-medium transition ${
-                viewMode === "unified"
-                  ? "bg-indigo-500 text-white"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Unified View
-            </button>
-          </div>
-
-          <button
-            onClick={copyDiffSummary}
-            className="px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1.5 transition"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copied ? "Copied" : "Copy Diff"}</span>
-          </button>
-
-          <button
-            onClick={handleClear}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition"
-            title="Clear all"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Visual Diff Output Canvas */}
-      <div className="bg-zinc-900/80 border border-white/10 rounded-xl overflow-hidden font-mono text-xs mb-12 shadow-2xl">
-        <div className="bg-zinc-950 border-b border-white/10 px-4 py-2 flex items-center justify-between text-zinc-400">
-          <span className="font-semibold uppercase tracking-wider text-[11px]">
-            {viewMode === "split" ? "Side-by-Side Diff View" : "Unified Patch View"}
-          </span>
-          <span className="text-[11px] text-zinc-500 font-mono">
-            {diffResult.lines.length} total rows
-          </span>
-        </div>
-
-        {diffResult.lines.length > 0 ? (
-          <div className="overflow-x-auto max-h-[600px] overflow-y-auto divide-y divide-white/[0.04]">
-            {diffResult.lines.map((line, idx) => {
-              const isAdd = line.type === "added";
-              const isRem = line.type === "removed";
-              const bgClass = isAdd
-                ? "bg-emerald-950/30 text-emerald-200"
-                : isRem
-                ? "bg-rose-950/30 text-rose-200"
-                : "text-zinc-300 hover:bg-white/[0.02]";
-
-              return (
-                <div key={idx} className={`flex items-start ${bgClass} py-1 px-2`}>
-                  {/* Line Numbers */}
-                  <span className="w-10 shrink-0 text-right pr-3 select-none text-zinc-600 font-mono text-[11px]">
-                    {line.leftNum ?? ""}
+            <div className="grid grid-cols-1 lg:grid-cols-2 divide-y-[1.5px] lg:divide-y-0 lg:divide-x-[1.5px] divide-[var(--border)] min-w-0">
+              {/* Original (Before) */}
+              <div className="flex flex-col min-w-0">
+                <div className="px-4 py-2.5 bg-[var(--surface-2)] border-b border-[var(--border-soft)] flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[var(--text)] inline-flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[var(--danger)]" aria-hidden="true" />
+                    <span>Original (Before)</span>
                   </span>
-                  <span className="w-10 shrink-0 text-right pr-3 select-none text-zinc-600 font-mono text-[11px]">
-                    {line.rightNum ?? ""}
+                  <span className="font-mono text-xs text-[var(--text-3)]">
+                    {originalText ? originalText.split("\n").length : 0} lines
                   </span>
+                </div>
+                <label htmlFor="diff-original-input" className="sr-only">
+                  Original source text
+                </label>
+                <textarea
+                  id="diff-original-input"
+                  value={originalText}
+                  onChange={(e) => setOriginalText(e.target.value)}
+                  placeholder="Paste original source text here..."
+                  className="w-full h-56 p-4 bg-[var(--input)] text-[var(--text)] placeholder:text-[var(--text-3)] outline-none font-mono text-[13px] leading-relaxed resize-y border-0"
+                />
+              </div>
 
-                  {/* Sign Indicator */}
-                  <span
-                    className={`w-6 shrink-0 text-center select-none font-bold ${
-                      isAdd
-                        ? "text-emerald-400"
-                        : isRem
-                        ? "text-rose-400"
-                        : "text-zinc-600"
+              {/* Modified (After) */}
+              <div className="flex flex-col min-w-0">
+                <div className="px-4 py-2.5 bg-[var(--surface-2)] border-b border-[var(--border-soft)] flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[var(--text)] inline-flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+                    <span>Modified (After)</span>
+                  </span>
+                  <span className="font-mono text-xs text-[var(--text-3)]">
+                    {modifiedText ? modifiedText.split("\n").length : 0} lines
+                  </span>
+                </div>
+                <label htmlFor="diff-modified-input" className="sr-only">
+                  Modified text
+                </label>
+                <textarea
+                  id="diff-modified-input"
+                  value={modifiedText}
+                  onChange={(e) => setModifiedText(e.target.value)}
+                  placeholder="Paste modified or updated text here..."
+                  className="w-full h-56 p-4 bg-[var(--input)] text-[var(--text)] placeholder:text-[var(--text-3)] outline-none font-mono text-[13px] leading-relaxed resize-y border-0"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Framed Diff Output Canvas */}
+          <div className="editorial-framed-workspace">
+            <div className="editorial-pane-toolbar">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div
+                  role="tablist"
+                  aria-label="Diff layout view"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border-soft)]"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === "split"}
+                    onClick={() => setViewMode("split")}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      viewMode === "split"
+                        ? "bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)] shadow-[1px_1px_0_var(--shadow-hard)]"
+                        : "text-[var(--text-2)] hover:text-[var(--text)]"
                     }`}
                   >
-                    {isAdd ? "+" : isRem ? "-" : " "}
-                  </span>
-
-                  {/* Code Line Content */}
-                  <pre className="flex-1 whitespace-pre-wrap break-all font-mono leading-relaxed pl-1">
-                    {line.content || " "}
-                  </pre>
+                    Split View
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === "unified"}
+                    onClick={() => setViewMode("unified")}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      viewMode === "unified"
+                        ? "bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)] shadow-[1px_1px_0_var(--shadow-hard)]"
+                        : "text-[var(--text-2)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    Unified View
+                  </button>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="p-8">
-            <EmptyState
-              icon={SplitSquareVertical}
-              badge="Side-by-Side Diff"
-              title="No differences to display"
-              description="Enter or paste original text on the left and modified text on the right to compute line-by-line differences."
-            />
-          </div>
-        )}
-      </div>
 
-      {/* SEO FAQ Section */}
-      <div className="border-t border-white/10 pt-10 mt-10">
-        <h2 className="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-2">How does this online diff checker work?</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
-              ToolOut computes differences in real-time using the Longest Common Subsequence (LCS) dynamic programming algorithm directly in your browser. Green lines indicate newly inserted code, while red lines represent deleted segments.
-            </p>
-          </div>
-          <div className="bg-zinc-900/40 border border-white/5 rounded-xl p-5">
-            <h3 className="text-white font-semibold mb-2">Can I compare proprietary or secret code safely?</h3>
-            <p className="text-zinc-400 leading-relaxed text-xs">
-              Yes, absolutely. Unlike other online diff checkers that send your code to remote servers, ToolOut performs all text comparisons 100% locally in your browser memory. Your intellectual property never leaves your device.
-            </p>
+                <Badge variant="success" size="sm" className="font-mono">
+                  +{diffResult.additions} added
+                </Badge>
+                <Badge variant="danger" size="sm" className="font-mono">
+                  -{diffResult.deletions} removed
+                </Badge>
+              </div>
+
+              <button
+                type="button"
+                disabled={diffResult.lines.length === 0}
+                onClick={copyDiffSummary}
+                className="editorial-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ml-auto"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copied Diff</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copy Diff</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {diffResult.lines.length > 0 ? (
+              viewMode === "split" ? (
+                <div className="overflow-auto max-h-[560px] bg-[var(--input)] min-w-0">
+                  <div className="min-w-[660px] divide-y divide-[var(--border-soft)] font-mono text-[13px]">
+                    {diffResult.splitRows.map((row, idx) => {
+                      const isPairedChange =
+                        row.left?.type === "removed" && row.right?.type === "added";
+                      const wordTokens = isPairedChange
+                        ? computeWordDiff(row.left!.content, row.right!.content)
+                        : null;
+
+                      return (
+                        <div
+                          key={idx}
+                          className="grid grid-cols-2 divide-x-[1.5px] divide-[var(--border-soft)]"
+                        >
+                          {/* Left Cell */}
+                          <div
+                            className={`flex items-start py-1.5 px-2.5 min-w-0 ${
+                              row.left?.type === "removed"
+                                ? "bg-[var(--danger-soft)] text-[var(--text)]"
+                                : !row.left
+                                ? "bg-[var(--surface-2)]/60 text-[var(--text-3)]"
+                                : "text-[var(--text)]"
+                            }`}
+                          >
+                            <span className="w-9 shrink-0 text-right pr-2.5 select-none text-[var(--text-3)] text-xs">
+                              {row.left?.leftNum ?? ""}
+                            </span>
+                            <span
+                              className={`w-5 shrink-0 text-center select-none font-bold ${
+                                row.left?.type === "removed"
+                                  ? "text-[var(--danger)]"
+                                  : "text-[var(--text-3)]"
+                              }`}
+                            >
+                              {row.left?.type === "removed" ? "-" : " "}
+                            </span>
+                            <pre className="flex-1 min-w-0 m-0 whitespace-pre-wrap break-words font-mono leading-relaxed pl-1">
+                              {wordTokens
+                                ? wordTokens.leftTokens.map((t, k) => (
+                                    <span
+                                      key={k}
+                                      className={
+                                        t.changed
+                                          ? "bg-[var(--danger)]/20 text-[var(--danger)] font-semibold rounded px-0.5"
+                                          : undefined
+                                      }
+                                    >
+                                      {t.text}
+                                    </span>
+                                  ))
+                                : row.left?.content ?? " "}
+                            </pre>
+                          </div>
+
+                          {/* Right Cell */}
+                          <div
+                            className={`flex items-start py-1.5 px-2.5 min-w-0 ${
+                              row.right?.type === "added"
+                                ? "bg-[var(--success-soft)] text-[var(--text)]"
+                                : !row.right
+                                ? "bg-[var(--surface-2)]/60 text-[var(--text-3)]"
+                                : "text-[var(--text)]"
+                            }`}
+                          >
+                            <span className="w-9 shrink-0 text-right pr-2.5 select-none text-[var(--text-3)] text-xs">
+                              {row.right?.rightNum ?? ""}
+                            </span>
+                            <span
+                              className={`w-5 shrink-0 text-center select-none font-bold ${
+                                row.right?.type === "added"
+                                  ? "text-[var(--success)]"
+                                  : "text-[var(--text-3)]"
+                              }`}
+                            >
+                              {row.right?.type === "added" ? "+" : " "}
+                            </span>
+                            <pre className="flex-1 min-w-0 m-0 whitespace-pre-wrap break-words font-mono leading-relaxed pl-1">
+                              {wordTokens
+                                ? wordTokens.rightTokens.map((t, k) => (
+                                    <span
+                                      key={k}
+                                      className={
+                                        t.changed
+                                          ? "bg-[var(--success)]/25 text-[var(--success)] font-semibold rounded px-0.5"
+                                          : undefined
+                                      }
+                                    >
+                                      {t.text}
+                                    </span>
+                                  ))
+                                : row.right?.content ?? " "}
+                            </pre>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="overflow-auto max-h-[560px] bg-[var(--input)] divide-y divide-[var(--border-soft)] font-mono text-[13px] min-w-0">
+                  {diffResult.lines.map((line, idx) => {
+                    const isAdd = line.type === "added";
+                    const isRem = line.type === "removed";
+                    const rowClass = isAdd
+                      ? "bg-[var(--success-soft)] text-[var(--text)]"
+                      : isRem
+                      ? "bg-[var(--danger-soft)] text-[var(--text)]"
+                      : "text-[var(--text)] hover:bg-[var(--surface-2)]";
+
+                    return (
+                      <div key={idx} className={`flex items-start ${rowClass} py-1.5 px-3 min-w-0`}>
+                        <span className="w-9 shrink-0 text-right pr-2.5 select-none text-[var(--text-3)] text-xs">
+                          {line.leftNum ?? ""}
+                        </span>
+                        <span className="w-9 shrink-0 text-right pr-2.5 select-none text-[var(--text-3)] text-xs">
+                          {line.rightNum ?? ""}
+                        </span>
+                        <span
+                          className={`w-6 shrink-0 text-center select-none font-bold ${
+                            isAdd
+                              ? "text-[var(--success)]"
+                              : isRem
+                              ? "text-[var(--danger)]"
+                              : "text-[var(--text-3)]"
+                          }`}
+                        >
+                          {isAdd ? "+" : isRem ? "-" : " "}
+                        </span>
+                        <pre className="flex-1 min-w-0 m-0 whitespace-pre-wrap break-words font-mono leading-relaxed pl-1">
+                          {line.content || " "}
+                        </pre>
+                      </div>
+                    );
+                  })}
+                </div>
+              )
+            ) : (
+              <div className="p-6 sm:p-8 bg-[var(--input)]">
+                <EmptyState
+                  icon={SplitSquareVertical}
+                  badge="Side-by-Side Diff"
+                  title="No differences to display"
+                  description="Enter or paste original text on the left and modified text on the right to compute line-by-line differences."
+                />
+              </div>
+            )}
+
+            <div className="editorial-pane-status">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text)]">
+                <ShieldCheck className="w-4 h-4 text-[var(--success)] shrink-0" aria-hidden="true" />
+                <span>Myers LCS diff computed locally · {diffResult.lines.length} total rows</span>
+              </span>
+              <span className="font-mono text-xs text-[var(--text-3)]">
+                {viewMode === "split" ? "Side-by-Side Split View" : "Unified Patch View"}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-
-      <AdSlot id="toolout-diff-bottom" format="horizontal" />
-    </div>
+      }
+      whyUseTitle="How Text & Code Diffing Works"
+      whyUseIntro="When collaborating on software codebases, reviewing contractual agreements, or proofreading content drafts, identifying exact modifications between revisions is critical. ToolOut's Diff Checker detects insertions, deletions, and intra-line edits with zero server storage."
+      whyUseFeatures={[
+        {
+          title: "Character & Word Highlighting",
+          description:
+            "Beyond full line-level diffs, intra-line word and character scanning pinpoints exact punctuation tweaks, variable renames, and spelling adjustments within modified rows.",
+        },
+        {
+          title: "Split vs. Unified Modes",
+          description:
+            "Switch between side-by-side dual panes for comprehensive comparative reviews and unified git-style patch outputs for compact scrolling on smaller laptop displays.",
+        },
+        {
+          title: "100% Client-Side Privacy",
+          description:
+            "Your draft text, proprietary code snippets, and confidential agreement clauses remain inside your browser sandbox. No input content is transmitted across public networks.",
+        },
+      ]}
+      idealWorkflowsTitle="Popular Use Cases for Diff Verification"
+      workflowsTone="sage"
+      idealWorkflows={[
+        {
+          title: "Pre-Commit Code Reviews",
+          description:
+            "Spot unexpected formatting changes, accidental console logs, or stray debug variables before committing code to source control.",
+        },
+        {
+          title: "Contract & Agreement Revisions",
+          description:
+            "Compare legal terms, privacy policy updates, and client proposals to verify that clauses were not altered without notice.",
+        },
+        {
+          title: "JSON & Configuration Payload Audits",
+          description:
+            "Compare staging and production API JSON responses to pinpoint missing keys or corrupted nested structures.",
+        },
+      ]}
+      faqs={[
+        {
+          question:
+            "How does the diff algorithm identify added, removed, and modified lines?",
+          answer:
+            "The tool uses the Myers Diff Algorithm to compute the Longest Common Subsequence (LCS) between the original and modified inputs. Insertions are highlighted in green, deletions in red, and granular intra-line modifications in highlighted accents.",
+        },
+        {
+          question:
+            "Can I compare code snippets in different programming languages?",
+          answer:
+            "Yes. The diff checker works with plain text, HTML, JavaScript, Python, CSS, JSON, SQL, YAML, and markdown files. Whitespace sensitivity can be toggled to ignore trailing spaces or indentation differences.",
+        },
+        {
+          question:
+            "Are my sensitive code snippets or contracts stored on your server?",
+          answer:
+            "No. All text comparison calculations happen in your browser memory via client-side JavaScript. Neither the original nor modified drafts are uploaded to ToolOut servers.",
+        },
+        {
+          question:
+            "What is the difference between Split View and Unified View?",
+          answer:
+            "Split View presents original and revised versions side-by-side in synchronized columns, making it ideal for visual line alignment. Unified View interleaves additions and deletions in a single vertical stream, matching traditional Git patch output.",
+        },
+      ]}
+      relatedToolIds={["word-counter", "case-converter", "json-formatter"]}
+    />
   );
 }

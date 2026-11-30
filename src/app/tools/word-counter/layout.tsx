@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/lib/seo";
-import ToolHelp from "@/components/ToolHelp";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -59,7 +58,6 @@ export default function WordCounterLayout({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {children}
-      <ToolHelp tool="word-counter" />
     </>
   );
 }

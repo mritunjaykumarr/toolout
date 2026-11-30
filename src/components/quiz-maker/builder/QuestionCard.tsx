@@ -1,15 +1,23 @@
-"use client";
+'use client';
 
-// One question editor card. Header: azure number badge + "Question N", then move/duplicate/delete
-// and collapse controls. Body (collapsible): prompt textarea with counter, the answer-option rows,
-// an "Add option" outlined button and a compact Marks control. All mutations are delegated to
-// QuizBuilder via props — no data logic lives here.
-
-import { ChevronDown, ChevronUp, Copy, GripVertical, Plus, Trash2 } from "lucide-react";
-import AnswerOptionRow from "./AnswerOptionRow";
-import { FieldLabel, CharCounter } from "./primitives";
-import { PROMPT_MAX } from "./constants";
-import type { QuestionDraft } from "@/lib/quiz/types";
+import {
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  GripVertical,
+  Plus,
+  Trash2,
+} from 'lucide-react';
+import AnswerOptionRow from './AnswerOptionRow';
+import {
+  FieldLabel,
+  CharCounter,
+  QB_INPUT_CLASS,
+  QB_ICON_BTN_CLASS,
+  QB_ICON_BTN_DANGER_CLASS,
+} from './primitives';
+import { PROMPT_MAX } from './constants';
+import type { QuestionDraft } from '@/lib/quiz/types';
 
 export default function QuestionCard({
   question,
@@ -44,68 +52,110 @@ export default function QuestionCard({
   onAddOption: () => void;
   onRemoveOption: (optionId: string) => void;
 }) {
-  const promptPreview = question.prompt.trim() || "Untitled question";
+  const promptPreview = question.prompt.trim() || 'Untitled question';
 
   return (
-    <div className="qb-card qb-card--hover">
+    <div
+      className="rounded-[18px] border-[1.5px] border-[var(--border)] bg-[var(--surface)]"
+      style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
+    >
       {/* Header */}
       <div className="flex items-center gap-2.5 px-4 py-3 sm:px-5">
-        <span className="hidden text-[var(--page-muted)] sm:inline" aria-hidden>
-          <GripVertical size={16} />
+        <span className="hidden text-[var(--text-3)] sm:inline" aria-hidden="true">
+          <GripVertical className="w-4 h-4" />
         </span>
-        <span className="qb-badge-num">{index + 1}</span>
+        <span
+          className="grid w-8 h-8 place-items-center rounded-xl border-[1.5px] border-[var(--border)] bg-[var(--art-sand)] font-mono text-xs font-bold text-[var(--text)] shrink-0"
+          style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+        >
+          {index + 1}
+        </span>
         <div className="min-w-0 flex-1">
-          <div className="text-[14px] font-semibold text-[var(--page-ink)]">Question {index + 1}</div>
-          {collapsed && <div className="truncate text-[12px] text-[var(--page-muted)]">{promptPreview}</div>}
+          <div className="text-sm font-semibold text-[var(--text)]">
+            Question {index + 1}
+          </div>
+          {collapsed && (
+            <div className="truncate text-xs text-[var(--text-2)]">
+              {promptPreview}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-0.5">
-          <button type="button" onClick={onMoveUp} disabled={index === 0} className="qb-icon-btn" aria-label="Move question up">
-            <ChevronUp size={16} />
+          <button
+            type="button"
+            onClick={onMoveUp}
+            disabled={index === 0}
+            className={QB_ICON_BTN_CLASS}
+            aria-label="Move question up"
+          >
+            <ChevronUp className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={onMoveDown}
             disabled={index === total - 1}
-            className="qb-icon-btn"
+            className={QB_ICON_BTN_CLASS}
             aria-label="Move question down"
           >
-            <ChevronDown size={16} />
+            <ChevronDown className="w-4 h-4" aria-hidden="true" />
           </button>
-          <button type="button" onClick={onDuplicate} className="qb-icon-btn" aria-label="Duplicate question" title="Duplicate">
-            <Copy size={15} />
+          <button
+            type="button"
+            onClick={onDuplicate}
+            className={QB_ICON_BTN_CLASS}
+            aria-label="Duplicate question"
+            title="Duplicate"
+          >
+            <Copy className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={onDelete}
-            className="qb-icon-btn qb-icon-btn--danger"
+            className={QB_ICON_BTN_DANGER_CLASS}
             aria-label="Delete question"
             title="Delete"
           >
-            <Trash2 size={15} />
+            <Trash2 className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="qb-icon-btn"
-            aria-label={collapsed ? "Expand question" : "Collapse question"}
+            className={QB_ICON_BTN_CLASS}
+            aria-label={collapsed ? 'Expand question' : 'Collapse question'}
             aria-expanded={!collapsed}
           >
-            {collapsed ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
+            {collapsed ? (
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <ChevronUp className="w-4 h-4" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Collapsible body */}
-      <div className="qb-collapse border-t border-[var(--qb-line)]" data-collapsed={collapsed}>
-        <div>
+      <div
+        className={`grid transition-[grid-template-rows] duration-200 border-t border-[var(--border-soft)] ${
+          collapsed ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'
+        }`}
+      >
+        <div className="overflow-hidden min-h-0">
           <div className="space-y-4 px-4 py-4 sm:px-5">
             <div>
-              <FieldLabel required hint={<CharCounter value={question.prompt.length} max={PROMPT_MAX} />}>
+              <FieldLabel
+                required
+                hint={
+                  <CharCounter
+                    value={question.prompt.length}
+                    max={PROMPT_MAX}
+                  />
+                }
+              >
                 Question prompt
               </FieldLabel>
               <textarea
-                className="qb-input min-h-[68px] resize-y"
+                className={`${QB_INPUT_CLASS} min-h-[72px] resize-y`}
                 value={question.prompt}
                 onChange={(e) => onPrompt(e.target.value)}
                 placeholder="Enter your question here..."
@@ -114,7 +164,9 @@ export default function QuestionCard({
             </div>
 
             <div>
-              <div className="mb-1.5 text-[13px] font-medium text-[var(--page-ink)]">Answer options</div>
+              <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-2)]">
+                Answer options
+              </div>
               <div className="space-y-2">
                 {question.options.map((o, oi) => (
                   <AnswerOptionRow
@@ -131,18 +183,27 @@ export default function QuestionCard({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" onClick={onAddOption} className="qb-btn qb-btn--ghost qb-btn--sm">
-                <Plus size={14} /> Add option
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button
+                type="button"
+                onClick={onAddOption}
+                className="editorial-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Add option</span>
               </button>
-              <label className="flex items-center gap-2 text-[12px] font-medium text-[var(--page-muted)]">
-                Marks
+              <label className="flex items-center gap-2 text-xs font-semibold text-[var(--text-2)]">
+                <span>Marks</span>
                 <input
                   type="number"
                   min={1}
                   value={question.marks}
-                  onChange={(e) => onMarks(Math.max(1, Math.floor(Number(e.target.value) || 1)))}
-                  className="qb-input w-16 px-2 py-1.5 text-center"
+                  onChange={(e) =>
+                    onMarks(
+                      Math.max(1, Math.floor(Number(e.target.value) || 1))
+                    )
+                  }
+                  className={`${QB_INPUT_CLASS} !w-20 px-2.5 py-1.5 text-center font-mono`}
                   aria-label={`Marks for question ${index + 1}`}
                 />
               </label>

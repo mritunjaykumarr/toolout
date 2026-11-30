@@ -1,22 +1,31 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, type DragEvent } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Upload, FileCode2, Image as ImageIcon,
-  Music, Film, Download, RefreshCw, CheckCircle2,
-  Sliders, Zap, AlertCircle, ArrowRight, Eye, Play, Sparkles, FileText
+  Upload,
+  FileCode2,
+  Image as ImageIcon,
+  Film,
+  Download,
+  RefreshCw,
+  Sliders,
+  Zap,
+  AlertCircle,
+  ArrowRight,
+  Eye,
+  FileText,
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import AdSlot from "@/components/AdSlot";
 import EmptyState from "@/components/EmptyState";
+import { ToolShell, Select, PrivacyNote } from "@/components/tool-shell";
 import {
   detectCategory,
   SUPPORTED_TARGETS,
   convertImageFile,
   convertAudioVideoFile,
   convertDataDocumentFile,
-  type ConversionCategory
+  type ConversionCategory,
 } from "@/lib/fileConverterCore";
 
 interface ConvertedFile {
@@ -31,22 +40,39 @@ interface ConvertedFile {
 }
 
 const PRESET_CONVERSIONS = [
-  { label: "JPG to PNG", ext: "png", cat: "image" as const },
-  { label: "PNG to JPG", ext: "jpeg", cat: "image" as const },
-  { label: "Audio to WAV", ext: "wav", cat: "audio_video" as const },
-  { label: "WEBP to PNG", ext: "png", cat: "image" as const },
-  { label: "CSV to JSON", ext: "json", cat: "document_data" as const },
-  { label: "JSON to CSV", ext: "csv", cat: "document_data" as const }
+  { id: "jpg-png", label: "JPG to PNG", ext: "png", cat: "image" as const },
+  { id: "png-jpg", label: "PNG to JPG", ext: "jpeg", cat: "image" as const },
+  {
+    id: "audio-wav",
+    label: "Audio to WAV",
+    ext: "wav",
+    cat: "audio_video" as const,
+  },
+  { id: "webp-png", label: "WEBP to PNG", ext: "png", cat: "image" as const },
+  {
+    id: "csv-json",
+    label: "CSV to JSON",
+    ext: "json",
+    cat: "document_data" as const,
+  },
+  {
+    id: "json-csv",
+    label: "JSON to CSV",
+    ext: "csv",
+    cat: "document_data" as const,
+  },
 ];
 
 export default function FileConverterPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [category, setCategory] = useState<ConversionCategory>("image");
-  const [targetFormat, setTargetFormat] = useState("png");
+  const [targetFormat, setTargetFormat] = useState("image/png");
   const [imageQuality, setImageQuality] = useState(0.92);
   const [converting, setConverting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ConvertedFile | null>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [activePresetId, setActivePresetId] = useState<string>("jpg-png");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // File selection
@@ -58,20 +84,33 @@ export default function FileConverterPage() {
     const cat = detectCategory(file);
     setCategory(cat);
 
-    // Default target format
     const targets = SUPPORTED_TARGETS[cat];
     if (targets && targets.length > 0) {
-      // Pick a format different from file extension if possible
       const fileExt = file.name.split(".").pop()?.toLowerCase();
-      const different = targets.find(t => t.ext !== fileExt) || targets[0];
+      const different = targets.find((t) => t.ext !== fileExt) || targets[0];
       setTargetFormat(cat === "image" ? different.mime : different.ext);
     }
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
+    setDragOver(false);
     const file = e.dataTransfer.files?.[0];
     if (file) handleFileSelect(file);
+  };
+
+  const handleSelectPreset = (presetId: string) => {
+    const preset = PRESET_CONVERSIONS.find((p) => p.id === presetId);
+    if (!preset) return;
+    setActivePresetId(preset.id);
+    setCategory(preset.cat);
+    if (preset.cat === "image") {
+      setTargetFormat(
+        preset.ext === "jpeg" ? "image/jpeg" : `image/${preset.ext}`
+      );
+    } else {
+      setTargetFormat(preset.ext);
+    }
   };
 
   // Convert handler
@@ -82,7 +121,9 @@ export default function FileConverterPage() {
 
     try {
       if (category === "image") {
-        const mime = targetFormat.includes("/") ? targetFormat : `image/${targetFormat}`;
+        const mime = targetFormat.includes("/")
+          ? targetFormat
+          : `image/${targetFormat}`;
         const output = await convertImageFile(selectedFile, mime, imageQuality);
         setResult({
           originalFile: selectedFile,
@@ -91,7 +132,7 @@ export default function FileConverterPage() {
           downloadUrl: output.url,
           newFilename: output.newFilename,
           newSize: output.blob.size,
-          previewUrl: output.url
+          previewUrl: output.url,
         });
       } else if (category === "audio_video") {
         const ext = "wav";
@@ -104,10 +145,16 @@ export default function FileConverterPage() {
           newFilename: output.newFilename,
           newSize: output.blob.size,
           audioDuration: output.duration,
-          previewUrl: output.url
+          previewUrl: output.url,
         });
       } else {
-        const fmt = (targetFormat === "csv" ? "csv" : targetFormat === "txt" ? "txt" : "json") as "json" | "csv" | "txt";
+        const fmt = (
+          targetFormat === "csv"
+            ? "csv"
+            : targetFormat === "txt"
+            ? "txt"
+            : "json"
+        ) as "json" | "csv" | "txt";
         const output = await convertDataDocumentFile(selectedFile, fmt);
         setResult({
           originalFile: selectedFile,
@@ -115,24 +162,26 @@ export default function FileConverterPage() {
           category: "document_data",
           downloadUrl: output.url,
           newFilename: output.newFilename,
-          newSize: output.blob.size
+          newSize: output.blob.size,
         });
       }
 
-      // Celebrate conversion
       confetti({
         particleCount: 70,
         spread: 60,
-        origin: { y: 0.6 }
+        origin: { y: 0.6 },
       });
-    } catch (err: any) {
-      setError(err.message || "Failed to convert file. Please check file integrity.");
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Failed to convert file. Please check file integrity.";
+      setError(msg);
     } finally {
       setConverting(false);
     }
   };
 
-  // Format bytes helper
   const formatBytes = (bytes: number) => {
     if (bytes === 0) return "0 B";
     const k = 1024;
@@ -142,378 +191,434 @@ export default function FileConverterPage() {
   };
 
   return (
-    <div className="tool-screen">
-      
-      {/* Breadcrumb Navigation */}
-      <div className="mb-6 flex items-center gap-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-white transition-colors flex items-center gap-1">
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Tools</span>
-        </Link>
-        <span>/</span>
-        <span className="text-zinc-200">Extension &amp; Media Converter</span>
-      </div>
-
-      <div className="mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] text-zinc-300 text-xs font-medium mb-3 border border-white/10">
-          <Sliders className="w-3.5 h-3.5 text-zinc-400" />
-          <span>Universal Conversion Protocol</span>
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white mb-2">
-          Universal File Extension &amp; Media Converter
-        </h1>
-        <p className="text-zinc-400 text-sm max-w-2xl">
-          Convert JPG to PNG, PNG to JPG, WEBP, extract browser-decodable audio to WAV, transform CSV to JSON, and convert files 100% locally in your browser with zero server uploads and local file processing.
-        </p>
-      </div>
-
-      {/* Quick Presets Bar */}
-      <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-zinc-500 font-mono">Popular shortcuts:</span>
-        {PRESET_CONVERSIONS.map(preset => (
-          <button
-            key={preset.label}
-            onClick={() => {
-              setCategory(preset.cat);
-              if (preset.cat === "image") {
-                setTargetFormat(preset.ext === "jpeg" ? "image/jpeg" : `image/${preset.ext}`);
-              } else {
-                setTargetFormat(preset.ext);
-              }
-            }}
-            className="px-2.5 py-1 rounded-md bg-[#111111] hover:bg-white/10 border border-white/10 text-zinc-300 transition-colors"
-          >
-            {preset.label}
-          </button>
-        ))}
-      </div>
-
-      {/* PDF Suite Banner */}
-      <div className="mb-8 p-4 rounded-xl bg-[#0a0a0a] border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white shrink-0">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="font-semibold text-white text-xs sm:text-sm">Looking for Advanced PDF Tools? (Merge, Split, Compress, Word to PDF)</div>
-            <div className="text-[11px] text-zinc-400">Perform in-browser PDF merging, page splitting, rotations, watermarking, and photo compilation with zero uploads.</div>
-          </div>
-        </div>
-        <Link
-          href="/tools/pdf-suite"
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold shrink-0 transition-colors"
-        >
-          <span>Open PDF Suite</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        {/* Left Column: Dropzone & Settings */}
-        <div className="lg:col-span-7 space-y-6">
-          
-          {/* Main Dropzone */}
+    <ToolShell
+      breadcrumbs={[
+        { label: "PDF & Files", href: "/tools" },
+        { label: "File Converter" },
+      ]}
+      eyebrow="PDF & FILES · UNIVERSAL MEDIA & DATA CONVERTER"
+      title="Universal File Converter."
+      italicTitleWord="Converter."
+      description="Convert JPG, PNG, and WebP images, extract browser-decodable audio into 16-bit WAV, and transform CSV or JSON files locally in your browser."
+      icon={<Sliders className="w-7 h-7 text-[var(--text)]" />}
+      iconBgColor="var(--art-sage)"
+      processingMode="client"
+      badges={[
+        { label: "Images · WAV Audio · CSV/JSON", variant: "success" },
+        { label: "Canvas & Web Audio API", variant: "neutral" },
+      ]}
+      presetsLabel="Popular shortcuts:"
+      presets={PRESET_CONVERSIONS.map((p) => ({ id: p.id, label: p.label }))}
+      activePresetId={activePresetId}
+      onSelectPreset={handleSelectPreset}
+      workspace={
+        <div className="space-y-6">
+          {/* PDF Suite Cross-Link Banner */}
           <div
-            onDragOver={e => e.preventDefault()}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className={`cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-all ${
-              selectedFile
-                ? "border-white/30 bg-[#0a0a0a]"
-                : "border-white/15 hover:border-white/30 bg-[#0a0a0a] hover:bg-[#111111]"
-            }`}
+            className="p-4 sm:p-5 rounded-2xl bg-[var(--art-sand)] border-[1.5px] border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            style={{ boxShadow: "4px 4px 0 var(--shadow-hard)" }}
           >
-            <input
-              ref={fileInputRef}
-              type="file"
-              onChange={e => {
-                const file = e.target.files?.[0];
-                if (file) handleFileSelect(file);
-              }}
-              className="hidden"
-            />
-
-            <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 text-white">
-              {category === "image" ? (
-                <ImageIcon className="w-6 h-6" />
-              ) : category === "audio_video" ? (
-                <Film className="w-6 h-6" />
-              ) : (
-                <FileCode2 className="w-6 h-6" />
-              )}
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] flex items-center justify-center text-[var(--text)] shrink-0">
+                <FileText className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-bold text-[var(--text)] text-sm">
+                  Looking for PDF Tools? (Merge, Split, Compress, Word to PDF)
+                </div>
+                <p className="text-xs text-[var(--text-2)] mt-0.5 leading-relaxed">
+                  Perform in-browser PDF merging, page splitting, rotations, watermarking, and Word conversions with zero uploads.
+                </p>
+              </div>
             </div>
-
-            {selectedFile ? (
-              <div className="space-y-1">
-                <div className="font-semibold text-white text-sm">{selectedFile.name}</div>
-                <div className="text-xs text-zinc-400 font-mono">
-                  {formatBytes(selectedFile.size)} · Type: {selectedFile.type || "Document"}
-                </div>
-                <div className="pt-2 text-[11px] text-zinc-500">Click or drop another file to change</div>
-              </div>
-            ) : (
-              <div className="space-y-1">
-                <div className="font-semibold text-white text-sm">
-                  Drop any file here, or browse from computer
-                </div>
-                <div className="text-xs text-zinc-400">
-                  Images (JPG, PNG, WEBP), Videos &amp; Audio (MP4, WebM, WAV), Data (CSV, JSON)
-                </div>
-                <div className="pt-2 text-[11px] text-zinc-500 font-mono">
-                  100% In-Browser · Safe &amp; Instantaneous
-                </div>
-              </div>
-            )}
+            <Link
+              href="/tools/pdf-suite"
+              className="editorial-btn-secondary inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold shrink-0 no-underline"
+            >
+              <span>Open PDF Suite</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
-          {/* Conversion Controls Panel */}
-          {selectedFile && (
-            <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-6 space-y-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
-                  Target Format Configuration
-                </h3>
-                <span className="text-[11px] font-mono text-zinc-400">
-                  Category: {category.toUpperCase().replace("_", " & ")}
-                </span>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Column: Dropzone & Settings */}
+            <div className="lg:col-span-7 space-y-6 min-w-0">
+              {/* Main Dropzone */}
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragOver(true);
+                }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={handleDrop}
+                onClick={() => fileInputRef.current?.click()}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    fileInputRef.current?.click();
+                  }
+                }}
+                className={`cursor-pointer rounded-[18px] border-2 border-dashed p-8 text-center transition-all ${
+                  dragOver
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                    : selectedFile
+                    ? "border-[var(--border)] bg-[var(--surface)]"
+                    : "border-[var(--border-soft)] bg-[var(--surface-2)] hover:border-[var(--border)] hover:bg-[var(--surface)]"
+                }`}
+              >
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleFileSelect(file);
+                  }}
+                  className="hidden"
+                />
 
-              {/* Target Format Selector */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">Convert To Format</label>
-                  <select
-                    value={targetFormat}
-                    onChange={e => setTargetFormat(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-white/10 text-xs text-white focus:outline-none focus:border-white/30"
-                  >
-                    {category === "image" ? (
-                      <>
-                        <option value="image/png">PNG — Lossless with Alpha transparency</option>
-                        <option value="image/jpeg">JPG / JPEG — Compressed web image</option>
-                        <option value="image/webp">WEBP — Ultra modern web format</option>
-                      </>
-                    ) : category === "audio_video" ? (
-                      <>
-                        <option value="wav">WAV — High-Fidelity 16-bit PCM Audio</option>
-                      </>
-                    ) : (
-                      <>
-                        <option value="json">JSON — Structured Object Array</option>
-                        <option value="csv">CSV — Comma Separated Spreadsheet</option>
-                        <option value="txt">TXT — Clean Plain Text</option>
-                      </>
-                    )}
-                  </select>
+                <div
+                  className="w-14 h-14 rounded-2xl bg-[var(--art-marigold)] border-[1.5px] border-[var(--border)] flex items-center justify-center mx-auto mb-4 text-[var(--text)]"
+                  style={{ boxShadow: "3px 3px 0 var(--shadow-hard)" }}
+                >
+                  {category === "image" ? (
+                    <ImageIcon className="w-6 h-6" aria-hidden="true" />
+                  ) : category === "audio_video" ? (
+                    <Film className="w-6 h-6" aria-hidden="true" />
+                  ) : (
+                    <FileCode2 className="w-6 h-6" aria-hidden="true" />
+                  )}
                 </div>
 
-                {/* Image quality slider if JPEG or WEBP */}
-                {category === "image" && targetFormat !== "image/png" && (
-                  <div>
-                    <div className="flex justify-between text-xs font-medium text-zinc-400 mb-1.5">
-                      <span>Compression Quality</span>
-                      <span className="font-mono text-white">{Math.round(imageQuality * 100)}%</span>
+                {selectedFile ? (
+                  <div className="space-y-1.5">
+                    <div className="font-bold text-[var(--text)] text-base break-all">
+                      {selectedFile.name}
                     </div>
-                    <input
-                      type="range"
-                      min="0.1"
-                      max="1.0"
-                      step="0.05"
-                      value={imageQuality}
-                      onChange={e => setImageQuality(parseFloat(e.target.value))}
-                      className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-white"
-                    />
+                    <div className="text-xs text-[var(--text-2)] font-mono">
+                      {formatBytes(selectedFile.size)} · Type:{" "}
+                      {selectedFile.type || "Document"}
+                    </div>
+                    <div className="pt-1 text-xs text-[var(--text-3)]">
+                      Click or drop another file to replace
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <div className="font-bold text-[var(--text)] text-base">
+                      Drop any file here, or browse from device
+                    </div>
+                    <div className="text-sm text-[var(--text-2)]">
+                      Images (JPG, PNG, WEBP), Audio &amp; Video (MP4, WebM, WAV, MP3), Data (CSV, JSON)
+                    </div>
+                    <div className="pt-1 text-xs text-[var(--text-3)] font-mono">
+                      100% In-Browser · Canvas &amp; Web Audio Engine
+                    </div>
                   </div>
                 )}
               </div>
 
-              {/* Convert Button */}
-              <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                <div className="text-[11px] text-zinc-500">
-                  Ready to process: <strong className="text-zinc-300">{selectedFile.name}</strong>
-                </div>
-                <button
-                  onClick={handleConvert}
-                  disabled={converting}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 disabled:opacity-40 disabled:hover:from-sky-400 text-slate-950 text-xs font-bold flex items-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] cursor-pointer"
+              {/* Conversion Controls Panel */}
+              {selectedFile && (
+                <div
+                  className="bg-[var(--surface)] border-[1.5px] border-[var(--border)] rounded-[18px] p-5 sm:p-6 space-y-5"
+                  style={{ boxShadow: "5px 5px 0 var(--shadow-hard)" }}
                 >
-                  {converting ? (
-                    <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Converting in Browser...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Zap className="w-3.5 h-3.5" />
-                      <span>Convert Now</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {error && (
-                <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                  <span>{error}</span>
-                </div>
-              )}
-            </div>
-          )}
-
-        </div>
-
-        {/* Right Column: Converted Output & Preview */}
-        <div className="lg:col-span-5 space-y-6">
-          
-          <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-6">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-4 flex items-center gap-1.5">
-              <Eye className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Conversion Result &amp; Download</span>
-            </h2>
-
-            {result ? (
-              <div className="space-y-5">
-                {/* File comparison info */}
-                <div className="p-4 rounded-xl bg-[#111111] border border-white/10 space-y-3">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <div>
-                      <div className="text-[11px] text-zinc-500 font-mono">Output Filename</div>
-                      <div className="font-semibold text-white text-sm">{result.newFilename}</div>
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
-                      READY
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-soft)]">
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] m-0">
+                      Target Format Configuration
+                    </h2>
+                    <span className="text-xs font-mono font-semibold text-[var(--text-2)] bg-[var(--surface-2)] border border-[var(--border-soft)] px-2.5 py-0.5 rounded-lg">
+                      Category: {category.toUpperCase().replace("_", " & ")}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+                  {/* Target Format Selector */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
                     <div>
-                      <span className="text-zinc-500">Original Size:</span>
-                      <div className="text-white mt-0.5">{formatBytes(result.originalFile.size)}</div>
+                      <label
+                        htmlFor="target-format-select"
+                        className="block text-xs font-semibold text-[var(--text-2)] mb-1.5"
+                      >
+                        Convert To Format
+                      </label>
+                      <Select
+                        id="target-format-select"
+                        value={targetFormat}
+                        onChange={(e) => setTargetFormat(e.target.value)}
+                      >
+                        {category === "image" ? (
+                          <>
+                            <option value="image/png">
+                              PNG — Lossless with Alpha transparency
+                            </option>
+                            <option value="image/jpeg">
+                              JPG / JPEG — Compressed web image
+                            </option>
+                            <option value="image/webp">
+                              WEBP — Modern web format
+                            </option>
+                          </>
+                        ) : category === "audio_video" ? (
+                          <option value="wav">
+                            WAV — High-Fidelity 16-bit PCM Audio
+                          </option>
+                        ) : (
+                          <>
+                            <option value="json">
+                              JSON — Structured Object Array
+                            </option>
+                            <option value="csv">
+                              CSV — Comma Separated Spreadsheet
+                            </option>
+                            <option value="txt">
+                              TXT — Clean Plain Text
+                            </option>
+                          </>
+                        )}
+                      </Select>
                     </div>
-                    <div>
-                      <span className="text-zinc-500">Converted Size:</span>
-                      <div className="text-emerald-400 mt-0.5">{formatBytes(result.newSize)}</div>
-                    </div>
+
+                    {/* Image quality slider if JPEG or WEBP */}
+                    {category === "image" && targetFormat !== "image/png" && (
+                      <div>
+                        <div className="flex justify-between text-xs font-semibold text-[var(--text-2)] mb-2">
+                          <label htmlFor="conv-quality-slider">
+                            Compression Quality
+                          </label>
+                          <span className="font-mono text-[var(--text)] font-bold">
+                            {Math.round(imageQuality * 100)}%
+                          </span>
+                        </div>
+                        <input
+                          id="conv-quality-slider"
+                          type="range"
+                          min="0.1"
+                          max="1.0"
+                          step="0.05"
+                          value={imageQuality}
+                          onChange={(e) =>
+                            setImageQuality(parseFloat(e.target.value))
+                          }
+                          className="w-full accent-[var(--accent)] cursor-pointer"
+                        />
+                      </div>
+                    )}
                   </div>
 
-                  {result.audioDuration !== undefined && (
-                    <div className="text-xs font-mono pt-1 text-zinc-400">
-                      Audio Stream Duration: {Math.round(result.audioDuration)}s
+                  {/* Convert Button */}
+                  <div className="pt-4 border-t border-[var(--border-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-xs text-[var(--text-2)] truncate">
+                      Ready to process:{" "}
+                      <strong className="text-[var(--text)]">
+                        {selectedFile.name}
+                      </strong>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleConvert}
+                      disabled={converting}
+                      className="editorial-btn-primary px-6 py-3 rounded-xl disabled:opacity-40 text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                    >
+                      {converting ? (
+                        <>
+                          <RefreshCw
+                            className="w-4 h-4 animate-spin"
+                            aria-hidden="true"
+                          />
+                          <span>Converting in Browser...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Zap className="w-4 h-4" aria-hidden="true" />
+                          <span>Convert Now</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {error && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-xl bg-[var(--danger-soft)] border border-[var(--border)] text-[var(--danger)] text-xs font-medium flex items-center gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{error}</span>
                     </div>
                   )}
                 </div>
+              )}
 
-                {/* Live Preview (Image or Audio player) */}
-                {result.category === "image" && result.previewUrl && (
-                  <div className="rounded-xl overflow-hidden border border-white/10 bg-black p-2 flex items-center justify-center max-h-56">
-                    <img
-                      src={result.previewUrl}
-                      alt="Converted preview"
-                      className="max-h-52 object-contain rounded"
+              <PrivacyNote
+                runsInBrowser={true}
+                customText="Conversion uses your browser's native Canvas API, Web Audio API, and local text streams. Files never leave your computer."
+              />
+            </div>
+
+            {/* Right Column: Converted Output & Preview */}
+            <div className="lg:col-span-5 space-y-6 min-w-0">
+              <div
+                className="bg-[var(--surface)] border-[1.5px] border-[var(--border)] rounded-[18px] p-5 sm:p-6"
+                style={{ boxShadow: "5px 5px 0 var(--shadow-hard)" }}
+              >
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-2)] mb-4 flex items-center gap-2 m-0">
+                  <Eye className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
+                  <span>Conversion Result &amp; Download</span>
+                </h2>
+
+                {result ? (
+                  <div className="space-y-5 mt-4">
+                    {/* File comparison info */}
+                    <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--border-soft)] space-y-3">
+                      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-soft)] pb-3">
+                        <div className="min-w-0">
+                          <div className="text-xs text-[var(--text-3)] font-mono">
+                            Output Filename
+                          </div>
+                          <div className="font-bold text-[var(--text)] text-sm truncate">
+                            {result.newFilename}
+                          </div>
+                        </div>
+                        <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[var(--success-soft)] border border-[var(--border-soft)] text-[var(--success)] font-bold shrink-0">
+                          READY
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3 text-xs font-mono">
+                        <div>
+                          <span className="text-[var(--text-3)]">
+                            Original Size
+                          </span>
+                          <div className="text-[var(--text)] font-semibold mt-0.5">
+                            {formatBytes(result.originalFile.size)}
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-[var(--text-3)]">
+                            Converted Size
+                          </span>
+                          <div className="text-[var(--success)] font-bold mt-0.5">
+                            {formatBytes(result.newSize)}
+                          </div>
+                        </div>
+                      </div>
+
+                      {result.audioDuration !== undefined && (
+                        <div className="text-xs font-mono pt-1 text-[var(--text-2)]">
+                          Audio Stream Duration:{" "}
+                          {Math.round(result.audioDuration)}s
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Live Preview (Image or Audio player) */}
+                    {result.category === "image" && result.previewUrl && (
+                      <div className="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] p-3 flex items-center justify-center max-h-60">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={result.previewUrl}
+                          alt="Converted preview"
+                          className="max-h-52 max-w-full object-contain rounded"
+                        />
+                      </div>
+                    )}
+
+                    {result.category === "audio_video" && result.previewUrl && (
+                      <div className="p-3.5 rounded-2xl bg-[var(--surface-2)] border border-[var(--border-soft)]">
+                        <div className="text-xs text-[var(--text-2)] font-mono mb-2">
+                          Extracted Audio Preview:
+                        </div>
+                        <audio controls className="w-full h-10">
+                          <source src={result.previewUrl} type="audio/wav" />
+                          Your browser does not support audio playback.
+                        </audio>
+                      </div>
+                    )}
+
+                    {/* Download Button */}
+                    <a
+                      href={result.downloadUrl}
+                      download={result.newFilename}
+                      className="editorial-btn-primary w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 no-underline cursor-pointer"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      <span className="truncate">
+                        Download {result.newFilename}
+                      </span>
+                    </a>
+                  </div>
+                ) : (
+                  <div className="mt-4">
+                    <EmptyState
+                      icon={<Upload className="w-6 h-6" />}
+                      badge="Conversion Pipeline"
+                      title="Awaiting File Input"
+                      description="Choose any media, image, or data file on the left, pick your output format, and click Convert Now."
                     />
                   </div>
                 )}
-
-                {result.category === "audio_video" && result.previewUrl && (
-                  <div className="p-3 rounded-xl bg-[#111111] border border-white/10">
-                    <div className="text-[11px] text-zinc-400 font-mono mb-1.5">Extracted Audio Preview:</div>
-                    <audio controls className="w-full h-10">
-                      <source src={result.previewUrl} type="audio/wav" />
-                      Your browser does not support audio playback.
-                    </audio>
-                  </div>
-                )}
-
-                {/* Download Button */}
-                <a
-                  href={result.downloadUrl}
-                  download={result.newFilename}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition-all active:scale-[0.99] text-decoration-none cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download {result.newFilename}</span>
-                </a>
               </div>
-            ) : (
-              <div className="py-8 px-2">
-                <EmptyState
-                  icon={<Upload className="w-6 h-6 text-sky-400" />}
-                  badge="Conversion Pipeline"
-                  title="Awaiting File Input"
-                  description="Choose any media, document, or data file on the left, pick your output format, and click Convert Now."
-                />
-              </div>
-            )}
+            </div>
           </div>
-
         </div>
-
-      </div>
-
-      {/* AdSense Placement */}
-      <AdSlot format="horizontal" />
-
-      {/* Related Tools */}
-      <div className="pt-8 border-t border-white/[0.08] space-y-4">
-        <h2 className="text-lg font-bold text-white">Related Media &amp; Document Converters</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Link
-            href="/tools/image-resizer"
-            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
-          >
-            <div>
-              <div className="text-xs font-semibold text-white mb-1 group-hover:text-purple-300 transition-colors">
-                Image Compressor &amp; Resizer
-              </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
-                Resize exact dimensions and compress JPG, PNG, and WebP with adjustable quality.
-              </p>
-            </div>
-            <div className="text-xs font-semibold text-purple-400 mt-3 inline-flex items-center gap-1">
-              <span>Open Resizer</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-
-          <Link
-            href="/tools/pdf-suite?tab=word-to-pdf"
-            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
-          >
-            <div>
-              <div className="text-xs font-semibold text-white mb-1 group-hover:text-blue-300 transition-colors">
-                Word to PDF (.docx)
-              </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
-                Convert Word documents into clean, standardized A4 PDF files with zero formatting loss.
-              </p>
-            </div>
-            <div className="text-xs font-semibold text-blue-400 mt-3 inline-flex items-center gap-1">
-              <span>Convert Word</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-
-          <Link
-            href="/tools/pdf-editor"
-            className="p-4 rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-white/30 transition-all flex flex-col justify-between group"
-          >
-            <div>
-              <div className="text-xs font-semibold text-white mb-1 group-hover:text-rose-300 transition-colors">
-                Interactive PDF Document Editor
-              </div>
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
-                Edit existing text, draw signatures, blackout records, and export signed PDFs.
-              </p>
-            </div>
-            <div className="text-xs font-semibold text-rose-400 mt-3 inline-flex items-center gap-1">
-              <span>Open Editor</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-        </div>
-      </div>
-
-    </div>
+      }
+      whyUseTitle="Browser-Native Media & Data Conversion"
+      whyUseIntro="Convert images, audio streams, and structured datasets without waiting in server upload queues or risking sensitive files on third-party conversion clouds."
+      whyUseFeatures={[
+        {
+          title: "Canvas Image Conversion",
+          description:
+            "Convert between JPG, PNG, and WebP with customizable quality and automatic white-backdrop handling when saving transparent PNGs as JPEG.",
+        },
+        {
+          title: "Web Audio WAV Extraction",
+          description:
+            "Decode browser-supported video and audio containers locally via Web Audio API and encode lossless 16-bit RIFF PCM WAV files.",
+        },
+        {
+          title: "Instant CSV & JSON Transforms",
+          description:
+            "Parse comma-separated tables into JSON object arrays or export structured JSON arrays back into clean CSV spreadsheets.",
+        },
+      ]}
+      idealWorkflowsTitle="Ideal Conversion Workflows"
+      workflowsTone="sage"
+      idealWorkflows={[
+        {
+          title: "Web Image Optimization",
+          description:
+            "Batch-prepare PNG screenshots or camera JPEGs into compact WebP assets with adjustable quality directly before publishing.",
+        },
+        {
+          title: "Audio Track Extraction",
+          description:
+            "Pull clean uncompressed WAV audio tracks out of MP4 or WebM clips playable by your browser for editing or transcription.",
+        },
+        {
+          title: "Spreadsheet to API Payloads",
+          description:
+            "Switch between CSV spreadsheets and structured JSON payloads cleanly in memory without running scripts.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Which audio and video formats can be converted to WAV?",
+          answer:
+            "Conversion relies on your browser's native Web Audio decoder (AudioContext.decodeAudioData). Common MP4, WebM, WAV, MP3, OGG, and AAC tracks supported by your browser decode directly into 16-bit PCM WAV.",
+        },
+        {
+          question: "Do I need FFmpeg or server uploads to convert files?",
+          answer:
+            "No. Images convert via the HTML5 Canvas API, audio extracts via Web Audio API, and CSV/JSON converts in pure JavaScript — everything stays 100% on your device.",
+        },
+        {
+          question: "What happens to transparent areas when converting PNG to JPG?",
+          answer:
+            "JPEG does not support transparency, so transparent pixels are automatically filled with solid white before encoding.",
+        },
+      ]}
+      relatedToolIds={["image-resizer", "word-to-pdf", "pdf-editor"]}
+    />
   );
 }

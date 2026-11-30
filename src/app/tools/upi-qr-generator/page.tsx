@@ -9,11 +9,9 @@ import {
   Download,
   RefreshCw,
   Smartphone,
-  ShieldCheck,
   Share2,
   Sparkles,
   Printer,
-  Store,
   CheckCircle2,
   AlertCircle,
   ArrowUpRight,
@@ -385,23 +383,37 @@ export default function UpiQrGeneratorPage() {
   };
 
   const breadcrumbs = [
-    { label: 'All Tools', href: '/#tool-directory' },
-    { label: 'Business & Payments', href: '/tools#business-finance' },
+    { label: 'Business', href: '/tools' },
     { label: 'UPI QR Code Generator' },
   ];
 
-  const howToSteps = [
+  const whyUseFeatures = [
     {
       title: 'Enter UPI & Payee Details',
-      description: 'Provide your Virtual Payment Address (e.g. yourname@okhdfcbank) and store/receiver name.',
+      description: 'Provide your Virtual Payment Address (e.g. yourname@okhdfcbank) and store or receiver name with instant handle pills.',
     },
     {
       title: 'Set Dynamic or Open Amount',
-      description: 'Lock the exact rupee amount for instant billing, or switch to Open Amount for flexible customer entry.',
+      description: 'Lock the exact rupee amount for instant, typo-free billing, or switch to Open Amount for flexible customer entry.',
     },
     {
       title: 'Download or Print Standee',
-      description: 'Export crisp 1024px PNG, vector SVG, printable merchant standee, or share a one-tap payment link.',
+      description: 'Export crisp 1024px PNG, vector SVG, printable A4 merchant standee, or share a one-tap payment link.',
+    },
+  ];
+
+  const idealWorkflows = [
+    {
+      title: 'Retail Counter Standees',
+      description: 'Print a high-contrast A4 counter standee with your store name, UPI VPA, and BHIM UPI header for walk-in customers.',
+    },
+    {
+      title: 'Freelance & Invoice Settlement',
+      description: 'Embed exact invoice totals and order reference IDs so clients pay the exact rupee amount in a single scan.',
+    },
+    {
+      title: 'WhatsApp & Mobile Payment Links',
+      description: 'Share direct NPCI upi://pay deep links or high-resolution QR images directly in order confirmations and chat.',
     },
   ];
 
@@ -433,28 +445,7 @@ export default function UpiQrGeneratorPage() {
     },
   ];
 
-  const relatedTools = [
-    {
-      name: 'Invoice Generator',
-      category: 'Business',
-      badge: 'Featured',
-      description: 'Create professional itemized PDF invoices and receipts with automated GST breakdown.',
-      href: '/tools/invoice-generator',
-    },
-    {
-      name: 'QR Code Studio',
-      category: 'PDF & Files',
-      badge: 'Trending',
-      description: 'Create custom branded QR codes for URLs, Wi-Fi networks, vCards, and plain text.',
-      href: '/tools/qr-code-generator',
-    },
-    {
-      name: 'Govt Exam Photo & Signature Resizer',
-      category: 'Career',
-      description: 'Resize and compress candidate photos and signatures to exact 20–50 KB exam requirements.',
-      href: '/tools/exam-photo-resizer',
-    },
-  ];
+  const relatedToolIds = ['invoice-generator', 'qr-code-generator', 'exam-photo-resizer'];
 
   return (
     <>
@@ -472,8 +463,20 @@ export default function UpiQrGeneratorPage() {
             width: 100% !important;
             height: auto !important;
           }
-          header, footer, nav, button, .site-header, .editorial-footer, .workspace-nav-wrap, .no-print {
+          header, footer, nav, button, .site-header, .editorial-footer, .workspace-nav-wrap, .no-print,
+          .editorial-tool-shell > div > :not([aria-label="Tool workspace"]),
+          [aria-label="Tool workspace"] > div > div:first-child {
             display: none !important;
+          }
+          .editorial-tool-shell, .editorial-tool-shell > div, section[aria-label="Tool workspace"],
+          section[aria-label="Tool workspace"] > div, aside[aria-label="Live preview and results"] {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            position: static !important;
+            background: transparent !important;
           }
           #upi-standee-card {
             display: block !important;
@@ -493,11 +496,13 @@ export default function UpiQrGeneratorPage() {
 
       <ToolShell
         breadcrumbs={breadcrumbs}
-        title="Dynamic UPI QR Code Generator"
-        italicTitleWord="Generator"
+        eyebrow="BUSINESS TOOL · NPCI UPI PAYMENTS"
+        title="Dynamic UPI QR Code Generator."
+        italicTitleWord="Generator."
         description="Create NPCI-compliant scannable UPI payment QR codes with locked rupee amounts, merchant names, and reference notes for Google Pay, PhonePe, Paytm, and BHIM."
         icon={<IndianRupee className="w-7 h-7 text-[var(--text)]" />}
         iconBgColor="var(--art-marigold)"
+        processingMode="client"
         badges={[
           { label: 'NPCI Standard Compliant', variant: 'success' },
           { label: 'Zero Commission', variant: 'neutral' },
@@ -518,9 +523,9 @@ export default function UpiQrGeneratorPage() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-1 cursor-pointer"
+                    className="theme-link inline-flex items-center gap-1.5 text-xs font-semibold bg-transparent border-0 p-1 cursor-pointer"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" />
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Reset</span>
                   </button>
                 }
@@ -558,13 +563,19 @@ export default function UpiQrGeneratorPage() {
                       spellCheck={false}
                       placeholder="e.g. yourname@okaxis, store@paytm"
                       className="pl-9 font-mono"
+                      style={{
+                        backgroundColor: 'var(--input)',
+                        color: 'var(--text)',
+                        borderColor: 'var(--border-soft)',
+                        boxShadow: '2px 2px 0 var(--border-soft)',
+                      }}
                     />
                   </div>
                 </FieldGroup>
 
                 {/* Quick Bank Handles (wrapping pills) */}
                 <div className="pt-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)] block mb-1.5">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-3)] block mb-1.5">
                     Quick Handles:
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -590,6 +601,12 @@ export default function UpiQrGeneratorPage() {
                   value={payeeName}
                   onChange={(e) => setPayeeName(e.target.value)}
                   placeholder="e.g. Apex Store or Rahul Sharma"
+                  style={{
+                    backgroundColor: 'var(--input)',
+                    color: 'var(--text)',
+                    borderColor: 'var(--border-soft)',
+                    boxShadow: '2px 2px 0 var(--border-soft)',
+                  }}
                 />
               </FieldGroup>
 
@@ -603,10 +620,11 @@ export default function UpiQrGeneratorPage() {
                     <button
                       type="button"
                       onClick={() => setIsFixedAmount(true)}
-                      className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                      aria-pressed={isFixedAmount}
+                      className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer border ${
                         isFixedAmount
-                          ? 'bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)]'
-                          : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                          ? 'bg-[var(--accent)] text-[var(--accent-text-on)] border-[var(--border)]'
+                          : 'border-transparent text-[var(--text-2)] hover:text-[var(--text)]'
                       }`}
                     >
                       Dynamic Amount
@@ -614,10 +632,11 @@ export default function UpiQrGeneratorPage() {
                     <button
                       type="button"
                       onClick={() => setIsFixedAmount(false)}
-                      className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
+                      aria-pressed={!isFixedAmount}
+                      className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer border ${
                         !isFixedAmount
-                          ? 'bg-[var(--accent)] text-[var(--accent-text-on)] border border-[var(--border)]'
-                          : 'text-[var(--text-2)] hover:text-[var(--text)]'
+                          ? 'bg-[var(--accent)] text-[var(--accent-text-on)] border-[var(--border)]'
+                          : 'border-transparent text-[var(--text-2)] hover:text-[var(--text)]'
                       }`}
                     >
                       Open Amount
@@ -639,7 +658,14 @@ export default function UpiQrGeneratorPage() {
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
                         placeholder="0.00"
+                        aria-label="Payment amount in rupees"
                         className="pl-8 font-mono text-base font-bold"
+                        style={{
+                          backgroundColor: 'var(--input)',
+                          color: 'var(--text)',
+                          borderColor: 'var(--border-soft)',
+                          boxShadow: '2px 2px 0 var(--border-soft)',
+                        }}
                       />
                     </div>
 
@@ -650,7 +676,7 @@ export default function UpiQrGeneratorPage() {
                           <button
                             type="button"
                             onClick={() => setAmount('')}
-                            className="text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer"
+                            className="theme-link text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer"
                           >
                             Clear
                           </button>
@@ -711,6 +737,12 @@ export default function UpiQrGeneratorPage() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="e.g. Dinner, Inv #104"
+                    style={{
+                      backgroundColor: 'var(--input)',
+                      color: 'var(--text)',
+                      borderColor: 'var(--border-soft)',
+                      boxShadow: '2px 2px 0 var(--border-soft)',
+                    }}
                   />
                 </FieldGroup>
 
@@ -721,7 +753,7 @@ export default function UpiQrGeneratorPage() {
                     <button
                       type="button"
                       onClick={handleRegenerateRef}
-                      className="text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer"
+                      className="theme-link text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer"
                     >
                       Regenerate
                     </button>
@@ -734,6 +766,12 @@ export default function UpiQrGeneratorPage() {
                     onChange={(e) => setRefId(e.target.value)}
                     placeholder="e.g. TXN981240"
                     className="font-mono"
+                    style={{
+                      backgroundColor: 'var(--input)',
+                      color: 'var(--text)',
+                      borderColor: 'var(--border-soft)',
+                      boxShadow: '2px 2px 0 var(--border-soft)',
+                    }}
                   />
                 </FieldGroup>
               </div>
@@ -748,7 +786,7 @@ export default function UpiQrGeneratorPage() {
             >
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--success)] mb-1">
-                  <Smartphone className="h-4 w-4" />
+                  <Smartphone className="h-4 w-4" aria-hidden="true" />
                   <span>One-Tap Mobile Payment Link</span>
                 </div>
                 <p className="text-xs text-[var(--text-2)] leading-relaxed">
@@ -759,14 +797,13 @@ export default function UpiQrGeneratorPage() {
               <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
                 <a
                   href={upiUri || '#'}
-                  className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--success)] text-white border border-[var(--border)] px-4 py-2.5 text-sm font-semibold min-h-[44px] w-full sm:w-auto sm:flex-1 ${
+                  className={`editorial-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold min-h-[44px] w-full sm:w-auto sm:flex-1 no-underline ${
                     !isValidUpi ? 'opacity-50 pointer-events-none' : ''
                   }`}
-                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
                 >
-                  <Smartphone className="h-4 w-4 shrink-0" />
+                  <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Pay via UPI App</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
                 {canShare && (
@@ -774,10 +811,9 @@ export default function UpiQrGeneratorPage() {
                     type="button"
                     onClick={handleShare}
                     disabled={!isValidUpi}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] min-h-[44px] w-full sm:w-auto cursor-pointer disabled:opacity-50"
-                    style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                    className="editorial-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold min-h-[44px] w-full sm:w-auto cursor-pointer disabled:opacity-50"
                   >
-                    <Share2 className="h-4 w-4 shrink-0" />
+                    <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Share</span>
                   </button>
                 )}
@@ -786,13 +822,12 @@ export default function UpiQrGeneratorPage() {
                   type="button"
                   onClick={handleCopyLink}
                   disabled={!isValidUpi}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] min-h-[44px] w-full sm:w-auto cursor-pointer disabled:opacity-50"
-                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                  className="editorial-btn-secondary inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold min-h-[44px] w-full sm:w-auto cursor-pointer disabled:opacity-50"
                 >
                   {copiedLink ? (
-                    <Check className="h-4 w-4 text-[var(--success)] shrink-0" />
+                    <Check className="h-4 w-4 text-[var(--success)] shrink-0" aria-hidden="true" />
                   ) : (
-                    <Copy className="h-4 w-4 shrink-0" />
+                    <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
                   )}
                   <span>{copiedLink ? 'Link Copied!' : 'Copy UPI Link'}</span>
                 </button>
@@ -809,13 +844,16 @@ export default function UpiQrGeneratorPage() {
               className="w-full min-w-0 box-border rounded-[18px] border-[1.5px] border-[var(--border)] bg-[var(--surface)] overflow-hidden text-center"
               style={{ boxShadow: '5px 5px 0 var(--shadow-hard)' }}
             >
-              {/* Crisp Ink Standee Header (solid ink, no gradients) */}
-              <div className="bg-[#17140F] px-4 sm:px-6 pt-4 pb-3.5 text-[#F4EFE6] border-b-2 border-[var(--accent)]">
-                <div className="flex items-center justify-center gap-1.5 text-[10.5px] font-bold tracking-widest text-[#EFC15A] uppercase">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              {/* Crisp Warm Editorial Standee Header (solid semantic tokens, no gradients) */}
+              <div
+                className="px-4 sm:px-6 pt-4 pb-3.5 text-[var(--text)] border-b-[1.5px] border-[var(--border)]"
+                style={{ backgroundColor: 'var(--art-marigold)' }}
+              >
+                <div className="flex items-center justify-center gap-1.5 text-xs font-bold tracking-widest text-[var(--text)] uppercase">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>BHIM UPI Instant Payment</span>
                 </div>
-                <h2 className="mt-1 text-sm sm:text-base font-bold tracking-tight text-[#F4EFE6] uppercase">
+                <h2 className="mt-1 text-sm sm:text-base font-bold tracking-tight text-[var(--text)] uppercase">
                   Scan &amp; Pay with Any UPI App
                 </h2>
 
@@ -824,7 +862,7 @@ export default function UpiQrGeneratorPage() {
                   {SUPPORTED_APPS.map((name) => (
                     <span
                       key={name}
-                      className="rounded-md border border-[#F4EFE6]/25 bg-[#26221D] px-2 py-0.5 text-[10px] font-semibold text-[#F4EFE6]"
+                      className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs font-semibold text-[var(--text)]"
                     >
                       {name}
                     </span>
@@ -847,8 +885,8 @@ export default function UpiQrGeneratorPage() {
                       aria-label={`UPI Payment QR Code for ${upiId}`}
                     />
                   ) : (
-                    <div className="flex flex-col items-center justify-center w-full h-full text-[#5C564C] p-3">
-                      <QrCode className="h-12 w-12 mb-2 stroke-[1.5]" />
+                    <div className="flex flex-col items-center justify-center w-full h-full text-[#4A443B] p-3">
+                      <QrCode className="h-12 w-12 mb-2 stroke-[1.5]" aria-hidden="true" />
                       <p className="text-xs text-center font-medium">
                         Enter a valid UPI ID (e.g. name@bank) to generate your QR code.
                       </p>
@@ -856,8 +894,8 @@ export default function UpiQrGeneratorPage() {
                   )}
 
                   {isGenerating && (
-                    <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
-                      <RefreshCw className="h-6 w-6 animate-spin text-[#C73E14]" />
+                    <div className="absolute inset-0 bg-white flex items-center justify-center">
+                      <RefreshCw className="h-6 w-6 animate-spin text-[#C73E14]" aria-hidden="true" />
                     </div>
                   )}
                 </div>
@@ -866,7 +904,7 @@ export default function UpiQrGeneratorPage() {
                 <div className="mt-4 w-full min-w-0">
                   {isFixedAmount && Number(amount) > 0 ? (
                     <div className="inline-flex flex-wrap items-center justify-center gap-1.5 max-w-full rounded-full border border-[var(--border-soft)] bg-[var(--success-soft)] px-4 py-1 text-[var(--success)] break-words">
-                      <span className="text-[11px] uppercase tracking-wider font-semibold">
+                      <span className="text-xs uppercase tracking-wider font-semibold">
                         Amount:
                       </span>
                       <span className="text-base sm:text-lg font-bold font-mono break-all">
@@ -899,9 +937,9 @@ export default function UpiQrGeneratorPage() {
                         aria-label="Copy UPI ID"
                       >
                         {copiedUpi ? (
-                          <Check className="h-3.5 w-3.5 text-[var(--success)]" />
+                          <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
                         ) : (
-                          <Copy className="h-3.5 w-3.5" />
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         )}
                       </button>
                     )}
@@ -916,7 +954,7 @@ export default function UpiQrGeneratorPage() {
               </div>
 
               {/* Standee Card Footer */}
-              <div className="border-t border-[var(--border-soft)] bg-[var(--surface)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-3)]">
+              <div className="border-t border-[var(--border-soft)] bg-[var(--surface)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-3)]">
                 <span className="break-all">
                   Ref: <strong className="font-mono text-[var(--text)]">{refId}</strong>
                 </span>
@@ -930,10 +968,9 @@ export default function UpiQrGeneratorPage() {
                 type="button"
                 onClick={handleDownloadStandee}
                 disabled={!isValidUpi}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] text-[var(--accent-text-on)] border-[1.5px] border-[var(--border)] px-4 py-3 text-sm font-bold min-h-[46px] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
-                style={{ boxShadow: '3px 3px 0 var(--shadow-hard)' }}
+                className="editorial-btn-primary w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold min-h-[46px] cursor-pointer disabled:opacity-50"
               >
-                <Download className="h-4 w-4 shrink-0" />
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Download Standee Poster (PNG)</span>
               </button>
 
@@ -942,10 +979,9 @@ export default function UpiQrGeneratorPage() {
                   type="button"
                   onClick={handleDownloadRawQr}
                   disabled={!isValidUpi}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
-                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                  className="editorial-btn-secondary w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold min-h-[42px] cursor-pointer disabled:opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>High-Res QR (1024px PNG)</span>
                 </button>
 
@@ -953,10 +989,9 @@ export default function UpiQrGeneratorPage() {
                   type="button"
                   onClick={handleDownloadSvg}
                   disabled={!isValidUpi || !exportSvg}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
-                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                  className="editorial-btn-secondary w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold min-h-[42px] cursor-pointer disabled:opacity-50"
                 >
-                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Vector QR (SVG)</span>
                 </button>
 
@@ -964,13 +999,12 @@ export default function UpiQrGeneratorPage() {
                   type="button"
                   onClick={handleCopyLink}
                   disabled={!isValidUpi}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
-                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                  className="editorial-btn-secondary w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold min-h-[42px] cursor-pointer disabled:opacity-50"
                 >
                   {copiedLink ? (
-                    <Check className="h-3.5 w-3.5 text-[var(--success)] shrink-0" />
+                    <Check className="h-3.5 w-3.5 text-[var(--success)] shrink-0" aria-hidden="true" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 shrink-0" />
+                    <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   )}
                   <span>{copiedLink ? 'Copied UPI URI' : 'Copy UPI Link'}</span>
                 </button>
@@ -979,10 +1013,9 @@ export default function UpiQrGeneratorPage() {
                   type="button"
                   onClick={handlePrint}
                   disabled={!isValidUpi}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] min-h-[42px] cursor-pointer disabled:opacity-50"
-                  style={{ boxShadow: '2px 2px 0 var(--shadow-hard)' }}
+                  className="editorial-btn-secondary w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-semibold min-h-[42px] cursor-pointer disabled:opacity-50"
                 >
-                  <Printer className="h-3.5 w-3.5 shrink-0" />
+                  <Printer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Print (A4 Poster)</span>
                 </button>
               </div>
@@ -992,18 +1025,18 @@ export default function UpiQrGeneratorPage() {
             {isValidUpi && (
               <div className="no-print rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-3.5 box-border min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-3)]">
                     Encoded UPI URI
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:text-[var(--text)] underline underline-offset-2 bg-transparent border-0 p-0 cursor-pointer"
+                    className="theme-link inline-flex items-center gap-1 text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer"
                   >
                     {copiedLink ? (
-                      <Check className="h-3 w-3 text-[var(--success)]" />
+                      <Check className="h-3 w-3 text-[var(--success)]" aria-hidden="true" />
                     ) : (
-                      <Copy className="h-3 w-3" />
+                      <Copy className="h-3 w-3" aria-hidden="true" />
                     )}
                     <span>{copiedLink ? 'Copied' : 'Copy'}</span>
                   </button>
@@ -1015,9 +1048,14 @@ export default function UpiQrGeneratorPage() {
             )}
           </div>
         }
-        howToSteps={howToSteps}
+        whyUseTitle="Instant, Zero-Fee UPI Payment Collection"
+        whyUseIntro="Accept exact-amount payments across Google Pay, PhonePe, Paytm, BHIM, and CRED without payment gateway commissions or customer typing errors."
+        whyUseFeatures={whyUseFeatures}
+        idealWorkflowsTitle="Ideal Payment Workflows"
+        workflowsTone="sage"
+        idealWorkflows={idealWorkflows}
         faqs={faqs}
-        relatedTools={relatedTools}
+        relatedToolIds={relatedToolIds}
       />
     </>
   );

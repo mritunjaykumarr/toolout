@@ -18,15 +18,7 @@ import {
 import {
   Camera,
   PenTool,
-  Sliders,
-  Type,
-  Contrast,
-  CheckCircle2,
-  FileCheck,
-  ShieldCheck,
-  Sparkles,
   Download,
-  Info,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -532,24 +524,38 @@ export default function ExamPhotoResizerPage() {
 
   // Breadcrumbs
   const breadcrumbs = [
-    { label: 'All Tools', href: '/#browse' },
-    { label: 'Govt & Career', href: '/#career' },
+    { label: 'Career', href: '/tools' },
     { label: 'Govt Exam Photo & Signature Resizer' },
   ];
 
-  // How-to steps
-  const howToSteps = [
+  // Why use features (01-03)
+  const whyUseFeatures = [
     {
-      title: 'Select Exam Preset',
-      description: 'Choose SSC, UPSC, IBPS, Railways, or Police to instantly lock official dimension and KB thresholds.',
+      title: 'Select Official Exam Preset',
+      description: 'Choose SSC, UPSC, IBPS, Railways, NEET, or Police to instantly lock official dimension and KB thresholds.',
     },
     {
-      title: 'Upload & Customise',
-      description: 'Upload your photo or signature. Optionally enable Name & Date of Photo (DOP) stamp or signature shadow cleaner.',
+      title: 'Name & DOP Stamp + Ink Cleanup',
+      description: 'Add standardized Name & Date of Photo (DOP) banners or automatically whiten paper shadows on scanned signatures.',
     },
     {
-      title: 'Download Portal-Ready File',
-      description: 'Instantly download verified JPEG files guaranteed to land within portal upload limits with 0% rejection risk.',
+      title: 'Verified Exact-KB Export',
+      description: 'Precision JPEG compression lands accurately within 20–50 KB or 10–20 KB portal upload limits with zero rejection risk.',
+    },
+  ];
+
+  const idealWorkflows = [
+    {
+      title: 'SSC CGL, CHSL & GD Applications',
+      description: 'Format candidate portraits to 350×450 px (20–50 KB) and signatures to 400×200 px (10–20 KB) for ssc.gov.in uploads.',
+    },
+    {
+      title: 'UPSC, NEET & JEE Main Forms',
+      description: 'Stamp Candidate Name and Date of Photo cleanly onto a high-contrast base strip without distorting facial proportions.',
+    },
+    {
+      title: 'Banking (IBPS/SBI) & Cyber Cafes',
+      description: 'Clean ink signatures and resize 200×230 px portraits locally in the browser without uploading applicant records.',
     },
   ];
 
@@ -577,38 +583,18 @@ export default function ExamPhotoResizerPage() {
     },
   ];
 
-  // Related Tools
-  const relatedTools = [
-    {
-      name: 'Passport Photo Grid Sheet',
-      category: 'Career & Forms',
-      badge: 'Popular',
-      description: 'Arrange 8 or 16 passport photos on 4×6 photo paper or A4 sheets with scissor cut lines.',
-      href: '/tools/passport-photo-maker',
-    },
-    {
-      name: 'Document to 100/200KB PDF',
-      category: 'Documents',
-      badge: 'Essential',
-      description: 'Compress Aadhaar cards, marksheets, and caste certificates into a single PDF under 100 KB or 200 KB.',
-      href: '/tools/doc-to-pdf',
-    },
-    {
-      name: 'Govt Job Age Calculator',
-      category: 'Career & Forms',
-      description: 'Calculate exact years, months, and days on recruitment cut-off dates with category age relaxation.',
-      href: '/tools/age-calculator',
-    },
-  ];
+  const relatedToolIds = ['passport-photo-maker', 'doc-to-pdf', 'age-calculator'];
 
   return (
     <ToolShell
       breadcrumbs={breadcrumbs}
-      title="Govt Exam Photo & Signature Resizer"
-      italicTitleWord="Resizer"
+      eyebrow="CAREER TOOL · EXAM PHOTO & SIGNATURE"
+      title="Govt Exam Photo & Signature Resizer."
+      italicTitleWord="Resizer."
       description="Compress candidate photos and signatures to exact 20–50 KB and 10–20 KB limits with verified Name & Date (DOP) stamp and automated signature background cleanup for Indian govt portals."
       icon={<Camera className="w-7 h-7 text-[var(--text)]" />}
-      iconBgColor="var(--pastel-sage)"
+      iconBgColor="var(--art-sage)"
+      processingMode="client"
       badges={[
         { label: 'Govt Portal Validated (2026)', variant: 'success' },
         { label: 'SSC • UPSC • IBPS • Railways', variant: 'neutral' },
@@ -637,8 +623,8 @@ export default function ExamPhotoResizerPage() {
         <div className="space-y-6">
           {/* STEP 1: Choose Official Exam Preset */}
           <div
-            className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)]"
-            style={{ boxShadow: '4px 4px 0 var(--border)' }}
+            className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border-[1.5px] border-[var(--border)]"
+            style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
           >
             <StepHeader
               step={1}
@@ -676,8 +662,8 @@ export default function ExamPhotoResizerPage() {
 
           {/* STEP 2: Upload File & Customise */}
           <div
-            className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-5"
-            style={{ boxShadow: '4px 4px 0 var(--border)' }}
+            className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] space-y-5"
+            style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
           >
             <StepHeader
               step={2}
@@ -705,6 +691,12 @@ export default function ExamPhotoResizerPage() {
                   max="500"
                   value={minKb}
                   onChange={(e) => setMinKb(Number(e.target.value))}
+                  style={{
+                    backgroundColor: 'var(--input)',
+                    color: 'var(--text)',
+                    borderColor: 'var(--border-soft)',
+                    boxShadow: '2px 2px 0 var(--border-soft)',
+                  }}
                 />
               </FieldGroup>
 
@@ -715,6 +707,12 @@ export default function ExamPhotoResizerPage() {
                   max="1000"
                   value={maxKb}
                   onChange={(e) => setMaxKb(Number(e.target.value))}
+                  style={{
+                    backgroundColor: 'var(--input)',
+                    color: 'var(--text)',
+                    borderColor: 'var(--border-soft)',
+                    boxShadow: '2px 2px 0 var(--border-soft)',
+                  }}
                 />
               </FieldGroup>
             </div>
@@ -726,6 +724,12 @@ export default function ExamPhotoResizerPage() {
                   type="number"
                   value={targetWidth}
                   onChange={(e) => setTargetWidth(Number(e.target.value))}
+                  style={{
+                    backgroundColor: 'var(--input)',
+                    color: 'var(--text)',
+                    borderColor: 'var(--border-soft)',
+                    boxShadow: '2px 2px 0 var(--border-soft)',
+                  }}
                 />
               </FieldGroup>
 
@@ -734,6 +738,12 @@ export default function ExamPhotoResizerPage() {
                   type="number"
                   value={targetHeight}
                   onChange={(e) => setTargetHeight(Number(e.target.value))}
+                  style={{
+                    backgroundColor: 'var(--input)',
+                    color: 'var(--text)',
+                    borderColor: 'var(--border-soft)',
+                    boxShadow: '2px 2px 0 var(--border-soft)',
+                  }}
                 />
               </FieldGroup>
             </div>
@@ -741,7 +751,7 @@ export default function ExamPhotoResizerPage() {
             {/* Tab Specific Feature: Name & Date Stamp or Signature Cleaner */}
             {activeTab === 'photo' ? (
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border-soft)] space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="text-xs font-bold text-[var(--text)] uppercase tracking-wider flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
@@ -765,6 +775,12 @@ export default function ExamPhotoResizerPage() {
                         value={candidateName}
                         onChange={(e) => setCandidateName(e.target.value)}
                         className="uppercase"
+                        style={{
+                          backgroundColor: 'var(--input)',
+                          color: 'var(--text)',
+                          borderColor: 'var(--border-soft)',
+                          boxShadow: '2px 2px 0 var(--border-soft)',
+                        }}
                       />
                     </FieldGroup>
 
@@ -773,6 +789,12 @@ export default function ExamPhotoResizerPage() {
                         type="date"
                         value={dopDate}
                         onChange={(e) => setDopDate(e.target.value)}
+                        style={{
+                          backgroundColor: 'var(--input)',
+                          color: 'var(--text)',
+                          borderColor: 'var(--border-soft)',
+                          boxShadow: '2px 2px 0 var(--border-soft)',
+                        }}
                       />
                     </FieldGroup>
                   </div>
@@ -780,7 +802,7 @@ export default function ExamPhotoResizerPage() {
               </div>
             ) : (
               <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border-soft)] space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="text-xs font-bold text-[var(--text)] uppercase tracking-wider flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
@@ -807,6 +829,7 @@ export default function ExamPhotoResizerPage() {
                       max="200"
                       value={sigContrast}
                       onChange={(e) => setSigContrast(Number(e.target.value))}
+                      aria-label="Signature contrast strength"
                       className="w-full accent-[var(--accent)] cursor-pointer"
                     />
                   </div>
@@ -861,8 +884,8 @@ export default function ExamPhotoResizerPage() {
             {processedUrl && (
               <div className="flex flex-col items-center gap-3">
                 <div
-                  className="relative p-2 rounded-xl bg-white border-2 border-[var(--border)] max-h-[300px] overflow-hidden flex items-center justify-center"
-                  style={{ boxShadow: '4px 4px 0 var(--border)' }}
+                  className="relative p-2 rounded-xl bg-[var(--surface)] border-[1.5px] border-[var(--border)] max-h-[300px] overflow-hidden flex items-center justify-center"
+                  style={{ boxShadow: '4px 4px 0 var(--shadow-hard)' }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -887,9 +910,14 @@ export default function ExamPhotoResizerPage() {
           />
         </div>
       }
-      howToSteps={howToSteps}
+      whyUseTitle="Zero Portal Rejections on Indian Exam Forms"
+      whyUseIntro="Government recruitment portals enforce strict pixel dimensions, KB size bounds, and DOP name/date strips. Format and verify every upload directly in your browser."
+      whyUseFeatures={whyUseFeatures}
+      idealWorkflowsTitle="Ideal Exam Application Workflows"
+      workflowsTone="sage"
+      idealWorkflows={idealWorkflows}
       faqs={faqs}
-      relatedTools={relatedTools}
+      relatedToolIds={relatedToolIds}
       disclaimer="Disclaimer: ToolOut is an independent utility platform designed to help students and applicants adhere to public official exam portal requirements. We are not officially affiliated with SSC, UPSC, NTA, or IBPS."
     />
   );
