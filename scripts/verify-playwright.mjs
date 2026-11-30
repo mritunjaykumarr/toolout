@@ -122,23 +122,35 @@ async function run() {
           colorScheme: theme,
         });
 
+        await context.route(
+          /googletagmanager|googlesyndication|doubleclick|cloudflare|fonts\.googleapis\.com/i,
+          (route) => route.abort()
+        );
+
         await context.addInitScript((t) => {
-          window.localStorage.setItem('toolout-theme', t);
-          window.localStorage.setItem(
-            'toolout-toolbox',
-            JSON.stringify({
-              saved: ['upi-qr-generator'],
-              recent: ['pdf-suite', 'pdf-editor', 'ats-checker'],
-            })
-          );
+          if (window.self !== window.top) return;
+          try {
+            window.localStorage.setItem('toolout-theme', t);
+            window.localStorage.setItem(
+              'toolout-toolbox',
+              JSON.stringify({
+                saved: ['upi-qr-generator'],
+                recent: ['pdf-suite', 'pdf-editor', 'ats-checker'],
+              })
+            );
+          } catch {
+            // ignore opaque sandboxed origins
+          }
         }, theme);
 
         for (const pg of PAGES) {
           const page = await context.newPage();
-          await page.goto(`${BASE_URL}${pg.route}`, { waitUntil: 'networkidle' });
+          const pageErrors = [];
+          page.on('pageerror', (err) => pageErrors.push(err.message));
+          await page.goto(`${BASE_URL}${pg.route}`, { waitUntil: 'load' });
 
           // Ensure theme matches cleanly
-          await page.evaluate((t) => {
+          await page.evaluate(async (t) => {
             document.documentElement.setAttribute('data-theme', t);
             if (t === 'dark') {
               document.documentElement.classList.add('dark');
@@ -146,6 +158,9 @@ async function run() {
             } else {
               document.documentElement.classList.add('light');
               document.documentElement.classList.remove('dark');
+            }
+            if (document.fonts && document.fonts.ready) {
+              await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 400))]);
             }
           }, theme);
           await page.waitForTimeout(150);
@@ -368,6 +383,43 @@ async function run() {
             return result;
           }, pg.name);
 
+          if (pageErrors.length > 0) {
+            check.issues.push(`Uncaught pageerror(s): ${pageErrors.join(' | ')}`);
+          }
+
+          // Interactive checks on Code Playground (dirty confirm + Ctrl+Enter) at 393px & 1440px
+          if (pg.name === 'code-playground' && theme === 'light' && (vp.width === 393 || vp.width === 1440)) {
+            const editor = page.locator('textarea[aria-label="HTML code editor"]');
+            await editor.fill('<div id="edited">Changed</div>');
+            await page.getByRole('button', { name: 'Blank', exact: true }).click();
+            const confirmVisible = await page.getByRole('alertdialog').isVisible();
+            if (!confirmVisible) {
+              check.issues.push('Selecting a preset with unsaved changes did not open confirmation dialog');
+            } else {
+              await page.getByRole('button', { name: 'Keep editing' }).click();
+            }
+            await page.getByRole('button', { name: 'Run', exact: false }).click();
+            // Reset preset clean before fullPage screenshot
+            await page.getByRole('button', { name: 'Minimal card', exact: true }).click();
+            if (await page.getByRole('alertdialog').isVisible()) {
+              await page.getByRole('button', { name: 'Replace code' }).click();
+            }
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(100);
+          }
+
+          // Scroll to #tool-directory on Home mobile viewports to capture full-width card rendering cleanly in screenshot too
+          if (pg.name === 'home' && (vp.width === 360 || vp.width === 393)) {
+            await page.locator('#tool-directory').scrollIntoViewIfNeeded();
+            await page.waitForTimeout(150);
+            const dirFilename = `home-directory-${theme}-${vp.width}x${vp.height}.png`;
+            const dirOutPath = path.join(SCREENSHOT_DIR, dirFilename);
+            await page.screenshot({ path: dirOutPath, fullPage: false });
+            fs.copyFileSync(dirOutPath, path.join(ROOT_SCREENSHOT_DIR, dirFilename));
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.waitForTimeout(80);
+          }
+
           // Test long UPI ID on 320px UPI QR page as well
           if (pg.name === 'upi-qr' && vp.width === 320) {
             await page.fill('#upiId', 'verylongbusinessmerchantaccountname2026@okhdfcbank');
@@ -424,6 +476,104 @@ async function run() {
         await context.close();
       }
     }
+
+    // All-tools responsive + console-error sweep at 360x740 & 1280x800 in light & dark
+    const ALL_TOOL_ROUTES = [
+      '/tools/age-calculator',
+      '/tools/ai-humanizer',
+      '/tools/ats-checker',
+      '/tools/biodata-maker',
+      '/tools/bulk-mailer',
+      '/tools/case-converter',
+      '/tools/dev-utils',
+      '/tools/diff-checker',
+      '/tools/doc-to-pdf',
+      '/tools/domain-checker',
+      '/tools/exam-photo-resizer',
+      '/tools/file-converter',
+      '/tools/hd-background-remover',
+      '/tools/image-resizer',
+      '/tools/invoice-generator',
+      '/tools/irctc',
+      '/tools/json-formatter',
+      '/tools/json-to-ts',
+      '/tools/link-shortener',
+      '/tools/og-preview',
+      '/tools/passport-photo-maker',
+      '/tools/password-generator',
+      '/tools/pdf-compressor',
+      '/tools/pdf-editor',
+      '/tools/pdf-suite',
+      '/tools/pdf-to-word',
+      '/tools/playground',
+      '/tools/qr-code-generator',
+      '/tools/quiz-maker',
+      '/tools/recruiter-matcher',
+      '/tools/resume-builder',
+      '/tools/word-counter',
+      '/tools/word-to-pdf',
+    ];
+
+    for (const theme of THEMES) {
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, colorScheme: theme });
+      await ctx.route(/googletagmanager|googlesyndication|doubleclick|cloudflare|fonts\.googleapis\.com/i, (r) => r.abort());
+      await ctx.addInitScript((t) => {
+        if (window.self !== window.top) return;
+        try {
+          window.localStorage.setItem('toolout-theme', t);
+        } catch {
+          // ignore
+        }
+      }, theme);
+      const pg = await ctx.newPage();
+      for (const route of ALL_TOOL_ROUTES) {
+        const errs = [];
+        const onErr = (e) => errs.push(e.message);
+        pg.on('pageerror', onErr);
+        await pg.goto(`${BASE_URL}${route}`, { waitUntil: 'load' });
+        await pg.evaluate((t) => {
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.classList.toggle('dark', t === 'dark');
+          document.documentElement.classList.toggle('light', t !== 'dark');
+        }, theme);
+        await pg.waitForTimeout(80);
+        const res = await pg.evaluate(() => {
+          const innerW = window.innerWidth;
+          const scrollW = document.documentElement.scrollWidth;
+          const h1Count = document.querySelectorAll('h1').length;
+          const header = document.querySelector('.site-header');
+          const headerBg = header ? getComputedStyle(header).backgroundColor : '';
+          const match = headerBg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+          const headerOpaque = !(match && match[4] !== undefined && parseFloat(match[4]) < 0.99);
+          return { innerW, scrollW, h1Count, headerOpaque, headerBg };
+        });
+        pg.off('pageerror', onErr);
+        const routeIssues = [];
+        if (errs.length > 0) routeIssues.push(`pageerror: ${errs.join('; ')}`);
+        if (res.scrollW > res.innerW) routeIssues.push(`overflow scrollW=${res.scrollW} > ${res.innerW}`);
+        if (res.h1Count !== 1) routeIssues.push(`expected 1 h1, found ${res.h1Count}`);
+        if (!res.headerOpaque) routeIssues.push(`header translucent ${res.headerBg}`);
+        if (routeIssues.length > 0) {
+          failures.push({ route, theme, viewport: '360x740-sweep', issues: routeIssues });
+        }
+      }
+      await ctx.close();
+    }
+
+    // Also run SEO/canonical/headers check-site.mjs against live production server
+    await new Promise((resolve) => {
+      const checkProc = spawn(process.execPath, [path.resolve(APP_ROOT, 'scripts/check-site.mjs')], {
+        cwd: APP_ROOT,
+        stdio: 'inherit',
+        env: { ...process.env, TOOLOUT_CHECK_URL: BASE_URL },
+      });
+      checkProc.on('close', (code) => {
+        if (code !== 0) {
+          failures.push({ route: 'check-site.mjs', theme: 'all', viewport: 'HTTP', issues: [`check-site.mjs exited with code ${code}`] });
+        }
+        resolve();
+      });
+    });
   } finally {
     if (browser) {
       await browser.close();

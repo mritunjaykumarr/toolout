@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Calendar,
   CheckCircle2,
@@ -47,10 +47,15 @@ type ReservationCategory = 'gen' | 'obc' | 'sc-st' | 'pwd';
 
 export default function AgeCalculatorPage() {
   const [dobString, setDobString] = useState<string>('2001-05-15');
-  const [asOnDateString, setAsOnDateString] = useState<string>(() => {
-    const d = new Date();
-    return d.toISOString().split('T')[0];
-  });
+  const [clientTodayIso, setClientTodayIso] = useState<string>('2026-01-01');
+  const [asOnDateString, setAsOnDateString] = useState<string>('2026-01-01');
+
+  useEffect(() => {
+    const now = new Date();
+    const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    setClientTodayIso(localIso);
+    setAsOnDateString(localIso);
+  }, []);
 
   // Category Relaxation
   const [category, setCategory] = useState<ReservationCategory>('gen');
@@ -60,8 +65,8 @@ export default function AgeCalculatorPage() {
   const calculation = useMemo(() => {
     if (!dobString || !asOnDateString) return null;
 
-    const dob = new Date(dobString);
-    const asOn = new Date(asOnDateString);
+    const dob = new Date(`${dobString}T00:00:00`);
+    const asOn = new Date(`${asOnDateString}T00:00:00`);
 
     if (isNaN(dob.getTime()) || isNaN(asOn.getTime()) || asOn < dob) {
       return null;
@@ -93,8 +98,8 @@ export default function AgeCalculatorPage() {
     const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const bornDay = daysOfWeek[dob.getDay()];
 
-    // Next Birthday countdown
-    const today = new Date();
+    // Next Birthday countdown (seeded deterministically until mounted effect sets real today)
+    const today = new Date(`${clientTodayIso}T00:00:00`);
     let nextBdayYear = today.getFullYear();
     const thisYearBday = new Date(nextBdayYear, dob.getMonth(), dob.getDate());
     if (thisYearBday < today) {
@@ -136,7 +141,7 @@ export default function AgeCalculatorPage() {
       zodiac,
       decimalAge: years + months / 12 + days / 365.25,
     };
-  }, [dobString, asOnDateString]);
+  }, [dobString, asOnDateString, clientTodayIso]);
 
   // Exam eligibility check
   const examEligibility = useMemo(() => {
@@ -166,8 +171,8 @@ export default function AgeCalculatorPage() {
     };
   }, [calculation, selectedExam, category]);
 
-  const currentYear = new Date().getFullYear();
-  const todayStr = new Date().toISOString().split('T')[0];
+  const currentYear = Number(clientTodayIso.slice(0, 4)) || 2026;
+  const todayStr = clientTodayIso;
 
   const setCutoffToCurrentYear = (monthDay: string) => {
     setAsOnDateString(`${currentYear}-${monthDay}`);
@@ -348,25 +353,25 @@ export default function AgeCalculatorPage() {
                   <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] p-3 text-center">
                     <p className="text-xs text-[var(--text-2)] font-medium">Total Months</p>
                     <p className="mt-1 text-base sm:text-lg font-bold font-mono text-[var(--text)]">
-                      {calculation.totalMonths.toLocaleString()}
+                      {calculation.totalMonths.toLocaleString('en-IN')}
                     </p>
                   </div>
                   <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] p-3 text-center">
                     <p className="text-xs text-[var(--text-2)] font-medium">Total Weeks</p>
                     <p className="mt-1 text-base sm:text-lg font-bold font-mono text-[var(--text)]">
-                      {calculation.totalWeeks.toLocaleString()}
+                      {calculation.totalWeeks.toLocaleString('en-IN')}
                     </p>
                   </div>
                   <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] p-3 text-center">
                     <p className="text-xs text-[var(--text-2)] font-medium">Total Days</p>
                     <p className="mt-1 text-base sm:text-lg font-bold font-mono text-[var(--accent)]">
-                      {calculation.totalDays.toLocaleString()}
+                      {calculation.totalDays.toLocaleString('en-IN')}
                     </p>
                   </div>
                   <div className="rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] p-3 text-center">
                     <p className="text-xs text-[var(--text-2)] font-medium">Total Hours</p>
                     <p className="mt-1 text-base sm:text-lg font-bold font-mono text-[var(--success)]">
-                      {calculation.totalHours.toLocaleString()}
+                      {calculation.totalHours.toLocaleString('en-IN')}
                     </p>
                   </div>
                 </div>
