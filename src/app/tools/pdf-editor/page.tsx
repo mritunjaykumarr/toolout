@@ -407,6 +407,7 @@ export default function PdfEditorPage() {
     if (!overlayCanvasRef.current) return;
     const dataUrl = overlayCanvasRef.current.toDataURL("image/png");
     pageOverlaysRef.current.set(currentPage, dataUrl);
+    setEditedPageCount(pageOverlaysRef.current.size);
 
     const history = historyStackRef.current.get(currentPage) || [];
     history.push(dataUrl);
@@ -432,10 +433,12 @@ export default function PdfEditorPage() {
       img.onload = () => {
         ctx.drawImage(img, 0, 0);
         pageOverlaysRef.current.set(currentPage, prevState);
+        setEditedPageCount(pageOverlaysRef.current.size);
       };
       img.src = prevState;
     } else {
       pageOverlaysRef.current.delete(currentPage);
+      setEditedPageCount(pageOverlaysRef.current.size);
     }
   };
 
@@ -448,6 +451,8 @@ export default function PdfEditorPage() {
     pageOverlaysRef.current.delete(currentPage);
     historyStackRef.current.delete(currentPage);
     editedTextsMapRef.current.delete(currentPage);
+    setCurrentPageEdits(new Map());
+    setEditedPageCount(pageOverlaysRef.current.size);
     setActiveEditingItem(null);
   };
 
@@ -457,6 +462,8 @@ export default function PdfEditorPage() {
     pageOverlaysRef.current.clear();
     historyStackRef.current.clear();
     editedTextsMapRef.current.clear();
+    setCurrentPageEdits(new Map());
+    setEditedPageCount(0);
     setExtractedTexts([]);
     setActiveEditingItem(null);
     setError(null);
@@ -558,8 +565,9 @@ export default function PdfEditorPage() {
         commitTextEdit(activeEditingItem);
         return;
       }
+      nextTextIdRef.current += 1;
       setActiveEditingItem({
-        id: `new-txt-${currentPage}-${Date.now()}`,
+        id: `new-txt-${currentPage}-${nextTextIdRef.current}`,
         page: currentPage,
         originalText: "",
         text: "New Text Here",
@@ -1017,7 +1025,7 @@ export default function PdfEditorPage() {
 
                     <div className="flex items-center gap-1.5 text-xs text-[var(--text)] font-mono bg-[var(--accent-soft)] px-2.5 py-1.5 rounded-xl border border-[var(--border-soft)]">
                       <span className="text-[var(--accent)] font-bold">
-                        {pageOverlaysRef.current.size}
+                        {editedPageCount}
                       </span>
                       <span>edits</span>
                     </div>
@@ -1719,9 +1727,7 @@ export default function PdfEditorPage() {
                       {activeTool === "text" && (
                         <div className="absolute inset-0 z-25 pointer-events-none">
                           {extractedTexts.map((item) => {
-                            const existingEdit = editedTextsMapRef.current
-                              .get(currentPage)
-                              ?.get(item.id);
+                            const existingEdit = currentPageEdits.get(item.id);
                             const isCurrentActive =
                               activeEditingItem?.id === item.id;
 
