@@ -111,21 +111,6 @@ export default function PassportPhotoMakerPage() {
     if (dropped) handleFileSelect(dropped);
   };
 
-  useEffect(() => {
-    if (!imgElement) return;
-    renderPassportPhotoAndSheet();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    imgElement,
-    selectedSpec,
-    paperFormat,
-    bgColor,
-    showBorders,
-    zoom,
-    panX,
-    panY,
-  ]);
-
   const renderPassportPhotoAndSheet = async () => {
     if (!imgElement) return;
     setIsProcessing(true);
@@ -241,6 +226,21 @@ export default function PassportPhotoMakerPage() {
       setIsProcessing(false);
     }
   };
+
+  useEffect(() => {
+    if (!imgElement) return;
+    renderPassportPhotoAndSheet();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    imgElement,
+    selectedSpec,
+    paperFormat,
+    bgColor,
+    showBorders,
+    zoom,
+    panX,
+    panY,
+  ]);
 
   const handleDownloadJpeg = () => {
     const url = paperFormat === "single" ? singlePhotoUrl : sheetPreviewUrl;

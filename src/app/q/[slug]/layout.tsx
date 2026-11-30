@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Take a quiz | ToolOut",
   description: "Answer this multiple-choice quiz on ToolOut.",
   robots: { index: false, follow: false },
+  alternates: { canonical: null },
 };
 
 export default function QuizAttemptLayout({ children }: { children: React.ReactNode }) {

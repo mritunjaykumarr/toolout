@@ -1,31 +1,30 @@
-"use client";
+'use client';
 
-// Honest save indicator. There is no autosave — saving is explicit — so this only reflects real
-// state: "Saving…" during a save, "Unsaved changes" once the draft has been edited since load/save,
-// and "Saved" otherwise. Hidden entirely for non-draft (read-only) quizzes.
+import { Check, Loader2, Circle } from 'lucide-react';
 
-import { Check, Loader2, Circle } from "lucide-react";
-
-export type SaveState = "saved" | "dirty" | "saving";
+export type SaveState = 'saved' | 'dirty' | 'saving';
 
 export default function SaveStatus({ state }: { state: SaveState }) {
-  if (state === "saving") {
+  if (state === 'saving') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--page-muted)]">
-        <Loader2 size={13} className="animate-spin" /> Saving…
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-2)]">
+        <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--accent)]" aria-hidden="true" />
+        <span>Saving…</span>
       </span>
     );
   }
-  if (state === "dirty") {
+  if (state === 'dirty') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--page-muted)]">
-        <Circle size={9} className="fill-current text-amber-500" /> Unsaved changes
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--warning)]">
+        <Circle className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+        <span>Unsaved changes</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--qb-success)]">
-      <Check size={13} /> Saved
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--success)]">
+      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>Saved</span>
     </span>
   );
 }

@@ -1,45 +1,37 @@
 "use client";
 
-// Related-tools grid — ported verbatim from the original tool.
+import { TOOLS } from "@/lib/tools";
+import ToolCard from "@/components/ToolCard";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-const RELATED = [
-  {
-    href: "/tools/image-resizer",
-    title: "Image Compressor",
-    desc: "Resize and compress images locally.",
-  },
-  {
-    href: "/tools/passport-photo-maker",
-    title: "Passport Photo Grid",
-    desc: "Print-ready passport photo sheets.",
-  },
-  {
-    href: "/tools/exam-photo-resizer",
-    title: "Exam Photo Resizer",
-    desc: "Photo & signature to exact KB size.",
-  },
+const RELATED_IDS = [
+  "image-resizer",
+  "passport-photo-maker",
+  "exam-photo-resizer",
 ];
 
 export default function RelatedTools() {
+  const items = RELATED_IDS.map((id) => TOOLS.find((t) => t.id === id)).filter(
+    (t): t is (typeof TOOLS)[number] => Boolean(t)
+  );
+
+  if (items.length === 0) return null;
+
   return (
     <div className="mt-10">
-      <h2 className="text-sm font-semibold text-white mb-4">Related tools</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        {RELATED.map((t) => (
-          <Link
-            key={t.href}
-            href={t.href}
-            className="group p-4 rounded-xl bg-[#0a0a0a] border border-white/10 hover:border-white/25 transition-colors"
-          >
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-medium text-white">{t.title}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white transition-colors" />
-            </div>
-            <span className="text-xs text-zinc-400">{t.desc}</span>
-          </Link>
+      <h2
+        className="text-2xl font-normal text-[var(--text)] mb-4"
+        style={{ fontFamily: "var(--font-serif)" }}
+      >
+        Related tools
+      </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {items.map((tool) => (
+          <ToolCard
+            key={tool.id}
+            tool={tool}
+            variant="compact"
+            showFeatureTag={false}
+          />
         ))}
       </div>
     </div>

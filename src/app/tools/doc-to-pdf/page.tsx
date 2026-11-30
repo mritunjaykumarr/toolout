@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { PDFDocument } from "pdf-lib";
-import { ToolShell, StepHeader, Select, PrivacyNote } from "@/components/tool-shell";
+import { ToolShell, Select, PrivacyNote } from "@/components/tool-shell";
 
 interface DocItem {
   id: string;

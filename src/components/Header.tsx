@@ -12,7 +12,7 @@ const links = [
   { href: "/#tool-directory", label: "All tools" },
   { href: "/blog", label: "Blog" },
   { href: "/#collections", label: "Collections" },
-  { href: "/?category=saved#tool-directory", label: "Saved tools" },
+  { href: "/#saved-tools", label: "Saved tools" },
   { href: "/about", label: "Our story" },
 ];
 

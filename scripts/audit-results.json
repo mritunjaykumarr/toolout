@@ -1,1602 +1,1602 @@
 [
   {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 250,
-    "offending": "bg-slate-900/60",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-2xl border border-slate-200 dark:border-slate-800 bg-whi"
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 41,
+    "offending": "#FFFAF0",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBg: '#FFFAF0',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 42,
+    "offending": "#D97706",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBorder: '#D97706',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 43,
+    "offending": "#78350F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "accentText: '#78350F',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 44,
+    "offending": "#FCD34D",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sectionBorder: '#FCD34D',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 45,
+    "offending": "#FEF3C7",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "badgeBg: '#FEF3C7',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 49,
+    "offending": "#F4FBF7",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBg: '#F4FBF7',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 50,
+    "offending": "#2F6B4A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBorder: '#2F6B4A',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 51,
+    "offending": "#14532D",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "accentText: '#14532D',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 52,
+    "offending": "#86EFAC",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sectionBorder: '#86EFAC',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 53,
+    "offending": "#DCFCE7",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "badgeBg: '#DCFCE7',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 57,
+    "offending": "#FFF5F5",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBg: '#FFF5F5',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 58,
+    "offending": "#C73E14",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBorder: '#C73E14',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 59,
+    "offending": "#7F1D1D",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "accentText: '#7F1D1D',"
   },
   {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 250,
-    "offending": "border-slate-200",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-2xl border border-slate-200 dark:border-slate-800 bg-whi"
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 60,
+    "offending": "#FECACA",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sectionBorder: '#FECACA',"
   },
   {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 250,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-2xl border border-slate-200 dark:border-slate-800 bg-whi"
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 61,
+    "offending": "#FEE2E2",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "badgeBg: '#FEE2E2',"
   },
   {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 254,
-    "offending": "text-slate-700",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 65,
+    "offending": "#FFFFFF",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBg: '#FFFFFF',"
   },
   {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 254,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 255,
-    "offending": "text-sky-600",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Calendar className=\"h-4 w-4 text-sky-600 dark:text-sky-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 255,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Calendar className=\"h-4 w-4 text-sky-600 dark:text-sky-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 262,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 262,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 262,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 262,
-    "offending": "border-slate-300",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 262,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 262,
-    "offending": "border-sky-500",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 268,
-    "offending": "text-slate-700",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 268,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 269,
-    "offending": "text-emerald-600",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Clock className=\"h-4 w-4 text-emerald-600 dark:text-emerald-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 269,
-    "offending": "text-emerald-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Clock className=\"h-4 w-4 text-emerald-600 dark:text-emerald-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 276,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 276,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 276,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 276,
-    "offending": "border-slate-300",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 276,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 276,
-    "offending": "border-sky-500",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 282,
-    "offending": "text-slate-700",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 282,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs font-semibold text-slate-700 dark:text-slate-300 flex "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 283,
-    "offending": "text-amber-500",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Award className=\"h-4 w-4 text-amber-500 dark:text-amber-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 283,
-    "offending": "text-amber-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Award className=\"h-4 w-4 text-amber-500 dark:text-amber-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 289,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 289,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 289,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 289,
-    "offending": "border-slate-300",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 289,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 289,
-    "offending": "border-sky-500",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "className=\"mt-2 w-full rounded-xl border border-slate-300 dark:border-slate-700 "
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 291,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"gen\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 291,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"gen\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 291,
-    "offending": "bg-slate-900",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<option value=\"gen\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 292,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"obc\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 292,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"obc\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 292,
-    "offending": "bg-slate-900",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<option value=\"obc\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 293,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"sc-st\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 293,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"sc-st\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 293,
-    "offending": "bg-slate-900",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<option value=\"sc-st\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 294,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"pwd\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 294,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option value=\"pwd\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 294,
-    "offending": "bg-slate-900",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<option value=\"pwd\" className=\"bg-white dark:bg-slate-900 text-slate-900 dark:te"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 300,
-    "offending": "border-slate-800/80",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 301,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-slate-400 font-medium\">Quick Cut-Off Presets:</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 308,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 308,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 308,
-    "offending": "bg-slate-700",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 308,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 315,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 315,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 315,
-    "offending": "bg-slate-700",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 315,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 322,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 322,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 322,
-    "offending": "bg-slate-700",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 322,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 329,
-    "offending": "text-slate-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 329,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 329,
-    "offending": "bg-slate-700",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 329,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 340,
-    "offending": "bg-slate-900/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"lg:col-span-7 space-y-5 rounded-2xl border border-slate-800 bg-s"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 340,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"lg:col-span-7 space-y-5 rounded-2xl border border-slate-800 bg-s"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 342,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<span className=\"text-xs font-semibold text-sky-400 uppercase tracking-wider\">"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 348,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-4xl sm:text-5xl font-black text-white\">{calculation.years}"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 349,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-sm font-semibold text-slate-400\">Years</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 351,
-    "offending": "text-slate-600",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-2xl text-slate-600 font-light\">,</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 353,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<span className=\"text-4xl sm:text-5xl font-black text-sky-400\">{calculation.mont"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 354,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-sm font-semibold text-slate-400\">Months</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 356,
-    "offending": "text-slate-600",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-2xl text-slate-600 font-light\">,</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 358,
-    "offending": "text-emerald-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<span className=\"text-4xl sm:text-5xl font-black text-emerald-400\">{calculation."
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 359,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-sm font-semibold text-slate-400\">Days</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 366,
-    "offending": "bg-slate-950/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 366,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 367,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"text-[11px] text-slate-400\">Total Months</p>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 368,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-white\">{calculation.total"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 370,
-    "offending": "bg-slate-950/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 370,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 371,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"text-[11px] text-slate-400\">Total Weeks</p>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 372,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-white\">{calculation.total"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 374,
-    "offending": "bg-slate-950/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 374,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 375,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"text-[11px] text-slate-400\">Total Days</p>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 376,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-sky-400\">{calculation.tot"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 378,
-    "offending": "bg-slate-950/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 378,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-cent"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 379,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"text-[11px] text-slate-400\">Total Hours</p>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 380,
-    "offending": "text-emerald-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<p className=\"mt-1 text-base sm:text-lg font-bold text-emerald-400\">{calculation"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 386,
-    "offending": "bg-slate-800/30",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 386,
-    "offending": "border-slate-800/80",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 387,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Compass className=\"h-4 w-4 text-sky-400 shrink-0\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 389,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-slate-400 block text-[10px]\">Born on a</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 390,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"font-semibold text-white\">{calculation.bornDay}</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 393,
-    "offending": "bg-slate-800/30",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 393,
-    "offending": "border-slate-800/80",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 396,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-slate-400 block text-[10px]\">Next Birthday in</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 397,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"font-semibold text-white\">{calculation.daysToNextBday} Days ({c"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 400,
-    "offending": "bg-slate-800/30",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 400,
-    "offending": "border-slate-800/80",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800/80 bg-slate-800/30 p-3 flex i"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 401,
-    "offending": "text-amber-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<Star className=\"h-4 w-4 text-amber-400 shrink-0\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 403,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-slate-400 block text-[10px]\">Zodiac Sign</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 404,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"font-semibold text-white\">{calculation.zodiac}</span>"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 411,
-    "offending": "bg-slate-900/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"lg:col-span-5 space-y-5 rounded-2xl border border-slate-800 bg-s"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 411,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"lg:col-span-5 space-y-5 rounded-2xl border border-slate-800 bg-s"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 413,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h3 className=\"text-sm font-semibold text-white flex items-center gap-2\">"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 414,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<UserCheck className=\"h-4 w-4 text-sky-400\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 420,
-    "offending": "text-slate-600",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs text-slate-600 dark:text-slate-400\">Select Exam to Tes"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 420,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<label className=\"text-xs text-slate-600 dark:text-slate-400\">Select Exam to Tes"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 424,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 424,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 424,
-    "offending": "bg-slate-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 424,
-    "offending": "border-slate-300",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 424,
-    "offending": "border-slate-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 424,
-    "offending": "border-sky-500",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "className=\"mt-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-70"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 427,
-    "offending": "text-slate-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option key={e.id} value={e.id} className=\"bg-white dark:bg-slate-900 text-slate"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 427,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<option key={e.id} value={e.id} className=\"bg-white dark:bg-slate-900 text-slate"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 427,
-    "offending": "bg-slate-900",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<option key={e.id} value={e.id} className=\"bg-white dark:bg-slate-900 text-slate"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 440,
-    "offending": "bg-emerald-950/40",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "? \"bg-emerald-950/40 border-emerald-500/50 text-emerald-200\""
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 440,
-    "offending": "border-emerald-500/50",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "? \"bg-emerald-950/40 border-emerald-500/50 text-emerald-200\""
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 440,
-    "offending": "text-emerald-200",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "? \"bg-emerald-950/40 border-emerald-500/50 text-emerald-200\""
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 445,
-    "offending": "text-emerald-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<CheckCircle2 className=\"h-5 w-5 text-emerald-400 shrink-0 mt-0.5\" />"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 464,
-    "offending": "bg-slate-950/40",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/40 p-3.5 space-y"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 464,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-slate-800 bg-slate-950/40 p-3.5 space-y"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 465,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<div className=\"flex justify-between text-slate-400\">"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 467,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<span className=\"text-white font-mono\">{examEligibility.exam.minAge} – {examElig"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 469,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<div className=\"flex justify-between text-slate-400\">"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 471,
-    "offending": "text-sky-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<span className=\"text-sky-400 font-mono\">+{examEligibility.relaxationYears} Year"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 473,
-    "offending": "text-slate-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<div className=\"flex justify-between text-slate-400 border-t border-slate-800 pt"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 473,
-    "offending": "border-slate-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"flex justify-between text-slate-400 border-t border-slate-800 pt"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 475,
-    "offending": "text-emerald-400",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<span className=\"text-emerald-400 font-bold font-mono\">{examEligibility.effectiv"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 483,
-    "offending": "border-amber-900/50",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<div className=\"rounded-xl border border-amber-900/50 bg-amber-950/20 p-4 text-x"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 483,
-    "offending": "bg-amber-950/20",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<div className=\"rounded-xl border border-amber-900/50 bg-amber-950/20 p-4 text-x"
-  },
-  {
-    "file": "src/app/tools/age-calculator/page.tsx",
-    "line": 483,
-    "offending": "text-amber-300",
-    "reason": "Hardcoded color utilities with dark backgrounds cause low contrast in light mode",
-    "replacement": "var(--accent), var(--info), var(--success) tokens",
-    "sample": "<div className=\"rounded-xl border border-amber-900/50 bg-amber-950/20 p-4 text-x"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 63,
-    "offending": "text-zinc-300",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<section className=\"safe-container py-12 text-zinc-300\" aria-label=\"AI Humanizer"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "file": "src/app/tools/biodata-maker/page.tsx",
     "line": 66,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h2 className=\"text-xl font-semibold text-white\">How the AI Text Humanizer Works"
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sheetBorder: '#17140F',"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "file": "src/app/tools/biodata-maker/page.tsx",
     "line": 67,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-2 text-sm leading-6 text-zinc-400\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 73,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 73,
-    "offending": "#141416",
+    "offending": "#17140F",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+    "sample": "accentText: '#17140F',"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 74,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h3 className=\"font-semibold text-white text-sm\">1. Paste or Upload</h3>"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 75,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-2 text-xs leading-5 text-zinc-400\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 79,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 79,
-    "offending": "#141416",
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 68,
+    "offending": "#D1D5DB",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+    "sample": "sectionBorder: '#D1D5DB',"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 69,
+    "offending": "#F3F4F6",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "badgeBg: '#F3F4F6',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 139,
+    "offending": "#C73E14",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "colors: ['#C73E14', '#2F6B4A', '#EFC15A'],"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 139,
+    "offending": "#2F6B4A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "colors: ['#C73E14', '#2F6B4A', '#EFC15A'],"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 139,
+    "offending": "#EFC15A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "colors: ['#C73E14', '#2F6B4A', '#EFC15A'],"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 161,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "background: #ffffff !important;"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 162,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: #000000 !important;"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 639,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: '#17140F',"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 677,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<h4 className=\"text-xl font-bold\" style={{ color: '#17140F' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 680,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-xs font-medium\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 683,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-xs\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 686,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"mt-2 text-xs flex flex-wrap gap-2\" style={{ color: '#17140F' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 714,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"mt-5 space-y-4 text-xs\" style={{ color: '#17140F' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 728,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 734,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 740,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 746,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 752,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 758,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 780,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 786,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 792,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 798,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 820,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 826,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 833,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 856,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 862,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 868,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 888,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 894,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 900,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 922,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 928,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/biodata-maker/page.tsx",
+    "line": 934,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-semibold\" style={{ color: '#4A443B' }}>"
+  },
+  {
+    "file": "src/app/tools/doc-to-pdf/page.tsx",
+    "line": 136,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#ffffff\";"
+  },
+  {
+    "file": "src/app/tools/doc-to-pdf/page.tsx",
+    "line": 546,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"relative h-16 w-14 shrink-0 rounded-xl overflow-hidden border bo"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 132,
+    "offending": "#7A0000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#7A0000\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 133,
+    "offending": "#B8860B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12.5\" r=\"8\" fill=\"#B8860B\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 134,
+    "offending": "#8B0000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12.5\" r=\"6.8\" fill=\"#8B0000\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 136,
+    "offending": "#FFD700",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"5\" y=\"23\" width=\"22\" height=\"5.5\" rx=\"2\" fill=\"#FFD700\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 137,
+    "offending": "#7A0000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<text x=\"16\" y=\"27.4\" fontSize=\"5\" fontWeight=\"900\" fill=\"#7A0000\" textAnchor=\"m"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 143,
+    "offending": "#0A2540",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#0A2540\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 144,
+    "offending": "#E5A93C",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12.5\" r=\"8\" stroke=\"#E5A93C\" strokeWidth=\"1.2\" fill=\"#0E3358"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 144,
+    "offending": "#0E3358",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12.5\" r=\"8\" stroke=\"#E5A93C\" strokeWidth=\"1.2\" fill=\"#0E3358"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 146,
+    "offending": "#E5A93C",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"5\" y=\"23\" width=\"22\" height=\"5.5\" rx=\"2\" fill=\"#E5A93C\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 147,
+    "offending": "#0A2540",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<text x=\"16\" y=\"27.4\" fontSize=\"4.8\" fontWeight=\"900\" fill=\"#0A2540\" textAnchor="
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 153,
+    "offending": "#0076B6",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#0076B6\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 154,
+    "offending": "#FFFFFF",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12\" r=\"7\" fill=\"#FFFFFF\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 155,
+    "offending": "#0076B6",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"14.8\" y=\"11\" width=\"2.4\" height=\"6.5\" fill=\"#0076B6\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 156,
+    "offending": "#0076B6",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"11\" r=\"1.8\" fill=\"#0076B6\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 157,
+    "offending": "#004A75",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"4\" y=\"23\" width=\"24\" height=\"5.5\" rx=\"2\" fill=\"#004A75\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 158,
+    "offending": "#FFFFFF",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<text x=\"16\" y=\"27.2\" fontSize=\"4.2\" fontWeight=\"900\" fill=\"#FFFFFF\" textAnchor="
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 164,
+    "offending": "#6B0505",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#6B0505\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 165,
+    "offending": "#FDB813",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12\" r=\"7.5\" stroke=\"#FDB813\" strokeWidth=\"1.5\" strokeDasharr"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 166,
+    "offending": "#450000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12\" r=\"4.5\" fill=\"#450000\" stroke=\"#FDB813\" strokeWidth=\"1\" "
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 166,
+    "offending": "#FDB813",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12\" r=\"4.5\" fill=\"#450000\" stroke=\"#FDB813\" strokeWidth=\"1\" "
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 168,
+    "offending": "#FDB813",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"4\" y=\"23\" width=\"24\" height=\"5.5\" rx=\"2\" fill=\"#FDB813\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 169,
+    "offending": "#6B0505",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<text x=\"16\" y=\"27.3\" fontSize=\"4.2\" fontWeight=\"900\" fill=\"#6B0505\" textAnchor="
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 175,
+    "offending": "#0F172A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#0F172A\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 178,
+    "offending": "#000080",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"12.5\" r=\"1\" fill=\"#000080\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 180,
+    "offending": "#FF9933",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"5\" y=\"23\" width=\"22\" height=\"5.5\" rx=\"2\" fill=\"#FF9933\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 181,
+    "offending": "#0F172A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<text x=\"16\" y=\"27.4\" fontSize=\"4.8\" fontWeight=\"900\" fill=\"#0F172A\" textAnchor="
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 187,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#111827\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 189,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<circle cx=\"16\" cy=\"13\" r=\"3\" fill=\"#111827\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 191,
+    "offending": "#FBBF24",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<rect x=\"5\" y=\"23\" width=\"22\" height=\"5.5\" rx=\"2\" fill=\"#FBBF24\" />"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 192,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<text x=\"16\" y=\"27.3\" fontSize=\"4.5\" fontWeight=\"900\" fill=\"#111827\" textAnchor="
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 359,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = '#ffffff';"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 417,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = '#ffffff';"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 420,
+    "offending": "#d4cebe",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.strokeStyle = '#d4cebe';"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 427,
+    "offending": "#17140f",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = '#17140f';"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 499,
+    "offending": "#C73E14",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "colors: ['#C73E14', '#2F6B4A', '#EFC15A'],"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 499,
+    "offending": "#2F6B4A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "colors: ['#C73E14', '#2F6B4A', '#EFC15A'],"
+  },
+  {
+    "file": "src/app/tools/exam-photo-resizer/page.tsx",
+    "line": 499,
+    "offending": "#EFC15A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "colors: ['#C73E14', '#2F6B4A', '#EFC15A'],"
+  },
+  {
+    "file": "src/app/tools/image-resizer/page.tsx",
+    "line": 239,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#ffffff\";"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 73,
+    "offending": "#02100002",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "'Payment due within 14 days of issue date. Bank wire details: Routing #021000021"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 73,
+    "offending": "#89457281",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "'Payment due within 14 days of issue date. Bank wire details: Routing #021000021"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 781,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"bg-[#ffffff] text-[#17140F] border border-[#17140F]/20 rounded-l"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 781,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"bg-[#ffffff] text-[#17140F] border border-[#17140F]/20 rounded-l"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 781,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"bg-[#ffffff] text-[#17140F] border border-[#17140F]/20 rounded-l"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 782,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"flex justify-between gap-2 border-b border-[#17140F]/15 pb-3\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 784,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<h4 className=\"font-bold text-sm tracking-tight text-[#17140F] break-words\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 787,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-xs text-[#4A443B] break-all\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 792,
+    "offending": "#C73E14",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"text-xs font-bold text-[#C73E14]\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 795,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-xs text-[#4A443B] font-mono\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 802,
+    "offending": "#5C564C",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"text-xs uppercase font-bold text-[#5C564C] block\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 805,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<strong className=\"text-[#17140F] block break-words\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 808,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-xs text-[#4A443B] break-all\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 813,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"border-t border-[#17140F]/15 pt-2.5 space-y-1.5\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 819,
+    "offending": "#4A443B",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"truncate text-[#4A443B]\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 822,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-mono font-semibold text-[#17140F] shrink-0\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 829,
+    "offending": "#5C564C",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-xs text-[#5C564C] italic text-center\">"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 835,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"border-t border-[#17140F]/15 pt-2.5 flex justify-between font-bo"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 836,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"text-[#17140F]\">Total Due:</span>"
+  },
+  {
+    "file": "src/app/tools/invoice-generator/page.tsx",
+    "line": 837,
+    "offending": "#2F6B4A",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"text-[#2F6B4A] font-mono\">"
+  },
+  {
+    "file": "src/app/tools/link-shortener/page.tsx",
+    "line": 34,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: { dark: \"#17140F\", light: \"#ffffff\" },"
+  },
+  {
+    "file": "src/app/tools/link-shortener/page.tsx",
+    "line": 34,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: { dark: \"#17140F\", light: \"#ffffff\" },"
+  },
+  {
+    "file": "src/app/tools/link-shortener/page.tsx",
+    "line": 321,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"shrink-0 rounded-xl border-[1.5px] border-[var(--border)] bg-[#f"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 147,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sCtx.fillStyle = \"#ffffff\";"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 150,
+    "offending": "#87ceeb",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sCtx.fillStyle = \"#87ceeb\";"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 153,
+    "offending": "#e2e8f0",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sCtx.fillStyle = \"#e2e8f0\";"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 176,
+    "offending": "#cbd5e1",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "sCtx.strokeStyle = \"#cbd5e1\";"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 211,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#ffffff\";"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 227,
+    "offending": "#94a3b8",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.strokeStyle = \"#94a3b8\";"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 409,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "{ id: \"white\", label: \"White\", swatch: \"#ffffff\" },"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 410,
+    "offending": "#87ceeb",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "{ id: \"blue\", label: \"Blue\", swatch: \"#87ceeb\" },"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 411,
+    "offending": "#e2e8f0",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "{ id: \"grey\", label: \"Grey\", swatch: \"#e2e8f0\" },"
+  },
+  {
+    "file": "src/app/tools/passport-photo-maker/page.tsx",
+    "line": 624,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "className=\"relative inline-block border-[1.5px] border-[var(--border)] rounded-l"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 79,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "{ name: \"Black\", value: \"#000000\" },"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
     "line": 80,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h3 className=\"font-semibold text-white text-sm\">2. Choose Intensity</h3>"
+    "offending": "#333333",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "{ name: \"Dark Grey\", value: \"#333333\" },"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
+    "file": "src/app/tools/pdf-editor/page.tsx",
     "line": 81,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-2 text-xs leading-5 text-zinc-400\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 85,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 85,
-    "offending": "#141416",
+    "offending": "#dc2626",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "<div className=\"rounded-xl border border-zinc-800 bg-[#141416] p-5\">"
+    "sample": "{ name: \"Red\", value: \"#dc2626\" },"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 86,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h3 className=\"font-semibold text-white text-sm\">3. Review &amp; Export</h3>"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 87,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-2 text-xs leading-5 text-zinc-400\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 93,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"border-t border-zinc-800 pt-8\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 94,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h2 className=\"text-xl font-semibold text-white\">Frequently Asked Questions</h2>"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 96,
-    "offending": "border-zinc-800/80",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 96,
-    "offending": "#111113",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 82,
+    "offending": "#2563eb",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
+    "sample": "{ name: \"Blue\", value: \"#2563eb\" },"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 97,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h4 className=\"text-sm font-medium text-white\">Does this tool guarantee passing "
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 98,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-1 text-xs leading-5 text-zinc-400\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 102,
-    "offending": "border-zinc-800/80",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 102,
-    "offending": "#111113",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 83,
+    "offending": "#16a34a",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "<div className=\"rounded-lg border border-zinc-800/80 bg-[#111113] p-4\">"
+    "sample": "{ name: \"Green\", value: \"#16a34a\" },"
   },
   {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 103,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<h4 className=\"text-sm font-medium text-white\">Are my uploaded documents stored "
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/layout.tsx",
-    "line": 104,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "<p className=\"mt-1 text-xs leading-5 text-zinc-400\">"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 16,
-    "offending": "#fb7185",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 84,
+    "offending": "#ffffff",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "const color = value >= 60 ? \"#fb7185\" : value >= 30 ? \"#fbbf24\" : \"#2dd4bf\";"
+    "sample": "{ name: \"White\", value: \"#ffffff\" },"
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 16,
-    "offending": "#fbbf24",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 151,
+    "offending": "#2563eb",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "const color = value >= 60 ? \"#fb7185\" : value >= 30 ? \"#fbbf24\" : \"#2dd4bf\";"
+    "sample": "const [penColor, setPenColor] = useState(\"#2563eb\");"
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 16,
-    "offending": "#2dd4bf",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 162,
+    "offending": "#dc2626",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "const color = value >= 60 ? \"#fb7185\" : value >= 30 ? \"#fbbf24\" : \"#2dd4bf\";"
+    "sample": "const [shapeColor, setShapeColor] = useState(\"#dc2626\");"
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "bg-zinc-900",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "#101010",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 233,
+    "offending": "#ffffff",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+    "sample": "ctx.fillStyle = edit.bgColor || \"#ffffff\";"
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "#151515",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 243,
+    "offending": "#000000",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+    "sample": "ctx.fillStyle = edit.textColor || \"#000000\";"
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "#2b2b2b",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 558,
+    "offending": "#000000",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+    "sample": "textColor: \"#000000\","
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 17,
-    "offending": "#151515",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 559,
+    "offending": "#ffffff",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "return <div className=\"relative grid size-32 place-items-center rounded-full bor"
+    "sample": "bgColor: \"#ffffff\","
   },
   {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-100",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-white",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-900",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-600",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-500",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-400",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "text-zinc-600",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "bg-zinc-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "bg-zinc-100",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "bg-zinc-900/50",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "bg-zinc-800",
-    "reason": "Hardcoded dark surface/container color fails in light mode",
-    "replacement": "bg-[var(--surface)] or bg-[var(--surface-2)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-700",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 116,
-    "offending": "border-zinc-800",
-    "reason": "Hardcoded dark border color invisible or harsh in light mode",
-    "replacement": "border-[var(--border-soft)]",
-    "sample": "if (mode === \"check\") return <main className=\"min-h-screen bg-[#0e0e0f] text-zin"
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 118,
-    "offending": "text-zinc-100",
-    "reason": "Hardcoded text color ignores light/dark theme contrast",
-    "replacement": "text-[var(--text)] or text-[var(--text-2)]",
-    "sample": "return <main className=\"min-h-screen bg-[#0e0e0f] text-zinc-100\"><div className="
-  },
-  {
-    "file": "src/app/tools/ai-humanizer/page.tsx",
-    "line": 118,
-    "offending": "#0e0e0f",
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 615,
+    "offending": "#ffffff",
     "reason": "Raw hex color bypasses semantic design tokens",
     "replacement": "var(--token)",
-    "sample": "return <main className=\"min-h-screen bg-[#0e0e0f] text-zinc-100\"><div className="
+    "sample": "ctx.fillStyle = \"#ffffff\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 618,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#000000\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 681,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color = \"#000000\","
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 723,
+    "offending": "#16a34a",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#16a34a\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 727,
+    "offending": "#dc2626",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#dc2626\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 732,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#000000\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 741,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#000000\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 751,
+    "offending": "#16a34a",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "? \"#16a34a\""
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 753,
+    "offending": "#dc2626",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "? \"#dc2626\""
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 754,
+    "offending": "#2563eb",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": ": \"#2563eb\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 779,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.strokeStyle = \"#000000\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 820,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "ctx.fillStyle = \"#000000\";"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 1399,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "? \"bg-[#ffffff]\""
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 1400,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": ": \"bg-[#000000]\""
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 1676,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "className=\"relative rounded-lg overflow-hidden border-[1.5px] border-[var(--bord"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 1676,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "className=\"relative rounded-lg overflow-hidden border-[1.5px] border-[var(--bord"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 1746,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": ": \"#000000\","
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 1749,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": ": \"#ffffff\","
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 2025,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "activeEditingItem.bgColor || \"#ffffff\","
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 2369,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"relative rounded-2xl bg-[#ffffff] border-[1.5px] border-[var(--b"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 2377,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "className=\"w-full h-36 bg-[#ffffff] cursor-crosshair touch-none\""
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 2435,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"h-28 rounded-2xl bg-[#ffffff] border-[1.5px] border-[var(--borde"
+  },
+  {
+    "file": "src/app/tools/pdf-editor/page.tsx",
+    "line": 2437,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "className=\"text-3xl text-[#17140F]\""
+  },
+  {
+    "file": "src/app/tools/qr-code-generator/page.tsx",
+    "line": 64,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "const [fgColor, setFgColor] = useState('#000000');"
+  },
+  {
+    "file": "src/app/tools/qr-code-generator/page.tsx",
+    "line": 65,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "const [bgColor, setBgColor] = useState('#ffffff');"
+  },
+  {
+    "file": "src/app/tools/qr-code-generator/page.tsx",
+    "line": 770,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "'Keep a dark foreground (such as #000000) against a bright, light background (su"
+  },
+  {
+    "file": "src/app/tools/qr-code-generator/page.tsx",
+    "line": 770,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "'Keep a dark foreground (such as #000000) against a bright, light background (su"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 753,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "background: #ffffff !important;"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 754,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: #000000 !important;"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 775,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "background: #ffffff !important;"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 787,
+    "offending": "#ffffff",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "background: #ffffff !important;"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 788,
+    "offending": "#000000",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: #000000 !important;"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1816,
+    "offending": "#FFFFFF",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "backgroundColor: '#FFFFFF',"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1817,
+    "offending": "#17140F",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "color: '#17140F',"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1826,
+    "offending": "#030712",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#030712' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1833,
+    "offending": "#374151",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#374151' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1844,
+    "offending": "#4B5563",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#4B5563' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1858,
+    "offending": "#9CA3AF",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<hr className=\"my-4\" style={{ borderColor: '#9CA3AF' }} />"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1865,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1865,
+    "offending": "#D1D5DB",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1869,
+    "offending": "#1F2937",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"text-justify leading-relaxed\" style={{ color: '#1F2937' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1880,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1880,
+    "offending": "#D1D5DB",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1884,
+    "offending": "#1F2937",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<p className=\"leading-relaxed font-sans text-xs\" style={{ color: '#1F2937' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1895,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1895,
+    "offending": "#D1D5DB",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1904,
+    "offending": "#030712",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"font-bold text-sm\" style={{ color: '#030712' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1906,
+    "offending": "#374151",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-normal\" style={{ color: '#374151' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1910,
+    "offending": "#4B5563",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"text-xs font-medium\" style={{ color: '#4B5563' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1916,
+    "offending": "#1F2937",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<ul className=\"list-disc pl-5 space-y-1\" style={{ color: '#1F2937' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1934,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1934,
+    "offending": "#D1D5DB",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1943,
+    "offending": "#030712",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"font-bold text-sm\" style={{ color: '#030712' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1946,
+    "offending": "#4B5563",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<span className=\"font-normal text-xs\" style={{ color: '#4B5563' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1952,
+    "offending": "#4B5563",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"text-xs font-mono\" style={{ color: '#4B5563' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1957,
+    "offending": "#1F2937",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<ul className=\"list-disc pl-5 space-y-0.5\" style={{ color: '#1F2937' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1975,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1975,
+    "offending": "#D1D5DB",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1987,
+    "offending": "#030712",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"font-bold text-xs sm:text-sm\" style={{ color: '#030712' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1990,
+    "offending": "#374151",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"text-xs\" style={{ color: '#374151' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 1994,
+    "offending": "#4B5563",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "<div className=\"text-xs\" style={{ color: '#4B5563' }}>"
+  },
+  {
+    "file": "src/app/tools/resume-builder/page.tsx",
+    "line": 2008,
+    "offending": "#111827",
+    "reason": "Raw hex color bypasses semantic design tokens",
+    "replacement": "var(--token)",
+    "sample": "style={{ color: '#111827', borderColor: '#D1D5DB' }}"
   }
 ]

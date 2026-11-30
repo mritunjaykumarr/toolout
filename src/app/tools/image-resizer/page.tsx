@@ -62,7 +62,6 @@ export default function ImageResizerPage() {
   >("image/webp");
 
   // Output Result State
-  const [processedBlob, setProcessedBlob] = useState<Blob | null>(null);
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
   const [processedKey, setProcessedKey] = useState("");
   const outputIsCurrent =
@@ -85,8 +84,9 @@ export default function ImageResizerPage() {
       trackToolEvent("tool_opened", "image-resizer");
       opened.current = true;
     }
+    const genRef = generation;
     return () => {
-      generation.current++;
+      genRef.current++;
       if (inputUrl.current) URL.revokeObjectURL(inputUrl.current);
       if (outputUrl.current) URL.revokeObjectURL(outputUrl.current);
     };
@@ -103,7 +103,6 @@ export default function ImageResizerPage() {
     setFile(null);
     setPreviewUrl(null);
     setProcessedUrl(null);
-    setProcessedBlob(null);
     setProcessedSize(0);
     setOriginalSize(0);
     setProcessing(false);
@@ -215,7 +214,6 @@ export default function ImageResizerPage() {
     if (dimensionError) {
       setError(dimensionError);
       setProcessedUrl(null);
-      setProcessedBlob(null);
       setProcessing(false);
       return;
     }
@@ -250,7 +248,6 @@ export default function ImageResizerPage() {
           if (!blob || blob.type !== fmt) {
             setError("Failed to compress image. Try smaller dimensions.");
             setProcessedUrl(null);
-            setProcessedBlob(null);
             trackToolEvent("tool_processing_failed", "image-resizer");
             setProcessing(false);
             return;
@@ -263,7 +260,6 @@ export default function ImageResizerPage() {
             completed.current = true;
           }
           setProcessedKey(`${w}:${h}:${q}:${fmt}`);
-          setProcessedBlob(blob);
           setProcessedUrl(newUrl);
           setProcessedSize(blob.size);
           setProcessing(false);
@@ -273,7 +269,6 @@ export default function ImageResizerPage() {
       );
     } catch {
       setProcessedUrl(null);
-      setProcessedBlob(null);
       trackToolEvent("tool_processing_failed", "image-resizer");
       setError("Failed to process image. Try smaller dimensions or another file.");
       setProcessing(false);

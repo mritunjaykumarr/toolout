@@ -73,9 +73,6 @@ export const metadata: Metadata = {
   creator: "ToolOut",
   publisher: "ToolOut",
   metadataBase: new URL("https://www.toolout.online"),
-  alternates: {
-    canonical: "https://www.toolout.online",
-  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

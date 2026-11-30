@@ -178,7 +178,16 @@ const questions = [
 function DirectoryQuerySync({ onChange }: { onChange: (query: string, category: string) => void }) {
   const params = useSearchParams();
   useEffect(() => {
-    onChange(params.get("q") || "", params.get("category") || "all");
+    const syncFromLocation = () => {
+      const hashSaved = window.location.hash === "#saved-tools";
+      onChange(params.get("q") || "", hashSaved ? "saved" : params.get("category") || "all");
+      if (hashSaved) {
+        document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    syncFromLocation();
+    window.addEventListener("hashchange", syncFromLocation);
+    return () => window.removeEventListener("hashchange", syncFromLocation);
   }, [params, onChange]);
   return null;
 }

@@ -50,6 +50,8 @@ const PAGES = [
   { name: 'upi-qr', route: '/tools/upi-qr-generator' },
   { name: 'tools', route: '/tools' },
   { name: 'home', route: '/' },
+  { name: 'code-playground', route: '/tools/code-playground' },
+  { name: 'whois-checker', route: '/tools/whois-checker' },
 ];
 
 const CHROME_EXECUTABLE = fs.existsSync('C:/Users/mritu/AppData/Local/ms-playwright/chromium-1228/chrome-win64/chrome.exe')
@@ -122,6 +124,13 @@ async function run() {
 
         await context.addInitScript((t) => {
           window.localStorage.setItem('toolout-theme', t);
+          window.localStorage.setItem(
+            'toolout-toolbox',
+            JSON.stringify({
+              saved: ['upi-qr-generator'],
+              recent: ['pdf-suite', 'pdf-editor', 'ats-checker'],
+            })
+          );
         }, theme);
 
         for (const pg of PAGES) {
@@ -247,6 +256,21 @@ async function run() {
                 if (seenIds.has(id)) duplicateIds.push(id);
                 seenIds.add(id);
 
+                const cardEl = art.closest('.editorial-tool-card');
+                if (cardEl) {
+                  const cr = cardEl.getBoundingClientRect();
+                  if (cr.right > innerW + 0.5 || cr.left < -0.5) {
+                    badSvgBounds.push(`${id}: card clipped [${cr.left.toFixed(1)}, ${cr.right.toFixed(1)}] vs innerW=${innerW}`);
+                  }
+                  const ctaEl = cardEl.querySelector('.editorial-card-cta');
+                  if (ctaEl) {
+                    const ctr = ctaEl.getBoundingClientRect();
+                    if (ctr.right > cr.right + 0.5 || ctr.right > innerW + 0.5) {
+                      badSvgBounds.push(`${id}: Open tool CTA clipped right=${ctr.right.toFixed(1)}`);
+                    }
+                  }
+                }
+
                 const ar = art.getBoundingClientRect();
                 if (ar.width > 0 && ar.height > 0) {
                   const actualAspect = ar.width / ar.height;
@@ -305,6 +329,40 @@ async function run() {
                 uniqueIds: seenIds.size,
                 cols: actualCols,
               };
+            }
+
+            // Code Playground checks
+            if (pageName === 'code-playground') {
+              const iframe = document.querySelector('iframe[title="Live preview sandbox"]');
+              if (!iframe) {
+                result.issues.push('Missing live preview sandbox iframe');
+              } else {
+                const sb = iframe.getAttribute('sandbox') || '';
+                if (!sb.includes('allow-scripts') || sb.includes('allow-same-origin')) {
+                  result.issues.push(`Invalid iframe sandbox attribute: "${sb}"`);
+                }
+              }
+              const h1s = document.querySelectorAll('h1').length;
+              if (h1s !== 1) result.issues.push(`Expected 1 h1 on code-playground, found ${h1s}`);
+            }
+
+            // WHOIS Checker checks
+            if (pageName === 'whois-checker') {
+              const text = document.body.innerText || '';
+              if (/runs in your browser|100%\s*client-side/i.test(text)) {
+                result.issues.push('WHOIS checker falsely claims browser-only processing');
+              }
+              const inputEl = document.querySelector('#whois-domain-input');
+              if (!inputEl) {
+                result.issues.push('Missing #whois-domain-input');
+              } else {
+                const ir = inputEl.getBoundingClientRect();
+                if (ir.right > innerW + 0.5) {
+                  result.issues.push(`WHOIS search input overflows viewport: ${ir.right} > ${innerW}`);
+                }
+              }
+              const h1s = document.querySelectorAll('h1').length;
+              if (h1s !== 1) result.issues.push(`Expected 1 h1 on whois-checker, found ${h1s}`);
             }
 
             return result;
