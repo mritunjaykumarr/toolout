@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import type { AuthProviderType } from "./AuthProviderIcon";
 
@@ -296,19 +296,22 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   const avatarUrl = extractAvatarUrl(user, authProvider);
   const username = extractUsername(user, authProvider);
 
+  const contextValue = useMemo(
+    () => ({
+      user,
+      username,
+      avatarUrl,
+      authProvider,
+      setActiveProvider,
+      loading,
+      signOut,
+      refreshUser,
+    }),
+    [user, username, avatarUrl, authProvider, setActiveProvider, loading, signOut, refreshUser]
+  );
+
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        username,
-        avatarUrl,
-        authProvider,
-        setActiveProvider,
-        loading,
-        signOut,
-        refreshUser,
-      }}
-    >
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );

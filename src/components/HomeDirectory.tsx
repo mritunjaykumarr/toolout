@@ -194,10 +194,17 @@ export default function HomeDirectory() {
 
   // Read URL query/hash on mount and on navigation without triggering Next.js Suspense bailout
   useEffect(() => {
+    let isFirst = true;
     const syncFromLocation = () => {
       const sp = new URLSearchParams(window.location.search);
+      const qVal = sp.get("q") || "";
       const hashSaved = window.location.hash === "#saved-tools";
-      syncQuery(sp.get("q") || "", hashSaved ? "saved" : sp.get("category") || "all");
+      const catVal = hashSaved ? "saved" : sp.get("category") || "all";
+      if (isFirst) {
+        isFirst = false;
+        if (!qVal && catVal === "all") return;
+      }
+      syncQuery(qVal, catVal);
       if (hashSaved) {
         document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -407,7 +414,7 @@ export default function HomeDirectory() {
               <div className="toolbox-card-header">
                 <div className="toolbox-card-title-wrap">
                   <span className="toolbox-ink-dot" />
-                  <h3 className="toolbox-card-title">The toolbox</h3>
+                  <h2 className="toolbox-card-title">The toolbox</h2>
                 </div>
                 <span className="toolbox-counter">01 — {TOOLS.length}</span>
               </div>
@@ -449,7 +456,7 @@ export default function HomeDirectory() {
                         <Icon size={20} strokeWidth={1.7} />
                       </div>
                       <div className="ledger-info">
-                        <h4 className="ledger-title">{tool.title}</h4>
+                        <h3 className="ledger-title">{tool.title}</h3>
                         <p className="ledger-desc">{tool.desc}</p>
                       </div>
                       <span className="ledger-arrow" aria-hidden="true">

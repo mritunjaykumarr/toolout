@@ -684,8 +684,9 @@ export default function ExamPhotoResizerPage() {
 
             {/* Target Size Controls */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <FieldGroup label="Min File Size (KB)" helperText="Minimum accepted portal size">
+              <FieldGroup label="Min File Size (KB)" htmlFor="exam-min-kb" helperText="Minimum accepted portal size">
                 <Input
+                  id="exam-min-kb"
                   type="number"
                   min="1"
                   max="500"
@@ -700,8 +701,9 @@ export default function ExamPhotoResizerPage() {
                 />
               </FieldGroup>
 
-              <FieldGroup label="Max File Size (KB)" helperText="Maximum allowed file size">
+              <FieldGroup label="Max File Size (KB)" htmlFor="exam-max-kb" helperText="Maximum allowed file size">
                 <Input
+                  id="exam-max-kb"
                   type="number"
                   min="5"
                   max="1000"
@@ -719,8 +721,9 @@ export default function ExamPhotoResizerPage() {
 
             {/* Dimensions */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <FieldGroup label="Width (Pixels)">
+              <FieldGroup label="Width (Pixels)" htmlFor="exam-width">
                 <Input
+                  id="exam-width"
                   type="number"
                   value={targetWidth}
                   onChange={(e) => setTargetWidth(Number(e.target.value))}
@@ -733,8 +736,9 @@ export default function ExamPhotoResizerPage() {
                 />
               </FieldGroup>
 
-              <FieldGroup label="Height (Pixels)">
+              <FieldGroup label="Height (Pixels)" htmlFor="exam-height">
                 <Input
+                  id="exam-height"
                   type="number"
                   value={targetHeight}
                   onChange={(e) => setTargetHeight(Number(e.target.value))}
@@ -768,8 +772,9 @@ export default function ExamPhotoResizerPage() {
 
                 {enableNameDate && (
                   <div className="space-y-3 pt-2 border-t border-[var(--border-soft)]">
-                    <FieldGroup label="Candidate Full Name">
+                    <FieldGroup label="Candidate Full Name" htmlFor="exam-candidate-name">
                       <Input
+                        id="exam-candidate-name"
                         type="text"
                         placeholder="e.g. RAHUL SHARMA"
                         value={candidateName}
@@ -784,8 +789,9 @@ export default function ExamPhotoResizerPage() {
                       />
                     </FieldGroup>
 
-                    <FieldGroup label="Date of Photo (DOP)">
+                    <FieldGroup label="Date of Photo (DOP)" htmlFor="exam-dop-date">
                       <Input
+                        id="exam-dop-date"
                         type="date"
                         value={dopDate}
                         onChange={(e) => setDopDate(e.target.value)}

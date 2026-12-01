@@ -23,9 +23,9 @@ export default function StepHeader({
         <span className="w-7 h-7 rounded-lg bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] font-mono font-bold text-xs flex items-center justify-center shrink-0 shadow-[1px_1px_0_var(--border)]">
           {step}
         </span>
-        <h3 className="text-sm font-bold tracking-tight text-[var(--text)] m-0">
+        <h2 className="text-sm font-bold tracking-tight text-[var(--text)] m-0">
           {title}
-        </h3>
+        </h2>
         {badge}
       </div>
       {(subtitle || action) && (

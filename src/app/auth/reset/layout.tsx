@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../../auth-dashboard.css";
 
 export const metadata: Metadata = {
   title: "Reset your password | ToolOut",

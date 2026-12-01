@@ -1,5 +1,6 @@
 "use client";
 
+import "@/app/auth-dashboard.css";
 import Link from "next/link";
 import { Heart, Timer, ChevronDown, ChevronUp, CloudDownload } from "lucide-react";
 import Sidebar from "@/components/Sidebar";

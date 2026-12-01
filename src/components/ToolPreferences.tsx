@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { useAuth } from "./AuthProvider";
 
@@ -30,10 +30,17 @@ export default function ToolPreferences({ children }: { children: React.ReactNod
   const dbTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const sync = () => startTransition(() => setPreferences(readPreferences()));
-    sync();
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
+    const sync = (isInitial = false) => {
+      const next = readPreferences();
+      if (isInitial && next.saved.length === 0 && next.recent.length === 0) {
+        return;
+      }
+      startTransition(() => setPreferences(next));
+    };
+    sync(true);
+    const onStorage = () => sync(false);
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const writeLocal = useCallback((next: Preferences) => {
@@ -95,7 +102,12 @@ export default function ToolPreferences({ children }: { children: React.ReactNod
   const toggleSaved = useCallback((id: string) => persist(current => ({ ...current, saved: current.saved.includes(id) ? current.saved.filter(item => item !== id) : [...current.saved, id] })), [persist]);
   const recordVisit = useCallback((id: string) => persist(current => ({ ...current, recent: [id, ...current.recent.filter(item => item !== id)].slice(0, 6) })), [persist]);
 
-  return <Context.Provider value={{ ...preferences, toggleSaved, recordVisit, storageNotice }}>{children}</Context.Provider>;
+  const contextValue = useMemo(
+    () => ({ ...preferences, toggleSaved, recordVisit, storageNotice }),
+    [preferences, toggleSaved, recordVisit, storageNotice]
+  );
+
+  return <Context.Provider value={contextValue}>{children}</Context.Provider>;
 }
 
 export function useToolbox() {
