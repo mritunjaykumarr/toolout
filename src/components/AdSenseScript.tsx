@@ -9,6 +9,6 @@ const SCRIPT_ID = "google-adsense";
 export default function AdSenseScript() {
   const pathname = usePathname();
   if (!ADSENSE_ENABLED || !isAdSupportedPath(pathname)) return null;
-  return <Script id={SCRIPT_ID} async crossOrigin="anonymous" strategy="afterInteractive"
+  return <Script id={SCRIPT_ID} async crossOrigin="anonymous" strategy="lazyOnload"
     src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} />;
 }

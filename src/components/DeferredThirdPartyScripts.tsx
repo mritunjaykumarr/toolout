@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { ADSENSE_CLIENT, ADSENSE_ENABLED, isAdSupportedPath } from "@/lib/site-config";
+
+const GTM_ID = "GTM-WR2JRSP7";
+
+declare global {
+  interface Window {
+    __tooloutThirdPartyLoaded?: boolean;
+    __tooloutAdSenseLoaded?: boolean;
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
+function loadScriptOnce(id: string, src: string, crossOrigin?: string) {
+  if (document.getElementById(id)) return;
+  const s = document.createElement("script");
+  s.id = id;
+  s.async = true;
+  s.src = src;
+  if (crossOrigin) s.crossOrigin = crossOrigin;
+  document.head.appendChild(s);
+}
+
+export default function DeferredThirdPartyScripts() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const injectThirdParty = () => {
+      if (!window.__tooloutThirdPartyLoaded) {
+        window.__tooloutThirdPartyLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        loadScriptOnce("google-tag-manager-js", `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
+      }
+
+      if (ADSENSE_ENABLED && isAdSupportedPath(pathname) && !window.__tooloutAdSenseLoaded) {
+        window.__tooloutAdSenseLoaded = true;
+        loadScriptOnce(
+          "google-adsense",
+          `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`,
+          "anonymous"
+        );
+      }
+    };
+
+    const onInteract = () => {
+      cleanup();
+      injectThirdParty();
+    };
+
+    const events: Array<keyof WindowEventMap> = ["pointerdown", "keydown", "touchstart", "scroll"];
+    const cleanup = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      for (const evt of events) {
+        window.removeEventListener(evt, onInteract);
+      }
+    };
+
+    for (const evt of events) {
+      window.addEventListener(evt, onInteract, { once: true, passive: true });
+    }
+
+    // Idle fallback after interactive readiness so un-scrolled sessions still activate analytics/ads
+    timer = setTimeout(() => {
+      cleanup();
+      injectThirdParty();
+    }, 6500);
+
+    return cleanup;
+  }, [pathname]);
+
+  return null;
+}

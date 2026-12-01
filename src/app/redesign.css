@@ -1226,6 +1226,8 @@
   overflow: hidden;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 290px 320px;
 }
 
 .editorial-tool-card:hover {
@@ -1389,6 +1391,8 @@
 .editorial-collections-section {
   padding: 96px 0 110px;
   border-top: 1.5px solid var(--page-ink);
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 .collections-heading-wrap {
@@ -1515,6 +1519,8 @@
 .editorial-how-it-works {
   padding: 96px 0 100px;
   border-top: 1.5px solid var(--page-ink);
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 450px;
 }
 
 .how-it-works-header {
@@ -1622,6 +1628,8 @@
 .editorial-faq-section {
   padding: 96px 0 100px;
   border-top: 1.5px solid var(--page-ink);
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 550px;
 }
 
 .faq-editorial-header {
@@ -1729,6 +1737,8 @@
 /* ========================================================================= */
 .editorial-closing-section {
   padding: 0 0 100px;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 320px;
 }
 
 .editorial-closing-card {
@@ -1796,6 +1806,8 @@ footer.editorial-footer {
   color: #F4EFE6 !important;
   border-top: 2px solid #17140F !important;
   padding: 80px 0 40px !important;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 520px;
 }
 
 .editorial-footer-cta {

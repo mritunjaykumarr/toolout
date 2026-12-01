@@ -123,7 +123,7 @@ export default function Footer() {
               <ul className="footer-col-links">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="footer-nav-link">
+                    <Link href={link.href} prefetch={false} className="footer-nav-link">
                       {link.label}
                     </Link>
                   </li>

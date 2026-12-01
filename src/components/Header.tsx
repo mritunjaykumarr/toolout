@@ -26,10 +26,13 @@ export default function Header() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    let raf = requestAnimationFrame(() => setScrolled(window.scrollY > 8));
     const update = () => setScrolled(window.scrollY > 8);
-    update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   const closeMenu = () => {
@@ -42,6 +45,7 @@ export default function Header() {
     if (!query.trim()) return;
     closeMenu();
     router.push(`/?q=${encodeURIComponent(query.trim())}#tool-directory`);
+    window.dispatchEvent(new Event("toolout-url-change"));
   };
 
   // Auth screens (login / password reset) are full-bleed and carry their own branding — no site chrome.
@@ -76,11 +80,17 @@ export default function Header() {
             const isActive =
               (link.href === "/blog" && pathname === "/blog") ||
               (link.href === "/about" && pathname === "/about") ||
-              (link.href === "/#tool-directory" && pathname === "/" && typeof window !== "undefined" && !window.location.hash);
+              (link.href === "/#tool-directory" && pathname === "/");
             return (
               <Link
                 key={link.label}
                 href={link.href}
+                prefetch={false}
+                onClick={() => {
+                  if (link.href.startsWith("/#") && pathname === "/") {
+                    requestAnimationFrame(() => window.dispatchEvent(new Event("toolout-url-change")));
+                  }
+                }}
                 className={`editorial-nav-link ${isActive ? "is-active" : ""}`}
               >
                 {link.label}
@@ -107,7 +117,7 @@ export default function Header() {
 
           {/* Log in text link / Account badge */}
           {user ? (
-            <Link className="header-auth is-account" href="/account" aria-label="Your account">
+            <Link className="header-auth is-account" href="/account" prefetch={false} aria-label="Your account">
               <div className="header-avatar-container header-avatar-container-sm">
                 <div className="header-avatar-wrap header-avatar-wrap-sm">
                   {avatarUrl ? (
@@ -127,14 +137,14 @@ export default function Header() {
               <span>{username ?? "Account"}</span>
             </Link>
           ) : (
-            <Link className="header-login-link" href="/login">
+            <Link className="header-login-link" href="/login" prefetch={false}>
               <User size={15} />
               <span>Log in</span>
             </Link>
           )}
 
           {/* Solid ink "Open toolbox ↗" button: radius 12, 44px high */}
-          <Link className="header-toolbox-btn" href="/#tool-directory">
+          <Link className="header-toolbox-btn" href="/#tool-directory" prefetch={false}>
             <span>Open toolbox</span>
             <ArrowUpRight size={15} />
           </Link>
@@ -189,17 +199,27 @@ export default function Header() {
           </form>
           <nav aria-label="Mobile navigation">
             {links.map((link) => (
-              <Link key={link.label} href={link.href} onClick={closeMenu}>
+              <Link
+                key={link.label}
+                href={link.href}
+                prefetch={false}
+                onClick={() => {
+                  closeMenu();
+                  if (link.href.startsWith("/#") && pathname === "/") {
+                    requestAnimationFrame(() => window.dispatchEvent(new Event("toolout-url-change")));
+                  }
+                }}
+              >
                 <span>{link.label}</span>
                 <ArrowUpRight size={17} />
               </Link>
             ))}
-            <Link href="/contact" onClick={closeMenu}>
+            <Link href="/contact" prefetch={false} onClick={closeMenu}>
               <span>Get in touch</span>
               <ArrowUpRight size={17} />
             </Link>
             {user ? (
-              <Link href="/account" onClick={closeMenu} className="flex items-center gap-2">
+              <Link href="/account" prefetch={false} onClick={closeMenu} className="flex items-center gap-2">
                 <div className="header-avatar-container header-avatar-container-sm">
                   <div className="header-avatar-wrap header-avatar-wrap-sm">
                     {avatarUrl ? (
@@ -220,7 +240,7 @@ export default function Header() {
                 <ArrowUpRight size={17} />
               </Link>
             ) : (
-              <Link href="/login" onClick={closeMenu}>
+              <Link href="/login" prefetch={false} onClick={closeMenu}>
                 <span>Log in</span>
                 <ArrowUpRight size={17} />
               </Link>

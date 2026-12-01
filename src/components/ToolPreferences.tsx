@@ -1,13 +1,11 @@
 "use client";
 
 import { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { LazyMotion, MotionConfig } from "framer-motion";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { useAuth } from "./AuthProvider";
 
 const STORAGE_KEY = "toolout-toolbox";
-const loadMotionFeatures = () => import("@/lib/motionFeatures").then(module => module.default);
+const loadSupabaseClient = () => import("@/lib/supabase/client").then((m) => m.getSupabaseBrowserClient());
 type Preferences = { saved: string[]; recent: string[] };
 type Toolbox = Preferences & { toggleSaved: (id: string) => void; recordVisit: (id: string) => void; storageNotice: string };
 const Context = createContext<Toolbox | null>(null);
@@ -50,10 +48,12 @@ export default function ToolPreferences({ children }: { children: React.ReactNod
     if (!userId) return;
     if (dbTimer.current) clearTimeout(dbTimer.current);
     dbTimer.current = setTimeout(() => {
-      void getSupabaseBrowserClient()
-        .from("user_preferences")
-        .upsert({ user_id: userId, saved: next.saved, recent: next.recent, updated_at: new Date().toISOString() })
-        .then(({ error }: { error: PostgrestError | null }) => { if (error) console.warn("Toolbox sync failed:", error.message); });
+      void loadSupabaseClient().then((supabase) =>
+        supabase
+          .from("user_preferences")
+          .upsert({ user_id: userId, saved: next.saved, recent: next.recent, updated_at: new Date().toISOString() })
+          .then(({ error }: { error: PostgrestError | null }) => { if (error) console.warn("Toolbox sync failed:", error.message); })
+      );
     }, 600);
   }, []);
 
@@ -74,7 +74,7 @@ export default function ToolPreferences({ children }: { children: React.ReactNod
 
     let active = true;
     void (async () => {
-      const supabase = getSupabaseBrowserClient();
+      const supabase = await loadSupabaseClient();
       const local = readPreferences();
       const { data } = await supabase.from("user_preferences").select("saved, recent").eq("user_id", user.id).maybeSingle();
       if (!active) return;
@@ -95,7 +95,7 @@ export default function ToolPreferences({ children }: { children: React.ReactNod
   const toggleSaved = useCallback((id: string) => persist(current => ({ ...current, saved: current.saved.includes(id) ? current.saved.filter(item => item !== id) : [...current.saved, id] })), [persist]);
   const recordVisit = useCallback((id: string) => persist(current => ({ ...current, recent: [id, ...current.recent.filter(item => item !== id)].slice(0, 6) })), [persist]);
 
-  return <Context.Provider value={{ ...preferences, toggleSaved, recordVisit, storageNotice }}><LazyMotion features={loadMotionFeatures}><MotionConfig reducedMotion="user">{children}</MotionConfig></LazyMotion></Context.Provider>;
+  return <Context.Provider value={{ ...preferences, toggleSaved, recordVisit, storageNotice }}>{children}</Context.Provider>;
 }
 
 export function useToolbox() {

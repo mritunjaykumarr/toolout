@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useCallback, Suspense, startTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback, startTransition } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,9 +14,7 @@ import {
   ShieldCheck,
   Sparkles,
   X,
-  type LucideIcon,
 } from "lucide-react";
-import { m, useReducedMotion } from "framer-motion";
 import { TOOLS, CATEGORIES } from "@/lib/tools";
 import ToolCard from "./ToolCard";
 import { useToolbox } from "./ToolPreferences";
@@ -175,23 +172,6 @@ const questions = [
   },
 ];
 
-function DirectoryQuerySync({ onChange }: { onChange: (query: string, category: string) => void }) {
-  const params = useSearchParams();
-  useEffect(() => {
-    const syncFromLocation = () => {
-      const hashSaved = window.location.hash === "#saved-tools";
-      onChange(params.get("q") || "", hashSaved ? "saved" : params.get("category") || "all");
-      if (hashSaved) {
-        document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
-    syncFromLocation();
-    window.addEventListener("hashchange", syncFromLocation);
-    return () => window.removeEventListener("hashchange", syncFromLocation);
-  }, [params, onChange]);
-  return null;
-}
-
 export default function HomeDirectory() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -200,7 +180,6 @@ export default function HomeDirectory() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const { saved, recent, storageNotice } = useToolbox();
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const reduced = useReducedMotion();
 
   const syncQuery = useCallback((nextQuery: string, requested: string) => {
     startTransition(() => {
@@ -212,6 +191,27 @@ export default function HomeDirectory() {
       );
     });
   }, []);
+
+  // Read URL query/hash on mount and on navigation without triggering Next.js Suspense bailout
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const hashSaved = window.location.hash === "#saved-tools";
+      syncQuery(sp.get("q") || "", hashSaved ? "saved" : sp.get("category") || "all");
+      if (hashSaved) {
+        document.getElementById("tool-directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    syncFromLocation();
+    window.addEventListener("popstate", syncFromLocation);
+    window.addEventListener("hashchange", syncFromLocation);
+    window.addEventListener("toolout-url-change", syncFromLocation);
+    return () => {
+      window.removeEventListener("popstate", syncFromLocation);
+      window.removeEventListener("hashchange", syncFromLocation);
+      window.removeEventListener("toolout-url-change", syncFromLocation);
+    };
+  }, [syncQuery]);
 
   // Keyboard shortcut Ctrl+K
   useEffect(() => {
@@ -260,9 +260,12 @@ export default function HomeDirectory() {
     if (query) url.searchParams.set("q", query);
     else url.searchParams.delete("q");
     window.history.replaceState(null, "", `${url.pathname}${url.search}#tool-directory`);
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("tool-directory")?.scrollIntoView({
       block: "start",
-      behavior: reduced ? "instant" : "smooth",
+      behavior: reducedMotion ? "instant" : "smooth",
     });
   };
 
@@ -275,9 +278,6 @@ export default function HomeDirectory() {
 
   return (
     <div className="editorial-landing">
-      <Suspense fallback={null}>
-        <DirectoryQuerySync onChange={syncQuery} />
-      </Suspense>
 
       {/* ========================================================================= */}
       {/* 2. HERO SECTION (Warm Editorial 2-column layout)                          */}
@@ -325,7 +325,7 @@ export default function HomeDirectory() {
               <div className="hero-popular-links">
                 {popularQuickLinks.map((item, idx) => (
                   <span key={item.path} className="hero-popular-item">
-                    <Link href={item.path} className="hero-popular-link">
+                    <Link href={item.path} prefetch={false} className="hero-popular-link">
                       {item.label}
                     </Link>
                     {idx < popularQuickLinks.length - 1 && <span className="hero-popular-sep">·</span>}
@@ -355,7 +355,7 @@ export default function HomeDirectory() {
               <span className="hero-signin-tag">NEW</span>
               <span className="hero-signin-label">— Now sign in with</span>
               <div className="hero-brand-icons" aria-label="Available sign in providers">
-                <Link href="/login" className="hero-brand-icon" title="Google">
+                <Link href="/login" prefetch={false} className="hero-brand-icon" title="Google">
                   <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                     <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
@@ -364,27 +364,27 @@ export default function HomeDirectory() {
                   </svg>
                   <span>Google</span>
                 </Link>
-                <Link href="/login" className="hero-brand-icon" title="GitHub">
+                <Link href="/login" prefetch={false} className="hero-brand-icon" title="GitHub">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                   </svg>
                   <span>GitHub</span>
                 </Link>
-                <Link href="/login" className="hero-brand-icon" title="LinkedIn">
+                <Link href="/login" prefetch={false} className="hero-brand-icon" title="LinkedIn">
                   <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#0A66C2" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14z" />
                     <path fill="#FFF" d="M8.5 19H6.1V10.9h2.4V19zM7.3 9.8c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4zm10.7 9.2h-2.4v-4c0-1-.4-1.6-1.3-1.6-.7 0-1.1.5-1.3 1-.1.2-.1.5-.1.8v3.8h-2.4s.03-7.3 0-8.1h2.4v1.1c.3-.5 1-1.2 2.3-1.2 1.7 0 3 1.1 3 3.5V19z" />
                   </svg>
                   <span>LinkedIn</span>
                 </Link>
-                <Link href="/login" className="hero-brand-icon" title="Facebook">
+                <Link href="/login" prefetch={false} className="hero-brand-icon" title="Facebook">
                   <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                     <path fill="#FFF" d="M16.671 15.463l.532-3.47h-3.328V9.743c0-.949.465-1.874 1.956-1.874h1.533V4.916s-1.374-.235-2.686-.235c-2.741 0-4.533 1.662-4.533 4.669v2.663H7.078v3.47h3.067v8.385c.613.097 1.24.148 1.878.148.638 0 1.265-.051 1.878-.148v-8.385h2.77z" />
                   </svg>
                   <span>Facebook</span>
                 </Link>
-                <Link href="/login" className="hero-brand-icon" title="X">
+                <Link href="/login" prefetch={false} className="hero-brand-icon" title="X">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
@@ -437,6 +437,7 @@ export default function HomeDirectory() {
                     <Link
                       key={tool.id}
                       href={tool.path}
+                      prefetch={false}
                       className="toolbox-ledger-row"
                     >
                       <span className="ledger-num">0{idx + 1}</span>
@@ -566,7 +567,7 @@ export default function HomeDirectory() {
                 <h4>Your personal kit</h4>
               </div>
               <p>Bookmark any utility with the ribbon icon. It stays saved on your device without an account.</p>
-              <Link href="/contact" className="sidebar-suggest-link">
+              <Link href="/contact" prefetch={false} className="sidebar-suggest-link">
                 <span>Request a tool</span>
                 <ArrowUpRight size={13} />
               </Link>
@@ -585,7 +586,7 @@ export default function HomeDirectory() {
                     .filter((t): t is (typeof TOOLS)[number] => Boolean(t))
                     .slice(0, 3)
                     .map((tool) => (
-                      <Link key={tool.id} href={tool.path} className="recent-tool-pill">
+                      <Link key={tool.id} href={tool.path} prefetch={false} className="recent-tool-pill">
                         <span>{tool.title}</span>
                         <ArrowUpRight size={12} />
                       </Link>
@@ -658,7 +659,7 @@ export default function HomeDirectory() {
 
                 <div className="collection-tools-list">
                   {col.tools.map((item, idx) => (
-                    <Link key={item.id} href={item.path} className="collection-tool-row">
+                    <Link key={item.id} href={item.path} prefetch={false} className="collection-tool-row">
                       <span className="collection-tool-idx">0{idx + 1}</span>
                       <span className="collection-tool-name">{item.label}</span>
                       <ArrowUpRight size={15} strokeWidth={1.8} className="collection-tool-arr" />
@@ -767,7 +768,7 @@ export default function HomeDirectory() {
         {/* Closing Contact Note */}
         <div className="faq-editorial-footer-note">
           <span>Need a hand with something else?</span>
-          <Link href="/contact" className="faq-contact-link">
+          <Link href="/contact" prefetch={false} className="faq-contact-link">
             <span>Contact our team</span>
             <ArrowUpRight size={14} />
           </Link>

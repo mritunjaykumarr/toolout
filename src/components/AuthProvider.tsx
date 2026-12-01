@@ -2,8 +2,27 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
-import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { AuthProviderType } from "./AuthProviderIcon";
+
+const loadSupabaseClient = () => import("@/lib/supabase/client").then((m) => m.getSupabaseBrowserClient());
+
+function hasSupabaseSessionHint(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (document.cookie && /(?:^|;\s*)sb-[^=]+=/.test(document.cookie)) {
+      return true;
+    }
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
+        return true;
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return false;
+}
 
 type AuthState = {
   user: User | null;
@@ -209,27 +228,38 @@ function extractUsername(user: User | null, activeProvider?: AuthProviderType): 
 }
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
-  const supabase = getSupabaseBrowserClient();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeProviderOverride, setActiveProviderOverride] = useState<AuthProviderType | null>(null);
 
   useEffect(() => {
+    if (!hasSupabaseSessionHint()) {
+      setLoading(false);
+      return;
+    }
+
     let active = true;
-    supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
+    let unsubscribe: (() => void) | undefined;
+
+    void loadSupabaseClient().then((supabase) => {
       if (!active) return;
-      setUser(data.session?.user ?? null);
-      setLoading(false);
+      supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
+        if (!active) return;
+        setUser(data.session?.user ?? null);
+        setLoading(false);
+      });
+      const { data: sub } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
+        setUser(session?.user ?? null);
+        setLoading(false);
+      });
+      unsubscribe = () => sub.subscription.unsubscribe();
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
+
     return () => {
       active = false;
-      sub.subscription.unsubscribe();
+      unsubscribe?.();
     };
-  }, [supabase]);
+  }, []);
 
   const setActiveProvider = useCallback((provider: AuthProviderType) => {
     setActiveProviderOverride(provider);
@@ -249,16 +279,18 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         document.cookie = "toolout_active_auth_provider=; path=/; max-age=0; SameSite=Lax";
       } catch {}
     }
+    const supabase = await loadSupabaseClient();
     await supabase.auth.signOut();
     setUser(null);
-  }, [supabase]);
+  }, []);
 
   const refreshUser = useCallback(async () => {
+    const supabase = await loadSupabaseClient();
     const { data } = await supabase.auth.getUser();
     if (data.user) {
       setUser(data.user);
     }
-  }, [supabase]);
+  }, []);
 
   const authProvider = activeProviderOverride || detectAuthProvider(user);
   const avatarUrl = extractAvatarUrl(user, authProvider);
