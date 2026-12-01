@@ -1226,8 +1226,6 @@
   overflow: hidden;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   position: relative;
-  content-visibility: auto;
-  contain-intrinsic-size: 290px 320px;
 }
 
 .editorial-tool-card:hover {

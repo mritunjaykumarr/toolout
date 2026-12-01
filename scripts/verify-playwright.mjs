@@ -404,7 +404,7 @@ async function run() {
             if (await page.getByRole('alertdialog').isVisible()) {
               await page.getByRole('button', { name: 'Replace code' }).click();
             }
-            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
             await page.waitForTimeout(100);
           }
 
@@ -416,7 +416,7 @@ async function run() {
             const dirOutPath = path.join(SCREENSHOT_DIR, dirFilename);
             await page.screenshot({ path: dirOutPath, fullPage: false });
             fs.copyFileSync(dirOutPath, path.join(ROOT_SCREENSHOT_DIR, dirFilename));
-            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
             await page.waitForTimeout(80);
           }
 
