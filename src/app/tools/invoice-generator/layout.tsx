@@ -38,7 +38,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/tools" },
         { "@type": "ListItem", "position": 3, "name": "Invoice Generator", "item": "https://www.toolout.online/tools/invoice-generator" }
       ]
     }

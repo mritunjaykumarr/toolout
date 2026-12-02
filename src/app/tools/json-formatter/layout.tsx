@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...pageMetadata(
     "/tools/json-formatter",
-    "Free JSON Formatter & Validator — Beautify & Minify JSON | ToolOut",
-    "Format, validate, beautify, and minify JSON online in real-time. Interactive collapsible tree view, syntax error diagnostics, and 1-click clipboard export. 100% private in-browser."
+    "Free JSON Formatter & Validator — Beautify & Minify | ToolOut",
+    "Format, validate, beautify, and minify JSON with an interactive tree view and syntax error diagnostics locally in your browser."
   ),
   keywords: [
     "json formatter",
@@ -43,7 +43,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.toolout.online" },
-        { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.toolout.online/tools" },
         {
           "@type": "ListItem",
           position: 3,

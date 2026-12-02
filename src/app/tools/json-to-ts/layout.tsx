@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...pageMetadata(
     "/tools/json-to-ts",
-    "Free JSON to TypeScript Converter — Strict Type Generator | ToolOut",
-    "Instantly transform nested JSON payloads into strictly-typed TypeScript interfaces. Supports deep objects, array union types, and nullable values with 1-click clipboard export."
+    "Free JSON to TypeScript Converter — Type Generator | ToolOut",
+    "Convert nested JSON payloads into clean, strictly-typed TypeScript interfaces supporting unions and nullable fields with 1-click copy."
   ),
   keywords: [
     "json to typescript",
@@ -40,7 +40,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/tools" },
         { "@type": "ListItem", "position": 3, "name": "JSON to TypeScript", "item": "https://www.toolout.online/tools/json-to-ts" },
       ],
     },

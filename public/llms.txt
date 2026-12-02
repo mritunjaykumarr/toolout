@@ -1,0 +1,71 @@
+# ToolOut
+
+> Free, privacy-first suite of 33 everyday web tools for Indian students, job seekers, small businesses, and developers — covering document compression, government exam photo resizing, PDF workflows, resumes, UPI QR payments, and developer utilities.
+
+Canonical URL: https://www.toolout.online
+Sitemap: https://www.toolout.online/sitemap.xml
+All Tools Directory: https://www.toolout.online/tools
+Editorial Guides: https://www.toolout.online/blog
+
+## Architecture & Privacy Summary
+
+- Most media, PDF, image, text, and developer tools execute 100% locally in the visitor's browser using HTML5 Canvas, Web Crypto API, Web Audio API, pdf-lib, PDF.js, and client-side ONNX/WebGPU models with zero file uploads.
+- Tools that explicitly rely on online services clearly disclose server processing:
+  - `/tools/domain-checker` queries live authoritative IANA RDAP and DNS resolvers.
+  - `/tools/ats-checker` and `/tools/resume-builder` optionally send extracted resume text when requesting server-assisted AI review.
+  - `/tools/ai-humanizer` processes writing checks via the ToolOut API endpoint.
+  - `/tools/quiz-maker` stores teacher-published quizzes and scores in Supabase.
+  - `/tools/link-shortener` saves custom `/s/` aliases in Supabase.
+  - `/tools/bulk-mailer` integrates with user-authorized Gmail OAuth tokens.
+
+## High-Demand Indian & Document Utilities
+
+- [Govt Exam Photo & Signature Resizer](https://www.toolout.online/tools/exam-photo-resizer): Resize candidate photos (20–50 KB) and signatures (10–20 KB) for SSC, UPSC, IBPS, Railway RRB, NEET, and State Police portals with optional Candidate Name & Date of Photo (DOP) stamp.
+- [Document to 100KB / 200KB PDF](https://www.toolout.online/tools/doc-to-pdf): Merge and compress Aadhaar front/back cards, marksheets, and certificates into a single legible A4 PDF under 100 KB, 200 KB, or 500 KB locally in the browser.
+- [Passport Photo Grid Sheet](https://www.toolout.online/tools/passport-photo-maker): Crop photos to 35x45 mm or 2x2 inch and export printable 4x6 (8 photos) or A4 (16 photos) sheets with cutting guides.
+- [Govt Job Age Calculator](https://www.toolout.online/tools/age-calculator): Calculate exact calendar age in years, months, and days on notification cut-off dates with General/EWS, OBC (+3y), SC/ST (+5y), and PwD (+10y) eligibility checks.
+- [Matrimonial & Job Biodata Maker](https://www.toolout.online/tools/biodata-maker): Build formatted 1-page A4 marriage and job biodata PDFs with photo upload in the browser.
+- [Dynamic UPI QR Code Generator](https://www.toolout.online/tools/upi-qr-generator): Generate NPCI-compliant `upi://pay` QR codes with locked rupee amounts, 1024px PNG/vector SVG export, and printable A4 counter standees.
+
+## PDF & Image Tools
+
+- [HD Background Remover](https://www.toolout.online/tools/hd-background-remover): Client-side AI background removal (ISNet ONNX via WebGPU/WASM) with manual Erase/Restore touch-up brush and PNG/WebP/JPG export.
+- [Image Compressor & Resizer](https://www.toolout.online/tools/image-resizer): Resize pixels and adjust WebP/JPG/PNG compression locally.
+- [Universal File Converter](https://www.toolout.online/tools/file-converter): Browser-based JPG/PNG/WebP image conversion, 16-bit PCM WAV audio extraction, and CSV/JSON transformations.
+- [PDF Suite](https://www.toolout.online/tools/pdf-suite): Merge, split, compress, watermark, and convert PDFs cleanly in the browser.
+- [PDF Compressor](https://www.toolout.online/tools/pdf-compressor): Smart Stream and Extreme client-side PDF size reduction.
+- [Word to PDF Converter](https://www.toolout.online/tools/word-to-pdf): Convert `.docx` documents into formatted A4 PDFs locally.
+- [PDF to Word Converter](https://www.toolout.online/tools/pdf-to-word): Extract text from PDF files into editable `.docx` files locally.
+- [PDF Editor](https://www.toolout.online/tools/pdf-editor): Add text annotations, signatures, whiteout/overlays, and shapes directly in the browser with no watermarks.
+
+## Career, Writing, Business & Education Tools
+
+- [AI ATS Resume Checker](https://www.toolout.online/tools/ats-checker): Extract PDF/DOCX/TXT resume text in the browser and review section coverage, XYZ impact, and optional job description alignment.
+- [ATS Resume Builder](https://www.toolout.online/tools/resume-builder): Single-column ATS-friendly resume editor with JSON backup and PDF export.
+- [Resume JD Matcher](https://www.toolout.online/tools/recruiter-matcher): Local skill gap and keyword scorecard comparing resumes against job descriptions.
+- [Word & Character Counter](https://www.toolout.online/tools/word-counter): Live word (including Unicode/Hindi scripts), character, sentence, reading time, and keyword density counter.
+- [Case Converter](https://www.toolout.online/tools/case-converter): Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case.
+- [AI Text Humanizer](https://www.toolout.online/tools/ai-humanizer): Refine drafts for clearer tone and natural readability.
+- [Invoice Generator](https://www.toolout.online/tools/invoice-generator): Itemized business invoices with taxes, discounts, and clean PDF download.
+- [QR Code Studio](https://www.toolout.online/tools/qr-code-generator): Custom color/logo QR codes for URLs, Wi-Fi, vCards, and email in PNG or SVG.
+- [MCQ Quiz Maker](https://www.toolout.online/tools/quiz-maker): Create timed multiple-choice quizzes with shareable links and automatic scoring.
+- [Bulk Mailer](https://www.toolout.online/tools/bulk-mailer): Send personalized CSV-merged email campaigns via Gmail OAuth2.
+
+## Developer, Web & Security Tools
+
+- [JSON Formatter & Validator](https://www.toolout.online/tools/json-formatter): Validate, format, minify, and explore JSON payloads with error line diagnostics.
+- [JSON to TypeScript](https://www.toolout.online/tools/json-to-ts): Generate TypeScript interfaces from JSON samples.
+- [HTML/CSS/JS Code Playground](https://www.toolout.online/tools/playground): Syntax-highlighted frontend sandbox with live preview (`sandbox="allow-scripts"`) and console log panel.
+- [Diff Checker](https://www.toolout.online/tools/diff-checker): Split and unified comparison for text and code snippets.
+- [Developer Utilities](https://www.toolout.online/tools/dev-utils): Batch UUID v4 generator, Base64 encoder/decoder, and Web Crypto SHA-256 hasher.
+- [Password Generator](https://www.toolout.online/tools/password-generator): Cryptographically random passwords and passphrases using `window.crypto.getRandomValues`.
+- [Domain WHOIS & DNS Checker](https://www.toolout.online/tools/domain-checker): Live authoritative IANA RDAP ownership lookup, EPP locks, DNSSEC status, nameservers, and A/AAAA/MX/TXT records.
+- [OpenGraph Social Card Previewer](https://www.toolout.online/tools/og-preview): Preview and generate social meta tags for X, Facebook, LinkedIn, and Discord.
+- [URL Shortener](https://www.toolout.online/tools/link-shortener): Shorten URLs with custom aliases and QR codes.
+
+## Practical Guides
+
+- [Blog & Guides Index](https://www.toolout.online/blog)
+- [About ToolOut](https://www.toolout.online/about)
+- [Privacy Policy](https://www.toolout.online/privacy)
+- [HTML Sitemap](https://www.toolout.online/sitemap)

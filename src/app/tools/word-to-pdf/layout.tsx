@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...pageMetadata(
     "/tools/word-to-pdf",
-    "Free Word to PDF Converter — Convert DOCX to Clean A4 PDF | ToolOut",
+    "Free Word to PDF Converter — DOCX to Clean A4 PDF | ToolOut",
     "Convert Microsoft Word (.docx) documents into formatted A4 PDFs directly in your browser without extra software or watermarks."
   ),
   keywords: [

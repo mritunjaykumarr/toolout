@@ -1,124 +1,166 @@
-import { pageMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import type { Metadata } from "next";
+import { ArrowRight, BookOpen, Clock, Compass } from "lucide-react";
+import { getEnrichedBlogPosts } from "@/lib/blog-posts";
+import { pageMetadata, SITE_ORIGIN } from "@/lib/seo";
+import JsonLdScript from "@/components/JsonLdScript";
 
-export const metadata: Metadata = {
-  ...pageMetadata(
-    "/blog",
-    "Guides, Tutorials & Technology Insights | ToolOut Blog",
-    "Expert technical guides and practical tutorials on PDF editing, image compression, ATS resume compliance, and private client-side developer tools."
-  ),
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Blog",
-      "@id": "https://www.toolout.online/blog#blog",
-      "name": "ToolOut Engineering & Productivity Blog",
-      "description":
-        "In-depth guides and technical tutorials on document manipulation, web image optimization, resume parsing, and developer utilities.",
-      "url": "https://www.toolout.online/blog",
-      "publisher": {
-        "@type": "Organization",
-        "name": "ToolOut",
-        "url": "https://www.toolout.online",
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Blog & Guides", "item": "https://www.toolout.online/blog" },
-      ],
-    },
-  ],
-};
+export const metadata: Metadata = pageMetadata(
+  "/blog",
+  "ToolOut Guides — Practical PDF, Exam, UPI & Dev Playbooks",
+  "Step-by-step guides for Indian exam photo resizing, 100–200 KB PDF compression, ATS resumes, UPI QR billing, and safe browser utilities."
+);
 
 export default function BlogIndexPage() {
+  const posts = getEnrichedBlogPosts();
+
+  const blogIndexJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_ORIGIN}/blog#page`,
+        url: `${SITE_ORIGIN}/blog`,
+        name: "ToolOut Guides & Practical Playbooks",
+        description:
+          "Step-by-step tutorials on Indian exam portal sizes, compact document PDFs, ATS resume formatting, UPI QR codes, and client-side developer workflows.",
+        isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+        mainEntity: { "@id": `${SITE_ORIGIN}/blog#list` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_ORIGIN}/blog#list`,
+        numberOfItems: posts.length,
+        itemListElement: posts.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${SITE_ORIGIN}/blog/${post.slug}`,
+          name: post.title,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_ORIGIN}/blog#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+          { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_ORIGIN}/blog` },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <main className="safe-container py-12 lg:py-16">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/20 bg-sky-500/10 text-xs font-semibold text-sky-400">
-              <Sparkles size={13} />
-              <span>KNOWLEDGE BASE &amp; TUTORIALS</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Practical guides for everyday work.
-            </h1>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-              Deep-dive tutorials, technical benchmarks, and step-by-step optimization strategies for documents, media, career tools, and developer utilities.
-            </p>
+      <JsonLdScript data={blogIndexJsonLd} />
+      <section className="safe-container py-10 sm:py-14 max-w-5xl mx-auto">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-2 text-xs text-text-3 mb-8"
+        >
+          <Link href="/" className="hover:text-text underline underline-offset-4">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-text">Guides</span>
+        </nav>
+
+        <header className="space-y-4 pb-8 mb-10 border-b border-border-soft">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-accent-soft text-accent border border-border-soft">
+            <BookOpen size={13} />
+            <span>Practical Guides · {posts.length} Playbooks</span>
           </div>
 
-          {/* Articles Grid */}
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {BLOG_POSTS.map((post) => (
-              <article
-                key={post.slug}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#121214] p-6 shadow-xs transition-all hover:border-sky-500/50 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 mb-3">
-                    <span className="font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider text-[11px]">
-                      {post.category}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock size={12} />
-                      {post.readTime}
-                    </span>
-                  </div>
+          <h1
+            className="text-3xl sm:text-5xl font-normal tracking-tight text-text leading-[1.12]"
+            style={{ fontFamily: "var(--font-serif)" }}
+          >
+            Practical guides for everyday workflows
+          </h1>
 
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors line-clamp-2">
-                    <Link href={`/blog/${post.slug}`}>
-                      <span className="absolute inset-0" aria-hidden="true" />
-                      {post.title}
-                    </Link>
-                  </h2>
+          <p className="text-sm sm:text-base text-text-2 max-w-2xl leading-relaxed">
+            Clear, no-fluff instructions for government exam image limits, compact A4 PDFs,
+            single-column ATS resumes, UPI standee QRs, and browser-based developer utilities.
+          </p>
 
-                  <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400 line-clamp-3 leading-relaxed">
-                    {post.description}
-                  </p>
-                </div>
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <Link
+              href="/tools"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-text-on px-4 py-2 text-xs font-semibold border border-border shadow-[var(--shadow-hard-sm)] transition-transform hover:-translate-y-0.5"
+            >
+              <Compass size={14} /> Browse All 33 Tools
+            </Link>
+            <Link
+              href="/tools/exam-photo-resizer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface text-text px-3.5 py-2 text-xs font-semibold border border-border-soft hover:border-border transition-colors"
+            >
+              Exam Photo Resizer
+            </Link>
+            <Link
+              href="/tools/doc-to-pdf"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface text-text px-3.5 py-2 text-xs font-semibold border border-border-soft hover:border-border transition-colors"
+            >
+              Doc to 200KB PDF
+            </Link>
+            <Link
+              href="/tools/upi-qr-generator"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface text-text px-3.5 py-2 text-xs font-semibold border border-border-soft hover:border-border transition-colors"
+            >
+              UPI QR Generator
+            </Link>
+          </div>
+        </header>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-                  <span className="text-slate-500 dark:text-zinc-400">By {post.author.name}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400 group-hover:translate-x-1 transition-transform">
-                    Read article <ArrowRight size={13} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {posts.map((post) => (
+            <article
+              key={post.slug}
+              className="group min-w-0 rounded-2xl border-2 border-border bg-surface p-6 flex flex-col justify-between gap-4 shadow-[var(--shadow-hard-card)] transition-transform hover:-translate-y-0.5"
+            >
+              <div className="space-y-3 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-text-3">
+                  <span className="px-2.5 py-0.5 rounded-md bg-accent-soft text-accent font-semibold border border-border-soft">
+                    {post.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock size={12} /> {post.readTime}
                   </span>
                 </div>
-              </article>
-            ))}
-          </div>
 
-          {/* Directory CTA */}
-          <div className="mt-16 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-[#161618] p-8 text-center space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Looking for a specific web utility?</h2>
-            <p className="text-sm text-slate-600 dark:text-zinc-400 max-w-xl mx-auto">
-              Explore ToolOut&apos;s full catalog of 33+ free, in-browser tools for PDFs, image compression, JSON formatting, resumes, and code diffing.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/#tool-directory"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-white px-5 py-3 text-sm font-semibold text-white dark:text-slate-900 shadow hover:opacity-90 transition-opacity"
-              >
-                <BookOpen size={16} /> Explore All Tools
-              </Link>
-            </div>
-          </div>
+                <h2 className="text-lg sm:text-xl font-bold text-text leading-snug break-words">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    prefetch={false}
+                    className="group-hover:text-accent transition-colors"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+
+                <p className="text-sm text-text-2 leading-relaxed break-words">
+                  {post.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-border-soft flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  href={post.relatedTool.href}
+                  prefetch={false}
+                  className="text-xs font-medium text-text-3 hover:text-text truncate max-w-[220px]"
+                >
+                  Tool: {post.relatedTool.name}
+                </Link>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  prefetch={false}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline underline-offset-4 shrink-0"
+                >
+                  Read guide <ArrowRight size={13} />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
-      </main>
+      </section>
     </>
   );
 }
-

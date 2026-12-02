@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  ...pageMetadata("/tools/case-converter", "Free Case Converter Online — Uppercase, Lowercase, Title Case | ToolOut", "Instantly transform text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and PascalCase. 100% free with 1-click clipboard copy."),
+  ...pageMetadata("/tools/case-converter", "Free Text Case Converter — Upper, Lower & CamelCase | ToolOut", "Transform text into UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case locally with 1-click copy."),
   keywords: [
     "case converter",
     "uppercase to lowercase",
@@ -39,7 +39,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/tools" },
         { "@type": "ListItem", "position": 3, "name": "Case Converter", "item": "https://www.toolout.online/tools/case-converter" }
       ]
     }

@@ -6,6 +6,7 @@ import { ArrowLeft, Check } from 'lucide-react';
 import Badge from './Badge';
 import { ToolFaqAccordion, FAQItem } from './ToolFaqAccordion';
 import { RelatedToolsGrid, RelatedTool } from './RelatedToolsGrid';
+import { ToolRelatedGuide } from './ToolRelatedGuide';
 
 export interface BreadcrumbItem {
   label: string;
@@ -407,7 +408,10 @@ export function ToolShell({
           />
         )}
 
-        {/* 7. Related Tools (<ToolCard variant="compact">) */}
+        {/* 7. Contextual Guide Link */}
+        <ToolRelatedGuide />
+
+        {/* 8. Related Tools (<ToolCard variant="compact">) */}
         {(relatedToolIds?.length || relatedTools?.length) ? (
           <RelatedToolsGrid toolIds={relatedToolIds} tools={relatedTools} />
         ) : null}

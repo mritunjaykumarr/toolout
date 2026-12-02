@@ -66,7 +66,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "Tools",
-          item: "https://www.toolout.online/#tool-directory",
+          item: "https://www.toolout.online/tools",
         },
         {
           "@type": "ListItem",

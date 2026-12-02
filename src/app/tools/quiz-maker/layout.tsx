@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { QUIZ_FAQS } from "./faq";
 
 export const metadata: Metadata = {
-  ...pageMetadata("/tools/quiz-maker", "Free Online Quiz Maker — Create, Share & Auto-Grade MCQ Quizzes | ToolOut", "Free online MCQ quiz maker for teachers, trainers and students. Create multiple-choice quizzes, share one link, and get automatic server-side scoring with per-question analytics. Timed tests, instant results, live responses dashboard — no credit card."),
+  ...pageMetadata("/tools/quiz-maker", "Free Online Quiz Maker — Auto-Graded MCQ Quizzes | ToolOut", "Create multiple-choice quizzes, share a link, and get automatic server-side scoring with analytics. Timed tests and live responses free on ToolOut."),
   keywords: [
     "quiz maker",
     "free quiz maker",
@@ -79,7 +79,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 2,
           name: "Tools",
-          item: "https://www.toolout.online/#tool-directory",
+          item: "https://www.toolout.online/tools",
         },
         {
           "@type": "ListItem",

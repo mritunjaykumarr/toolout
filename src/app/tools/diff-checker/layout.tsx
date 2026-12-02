@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...pageMetadata(
     "/tools/diff-checker",
-    "Free Online Diff Checker — Compare Text & Code Differences | ToolOut",
-    "Find differences between two text files, code snippets, or documents in real-time. Side-by-side split view and unified view with character and word diff highlighting. 100% private."
+    "Free Online Diff Checker — Compare Text & Code Diffs | ToolOut",
+    "Compare two text files or code snippets side-by-side in real time with line and character diff highlighting locally in your browser."
   ),
   keywords: [
     "diff checker",
@@ -42,7 +42,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/tools" },
         { "@type": "ListItem", "position": 3, "name": "Diff Checker", "item": "https://www.toolout.online/tools/diff-checker" },
       ],
     },

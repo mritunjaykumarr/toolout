@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  ...pageMetadata("/tools/qr-code-generator", "Free QR Code Generator with Logo & Colors — Vector SVG & PNG | ToolOut", "Create high-resolution custom QR codes for websites, Wi-Fi networks, text, email, phone numbers, and vCards. Customize colors, add logos, and export in PNG or SVG with zero server uploads."),
+  ...pageMetadata("/tools/qr-code-generator", "Free Custom QR Code Maker — Logo, Colors & SVG | ToolOut", "Create custom QR codes for URLs, Wi-Fi, email, and vCards with brand colors and logos. Export crisp SVG or PNG files free on ToolOut."),
   keywords: [
     "qr code generator",
     "free qr code maker",
@@ -38,7 +38,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/tools" },
         { "@type": "ListItem", "position": 3, "name": "Custom QR Code Studio", "item": "https://www.toolout.online/tools/qr-code-generator" }
       ]
     }

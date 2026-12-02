@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  ...pageMetadata("/tools/password-generator", "Free Ultra-Secure Password Generator — Strong Random Passwords | ToolOut", "Generate cryptographically secure passwords and memorable passphrases with custom length, symbols, and entropy strength meters. 100% client-side Web Crypto API with zero logging."),
+  ...pageMetadata("/tools/password-generator", "Free Secure Password Generator — Strong Passwords | ToolOut", "Generate cryptographically random passwords and memorable passphrases with custom symbols and entropy checks locally via Web Crypto API."),
   keywords: [
     "password generator",
     "strong password generator",
@@ -38,7 +38,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.toolout.online" },
-        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.toolout.online/tools" },
         { "@type": "ListItem", "position": 3, "name": "Password Generator", "item": "https://www.toolout.online/tools/password-generator" }
       ]
     }

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { LINK_FAQS } from "./faq";
 
 export const metadata: Metadata = {
-  ...pageMetadata("/tools/link-shortener", "Free URL Shortener — Create Custom Short Links with QR Codes | ToolOut", "Free URL shortener with custom aliases and QR codes. Turn long links into short toolout.online/s/ links, pick your own branded alias, and download a QR code for each one. Sign in free — no credit card."),
+  ...pageMetadata("/tools/link-shortener", "Free URL Shortener — Custom Aliases & QR Codes | ToolOut", "Turn long links into clean toolout.online/s/ short URLs, set a custom branded alias, and download a matching QR code for every link — free on ToolOut."),
   keywords: [
     "url shortener",
     "free url shortener",
@@ -63,7 +63,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.toolout.online" },
-        { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.toolout.online/#tool-directory" },
+        { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.toolout.online/tools" },
         {
           "@type": "ListItem",
           position: 3,
