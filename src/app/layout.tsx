@@ -188,6 +188,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="monetag" content="56f568afcc2d6bcdf0f827cd0422135b" />
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
