@@ -95,6 +95,12 @@ export default function InvoiceDetailPage() {
   const [newQty, setNewQty] = useState("1");
   const [newRate, setNewRate] = useState("1000");
   const [newTax, setNewTax] = useState("18");
+  const [editIssueDate, setEditIssueDate] = useState("");
+  const [editDueDate, setEditDueDate] = useState("");
+  const [editPlaceOfSupply, setEditPlaceOfSupply] = useState("");
+  const [editDiscount, setEditDiscount] = useState("0");
+  const [editNotes, setEditNotes] = useState("");
+  const [savedNote, setSavedNote] = useState<string | null>(null);
 
   const invoiceId = params?.id || "";
 
@@ -113,7 +119,15 @@ export default function InvoiceDetailPage() {
         supabase.from("activity_log").select("*").eq("invoice_id", invoiceId).order("created_at", { ascending: false }),
         supabase.from("invoice_attachments").select("*").eq("invoice_id", invoiceId).order("created_at", { ascending: false }),
       ]);
-      setInvoice((invRes.data as InvoiceDetailRow) || null);
+      const inv = (invRes.data as InvoiceDetailRow) || null;
+      setInvoice(inv);
+      if (inv) {
+        setEditIssueDate(inv.issue_date || "");
+        setEditDueDate(inv.due_date || "");
+        setEditPlaceOfSupply(inv.place_of_supply || "");
+        setEditDiscount(String(inv.discount ?? 0));
+        setEditNotes(inv.notes || "");
+      }
       setItems((itRes.data as LineItemRow[]) || []);
       setLogs((logRes.data as ActivityRow[]) || []);
       setAttachments((attRes.data as AttachmentRow[]) || []);
@@ -155,6 +169,52 @@ export default function InvoiceDetailPage() {
       else {
         setNewDesc("");
         setNewHsn("");
+        await load();
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleUpdateLineItem = async (
+    itemId: string,
+    patch: Partial<Pick<LineItemRow, "description" | "hsn_sac" | "quantity" | "rate" | "tax_rate">>
+  ) => {
+    if (!canMutateDraft) return;
+    setErr(null);
+    const { getSupabaseBrowserClient } = await import("@/lib/supabase/client");
+    const supabase = getSupabaseBrowserClient();
+    const { error } = await supabase
+      .from("invoice_items")
+      .update({ ...patch, updated_by: user?.id })
+      .eq("id", itemId);
+    if (error) setErr(error.message);
+    else await load();
+  };
+
+  const handleSaveDraftDetails = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!invoice || !canMutateDraft) return;
+    setBusy(true);
+    setErr(null);
+    setSavedNote(null);
+    try {
+      const { getSupabaseBrowserClient } = await import("@/lib/supabase/client");
+      const supabase = getSupabaseBrowserClient();
+      const { error } = await supabase
+        .from("invoices")
+        .update({
+          issue_date: editIssueDate,
+          due_date: editDueDate || null,
+          place_of_supply: editPlaceOfSupply.trim(),
+          discount: Number(editDiscount || 0),
+          notes: editNotes,
+          updated_by: user?.id,
+        })
+        .eq("id", invoice.id);
+      if (error) setErr(error.message);
+      else {
+        setSavedNote("Draft details saved.");
         await load();
       }
     } finally {
@@ -471,16 +531,99 @@ export default function InvoiceDetailPage() {
                 <tbody className="divide-y divide-border-soft">
                   {displayItems.map((it) => (
                     <tr key={it.id}>
-                      <td className="py-2.5 pr-2 font-medium text-text">{it.description}</td>
-                      <td className="py-2.5 px-2 text-text-3">{it.hsn_sac || "—"}</td>
-                      <td className="py-2.5 px-2 text-right text-text-2">{it.quantity}</td>
-                      <td className="py-2.5 px-2 text-right text-text-2">{formatMoney(it.rate, invoice.currency)}</td>
-                      <td className="py-2.5 px-2 text-right text-text-3">{it.tax_rate}%</td>
-                      <td className="py-2.5 pl-2 text-right font-semibold text-text">
+                      <td className="py-2 pr-2 font-medium text-text">
+                        {canMutateDraft ? (
+                          <input
+                            type="text"
+                            defaultValue={it.description}
+                            aria-label="Edit item description"
+                            onBlur={(e) => {
+                              const val = e.target.value.trim();
+                              if (val && val !== it.description) handleUpdateLineItem(it.id, { description: val });
+                            }}
+                            className="w-full rounded-lg border border-transparent hover:border-border-soft focus:border-border bg-transparent px-1.5 py-1 text-text"
+                          />
+                        ) : (
+                          it.description
+                        )}
+                      </td>
+                      <td className="py-2 px-1 text-text-3">
+                        {canMutateDraft ? (
+                          <input
+                            type="text"
+                            defaultValue={it.hsn_sac || ""}
+                            placeholder="—"
+                            aria-label="Edit HSN/SAC"
+                            onBlur={(e) => {
+                              const val = e.target.value.trim();
+                              if (val !== (it.hsn_sac || "")) handleUpdateLineItem(it.id, { hsn_sac: val });
+                            }}
+                            className="w-20 rounded-lg border border-transparent hover:border-border-soft focus:border-border bg-transparent px-1.5 py-1 text-text-2"
+                          />
+                        ) : (
+                          it.hsn_sac || "—"
+                        )}
+                      </td>
+                      <td className="py-2 px-1 text-right text-text-2">
+                        {canMutateDraft ? (
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            defaultValue={it.quantity}
+                            aria-label="Edit quantity"
+                            onBlur={(e) => {
+                              const val = Number(e.target.value);
+                              if (!Number.isNaN(val) && val !== it.quantity) handleUpdateLineItem(it.id, { quantity: val });
+                            }}
+                            className="w-16 text-right rounded-lg border border-transparent hover:border-border-soft focus:border-border bg-transparent px-1.5 py-1 text-text"
+                          />
+                        ) : (
+                          it.quantity
+                        )}
+                      </td>
+                      <td className="py-2 px-1 text-right text-text-2">
+                        {canMutateDraft ? (
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            defaultValue={it.rate}
+                            aria-label="Edit rate"
+                            onBlur={(e) => {
+                              const val = Number(e.target.value);
+                              if (!Number.isNaN(val) && val !== it.rate) handleUpdateLineItem(it.id, { rate: val });
+                            }}
+                            className="w-24 text-right rounded-lg border border-transparent hover:border-border-soft focus:border-border bg-transparent px-1.5 py-1 text-text"
+                          />
+                        ) : (
+                          formatMoney(it.rate, invoice.currency)
+                        )}
+                      </td>
+                      <td className="py-2 px-1 text-right text-text-3">
+                        {canMutateDraft ? (
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            max="100"
+                            defaultValue={it.tax_rate}
+                            aria-label="Edit tax rate"
+                            onBlur={(e) => {
+                              const val = Number(e.target.value);
+                              if (!Number.isNaN(val) && val !== it.tax_rate) handleUpdateLineItem(it.id, { tax_rate: val });
+                            }}
+                            className="w-16 text-right rounded-lg border border-transparent hover:border-border-soft focus:border-border bg-transparent px-1.5 py-1 text-text"
+                          />
+                        ) : (
+                          `${it.tax_rate}%`
+                        )}
+                      </td>
+                      <td className="py-2 pl-2 text-right font-semibold text-text">
                         {formatMoney(Number(it.line_total || 0) + Number(it.line_tax || 0), invoice.currency)}
                       </td>
                       {canMutateDraft && (
-                        <td className="py-2.5 text-right">
+                        <td className="py-2 text-right">
                           <button type="button" onClick={() => handleDeleteLineItem(it.id)} aria-label="Delete item" className="text-text-3 hover:text-danger">
                             <Trash2 size={13} />
                           </button>
@@ -516,12 +659,54 @@ export default function InvoiceDetailPage() {
                 <span>Tax</span>
                 <span>{formatMoney(invoice.tax_amount, invoice.currency)}</span>
               </div>
+              {Number(invoice.discount || 0) > 0 && (
+                <div className="flex justify-between w-56 text-danger">
+                  <span>Discount</span>
+                  <span>-{formatMoney(invoice.discount, invoice.currency)}</span>
+                </div>
+              )}
               <div className="flex justify-between w-56 text-base font-bold text-text pt-1 border-t border-border-soft">
                 <span>Total</span>
                 <span className="text-accent">{formatMoney(invoice.total, invoice.currency)}</span>
               </div>
             </div>
           </div>
+
+          {canMutateDraft && (
+            <form onSubmit={handleSaveDraftDetails} className="rounded-2xl border-2 border-border bg-surface p-5 shadow-[var(--shadow-hard-card)] space-y-3 text-xs">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold text-text">Dates, Discount &amp; Notes</h2>
+                {savedNote && <span className="text-success font-semibold">{savedNote}</span>}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <label className="space-y-1 text-text-2">
+                  <span>Issue Date</span>
+                  <input type="date" value={editIssueDate} onChange={(e) => setEditIssueDate(e.target.value)} className="w-full rounded-lg border border-border-soft bg-input px-2.5 py-1.5 text-text" />
+                </label>
+                <label className="space-y-1 text-text-2">
+                  <span>Due Date</span>
+                  <input type="date" value={editDueDate} onChange={(e) => setEditDueDate(e.target.value)} className="w-full rounded-lg border border-border-soft bg-input px-2.5 py-1.5 text-text" />
+                </label>
+                <label className="space-y-1 text-text-2">
+                  <span>Place of Supply</span>
+                  <input type="text" placeholder="e.g. KA" value={editPlaceOfSupply} onChange={(e) => setEditPlaceOfSupply(e.target.value)} className="w-full rounded-lg border border-border-soft bg-input px-2.5 py-1.5 text-text" />
+                </label>
+                <label className="space-y-1 text-text-2">
+                  <span>Discount ({invoice.currency})</span>
+                  <input type="number" step="0.01" min="0" value={editDiscount} onChange={(e) => setEditDiscount(e.target.value)} className="w-full rounded-lg border border-border-soft bg-input px-2.5 py-1.5 text-text" />
+                </label>
+              </div>
+              <label className="block space-y-1 text-text-2">
+                <span>Payment Instructions / Notes</span>
+                <textarea rows={2} value={editNotes} onChange={(e) => setEditNotes(e.target.value)} placeholder="Bank details, UPI ID, or payment terms..." className="w-full rounded-lg border border-border-soft bg-input px-3 py-2 text-text" />
+              </label>
+              <div className="flex justify-end">
+                <button type="submit" disabled={busy} className="rounded-xl bg-surface-2 border border-border px-4 py-2 font-semibold text-text hover:border-accent">
+                  Save Details
+                </button>
+              </div>
+            </form>
+          )}
 
           {/* Attachments */}
           <div className="rounded-2xl border-2 border-border bg-surface p-5 shadow-[var(--shadow-hard-card)] space-y-3">

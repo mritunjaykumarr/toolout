@@ -23,6 +23,7 @@ import { useOrg } from "@/components/OrgProvider";
 import {
   formatMoney,
   getDatePresetRange,
+  makeDraftInvoiceNumber,
   type DatePreset,
 } from "@/lib/invoices/totals";
 import { generateInvoicePdfBytes } from "@/lib/invoices/pdf";
@@ -143,6 +144,7 @@ function InvoicesWorkspaceInner() {
   const [showNewInvoice, setShowNewInvoice] = useState(false);
   const [draftClientName, setDraftClientName] = useState("");
   const [draftItemDesc, setDraftItemDesc] = useState("Consulting Services");
+  const [draftItemQty, setDraftItemQty] = useState("1");
   const [draftItemRate, setDraftItemRate] = useState("5000");
   const [draftItemTax, setDraftItemTax] = useState("18");
   const [err, setErr] = useState<string | null>(null);
@@ -396,6 +398,7 @@ function InvoicesWorkspaceInner() {
       .insert({
         org_id: activeOrg.id,
         client_id: clientId,
+        invoice_number: makeDraftInvoiceNumber(),
         currency: activeOrg.default_currency,
         created_by: user?.id,
         updated_by: user?.id,
@@ -412,7 +415,7 @@ function InvoicesWorkspaceInner() {
       org_id: activeOrg.id,
       invoice_id: inv.id,
       description: draftItemDesc.trim() || "Services",
-      quantity: 1,
+      quantity: Number(draftItemQty || 1),
       rate: Number(draftItemRate || 0),
       tax_rate: Number(draftItemTax || 0),
       created_by: user?.id,
@@ -1053,14 +1056,18 @@ function InvoicesWorkspaceInner() {
                 className="w-full rounded-xl border border-border-soft bg-input px-3 py-2 text-sm text-text"
               />
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               <label className="text-xs text-text-2 space-y-1">
-                <span>Amount ({activeOrg.default_currency})</span>
-                <input type="number" required value={draftItemRate} onChange={(e) => setDraftItemRate(e.target.value)} className="w-full rounded-xl border border-border-soft bg-input px-3 py-2 text-sm text-text" />
+                <span>Qty</span>
+                <input type="number" step="0.01" min="0" required value={draftItemQty} onChange={(e) => setDraftItemQty(e.target.value)} className="w-full rounded-xl border border-border-soft bg-input px-3 py-2 text-sm text-text" />
               </label>
               <label className="text-xs text-text-2 space-y-1">
-                <span>Tax % (Optional)</span>
-                <input type="number" value={draftItemTax} onChange={(e) => setDraftItemTax(e.target.value)} className="w-full rounded-xl border border-border-soft bg-input px-3 py-2 text-sm text-text" />
+                <span>Rate ({activeOrg.default_currency})</span>
+                <input type="number" step="0.01" min="0" required value={draftItemRate} onChange={(e) => setDraftItemRate(e.target.value)} className="w-full rounded-xl border border-border-soft bg-input px-3 py-2 text-sm text-text" />
+              </label>
+              <label className="text-xs text-text-2 space-y-1">
+                <span>Tax %</span>
+                <input type="number" step="0.01" min="0" value={draftItemTax} onChange={(e) => setDraftItemTax(e.target.value)} className="w-full rounded-xl border border-border-soft bg-input px-3 py-2 text-sm text-text" />
               </label>
             </div>
             <button type="submit" className="w-full rounded-xl bg-accent text-accent-text-on py-2.5 text-sm font-semibold border border-border shadow-[var(--shadow-hard-sm)]">

@@ -14,7 +14,7 @@ import {
 import { ToolShell, FieldGroup, Input, Select } from '@/components/tool-shell';
 import { useAuth } from '@/components/AuthProvider';
 import { useOrg } from '@/components/OrgProvider';
-import { computeInvoiceTotals } from '@/lib/invoices/totals';
+import { computeInvoiceTotals, makeDraftInvoiceNumber } from '@/lib/invoices/totals';
 import { generateInvoicePdfBytes, triggerPdfDownload } from '@/lib/invoices/pdf';
 
 interface InvoiceItem {
@@ -214,6 +214,7 @@ export default function InvoiceGeneratorPage() {
         .insert({
           org_id: targetOrg.id,
           client_id: clientId,
+          invoice_number: makeDraftInvoiceNumber(),
           issue_date: issueDate,
           due_date: dueDate || null,
           currency: currencyCode,

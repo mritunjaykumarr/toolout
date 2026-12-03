@@ -6,7 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Building2 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { useOrg } from "@/components/OrgProvider";
-import { formatMoney } from "@/lib/invoices/totals";
+import { formatMoney, makeDraftInvoiceNumber } from "@/lib/invoices/totals";
 
 interface ClientDetail {
   id: string;
@@ -115,6 +115,7 @@ export default function ClientDetailPage() {
         .insert({
           org_id: activeOrg.id,
           client_id: client.id,
+          invoice_number: makeDraftInvoiceNumber(),
           currency: activeOrg.default_currency,
           place_of_supply: client.state_code || "",
           created_by: user?.id,

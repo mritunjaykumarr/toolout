@@ -28,6 +28,14 @@ function round2(n: number): number {
   return Math.round((n + Number.EPSILON) * 100) / 100;
 }
 
+export function makeDraftInvoiceNumber(): string {
+  const rand =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()
+      : Math.random().toString(36).slice(2, 10).toUpperCase().padEnd(8, '0');
+  return `DRF-${rand}`;
+}
+
 /**
  * Shared server-parity invoice totals + GST breakdown calculator.
  * Mirrors `public.recompute_invoice_totals` in Migration 001.
