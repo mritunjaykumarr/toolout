@@ -196,6 +196,8 @@ export default function InvoiceGeneratorPage() {
               name: clientName.trim(),
               email: clientEmail.trim() || null,
               address: clientAddress.trim() || null,
+              created_by: user.id,
+              updated_by: user.id,
             })
             .select('id')
             .single();
@@ -217,6 +219,8 @@ export default function InvoiceGeneratorPage() {
           currency: currencyCode,
           discount: Number(discount || 0),
           notes,
+          created_by: user.id,
+          updated_by: user.id,
         })
         .select('id')
         .single();
@@ -230,6 +234,8 @@ export default function InvoiceGeneratorPage() {
         quantity: Number(it.quantity || 1),
         rate: Number(it.rate || 0),
         tax_rate: Number(taxRate || 0),
+        created_by: user.id,
+        updated_by: user.id,
       }));
       const { error: itemsErr } = await supabase.from('invoice_items').insert(itemsPayload);
       if (itemsErr) throw itemsErr;

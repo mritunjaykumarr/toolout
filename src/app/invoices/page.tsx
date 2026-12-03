@@ -347,6 +347,8 @@ function InvoicesWorkspaceInner() {
       sort: { field: sortField, dir: sortDir },
       is_shared: viewShared,
       is_pinned: viewPinned,
+      created_by: user?.id,
+      updated_by: user?.id,
     });
     if (error) setErr(error.message);
     else {
@@ -373,7 +375,12 @@ function InvoicesWorkspaceInner() {
       } else {
         const { data: newCl, error: clErr } = await supabase
           .from("clients")
-          .insert({ org_id: activeOrg.id, name: draftClientName.trim() })
+          .insert({
+            org_id: activeOrg.id,
+            name: draftClientName.trim(),
+            created_by: user?.id,
+            updated_by: user?.id,
+          })
           .select("id")
           .single();
         if (clErr) {
@@ -390,6 +397,8 @@ function InvoicesWorkspaceInner() {
         org_id: activeOrg.id,
         client_id: clientId,
         currency: activeOrg.default_currency,
+        created_by: user?.id,
+        updated_by: user?.id,
       })
       .select("id")
       .single();
@@ -406,6 +415,8 @@ function InvoicesWorkspaceInner() {
       quantity: 1,
       rate: Number(draftItemRate || 0),
       tax_rate: Number(draftItemTax || 0),
+      created_by: user?.id,
+      updated_by: user?.id,
     });
 
     router.push(`/invoices/${inv.id}`);
@@ -439,6 +450,7 @@ function InvoicesWorkspaceInner() {
         org_id: activeOrg.id,
         invoice_id: invId,
         tag_id: targetTagId,
+        created_by: user?.id,
       }));
       await supabase.from("invoice_tags").upsert(payload, { onConflict: "invoice_id,tag_id" });
       await fetchPage(null);

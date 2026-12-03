@@ -148,6 +148,8 @@ export default function InvoiceDetailPage() {
         quantity: Number(newQty || 1),
         rate: Number(newRate || 0),
         tax_rate: Number(newTax || 0),
+        created_by: user?.id,
+        updated_by: user?.id,
       });
       if (error) setErr(error.message);
       else {
@@ -222,6 +224,7 @@ export default function InvoiceDetailPage() {
           version: nextVer,
           storage_path: storagePath,
           snapshot: snap,
+          created_by: user?.id,
         });
         await supabase
           .from("invoices")
@@ -312,6 +315,7 @@ export default function InvoiceDetailPage() {
         mime_type: file.type || "application/octet-stream",
         size_bytes: file.size,
         storage_path: path,
+        created_by: user?.id,
       });
       if (dbErr) throw dbErr;
       await load();

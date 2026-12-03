@@ -109,6 +109,7 @@ export default function OrgMembersPage() {
       org_id: activeOrg.id,
       email: inviteEmail.trim(),
       role: inviteRole,
+      invited_by: user?.id,
     });
     if (error) setErr(error.message);
     else {

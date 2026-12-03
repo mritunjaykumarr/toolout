@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Building2 } from "lucide-react";
+import { useAuth } from "@/components/AuthProvider";
 import { useOrg } from "@/components/OrgProvider";
 import { formatMoney } from "@/lib/invoices/totals";
 
@@ -33,6 +34,7 @@ interface ClientInvoice {
 export default function ClientDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const { user } = useAuth();
   const { activeOrg, canEditDrafts } = useOrg();
   const [client, setClient] = useState<ClientDetail | null>(null);
   const [invoices, setInvoices] = useState<ClientInvoice[]>([]);
@@ -115,6 +117,8 @@ export default function ClientDetailPage() {
           client_id: client.id,
           currency: activeOrg.default_currency,
           place_of_supply: client.state_code || "",
+          created_by: user?.id,
+          updated_by: user?.id,
         })
         .select("id")
         .single();
