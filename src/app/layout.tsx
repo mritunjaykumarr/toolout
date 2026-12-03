@@ -190,6 +190,12 @@ export default function RootLayout({
       <head>
         <meta name="monetag" content="56f568afcc2d6bcdf0f827cd0422135b" />
         <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="319567"
+          async
+          data-cfasync="false"
+        />
+        <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
