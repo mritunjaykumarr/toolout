@@ -4,6 +4,7 @@ import "./globals.css";
 import "./redesign.css";
 import ToolPreferences from "@/components/ToolPreferences";
 import AuthProvider from "@/components/AuthProvider";
+import { OrgProvider } from "@/components/OrgProvider";
 import { ADSENSE_CLIENT } from "@/lib/site-config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -187,19 +188,8 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable} light`}
       suppressHydrationWarning
     >
-      <head>
+      <head suppressHydrationWarning>
         <meta name="monetag" content="56f568afcc2d6bcdf0f827cd0422135b" />
-        <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="319567"
-          async
-          data-cfasync="false"
-        />
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
         {/* DNS prefetches for optional deferred scripts */}
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
@@ -218,6 +208,18 @@ export default function RootLayout({
           id="toolout-global-jsonld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
+        />
+
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="319567"
+          async
+          data-cfasync="false"
+        />
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
         />
       </head>
       <body
@@ -240,13 +242,15 @@ export default function RootLayout({
 
         <ThemeProvider>
           <AuthProvider>
-            <ToolPreferences>
-              <Header />
-              <main id="main-content" className="flex-1 w-full max-w-full">
-                {children}
-              </main>
-              <Footer />
-            </ToolPreferences>
+            <OrgProvider>
+              <ToolPreferences>
+                <Header />
+                <main id="main-content" className="flex-1 w-full max-w-full">
+                  {children}
+                </main>
+                <Footer />
+              </ToolPreferences>
+            </OrgProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

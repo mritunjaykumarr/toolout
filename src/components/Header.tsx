@@ -7,9 +7,12 @@ import { ArrowUpRight, Menu, Search, X, Command, User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "./AuthProvider";
 import { ProviderBadge, PROVIDER_LABELS } from "./AuthProviderIcon";
+import OrgSwitcher from "./OrgSwitcher";
+import GlobalCommandPalette from "./GlobalCommandPalette";
 
 const links = [
   { href: "/#tool-directory", label: "All tools" },
+  { href: "/invoices", label: "Invoices" },
   { href: "/blog", label: "Blog" },
   { href: "/#collections", label: "Collections" },
   { href: "/#saved-tools", label: "Saved tools" },
@@ -59,7 +62,9 @@ export default function Header() {
   }
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+    <>
+      <GlobalCommandPalette />
+      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -78,6 +83,7 @@ export default function Header() {
         <nav className="desktop-navigation" aria-label="Main navigation">
           {links.map((link) => {
             const isActive =
+              (link.href === "/invoices" && (pathname.startsWith("/invoices") || pathname.startsWith("/clients") || pathname.startsWith("/org"))) ||
               (link.href === "/blog" && pathname === "/blog") ||
               (link.href === "/about" && pathname === "/about") ||
               (link.href === "/#tool-directory" && pathname === "/");
@@ -114,6 +120,8 @@ export default function Header() {
           </form>
 
           <ThemeToggle />
+
+          <OrgSwitcher />
 
           {/* Log in text link / Account badge */}
           {user ? (
@@ -250,5 +258,6 @@ export default function Header() {
         </div>
       </dialog>
     </header>
+    </>
   );
 }

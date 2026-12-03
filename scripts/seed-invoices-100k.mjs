@@ -1,11 +1,11 @@
 /**
- * Staging-Only 100k Invoice Seed Script
+ * Test-Data Seed Script (.env.prod-test)
  *
- * Safety Guards:
+ * Guards:
  *  - Refuses to run unless ALLOW_SEED=true
- *  - Refuses to run unless STAGING_PROJECT_REF matches the Supabase URL host
- *  - Refuses to run against the production project ref (auxvnhvugcfmoppdaacy)
- *  - Reads credentials from gitignored .env.staging (or env vars)
+ *  - Reads credentials from gitignored .env.prod-test (no NEXT_PUBLIC_ vars)
+ *  - All fake users use test+<n>@<TEST_EMAIL_DOMAIN>
+ *  - All org names start with "ZZ-TEST-" so cleanup-prod-test.mjs can remove them cleanly
  */
 
 import fs from 'node:fs';
@@ -15,40 +15,27 @@ import { createClient } from '@supabase/supabase-js';
 function loadEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return;
   for (const line of fs.readFileSync(filePath, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    const m = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)\s*$/);
     if (!m || process.env[m[1]] !== undefined) continue;
     process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
   }
 }
 
-loadEnvFile(path.resolve(process.cwd(), '.env.staging'));
+loadEnvFile(path.resolve(process.cwd(), '.env.prod-test'));
 
-const PRODUCTION_REF = 'auxvnhvugcfmoppdaacy';
-const ALLOW_SEED = process.env.ALLOW_SEED;
-const STAGING_REF = (process.env.STAGING_PROJECT_REF || '').trim();
-const SUPABASE_URL = (process.env.STAGING_SUPABASE_URL || process.env.SUPABASE_URL || '').trim();
-const SERVICE_KEY = (process.env.STAGING_SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
-
-if (ALLOW_SEED !== 'true') {
-  console.error('REFUSED: Set ALLOW_SEED=true to run the 100k seed script.');
+if (process.env.ALLOW_SEED !== 'true') {
+  console.error('REFUSED: Set ALLOW_SEED=true to run seed-invoices-100k.mjs.');
   process.exit(1);
 }
 
-if (!STAGING_REF || !SUPABASE_URL || !SERVICE_KEY) {
-  console.error('REFUSED: STAGING_PROJECT_REF, STAGING_SUPABASE_URL, and STAGING_SUPABASE_SERVICE_ROLE_KEY are required in .env.staging.');
-  process.exit(1);
-}
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim();
+const SERVICE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+const TEST_DOMAIN = (process.env.TEST_EMAIL_DOMAIN || 'toolout.online').trim();
+const NO_DB = process.argv.includes('--no-db');
+const DB_URL = NO_DB ? '' : (process.env.DB_URL || '').trim();
 
-const urlHost = new URL(SUPABASE_URL).hostname;
-const urlRef = urlHost.split('.')[0];
-
-if (urlRef === PRODUCTION_REF || STAGING_REF === PRODUCTION_REF) {
-  console.error(`REFUSED: Target project ref (${urlRef}) matches production (${PRODUCTION_REF}).`);
-  process.exit(1);
-}
-
-if (urlRef !== STAGING_REF) {
-  console.error(`REFUSED: SUPABASE_URL project ref (${urlRef}) does not match STAGING_PROJECT_REF (${STAGING_REF}).`);
+if (!SUPABASE_URL || !SERVICE_KEY) {
+  console.error('REFUSED: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required in .env.prod-test.');
   process.exit(1);
 }
 
@@ -82,7 +69,7 @@ async function ensureUser(email, username) {
 
   const { data, error } = await admin.auth.admin.createUser({
     email,
-    password: 'StagingSeedPassword!2026',
+    password: 'ProdTestPassword!2026',
     email_confirm: true,
     user_metadata: { username },
   });
@@ -91,21 +78,24 @@ async function ensureUser(email, username) {
 }
 
 async function run() {
-  console.log(`Targeting STAGING ref: ${STAGING_REF} (${SUPABASE_URL})`);
-  console.log('1. Creating 3 seed users & 3 organizations via Admin API...');
+  const TOTAL = Math.max(100, Number(process.env.SEED_COUNT || 5000));
+  const suffix = Date.now().toString(36);
+  console.log(`Target: ${SUPABASE_URL}`);
+  console.log('1. Creating 3 test users (test+<n>@' + TEST_DOMAIN + ') & 3 ZZ-TEST-* organizations...');
 
   const orgIds = [];
   const ownerIds = [];
 
   for (let i = 1; i <= 3; i++) {
-    const user = await ensureUser(`seed-owner-${i}@staging.toolout.local`, `seed_owner_${i}`);
+    const email = `test+${i}@${TEST_DOMAIN}`;
+    const user = await ensureUser(email, `zz_test_seed_${i}_${suffix}`);
     ownerIds.push(user.id);
 
     const { data: org, error: orgErr } = await admin
       .from('organizations')
       .insert({
-        name: `Seed Org ${i}`,
-        invoice_prefix: `ORG${i}`,
+        name: `ZZ-TEST-Seed-Org-${i}-${suffix}`,
+        invoice_prefix: `ZT${i}`,
         created_by: user.id,
         updated_by: user.id,
       })
@@ -124,13 +114,13 @@ async function run() {
     if (memErr) throw memErr;
   }
 
-  console.log('2. Creating clients per org...');
+  console.log('2. Creating clients per ZZ-TEST-* org...');
   const clientIdsByOrg = [];
   for (let o = 0; o < 3; o++) {
     const payload = CLIENT_NAMES.map((name, idx) => ({
       org_id: orgIds[o],
       name: `${name} (${o + 1}-${idx + 1})`,
-      email: `accounts${idx}@org${o + 1}.example.com`,
+      email: `test+client${o + 1}_${idx + 1}@${TEST_DOMAIN}`,
       created_by: ownerIds[o],
       updated_by: ownerIds[o],
     }));
@@ -139,13 +129,11 @@ async function run() {
     clientIdsByOrg.push(cls);
   }
 
+  console.log(`3. Seeding ${TOTAL.toLocaleString()} invoices across 3 ZZ-TEST-* orgs in batches of 1,000...`);
   const statuses = ['draft', 'sent', 'viewed', 'paid', 'overdue', 'void'];
-  const TOTAL = Math.max(1000, Number(process.env.SEED_COUNT || 100000));
   const BATCH = 1000;
   const start = Date.now();
   let inserted = 0;
-
-  console.log(`3. Seeding ${TOTAL.toLocaleString()} invoices across 3 orgs in batches of ${BATCH}...`);
 
   for (let offset = 0; offset < TOTAL; offset += BATCH) {
     const rows = [];
@@ -163,7 +151,7 @@ async function run() {
       rows.push({
         org_id: orgIds[o],
         client_id: cl.id,
-        invoice_number: `O${o + 1}/25-26/${String(seq).padStart(5, '0')}`,
+        invoice_number: `Z${o + 1}/25-26/${String(seq).padStart(5, '0')}`,
         status: statuses[idx % statuses.length],
         issue_date: issueDate,
         due_date: idx % 10 === 0 ? null : dueDate,
@@ -171,7 +159,7 @@ async function run() {
         subtotal: total,
         tax_amount: 0,
         total,
-        notes: `Batch seed note #${idx} ${ITEM_DESCRIPTIONS[idx % ITEM_DESCRIPTIONS.length]}`,
+        notes: `ZZ-TEST seed note #${idx} ${ITEM_DESCRIPTIONS[idx % ITEM_DESCRIPTIONS.length]}`,
         client_name_cache: cl.name,
         items_summary_text: ITEM_DESCRIPTIONS[idx % ITEM_DESCRIPTIONS.length],
         created_by: ownerIds[o],
@@ -179,14 +167,9 @@ async function run() {
       });
     }
     const { error } = await admin.from('invoices').insert(rows);
-    if (error) {
-      if (/53100|quota|space|limit|disk/i.test(error.message || '')) {
-        console.error(`Storage/500MB limit hit after ${inserted} rows (${error.message}). Re-run with SEED_COUNT=50000 on a clean reset.`);
-      }
-      throw error;
-    }
+    if (error) throw error;
     inserted += batchCount;
-    if (inserted % 10_000 === 0 || inserted === TOTAL) {
+    if (inserted % 5000 === 0 || inserted === TOTAL) {
       console.log(`   Inserted ${inserted} / ${TOTAL} (${((Date.now() - start) / 1000).toFixed(1)}s)`);
     }
   }
@@ -194,12 +177,23 @@ async function run() {
   console.log(`Seeded ${inserted} invoices in ${((Date.now() - start) / 1000).toFixed(1)}s.`);
   console.log(JSON.stringify({ org_ids: orgIds, owner_ids: ownerIds, inserted }, null, 2));
 
-  const dbUrl = (process.env.STAGING_DB_URL || '').trim();
-  if (dbUrl) {
+  const manifestPath = path.resolve(process.cwd(), '.env.prod-test.manifest.json');
+  let manifest = { orgs: [], users: [] };
+  if (fs.existsSync(manifestPath)) {
+    try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); } catch {}
+  }
+  const newOrgs = orgIds.map((id, i) => ({ id, name: `ZZ-TEST-Seed-Org-${i + 1}-${suffix}` }));
+  const newUsers = ownerIds.map((id, i) => ({ id, email: `test+${i + 1}@${TEST_DOMAIN}` }));
+  manifest.orgs = [...new Map([...(manifest.orgs || []), ...newOrgs].map((x) => [x.id, x])).values()];
+  manifest.users = [...new Map([...(manifest.users || []), ...newUsers].map((x) => [x.id, x])).values()];
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`Saved manifest IDs to ${path.basename(manifestPath)}`);
+
+  if (DB_URL) {
     try {
       const pgMod = await import('pg');
       const { Client } = pgMod.default ?? pgMod;
-      const pgClient = new Client({ connectionString: dbUrl, ssl: { rejectUnauthorized: false } });
+      const pgClient = new Client({ connectionString: DB_URL, ssl: { rejectUnauthorized: false } });
       await pgClient.connect();
       const sizeRes = await pgClient.query(`
         SELECT

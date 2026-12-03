@@ -2,15 +2,20 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Download,
   Plus,
   Trash2,
   ShieldCheck,
   ArrowUpRight,
+  Building2,
 } from 'lucide-react';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { ToolShell, FieldGroup, Input, Select } from '@/components/tool-shell';
+import { useAuth } from '@/components/AuthProvider';
+import { useOrg } from '@/components/OrgProvider';
+import { computeInvoiceTotals } from '@/lib/invoices/totals';
+import { generateInvoicePdfBytes, triggerPdfDownload } from '@/lib/invoices/pdf';
 
 interface InvoiceItem {
   id: string;
@@ -20,6 +25,10 @@ interface InvoiceItem {
 }
 
 export default function InvoiceGeneratorPage() {
+  const router = useRouter();
+  const { user } = useAuth();
+  const { activeOrg, canEditDrafts, createOrganization } = useOrg();
+
   // Invoice Meta
   const [invoiceNumber, setInvoiceNumber] = useState('INV-2026-001');
   const [issueDate, setIssueDate] = useState(
@@ -74,19 +83,16 @@ export default function InvoiceGeneratorPage() {
   );
 
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [isSavingToOrg, setIsSavingToOrg] = useState(false);
+  const [saveErr, setSaveErr] = useState<string | null>(null);
 
-  // Computed Totals
-  const subtotal = useMemo(() => {
-    return items.reduce((acc, item) => acc + item.quantity * item.rate, 0);
-  }, [items]);
-
-  const taxAmount = useMemo(() => {
-    return subtotal * (taxRate / 100);
-  }, [subtotal, taxRate]);
-
-  const total = useMemo(() => {
-    return Math.max(0, subtotal + taxAmount - discount);
-  }, [subtotal, taxAmount, discount]);
+  // Computed Totals (shared module)
+  const { subtotal, taxAmount, total } = useMemo(() => {
+    return computeInvoiceTotals(items, {
+      discount,
+      fallbackTaxRate: taxRate,
+    });
+  }, [items, taxRate, discount]);
 
   // Line Item actions
   const addItem = () => {
@@ -121,346 +127,118 @@ export default function InvoiceGeneratorPage() {
     );
   };
 
-  // Generate Vector PDF via pdf-lib
+  // Generate Vector PDF via shared pdf-lib module
   const handleDownloadPdf = async () => {
     try {
       setIsGeneratingPdf(true);
-      const pdfDoc = await PDFDocument.create();
-      const page = pdfDoc.addPage([595.28, 841.89]); // Standard A4
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
-      const { height } = page.getSize();
-      let y = height - 50;
-
-      // Header Banner
-      page.drawText('INVOICE', {
-        x: 50,
-        y: y,
-        size: 24,
-        font: fontBold,
-        color: rgb(0.1, 0.1, 0.1),
+      const pdfBytes = await generateInvoicePdfBytes({
+        invoiceNumber,
+        issueDate,
+        dueDate,
+        currency,
+        fromName,
+        fromEmail,
+        fromAddress,
+        clientName,
+        clientEmail,
+        clientAddress,
+        items,
+        discount,
+        fallbackTaxRate: taxRate,
+        notes,
+        subtotal,
+        taxAmount,
+        total,
       });
-
-      page.drawText(`# ${invoiceNumber}`, {
-        x: 400,
-        y: y,
-        size: 14,
-        font: fontBold,
-        color: rgb(0.3, 0.3, 0.3),
-      });
-
-      y -= 35;
-
-      // Dates
-      page.drawText(`Issue Date: ${issueDate}`, {
-        x: 400,
-        y: y,
-        size: 9,
-        font,
-        color: rgb(0.4, 0.4, 0.4),
-      });
-      y -= 14;
-      page.drawText(`Due Date: ${dueDate}`, {
-        x: 400,
-        y: y,
-        size: 9,
-        font,
-        color: rgb(0.4, 0.4, 0.4),
-      });
-
-      y -= 25;
-
-      // From & Bill To Columns
-      const leftColX = 50;
-      const rightColX = 300;
-
-      page.drawText('FROM:', {
-        x: leftColX,
-        y: y,
-        size: 10,
-        font: fontBold,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      page.drawText('BILL TO:', {
-        x: rightColX,
-        y: y,
-        size: 10,
-        font: fontBold,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      y -= 16;
-
-      page.drawText(fromName, {
-        x: leftColX,
-        y: y,
-        size: 10,
-        font: fontBold,
-        color: rgb(0.1, 0.1, 0.1),
-      });
-      page.drawText(clientName, {
-        x: rightColX,
-        y: y,
-        size: 10,
-        font: fontBold,
-        color: rgb(0.1, 0.1, 0.1),
-      });
-      y -= 14;
-
-      page.drawText(fromEmail, {
-        x: leftColX,
-        y: y,
-        size: 9,
-        font,
-        color: rgb(0.4, 0.4, 0.4),
-      });
-      page.drawText(clientEmail, {
-        x: rightColX,
-        y: y,
-        size: 9,
-        font,
-        color: rgb(0.4, 0.4, 0.4),
-      });
-      y -= 14;
-
-      const fromAddrLines = fromAddress.split('\n');
-      const clientAddrLines = clientAddress.split('\n');
-      const maxAddrLines = Math.max(fromAddrLines.length, clientAddrLines.length);
-
-      for (let i = 0; i < maxAddrLines; i++) {
-        if (fromAddrLines[i]) {
-          page.drawText(fromAddrLines[i], {
-            x: leftColX,
-            y: y,
-            size: 9,
-            font,
-            color: rgb(0.4, 0.4, 0.4),
-          });
-        }
-        if (clientAddrLines[i]) {
-          page.drawText(clientAddrLines[i], {
-            x: rightColX,
-            y: y,
-            size: 9,
-            font,
-            color: rgb(0.4, 0.4, 0.4),
-          });
-        }
-        y -= 13;
-      }
-
-      y -= 20;
-
-      // Table Header
-      page.drawRectangle({
-        x: 50,
-        y: y - 5,
-        width: 495,
-        height: 22,
-        color: rgb(0.94, 0.94, 0.94),
-      });
-
-      page.drawText('DESCRIPTION', {
-        x: 60,
-        y: y + 2,
-        size: 8,
-        font: fontBold,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      page.drawText('QTY', {
-        x: 330,
-        y: y + 2,
-        size: 8,
-        font: fontBold,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      page.drawText('RATE', {
-        x: 390,
-        y: y + 2,
-        size: 8,
-        font: fontBold,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      page.drawText('AMOUNT', {
-        x: 470,
-        y: y + 2,
-        size: 8,
-        font: fontBold,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      y -= 24;
-
-      // Table Items
-      for (const item of items) {
-        const itemTotal = item.quantity * item.rate;
-        page.drawText(item.description.slice(0, 45), {
-          x: 60,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.1, 0.1, 0.1),
-        });
-        page.drawText(String(item.quantity), {
-          x: 330,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.2, 0.2, 0.2),
-        });
-        page.drawText(`${currency}${item.rate.toFixed(2)}`, {
-          x: 390,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.2, 0.2, 0.2),
-        });
-        page.drawText(`${currency}${itemTotal.toFixed(2)}`, {
-          x: 470,
-          y: y,
-          size: 9,
-          font: fontBold,
-          color: rgb(0.1, 0.1, 0.1),
-        });
-
-        page.drawLine({
-          start: { x: 50, y: y - 6 },
-          end: { x: 545, y: y - 6 },
-          thickness: 0.5,
-          color: rgb(0.9, 0.9, 0.9),
-        });
-
-        y -= 22;
-      }
-
-      y -= 15;
-
-      // Totals Box
-      const totalsX = 350;
-      page.drawText('Subtotal:', {
-        x: totalsX,
-        y: y,
-        size: 9,
-        font,
-        color: rgb(0.4, 0.4, 0.4),
-      });
-      page.drawText(`${currency}${subtotal.toFixed(2)}`, {
-        x: 470,
-        y: y,
-        size: 9,
-        font,
-        color: rgb(0.2, 0.2, 0.2),
-      });
-      y -= 16;
-
-      if (taxRate > 0) {
-        page.drawText(`Tax (${taxRate}%):`, {
-          x: totalsX,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.4, 0.4, 0.4),
-        });
-        page.drawText(`${currency}${taxAmount.toFixed(2)}`, {
-          x: 470,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.2, 0.2, 0.2),
-        });
-        y -= 16;
-      }
-
-      if (discount > 0) {
-        page.drawText('Discount:', {
-          x: totalsX,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.4, 0.4, 0.4),
-        });
-        page.drawText(`-${currency}${discount.toFixed(2)}`, {
-          x: 470,
-          y: y,
-          size: 9,
-          font,
-          color: rgb(0.8, 0.2, 0.2),
-        });
-        y -= 16;
-      }
-
-      page.drawRectangle({
-        x: totalsX - 10,
-        y: y - 6,
-        width: 205,
-        height: 24,
-        color: rgb(0.92, 0.96, 1.0),
-      });
-
-      page.drawText('Total Due:', {
-        x: totalsX,
-        y: y + 2,
-        size: 10,
-        font: fontBold,
-        color: rgb(0.1, 0.2, 0.6),
-      });
-      page.drawText(`${currency}${total.toFixed(2)}`, {
-        x: 470,
-        y: y + 2,
-        size: 11,
-        font: fontBold,
-        color: rgb(0.1, 0.2, 0.6),
-      });
-
-      // Notes & Terms
-      if (notes) {
-        y -= 50;
-        page.drawText('NOTES & PAYMENT INSTRUCTIONS:', {
-          x: 50,
-          y: y,
-          size: 8,
-          font: fontBold,
-          color: rgb(0.4, 0.4, 0.4),
-        });
-        y -= 14;
-        const noteLines = notes.split('\n');
-        for (const line of noteLines) {
-          page.drawText(line.slice(0, 85), {
-            x: 50,
-            y: y,
-            size: 8,
-            font,
-            color: rgb(0.3, 0.3, 0.3),
-          });
-          y -= 12;
-        }
-      }
-
-      // Footer
-      page.drawText(
-        'Generated via ToolOut (toolout.online) • 100% Free & Private',
-        {
-          x: 160,
-          y: 25,
-          size: 7,
-          font,
-          color: rgb(0.6, 0.6, 0.6),
-        }
-      );
-
-      const pdfBytes = await pdfDoc.save();
-      const blob = new Blob([pdfBytes as unknown as BlobPart], {
-        type: 'application/pdf',
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Invoice-${invoiceNumber}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
+      triggerPdfDownload(pdfBytes, `Invoice-${invoiceNumber}.pdf`);
     } catch (err) {
       console.error('PDF generation failed:', err);
     } finally {
       setIsGeneratingPdf(false);
+    }
+  };
+
+  const handleSaveToOrg = async () => {
+    if (!user || isSavingToOrg) return;
+    setIsSavingToOrg(true);
+    setSaveErr(null);
+    try {
+      let targetOrg = activeOrg;
+      if (!targetOrg) {
+        targetOrg = await createOrganization({
+          name: fromName.trim() || 'My Organization',
+        });
+      } else if (!canEditDrafts) {
+        setSaveErr('Your current role in this organization is read-only (viewer).');
+        return;
+      }
+
+      const { getSupabaseBrowserClient } = await import('@/lib/supabase/client');
+      const supabase = getSupabaseBrowserClient();
+
+      // Upsert or match client by name inside active org
+      let clientId: string | null = null;
+      if (clientName.trim()) {
+        const { data: foundClient } = await supabase
+          .from('clients')
+          .select('id')
+          .eq('org_id', targetOrg.id)
+          .ilike('name', clientName.trim())
+          .limit(1)
+          .maybeSingle();
+        if (foundClient?.id) {
+          clientId = foundClient.id;
+        } else {
+          const { data: createdClient, error: clErr } = await supabase
+            .from('clients')
+            .insert({
+              org_id: targetOrg.id,
+              name: clientName.trim(),
+              email: clientEmail.trim() || null,
+              address: clientAddress.trim() || null,
+            })
+            .select('id')
+            .single();
+          if (clErr) throw clErr;
+          clientId = createdClient.id;
+        }
+      }
+
+      const currencyCode =
+        currency === '₹' ? 'INR' : currency === '$' ? 'USD' : currency === '€' ? 'EUR' : currency === '£' ? 'GBP' : targetOrg.default_currency;
+
+      const { data: inv, error: invErr } = await supabase
+        .from('invoices')
+        .insert({
+          org_id: targetOrg.id,
+          client_id: clientId,
+          issue_date: issueDate,
+          due_date: dueDate || null,
+          currency: currencyCode,
+          discount: Number(discount || 0),
+          notes,
+        })
+        .select('id')
+        .single();
+      if (invErr || !inv) throw invErr || new Error('Failed to create draft invoice');
+
+      const itemsPayload = items.map((it, idx) => ({
+        org_id: targetOrg.id,
+        invoice_id: inv.id,
+        position: idx,
+        description: it.description,
+        quantity: Number(it.quantity || 1),
+        rate: Number(it.rate || 0),
+        tax_rate: Number(taxRate || 0),
+      }));
+      const { error: itemsErr } = await supabase.from('invoice_items').insert(itemsPayload);
+      if (itemsErr) throw itemsErr;
+
+      router.push(`/invoices/${inv.id}`);
+    } catch (e: any) {
+      setSaveErr(e?.message || 'Could not save draft to organization');
+    } finally {
+      setIsSavingToOrg(false);
     }
   };
 
@@ -855,6 +633,35 @@ export default function InvoiceGeneratorPage() {
                 : 'Download Invoice PDF'}
             </span>
           </button>
+
+          {user ? (
+            <button
+              type="button"
+              onClick={handleSaveToOrg}
+              disabled={isSavingToOrg}
+              className="mt-2.5 w-full py-2.5 px-4 rounded-xl border-2 border-[var(--border)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--text)] flex items-center justify-center gap-2 hover:border-[var(--accent)] disabled:opacity-50 cursor-pointer"
+            >
+              <Building2 className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <span>
+                {isSavingToOrg
+                  ? 'Saving draft to organization...'
+                  : activeOrg
+                    ? `Save to ${activeOrg.name}`
+                    : 'Save to organization'}
+              </span>
+            </button>
+          ) : (
+            <Link
+              href="/login?next=/invoices"
+              className="mt-2.5 w-full py-2.5 px-4 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--text-2)] flex items-center justify-center gap-2 hover:border-[var(--border)] hover:text-[var(--text)]"
+            >
+              <Building2 className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <span>Log in to save to Organization &amp; track invoices</span>
+            </Link>
+          )}
+          {saveErr && (
+            <p className="text-xs text-[var(--danger)] text-center mt-2">{saveErr}</p>
+          )}
 
           <p className="text-xs text-[var(--text-3)] text-center mt-3 flex items-center justify-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[var(--success)]" aria-hidden="true" />
