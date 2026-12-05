@@ -189,7 +189,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head suppressHydrationWarning>
-        <meta name="monetag" content="56f568afcc2d6bcdf0f827cd0422135b" />
         {/* DNS prefetches for optional deferred scripts */}
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
@@ -210,12 +209,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
 
-        <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="319567"
-          async
-          data-cfasync="false"
-        />
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
