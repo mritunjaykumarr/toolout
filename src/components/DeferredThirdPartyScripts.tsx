@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { COOKIE_CONSENT_STORAGE_KEY, type CookieConsentState } from "./CookieConsentBanner";
 
 const GTM_ID = "GTM-WR2JRSP7";
 
@@ -25,7 +26,19 @@ export default function DeferredThirdPartyScripts() {
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;
 
+    const hasConsent = () => {
+      try {
+        const raw = localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw) as Partial<CookieConsentState>;
+        return parsed.analyticsAndAds === true;
+      } catch {
+        return false;
+      }
+    };
+
     const injectThirdParty = () => {
+      if (!hasConsent()) return;
       if (!window.__tooloutThirdPartyLoaded) {
         window.__tooloutThirdPartyLoaded = true;
         window.dataLayer = window.dataLayer || [];
@@ -33,6 +46,14 @@ export default function DeferredThirdPartyScripts() {
         loadScriptOnce("google-tag-manager-js", `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
       }
     };
+
+    const onConsentChange = (e: Event) => {
+      const detail = (e as CustomEvent<CookieConsentState>).detail;
+      if (detail?.analyticsAndAds) {
+        injectThirdParty();
+      }
+    };
+    window.addEventListener("toolout-cookie-consent", onConsentChange);
 
     const onInteract = () => {
       cleanup();
@@ -60,7 +81,10 @@ export default function DeferredThirdPartyScripts() {
       injectThirdParty();
     }, 6500);
 
-    return cleanup;
+    return () => {
+      cleanup();
+      window.removeEventListener("toolout-cookie-consent", onConsentChange);
+    };
   }, []);
 
   return null;

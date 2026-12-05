@@ -122,13 +122,35 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  gap: 6px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .site-brand {
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .brand-wordmark {
+    font-size: 23px;
+  }
 }
 
 @media (min-width: 769px) {
   .header-actions {
     gap: 14px;
+    flex-shrink: 0;
   }
 }
 
@@ -2712,7 +2734,7 @@ body:has(.mobile-navigation-dialog[open]) {
   }
 
   .header-auth {
-    padding: 9px;
+    padding: 5px;
     max-width: none;
   }
 }

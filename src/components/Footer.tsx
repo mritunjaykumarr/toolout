@@ -143,7 +143,13 @@ export default function Footer() {
             <span className="footer-star">✱</span>
             <span>All tools run locally in your browser</span>
             <span className="footer-star">✱</span>
-            <span>Zero trackers</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("toolout-open-cookie-settings"))}
+              className="underline decoration-dotted underline-offset-4 hover:text-[var(--accent)] transition-colors cursor-pointer"
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
       </div>

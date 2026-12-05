@@ -10,6 +10,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import DeferredThirdPartyScripts from "@/components/DeferredThirdPartyScripts";
+import CookieConsentBanner from "@/components/CookieConsentBanner";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -242,6 +243,7 @@ export default function RootLayout({
                   {children}
                 </main>
                 <Footer />
+                <CookieConsentBanner />
               </ToolPreferences>
             </OrgProvider>
           </AuthProvider>

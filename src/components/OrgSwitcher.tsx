@@ -52,7 +52,7 @@ export default function OrgSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-border-soft bg-surface px-2.5 py-1.5 text-xs font-semibold text-text hover:border-border transition-colors max-w-[165px]"
+        className="inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border border-border-soft bg-surface px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-text hover:border-border transition-colors max-w-[104px] sm:max-w-[165px]"
         aria-expanded={open}
         aria-label="Switch organization"
       >
@@ -62,7 +62,7 @@ export default function OrgSwitcher() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-72 rounded-2xl border-2 border-border bg-surface p-3 shadow-[var(--shadow-hard-card)] z-50 space-y-3">
+        <div className="fixed left-3 right-3 top-[68px] sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72 rounded-2xl border-2 border-border bg-surface p-3 shadow-[var(--shadow-hard-card)] z-50 space-y-3">
           <div className="flex items-center justify-between px-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-text-3">
               Organizations {activeRole ? `· ${activeRole}` : ""}
