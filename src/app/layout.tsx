@@ -174,7 +174,18 @@ const globalJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", "@id": "https://www.toolout.online/#website", name: "ToolOut", url: "https://www.toolout.online", description: "Free online tools for everyday tasks.", publisher: { "@id": "https://www.toolout.online/#organization" } },
-    { "@type": "Organization", "@id": "https://www.toolout.online/#organization", name: "ToolOut", url: "https://www.toolout.online", logo: "https://www.toolout.online/icon.svg" }
+    {
+      "@type": "Organization",
+      "@id": "https://www.toolout.online/#organization",
+      name: "ToolOut",
+      url: "https://www.toolout.online",
+      logo: "https://www.toolout.online/icon.svg",
+      sameAs: [
+        "https://www.instagram.com/tooloutindia/",
+        "https://www.facebook.com/people/Toolout-India/61595674967300/",
+        "https://www.linkedin.com/company/toolout",
+      ],
+    },
   ],
 };
 
