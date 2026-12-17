@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 
-const PRIVATE_DISALLOW = ["/api/", "/account", "/dashboard", "/auth/", "/login"];
+// Sign-in and workspace pages are deliberately not listed: they send noindex, and Google can
+// only see noindex on pages it may crawl. Blocking them causes "Indexed, though blocked".
+const PRIVATE_DISALLOW = ["/api/", "/auth/confirm"];
 
 const AI_CRAWLERS = [
   "OAI-SearchBot",

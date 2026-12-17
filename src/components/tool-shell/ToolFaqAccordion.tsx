@@ -65,11 +65,13 @@ export function ToolFaqAccordion({
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-4 pb-5 sm:px-5 pt-0 text-sm text-[var(--text-2)] leading-relaxed border-t border-[var(--border-soft)] bg-[var(--surface-2)]">
-                    <div className="pt-3">{faq.answer}</div>
-                  </div>
-                )}
+                {/* Always rendered so crawlers and find-in-page can read closed answers */}
+                <div
+                  hidden={!isOpen}
+                  className="px-4 pb-5 sm:px-5 pt-0 text-sm text-[var(--text-2)] leading-relaxed border-t border-[var(--border-soft)] bg-[var(--surface-2)]"
+                >
+                  <div className="pt-3">{faq.answer}</div>
+                </div>
               </div>
           );
         })}

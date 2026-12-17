@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   ...pageMetadata(
     "/tools/pdf-compressor",
-    "Free PDF Compressor Online — Shrink PDF Size Without Quality Loss | ToolOut",
-    "Compress PDF documents directly in your browser using Smart Stream optimization or Extreme image compaction. Zero server uploads and no file size limits."
+    "Free PDF Compressor Online — Reduce PDF Size in Your Browser | ToolOut",
+    "Compress PDF documents directly in your browser using Smart Stream optimization or Extreme image compaction. Zero server uploads and real before-and-after sizes."
   ),
   keywords: [
     "pdf compressor",

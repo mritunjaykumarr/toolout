@@ -16,6 +16,7 @@ import {
 import { TOOLS } from "@/lib/tools";
 import { pageMetadata, SITE_ORIGIN } from "@/lib/seo";
 import JsonLdScript from "@/components/JsonLdScript";
+import { AdSenseTag } from "@/components/AdSenseScript";
 
 export const dynamicParams = false;
 
@@ -125,6 +126,7 @@ export default async function BlogPostPage({
 
   return (
     <>
+      <AdSenseTag />
       <JsonLdScript data={articleJsonLd} />
       <article className="safe-container py-10 sm:py-14 max-w-3xl mx-auto">
         <nav

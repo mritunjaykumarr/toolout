@@ -44,3 +44,16 @@ Before enabling Auto ads, exclude `/login`, `/account`, `/auth/`, `/contact`, `/
 3. Read the policies and confirm compliance only when accurate. Then use Resubmit/Request review. Google controls approval; do not interpret these checks as an approval or a certification of complete policy compliance.
 
 Official references: [ownership methods](https://support.google.com/adsense/answer/7584263?hl=en), [site review guidance](https://support.google.com/adsense/answer/12176698?hl=en), [deceptive practices](https://support.google.com/publisherpolicies/answer/11185755?hl=en), [privacy disclosures](https://support.google.com/adsense/answer/1348695?hl=en), [consent requirements](https://support.google.com/adsense/answer/13554116?hl=en).
+
+## Follow-up audit — 17 December 2026
+
+Google's email still names no specific violation, so these are the defects found, not a confirmed reason.
+
+Fixed in code:
+
+- The AdSense loader was on every page, including sign-in, account, invoice workspace and 404 pages. It now loads only on the homepage, tool pages and blog articles. The ownership meta tag and `/ads.txt` stay site-wide.
+- `/invoices`, `/clients`, `/org` and `/invite` were indexable with the homepage title and almost no text. They now send noindex, as do `/dashboard` and `/instagram`.
+- `robots.txt` blocked pages that rely on noindex, so Google could not see the tag. Those blocks are removed.
+- FAQ answers were missing from the HTML until clicked. They are now always present.
+- PDF Suite, PDF Compressor, Word to PDF and PDF to Word shared nearly all their text. Each now has its own guide, including real limits.
+- The PDF compressor reported at least 15% savings even when the file did not shrink. It now reports real sizes.

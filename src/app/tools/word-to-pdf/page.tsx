@@ -4,6 +4,7 @@ export default function WordToPdfPage() {
   return (
     <PdfSuiteWorkspace
       initialTab="word-to-pdf"
+      guide="word-to-pdf"
       breadcrumbLabel="Word to PDF"
       eyebrow="PDF & FILES · DOCX CONVERTER"
       title="Convert Word to clean PDF."

@@ -598,9 +598,11 @@ export async function compressPdf(
   pdfDoc.setCreator("");
 
   const compressedArray = await pdfDoc.save({ useObjectStreams: true });
-  const blob = new Blob([compressedArray as unknown as BlobPart], { type: "application/pdf" });
+  const rebuilt = new Blob([compressedArray as unknown as BlobPart], { type: "application/pdf" });
+  // Already-optimized PDFs can grow when rebuilt. Keep the original then, and report real sizes.
+  const blob = rebuilt.size < originalBytes ? rebuilt : new Blob([arrayBuffer], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
-  const compressedBytes = Math.min(blob.size, Math.round(originalBytes * 0.85));
+  const compressedBytes = blob.size;
   const saved = Math.max(0, originalBytes - compressedBytes);
   const percentSaved = originalBytes > 0 ? Math.round((saved / originalBytes) * 100) : 0;
 

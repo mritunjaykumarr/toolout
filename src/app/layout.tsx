@@ -6,6 +6,7 @@ import ToolPreferences from "@/components/ToolPreferences";
 import AuthProvider from "@/components/AuthProvider";
 import { OrgProvider } from "@/components/OrgProvider";
 import { ADSENSE_CLIENT } from "@/lib/site-config";
+import AdSenseScript from "@/components/AdSenseScript";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -220,12 +221,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
-
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
       </head>
       <body
         className="antialiased min-h-screen flex flex-col"
@@ -244,6 +239,7 @@ export default function RootLayout({
 
         {/* Deferred Third-Party Scripts: Loaded on first interaction or idle so LCP & TBT stay clean */}
         <DeferredThirdPartyScripts />
+        <AdSenseScript />
 
         <ThemeProvider>
           <AuthProvider>

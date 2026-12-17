@@ -762,11 +762,10 @@ export default function HomeDirectory() {
                     {isOpen ? <Minus size={17} strokeWidth={2} /> : <Plus size={17} strokeWidth={2} />}
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="editorial-faq-answer">
-                    <p>{item.a}</p>
-                  </div>
-                )}
+                {/* Always rendered so crawlers can read closed answers */}
+                <div className="editorial-faq-answer" hidden={!isOpen}>
+                  <p>{item.a}</p>
+                </div>
               </div>
             );
           })}

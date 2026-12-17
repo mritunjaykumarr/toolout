@@ -88,6 +88,19 @@ for (const path of ["/tools/quiz-maker/seo-check/edit", "/tools/quiz-maker/seo-c
   assert.match(html, /<meta name="robots" content="[^"]*noindex/, `${path} needs noindex`);
   assert.match(response.headers.get("cache-control") || "", /private|no-store/, `${path} cannot be publicly cached`);
 }
+// AdSense rejects ad code on screens without content, and these pages must not be indexed.
+const AD_LOADER = /adsbygoogle\.js\?client=/;
+for (const path of ["/", "/tools/pdf-compressor", sitemapUrls.map(url => new URL(url).pathname).find(p => p.startsWith("/blog/"))]) {
+  assert.match(await fetchText(path), AD_LOADER, `${path} must carry the AdSense loader`);
+}
+for (const path of ["/login", "/account", "/dashboard", "/invoices", "/invoices/trash", "/invoices/seo-check", "/clients/seo-check", "/org/members", "/invite/seo-check"]) {
+  const html = await (await fetch(`${base}${path}`)).text();
+  assert.match(html, /<meta name="robots" content="[^"]*noindex/, `${path} needs noindex`);
+  assert.doesNotMatch(html, AD_LOADER, `${path} must not load ads`);
+}
+for (const path of ["/contact", "/privacy", "/terms", "/does-not-exist-seo-check", "/tools/does-not-exist-seo-check"]) {
+  assert.doesNotMatch(await (await fetch(`${base}${path}`)).text(), AD_LOADER, `${path} must not load ads`);
+}
 const tabHtml = await fetchText("/tools/pdf-suite?tab=compress");
 assert.ok(tabHtml.includes(`rel="canonical" href="${canonicalOrigin}/tools/pdf-suite"`), "Tab shortcuts must canonicalize to the PDF suite");
 const og = await fetchResponse("/og-image.png");

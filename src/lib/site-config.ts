@@ -3,7 +3,8 @@
 export const ADSENSE_CLIENT = "ca-pub-7211021479773356";
 export const ADSENSE_PUBLISHER = ADSENSE_CLIENT.replace(/^ca-/, "");
 
-// Ownership verification uses the meta tag and ads.txt independently of serving ads.
+// Controls manual ad units (AdSlot) only. The loader in AdSenseScript is always present on
+// content pages so Google can verify and review the site.
 // Enable only after site approval and the account's consent settings are configured.
 export const ADSENSE_ENABLED = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true";
 

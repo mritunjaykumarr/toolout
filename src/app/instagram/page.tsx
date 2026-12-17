@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     "ToolOut India — Free Tools from Instagram (@tooloutindia)",
     "Direct links to ToolOut's 7 most popular free tools: Govt Exam Photo Resizer, UPI QR Generator, 200KB PDF, Age Calculator, Passport Photo Grid, Biodata Maker & AI ATS Checker."
   ),
+  // Link-in-bio page: repeats the tool list, so it should not compete in search.
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
 
 const UTM_SUFFIX = "?utm_source=instagram&utm_medium=bio";

@@ -41,6 +41,7 @@ import {
   type PdfMetadata,
   type CompressionResult,
 } from "@/lib/pdfSuiteCore";
+import { PDF_PAGE_COPY, type PdfGuideKey } from "@/lib/pdfSuiteCopy";
 import EmptyState from "@/components/EmptyState";
 import { ToolShell, Input, PrivacyNote } from "@/components/tool-shell";
 
@@ -66,6 +67,8 @@ export interface PdfSuiteWorkspaceProps {
   title?: string;
   italicTitleWord?: string;
   description?: string;
+  /** Which page-specific guide to show below the workspace. */
+  guide?: PdfGuideKey;
 }
 
 const TABS: {
@@ -149,7 +152,9 @@ export default function PdfSuiteWorkspace({
   title = "All-in-One PDF Suite.",
   italicTitleWord = "PDF Suite.",
   description = "Merge, split, compress, convert Word to PDF and PDF to Word, compile images, rotate, watermark, number pages, and delete pages locally in your browser.",
+  guide = "suite",
 }: PdfSuiteWorkspaceProps) {
+  const copy = PDF_PAGE_COPY[guide];
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialTab);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -428,9 +433,13 @@ export default function PdfSuiteWorkspace({
       setDownloadUrl(res.url);
       setOutputFilename(`compressed_${compressFile.name}`);
       setOutputStats(
-        `Reduced file size by ${res.percentSaved}% (${formatBytes(
-          res.originalBytes
-        )} → ${formatBytes(res.compressedBytes)})`
+        res.savedBytes > 0
+          ? `Reduced file size by ${res.percentSaved}% (${formatBytes(
+              res.originalBytes
+            )} → ${formatBytes(res.compressedBytes)})`
+          : compressMode === "smart"
+            ? "This PDF is already well optimized, so Smart mode could not make it smaller. Try Extreme mode for scans."
+            : "Extreme mode could not make this PDF smaller. Keep your original file."
       );
       setCompressStats(res);
       celebrate();
@@ -854,7 +863,7 @@ export default function PdfSuiteWorkspace({
                             Extreme Compression
                           </div>
                           <div className="text-xs text-[var(--text-2)] leading-relaxed">
-                            Recompresses image streams &amp; scans at optimized JPEG density. Up to 70% reduction.
+                            Turns each page into a JPEG image. Best for scans; text will no longer be selectable.
                           </div>
                         </button>
                       </div>
@@ -1512,63 +1521,7 @@ export default function PdfSuiteWorkspace({
           </div>
         </div>
       }
-      whyUseTitle="Complete Browser-Native PDF Suite"
-      whyUseIntro="Handle everyday document preparation — from merging application attachments and shrinking scanned packets to converting Word and PDF files — in a single distraction-free workspace."
-      whyUseFeatures={[
-        {
-          title: "11 Essential PDF Tools in One Place",
-          description:
-            "Merge, split, compress, rotate, watermark, number pages, delete pages, inspect metadata, and convert between Word (.docx), images, and PDF.",
-        },
-        {
-          title: "Smart & Extreme Compression",
-          description:
-            "Strip redundant metadata with lossless stream compaction or recompress heavy scan pages for up to 70% smaller PDFs.",
-        },
-        {
-          title: "Zero Watermarks & Zero Upload Limits",
-          description:
-            "All parsing and rebuilding runs inside your browser without upload size caps, daily quotas, or account sign-ups.",
-        },
-      ]}
-      idealWorkflowsTitle="Ideal PDF Suite Workflows"
-      workflowsTone="sage"
-      idealWorkflows={[
-        {
-          title: "Application Packet Assembly",
-          description:
-            "Combine resumes, cover letters, certificates, and scanned images into a single ordered, page-numbered PDF ready for submission.",
-        },
-        {
-          title: "Word & PDF Round-Tripping",
-          description:
-            "Convert clean Word (.docx) drafts to A4 PDFs or extract readable PDF text back into editable Word paragraphs for fast revisions.",
-        },
-        {
-          title: "Document Cleanup & Protection",
-          description:
-            "Delete blank or outdated pages, fix sideways scans by 90°/180°/270°, and stamp diagonal confidential watermarks before sharing.",
-        },
-      ]}
-      faqs={[
-        {
-          question: "Are my PDFs or Word documents uploaded to a server?",
-          answer:
-            "No. Every operation in ToolOut PDF Suite — merging, splitting, compressing, Word conversion, watermarking, and metadata inspection — runs entirely inside your browser using pdf-lib, PDF.js, mammoth, and docx.",
-        },
-        {
-          question:
-            "What is the difference between Smart Stream and Extreme PDF compression?",
-          answer:
-            "Smart Stream Mode strips redundant metadata and optimizes object streams without altering page visuals. Extreme Compression renders and recompresses heavy image-based pages at optimized JPEG density for maximum size reduction.",
-        },
-        {
-          question: "Can I extract specific page ranges when splitting a PDF?",
-          answer:
-            "Yes. Enter individual page numbers or ranges such as 1, 3-5, 8 in the Split / Extract tab to export only those pages into a clean new PDF.",
-        },
-      ]}
-      relatedToolIds={["pdf-editor", "image-resizer", "file-converter"]}
+      {...copy}
     />
   );
 }
