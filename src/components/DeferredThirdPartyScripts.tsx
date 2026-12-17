@@ -3,8 +3,7 @@
 import { useEffect } from "react";
 import { COOKIE_CONSENT_STORAGE_KEY, type CookieConsentState } from "./CookieConsentBanner";
 
-// Both containers share one dataLayer. Put each tag in only one of them, or it counts twice.
-const GTM_IDS = ["GTM-WR2JRSP7", "GTM-PQQ7VM3Z"];
+const GTM_ID = "GTM-PQQ7VM3Z";
 
 declare global {
   interface Window {
@@ -51,9 +50,7 @@ export default function DeferredThirdPartyScripts() {
         };
         window.gtag("js", new Date());
         window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-        for (const id of GTM_IDS) {
-          loadScriptOnce(`gtm-${id}`, `https://www.googletagmanager.com/gtm.js?id=${id}`);
-        }
+        loadScriptOnce("google-tag-manager-js", `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
       }
     };
 
