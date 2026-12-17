@@ -226,17 +226,6 @@ export default function RootLayout({
         className="antialiased min-h-screen flex flex-col"
         suppressHydrationWarning
       >
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WR2JRSP7"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
-
         {/* Deferred Third-Party Scripts: Loaded on first interaction or idle so LCP & TBT stay clean */}
         <DeferredThirdPartyScripts />
         <AdSenseScript />

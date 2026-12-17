@@ -1,3 +1,5 @@
+import { EXAM_GUIDES } from "./examGuides";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -24,6 +26,11 @@ export interface BlogPost {
   keywords?: string[];
   toolPaths?: string[];
   content: string[];
+  /** Set when an article is materially revised. */
+  updatedAt?: string;
+  table?: { caption: string; headers: string[]; rows: string[][] };
+  sections?: { heading: string; paragraphs: string[]; steps?: string[] }[];
+  sources?: { label: string; url: string }[];
 }
 
 export const BLOG_POST_ENRICHMENTS: Record<
@@ -145,45 +152,7 @@ export function getEnrichedBlogPostBySlug(slug: string): BlogPost | undefined {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
-  {
-    slug: "ssc-upsc-ibps-exam-photo-signature-size-guide",
-    title: "SSC, UPSC & IBPS Exam Photo & Signature Size Guide",
-    description:
-      "Exact pixel, aspect ratio, and KB rules for SSC, UPSC, IBPS, NEET & Railways photo and signature uploads, plus local resizing under 50 KB.",
-    publishedAt: "2026-11-18",
-    readTime: "5 min read",
-    category: "Exams & Identity",
-    author: {
-      name: "Mritunjay Kumar",
-      role: "Founder & Software Engineer at ToolOut",
-    },
-    relatedTool: {
-      name: "Govt Exam Photo & Signature Resizer",
-      href: "/tools/exam-photo-resizer",
-    },
-    quickAnswer:
-      "Most Indian government exam portals reject uploads because of KB limits or aspect-ratio drift rather than photo clarity. SSC, UPSC, IBPS, Railways, and NEET forms commonly expect JPEG portraits in the 20 KB to 50 KB band (around 350x450 px) and ink signatures in the 10 KB to 20 KB band (around 400x200 px), with optional Name and Date of Photo (DOP) stamps.",
-    keyPoints: [
-      "Always verify the current exam notification PDF for exact KB, pixel, and background requirements before final submission.",
-      "SSC CGL, CHSL, MTS, and GD forms typically accept 350x450 px (3.5 x 4.5 cm ratio) JPEGs between 20 KB and 50 KB.",
-      "Scan signatures in black ink on plain white paper and target 400x200 px within 10–20 KB for sharp legibility.",
-      "Add an optional Name & Date of Photo (DOP) strip cleanly inside the bottom margin without cropping the face.",
-    ],
-    keywords: [
-      "ssc photo signature size",
-      "upsc photo size 20kb to 50kb",
-      "ibps exam photo resizer",
-      "name and date dop on photo",
-    ],
-    toolPaths: ["/tools/exam-photo-resizer", "/tools/age-calculator", "/tools/passport-photo-maker"],
-    content: [
-      "Every exam season, thousands of SSC, UPSC, IBPS, NEET, and Railway applicants hit upload rejection errors just hours before form deadlines. In almost every case, the photograph itself is clear—the rejection happens because phone cameras save multi-megabyte HEIC or JPEG files whose dimensions and byte weight violate strict portal validators.",
-      "For standard SSC portals, photographs typically need a 3.5 x 4.5 cm portrait proportion (commonly 350x450 px) saved in JPEG format between 20 KB and 50 KB, while signatures fit a 4.0 x 2.0 cm horizontal rectangle (400x200 px) between 10 KB and 20 KB. UPSC, IBPS/SBI, and NTA portals follow similar KB ranges while occasionally specifying square or fixed pixel minimum thresholds.",
-      "Never stretch an existing horizontal snapshot to match portrait dimensions, and avoid photographing printed sheets under yellow tube lights that cast heavy grey shadows behind the signature. Take your portrait against an even, bright neutral background with both ears clearly visible, and sign firmly with a dark black gel or ballpoint pen on crisp unruled A4 paper.",
-      "When an application asks for Candidate Name and Date of Photo (DOP) printed directly beneath the portrait, avoid pasting oversized text over the chin or collar. ToolOut's Govt Exam Photo & Signature Resizer renders the DOP label bar cleanly inside the canvas boundary and iteratively tunes JPEG compression directly inside your browser so your file lands squarely inside the target KB band with zero server uploads.",
-      "Need multiple exams checked on the same evening? Pair the resizer with ToolOut's Govt Job Age Calculator to confirm upper-age cutoffs and Passport Photo Grid Sheet if a center also asks for hard-copy prints.",
-    ],
-  },
+  ...EXAM_GUIDES,
   {
     slug: "compress-aadhaar-marksheet-under-200kb-pdf",
     title: "Compress Aadhaar & Marksheets to 100 KB / 200 KB PDF",

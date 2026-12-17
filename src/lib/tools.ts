@@ -50,7 +50,7 @@ export const TOOLS: ToolItemData[] = [
     title: "Govt Exam Photo & Signature Resizer",
     category: "career-hiring",
     categoryLabel: "Career",
-    desc: "Compress candidate photos and signatures to exact 20-50 KB with Name & Date (DOP) stamp.",
+    desc: "Resize photos and signatures to the 2026 SSC, UPSC, RRB, IBPS and NTA size limits.",
     path: "/tools/exam-photo-resizer",
     icon: FileCheck,
     tags: ["Exam", "SSC", "UPSC", "Photo"],

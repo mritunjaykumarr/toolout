@@ -47,6 +47,7 @@ export async function generateMetadata({
       ...base.openGraph,
       type: "article",
       publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt ?? post.publishedAt,
       authors: [post.author.name],
     },
   };
@@ -85,7 +86,7 @@ export default async function BlogPostPage({
         headline: post.title,
         description: post.description,
         datePublished: post.publishedAt,
-        dateModified: post.publishedAt,
+        dateModified: post.updatedAt ?? post.publishedAt,
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": pageUrl,
@@ -156,6 +157,11 @@ export default async function BlogPostPage({
               <Clock size={12} /> {post.readTime}
             </span>
             <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+            {post.updatedAt && (
+              <span>
+                Updated <time dateTime={post.updatedAt}>{post.updatedAt}</time>
+              </span>
+            )}
           </div>
 
           <h1
@@ -245,6 +251,80 @@ export default async function BlogPostPage({
           {post.content.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
+
+          {post.table && (
+            <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
+              <table className="w-full min-w-[640px] text-left text-sm leading-6">
+                <caption className="caption-top px-4 py-3 text-left text-xs text-text-3">
+                  {post.table.caption}
+                </caption>
+                <thead className="border-y border-border-soft bg-surface-2 text-text">
+                  <tr>
+                    {post.table.headers.map((header) => (
+                      <th key={header} scope="col" className="px-4 py-2.5 font-semibold">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {post.table.rows.map((row) => (
+                    <tr key={row[0]} className="border-b border-border-soft last:border-0 align-top">
+                      <th scope="row" className="px-4 py-3 font-semibold text-text">
+                        {row[0]}
+                      </th>
+                      {row.slice(1).map((cell, index) => (
+                        <td key={index} className="px-4 py-3">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {post.sections?.map((section) => (
+            <section key={section.heading} className="space-y-4 pt-4">
+              <h2
+                className="text-2xl sm:text-3xl font-normal text-text leading-tight"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {section.steps && (
+                <ol className="list-decimal pl-6 space-y-2">
+                  {section.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          ))}
+
+          {post.sources && (
+            <section className="space-y-3 pt-4">
+              <h2 className="text-base font-bold text-text">Official sources</h2>
+              <ul className="list-disc pl-6 space-y-1 text-sm">
+                {post.sources.map((source) => (
+                  <li key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 break-words"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         {/* Matching Tools Cluster */}

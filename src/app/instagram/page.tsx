@@ -29,7 +29,7 @@ const UTM_SUFFIX = "?utm_source=instagram&utm_medium=bio";
 const HERO_TOOLS = [
   {
     name: "Govt Exam Photo & Signature Resizer",
-    desc: "SSC, UPSC, IBPS & exam presets (20–50KB photo, 10–20KB signature).",
+    desc: "SSC, UPSC, RRB, IBPS & NTA presets, checked against 2026 notices.",
     href: `/tools/exam-photo-resizer${UTM_SUFFIX}`,
     badge: "In-Browser",
     icon: Camera,

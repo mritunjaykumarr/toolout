@@ -91,7 +91,7 @@ for (const path of ["/tools/quiz-maker/seo-check/edit", "/tools/quiz-maker/seo-c
 // AdSense rejects ad code on screens without content, and these pages must not be indexed.
 const AD_LOADER = /adsbygoogle\.js\?client=/;
 for (const path of ["/", "/tools/pdf-compressor", sitemapUrls.map(url => new URL(url).pathname).find(p => p.startsWith("/blog/"))]) {
-  assert.match(await fetchText(path), AD_LOADER, `${path} must carry the AdSense loader`);
+  assert.doesNotMatch(await fetchText(path), AD_LOADER, `${path} must wait for cookie consent before loading ads`);
 }
 for (const path of ["/login", "/account", "/dashboard", "/invoices", "/invoices/trash", "/invoices/seo-check", "/clients/seo-check", "/org/members", "/invite/seo-check"]) {
   const html = await (await fetch(`${base}${path}`)).text();

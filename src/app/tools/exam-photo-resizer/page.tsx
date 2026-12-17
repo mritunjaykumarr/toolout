@@ -21,108 +21,9 @@ import {
   Download,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-
-interface ExamPreset {
-  id: string;
-  name: string;
-  category: string;
-  photoWidth: number;
-  photoHeight: number;
-  photoMinKb: number;
-  photoMaxKb: number;
-  sigWidth: number;
-  sigHeight: number;
-  sigMinKb: number;
-  sigMaxKb: number;
-  requiresNameDate?: boolean;
-}
-
-const EXAM_PRESETS: ExamPreset[] = [
-  {
-    id: 'ssc',
-    name: 'SSC (CGL, CHSL, MTS, GD)',
-    category: 'Central Govt',
-    photoWidth: 350,
-    photoHeight: 450,
-    photoMinKb: 20,
-    photoMaxKb: 50,
-    sigWidth: 400,
-    sigHeight: 200,
-    sigMinKb: 10,
-    sigMaxKb: 20,
-    requiresNameDate: false,
-  },
-  {
-    id: 'upsc',
-    name: 'UPSC Civil Services / NDA / CDS',
-    category: 'Central Govt',
-    photoWidth: 350,
-    photoHeight: 450,
-    photoMinKb: 20,
-    photoMaxKb: 300,
-    sigWidth: 350,
-    sigHeight: 150,
-    sigMinKb: 20,
-    sigMaxKb: 300,
-    requiresNameDate: true,
-  },
-  {
-    id: 'ibps',
-    name: 'IBPS / SBI Bank PO & Clerk',
-    category: 'Banking',
-    photoWidth: 200,
-    photoHeight: 230,
-    photoMinKb: 20,
-    photoMaxKb: 50,
-    sigWidth: 140,
-    sigHeight: 60,
-    sigMinKb: 10,
-    sigMaxKb: 20,
-    requiresNameDate: false,
-  },
-  {
-    id: 'railway',
-    name: 'Railway RRB (NTPC, Group D, ALP)',
-    category: 'Railways',
-    photoWidth: 350,
-    photoHeight: 450,
-    photoMinKb: 20,
-    photoMaxKb: 50,
-    sigWidth: 150,
-    sigHeight: 400,
-    sigMinKb: 10,
-    sigMaxKb: 40,
-    requiresNameDate: false,
-  },
-  {
-    id: 'neet',
-    name: 'NTA NEET / JEE Main',
-    category: 'Entrance',
-    photoWidth: 350,
-    photoHeight: 450,
-    photoMinKb: 10,
-    photoMaxKb: 200,
-    sigWidth: 350,
-    sigHeight: 150,
-    sigMinKb: 4,
-    sigMaxKb: 30,
-    requiresNameDate: true,
-  },
-  {
-    id: 'police',
-    name: 'State Police / SI & Constable',
-    category: 'State Govt',
-    photoWidth: 350,
-    photoHeight: 450,
-    photoMinKb: 20,
-    photoMaxKb: 50,
-    sigWidth: 300,
-    sigHeight: 150,
-    sigMinKb: 10,
-    sigMaxKb: 20,
-    requiresNameDate: false,
-  },
-];
+import Link from 'next/link';
+import { EXAM_FAQS, EXAM_PRESETS, SPECS_CHECKED_ON } from '@/lib/examSpecs';
+import { encodeJpegInRange } from '@/lib/jpegSize';
 
 function ExamBadgeLogo({ id }: { id: string }) {
   switch (id) {
@@ -170,6 +71,7 @@ function ExamBadgeLogo({ id }: { id: string }) {
         </svg>
       );
     case 'neet':
+    case 'cuet':
       return (
         <svg viewBox="0 0 32 32" className="w-full h-full" fill="none">
           <rect width="32" height="32" rx="6" fill="#0F172A" />
@@ -199,7 +101,7 @@ function ExamBadgeLogo({ id }: { id: string }) {
 
 export default function ExamPhotoResizerPage() {
   const [activeTab, setActiveTab] = useState<'photo' | 'signature'>('photo');
-  const [selectedPreset, setSelectedPreset] = useState<string>('ssc');
+  const [selectedPreset, setSelectedPreset] = useState<string>('upsc');
 
   // Image source & metadata
   const [file, setFile] = useState<File | null>(null);
@@ -210,7 +112,7 @@ export default function ExamPhotoResizerPage() {
   const [targetWidth, setTargetWidth] = useState<number>(350);
   const [targetHeight, setTargetHeight] = useState<number>(450);
   const [minKb, setMinKb] = useState<number>(20);
-  const [maxKb, setMaxKb] = useState<number>(50);
+  const [maxKb, setMaxKb] = useState<number>(200);
 
   // Name & Date stamp (for photos)
   const [enableNameDate, setEnableNameDate] = useState<boolean>(false);
@@ -228,6 +130,7 @@ export default function ExamPhotoResizerPage() {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
   const [processedBlob, setProcessedBlob] = useState<Blob | null>(null);
   const [processedSizeBytes, setProcessedSizeBytes] = useState<number>(0);
+  const [wasPadded, setWasPadded] = useState<boolean>(false);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -244,9 +147,6 @@ export default function ExamPhotoResizerPage() {
       setTargetHeight(preset.photoHeight);
       setMinKb(preset.photoMinKb);
       setMaxKb(preset.photoMaxKb);
-      if (preset.requiresNameDate) {
-        setEnableNameDate(true);
-      }
     } else {
       setTargetWidth(preset.sigWidth);
       setTargetHeight(preset.sigHeight);
@@ -365,7 +265,13 @@ export default function ExamPhotoResizerPage() {
         tempCanvas.height = h;
         const tempCtx = tempCanvas.getContext('2d');
         if (tempCtx) {
-          tempCtx.drawImage(img, 0, 0, w, h);
+          // Fit inside the box on white. Stretching would change the shape of the signature.
+          tempCtx.fillStyle = '#ffffff';
+          tempCtx.fillRect(0, 0, w, h);
+          const fit = Math.min(w / img.width, h / img.height);
+          const fw = img.width * fit;
+          const fh = img.height * fit;
+          tempCtx.drawImage(img, (w - fw) / 2, (h - fh) / 2, fw, fh);
           const imgData = tempCtx.getImageData(0, 0, w, h);
           const data = imgData.data;
           const factor = (259 * (contrast + 255)) / (255 * (259 - contrast));
@@ -387,6 +293,11 @@ export default function ExamPhotoResizerPage() {
           tempCtx.putImageData(imgData, 0, 0);
           ctx.drawImage(tempCanvas, 0, 0);
         }
+      } else if (mode === 'signature') {
+        const fit = Math.min(w / img.width, h / img.height);
+        const fw = img.width * fit;
+        const fh = img.height * fit;
+        ctx.drawImage(img, (w - fw) / 2, (h - fh) / 2, fw, fh);
       } else {
         let drawH = h;
         if (mode === 'photo' && addStamp) {
@@ -440,40 +351,11 @@ export default function ExamPhotoResizerPage() {
         }
       }
 
-      // Exact KB compression binary search
-      const targetMaxBytes = maxK * 1024;
-      let lowQuality = 0.1;
-      let highQuality = 0.98;
-      let bestBlob: Blob | null = null;
-
-      for (let step = 0; step < 8; step++) {
-        const testQuality = (lowQuality + highQuality) / 2;
-        const blob = await new Promise<Blob | null>((resolve) => {
-          canvas.toBlob((b) => resolve(b), 'image/jpeg', testQuality);
-        });
-
-        if (!blob) break;
-
-        if (blob.size <= targetMaxBytes) {
-          bestBlob = blob;
-          lowQuality = testQuality;
-        } else {
-          highQuality = testQuality;
-        }
-      }
-
-      if (!bestBlob) {
-        bestBlob = await new Promise<Blob | null>((resolve) => {
-          canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.4);
-        });
-      }
-
-      if (bestBlob) {
-        setProcessedBlob(bestBlob);
-        setProcessedSizeBytes(bestBlob.size);
-        const outUrl = URL.createObjectURL(bestBlob);
-        setProcessedUrl(outUrl);
-      }
+      const result = await encodeJpegInRange(canvas, minK, maxK);
+      setWasPadded(result.padded);
+      setProcessedBlob(result.blob);
+      setProcessedSizeBytes(result.blob.size);
+      setProcessedUrl(URL.createObjectURL(result.blob));
     } catch (e) {
       console.error(e);
       setErrorMsg('Failed to process image. Please try again.');
@@ -502,7 +384,9 @@ export default function ExamPhotoResizerPage() {
 
   // Validations for ResultCard
   const processedKb = Math.round(processedSizeBytes / 1024);
-  const isSizeValid = processedKb >= minKb && processedKb <= maxKb;
+  const isSizeValid = processedSizeBytes >= minKb * 1024 && processedSizeBytes <= maxKb * 1024;
+  const currentPreset = EXAM_PRESETS.find((p) => p.id === selectedPreset);
+  const isLivePhoto = activeTab === 'photo' && Boolean(currentPreset?.livePhotoOnly);
   const validations = [
     {
       label: `File size within ${minKb}–${maxKb} KB`,
@@ -520,6 +404,9 @@ export default function ExamPhotoResizerPage() {
       passed: true,
       actual: 'JPEG',
     },
+    ...(wasPadded
+      ? [{ label: 'Filler data added to reach the minimum size', passed: true, actual: 'Image unchanged' }]
+      : []),
   ];
 
   // Breadcrumbs
@@ -531,57 +418,40 @@ export default function ExamPhotoResizerPage() {
   // Why use features (01-03)
   const whyUseFeatures = [
     {
-      title: 'Select Official Exam Preset',
-      description: 'Choose SSC, UPSC, IBPS, Railways, NEET, or Police to instantly lock official dimension and KB thresholds.',
+      title: 'Presets checked against notices',
+      description: `Each named exam preset links to the official document its limits come from, last checked ${SPECS_CHECKED_ON}. Rules change between notices, so compare the numbers with your own form.`,
     },
     {
-      title: 'Name & DOP Stamp + Ink Cleanup',
-      description: 'Add standardized Name & Date of Photo (DOP) banners or automatically whiten paper shadows on scanned signatures.',
+      title: 'Reaches the minimum size too',
+      description:
+        'Small signatures often come out at 3 KB when a form wants at least 10 KB. The tool uses the best quality first, then adds empty filler data to reach the minimum. The picture does not change.',
     },
     {
-      title: 'Verified Exact-KB Export',
-      description: 'Precision JPEG compression lands accurately within 20–50 KB or 10–20 KB portal upload limits with zero rejection risk.',
+      title: 'Signature cleanup without stretching',
+      description:
+        'Whiten grey paper shadows and darken the ink. The signature is fitted inside the box with its own proportions, never pulled wider or taller.',
     },
   ];
 
   const idealWorkflows = [
     {
-      title: 'SSC CGL, CHSL & GD Applications',
-      description: 'Format candidate portraits to 350×450 px (20–50 KB) and signatures to 400×200 px (10–20 KB) for ssc.gov.in uploads.',
+      title: 'SSC and Railway forms',
+      description:
+        'Prepare only the signature. Both take your photograph live with a camera during the application, so an existing photo is not accepted.',
     },
     {
-      title: 'UPSC, NEET & JEE Main Forms',
-      description: 'Stamp Candidate Name and Date of Photo cleanly onto a high-contrast base strip without distorting facial proportions.',
+      title: 'UPSC applications',
+      description:
+        'Make a 20–200 KB photo, and one 20–100 KB image showing your signature three times, one below the other.',
     },
     {
-      title: 'Banking (IBPS/SBI) & Cyber Cafes',
-      description: 'Clean ink signatures and resize 200×230 px portraits locally in the browser without uploading applicant records.',
+      title: 'IBPS, SBI and NTA forms',
+      description:
+        'Prepare the photo and signature here. IBPS forms also ask for a left thumb impression and a handwritten declaration.',
     },
   ];
 
-  // FAQs
-  const faqs = [
-    {
-      question: 'What is the standard photo and signature size for SSC exams?',
-      answer:
-        'For SSC (CGL, CHSL, MTS, GD), photographs must be in JPEG format between 20 KB and 50 KB with dimensions 3.5 cm × 4.5 cm (350×450 px). Signatures must be between 10 KB and 20 KB with dimensions 4.0 cm × 2.0 cm (400×200 px).',
-    },
-    {
-      question: 'Why do exam portals reject uploaded photos?',
-      answer:
-        'The three most common causes of rejection are: (1) File size above 50 KB or below 20 KB, (2) Aspect ratio distortion or wrong pixel dimensions, and (3) Signatures with dark grey paper shadows or yellow tints. ToolOut prevents all three automatically.',
-    },
-    {
-      question: 'How do I add Name and Date of Photo (DOP)?',
-      answer:
-        'Enable the "Add Name & Date Stamp" toggle in the form, type your full name, and pick your photo date. The tool renders a crisp standardized high-contrast banner at the base of your photograph.',
-    },
-    {
-      question: 'Is it safe to upload my signature and personal photo here?',
-      answer:
-        'Yes, 100%. ToolOut runs entirely inside your client browser using the HTML5 Canvas API. Your files and photos never leave your device and are never uploaded to any remote server.',
-    },
-  ];
+  const faqs = EXAM_FAQS;
 
   const relatedToolIds = ['passport-photo-maker', 'doc-to-pdf', 'age-calculator'];
 
@@ -591,12 +461,12 @@ export default function ExamPhotoResizerPage() {
       eyebrow="CAREER TOOL · EXAM PHOTO & SIGNATURE"
       title="Govt Exam Photo & Signature Resizer."
       italicTitleWord="Resizer."
-      description="Compress candidate photos and signatures to exact 20–50 KB and 10–20 KB limits with verified Name & Date (DOP) stamp and automated signature background cleanup for Indian govt portals."
+      description="Resize your photo and signature to the KB and pixel limits in the 2026 SSC, UPSC, RRB, IBPS and NTA notices. Your files stay in your browser."
       icon={<Camera className="w-7 h-7 text-[var(--text)]" />}
       iconBgColor="var(--art-sage)"
       processingMode="client"
       badges={[
-        { label: 'Govt Portal Validated (2026)', variant: 'success' },
+        { label: 'Checked against 2026 notices', variant: 'success' },
         { label: 'SSC • UPSC • IBPS • Railways', variant: 'neutral' },
         { label: '100% Client-Side Privacy', variant: 'neutral' },
       ]}
@@ -616,7 +486,7 @@ export default function ExamPhotoResizerPage() {
           ]}
           activeTab={activeTab}
           onChange={handleTabChange}
-          helperText="Direct upload acceptance on ssc.gov.in, upsc.gov.in, ibpsonline.ibps.in"
+          helperText="Pick photo or signature, then choose your exam"
         />
       }
       inputsArea={
@@ -628,8 +498,8 @@ export default function ExamPhotoResizerPage() {
           >
             <StepHeader
               step={1}
-              title="Select Official Exam Preset"
-              subtitle="Instantly loads official portal dimensions and size guidelines"
+              title="Choose your exam"
+              subtitle={`Limits last checked ${SPECS_CHECKED_ON}. Always confirm with your own notice.`}
               badge={<Badge variant="info">Portal Standards</Badge>}
             />
 
@@ -637,7 +507,9 @@ export default function ExamPhotoResizerPage() {
               {EXAM_PRESETS.map((preset) => {
                 const isSelected = selectedPreset === preset.id;
                 const sizeRange =
-                  activeTab === 'photo'
+                  activeTab === 'photo' && preset.livePhotoOnly
+                    ? 'Live photo'
+                    : activeTab === 'photo'
                     ? `${preset.photoMinKb}–${preset.photoMaxKb} KB`
                     : `${preset.sigMinKb}–${preset.sigMaxKb} KB`;
 
@@ -649,7 +521,7 @@ export default function ExamPhotoResizerPage() {
                       name: preset.name,
                       category: preset.category,
                       sizeRange: sizeRange,
-                      verified: true,
+                      verified: Boolean(preset.sourceUrl),
                       logo: <ExamBadgeLogo id={preset.id} />,
                     }}
                     isSelected={isSelected}
@@ -659,6 +531,42 @@ export default function ExamPhotoResizerPage() {
               })}
             </div>
           </div>
+
+          {currentPreset && (
+            <div
+              role="status"
+              className="p-4 rounded-2xl bg-[var(--accent-soft)] border-[1.5px] border-[var(--border)] text-sm text-[var(--text)] leading-relaxed space-y-2"
+            >
+              {isLivePhoto && (
+                <p className="font-bold">
+                  Do not prepare a photo for this exam. The form takes your photo live with a camera.
+                </p>
+              )}
+              <p>{activeTab === 'photo' ? currentPreset.photoNote : currentPreset.signatureNote}</p>
+              <p className="text-xs text-[var(--text-2)]">
+                {currentPreset.sourceUrl && (
+                  <>
+                    Source:{' '}
+                    <a
+                      href={currentPreset.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      {currentPreset.sourceLabel}
+                    </a>
+                    .{' '}
+                  </>
+                )}
+                <Link
+                  href="/blog/ssc-upsc-ibps-exam-photo-signature-size-guide"
+                  className="underline underline-offset-2"
+                >
+                  Compare all exams
+                </Link>
+              </p>
+            </div>
+          )}
 
           {/* STEP 2: Upload File & Customise */}
           <div
@@ -766,7 +674,7 @@ export default function ExamPhotoResizerPage() {
                     Add Name & Date Stamp (DOP)
                   </label>
                   <Badge variant="accent" size="sm">
-                    Recommended for SSC & UPSC
+                    Only if your notice asks
                   </Badge>
                 </div>
 
@@ -860,7 +768,7 @@ export default function ExamPhotoResizerPage() {
                 : 'empty'
             }
             emptyTitle="No image uploaded yet"
-            emptySubtitle={`Upload your candidate ${activeTab === 'photo' ? 'photograph' : 'signature'} on the left to see instant portal validation and live preview.`}
+            emptySubtitle={`Upload your candidate ${activeTab === 'photo' ? 'photograph' : 'signature'} on the left to see the size check and preview.`}
             emptyIcon={
               activeTab === 'photo' ? (
                 <Camera className="w-8 h-8 text-[var(--text-3)]" />
@@ -868,7 +776,7 @@ export default function ExamPhotoResizerPage() {
                 <PenTool className="w-8 h-8 text-[var(--text-3)]" />
               )
             }
-            loadingText="Processing image to exact portal standards..."
+            loadingText="Processing your image..."
             errorMessage={errorMsg || 'Failed to process image.'}
             footer={
               processedBlob ? (
@@ -916,15 +824,15 @@ export default function ExamPhotoResizerPage() {
           />
         </div>
       }
-      whyUseTitle="Zero Portal Rejections on Indian Exam Forms"
-      whyUseIntro="Government recruitment portals enforce strict pixel dimensions, KB size bounds, and DOP name/date strips. Format and verify every upload directly in your browser."
+      whyUseTitle="Get the photo and signature right first time"
+      whyUseIntro="Exam forms reject files that are too large, too small or in the wrong format. This tool sets the limits for you and checks the result before you download it."
       whyUseFeatures={whyUseFeatures}
       idealWorkflowsTitle="Ideal Exam Application Workflows"
       workflowsTone="sage"
       idealWorkflows={idealWorkflows}
       faqs={faqs}
       relatedToolIds={relatedToolIds}
-      disclaimer="Disclaimer: ToolOut is an independent utility platform designed to help students and applicants adhere to public official exam portal requirements. We are not officially affiliated with SSC, UPSC, NTA, or IBPS."
+      disclaimer="Disclaimer: ToolOut is an independent utility platform designed to help students and applicants adhere to public official exam portal requirements. We are not affiliated with SSC, UPSC, RRB, NTA or IBPS, and we cannot guarantee that a form will accept your file."
     />
   );
 }

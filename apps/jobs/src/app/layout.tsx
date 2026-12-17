@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AuthProvider } from "@/components/AuthProvider";
+import { COMING_SOON } from "@/lib/siteStatus";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,7 +22,14 @@ export const viewport: Viewport = {
   ],
 };
 
-export const metadata: Metadata = {
+const comingSoonMetadata: Metadata = {
+  metadataBase: new URL("https://jobs.toolout.online"),
+  title: "ToolOut Jobs — Coming soon",
+  description: "ToolOut Jobs is being built and is not open yet.",
+  robots: { index: false, follow: true },
+};
+
+const liveMetadata: Metadata = {
   metadataBase: new URL("https://jobs.toolout.online"),
   title: {
     default: "ToolOut Jobs — Find Verified Careers & Hire Top Talent",
@@ -63,11 +71,23 @@ export const metadata: Metadata = {
   },
 };
 
+export const metadata: Metadata = COMING_SOON ? comingSoonMetadata : liveMetadata;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  if (COMING_SOON) {
+    return (
+      <html lang="en" className={inter.variable}>
+        <body className="min-h-screen antialiased">
+          <main>{children}</main>
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="en" className={inter.variable}>
       <body className="min-h-screen flex flex-col antialiased">

@@ -12,7 +12,18 @@ export interface CookieConsentState {
 
 export const COOKIE_CONSENT_STORAGE_KEY = "toolout-cookie-consent";
 
+/** True only when the visitor has actively accepted analytics and advertising cookies. */
+export function hasAdConsent(): boolean {
+  try {
+    const raw = localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Partial<CookieConsentState>).analyticsAndAds === true : false;
+  } catch {
+    return false;
+  }
+}
+
 function persistConsent(analyticsAndAds: boolean): CookieConsentState {
+  const wasAllowed = hasAdConsent();
   const state: CookieConsentState = {
     essential: true,
     analyticsAndAds,
@@ -30,13 +41,15 @@ function persistConsent(analyticsAndAds: boolean): CookieConsentState {
     // Ignore cookie errors
   }
   window.dispatchEvent(new CustomEvent("toolout-cookie-consent", { detail: state }));
+  // Third-party scripts cannot be unloaded, so withdrawing consent needs a fresh page.
+  if (wasAllowed && !analyticsAndAds) window.location.reload();
   return state;
 }
 
 export default function CookieConsentBanner() {
   const [visible, setVisible] = useState(false);
   const [showCustomize, setShowCustomize] = useState(false);
-  const [analyticsAndAds, setAnalyticsAndAds] = useState(true);
+  const [analyticsAndAds, setAnalyticsAndAds] = useState(false);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;

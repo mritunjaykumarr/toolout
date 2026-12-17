@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { COMING_SOON } from "@/lib/siteStatus";
 
 /**
  * Session refresh layer for Next.js App Router.
@@ -10,6 +11,16 @@ import { NextResponse, type NextRequest } from "next/server";
  * Writes updated tokens to both the incoming request headers and outgoing response cookies.
  */
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const isApi = pathname === "/api" || pathname.startsWith("/api/");
+  if (COMING_SOON) {
+    if (isApi) {
+      return NextResponse.json({ error: "ToolOut Jobs is not open yet." }, { status: 503 });
+    }
+    return NextResponse.rewrite(new URL("/coming-soon", request.url));
+  }
+  if (isApi) return NextResponse.next();
+
   let response = NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -57,6 +68,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Run on all routes except static assets, internal Next.js paths, and favicon
-    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
   ],
 };

@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
+import { COMING_SOON } from "@/lib/siteStatus";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (COMING_SOON) return [];
   const baseUrl = "https://jobs.toolout.online";
   const lastModified = "2026-10-26T00:00:00.000Z";
 

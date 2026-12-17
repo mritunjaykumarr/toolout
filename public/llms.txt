@@ -20,7 +20,7 @@ Editorial Guides: https://www.toolout.online/blog
 
 ## High-Demand Indian & Document Utilities
 
-- [Govt Exam Photo & Signature Resizer](https://www.toolout.online/tools/exam-photo-resizer): Resize candidate photos (20–50 KB) and signatures (10–20 KB) for SSC, UPSC, IBPS, Railway RRB, NEET, and State Police portals with optional Candidate Name & Date of Photo (DOP) stamp.
+- [Govt Exam Photo & Signature Resizer](https://www.toolout.online/tools/exam-photo-resizer): Resize candidate photos and signatures to the limits in 2026 SSC, UPSC, RRB, IBPS and NTA notices. SSC and RRB take the photo live, so only a signature is prepared.
 - [Document to 100KB / 200KB PDF](https://www.toolout.online/tools/doc-to-pdf): Merge and compress Aadhaar front/back cards, marksheets, and certificates into a single legible A4 PDF under 100 KB, 200 KB, or 500 KB locally in the browser.
 - [Passport Photo Grid Sheet](https://www.toolout.online/tools/passport-photo-maker): Crop photos to 35x45 mm or 2x2 inch and export printable 4x6 (8 photos) or A4 (16 photos) sheets with cutting guides.
 - [Govt Job Age Calculator](https://www.toolout.online/tools/age-calculator): Calculate exact calendar age in years, months, and days on notification cut-off dates with General/EWS, OBC (+3y), SC/ST (+5y), and PwD (+10y) eligibility checks.
