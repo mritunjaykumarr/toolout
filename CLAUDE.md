@@ -79,7 +79,7 @@ public/          banners/*.jpg images/*.png icon.svg og-image.png pdf.worker.min
 
 ## SEO & monetization
 - Per-tool `layout.tsx` sets `metadata` + JSON-LD. Root [layout.tsx](src/app/layout.tsx) holds global metadata, Organization/WebSite JSON-LD; plus `sitemap.ts`, `robots.ts`, `manifest.ts`, `ads.txt`.
-- AdSense `ca-pub-7211021479773356` ([site-config.ts](src/lib/site-config.ts)); GTM `GTM-WR2JRSP7` in root layout.
+- AdSense `ca-pub-7211021479773356` ([site-config.ts](src/lib/site-config.ts)); GTM `GTM-WR2JRSP7` and `GTM-PQQ7VM3Z`, loaded after cookie consent by [DeferredThirdPartyScripts](src/components/DeferredThirdPartyScripts.tsx).
 - `next.config.ts` sets security headers (HSTS, nosniff, X-Frame-Options, Permissions-Policy, COOP allow-popups) + per-route cache-control.
 
 ## Gotchas
