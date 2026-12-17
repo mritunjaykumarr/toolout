@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { COOKIE_CONSENT_STORAGE_KEY } from "@/lib/consent";
 import { Check, Cookie, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 
 export interface CookieConsentState {
@@ -10,7 +11,12 @@ export interface CookieConsentState {
   updatedAt: string;
 }
 
-export const COOKIE_CONSENT_STORAGE_KEY = "toolout-cookie-consent";
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 
 /** True only when the visitor has actively accepted analytics and advertising cookies. */
 export function hasAdConsent(): boolean {
@@ -41,6 +47,13 @@ function persistConsent(analyticsAndAds: boolean): CookieConsentState {
     // Ignore cookie errors
   }
   window.dispatchEvent(new CustomEvent("toolout-cookie-consent", { detail: state }));
+  const value = analyticsAndAds ? "granted" : "denied";
+  window.gtag?.("consent", "update", {
+    ad_storage: value,
+    ad_user_data: value,
+    ad_personalization: value,
+    analytics_storage: value,
+  });
   // Third-party scripts cannot be unloaded, so withdrawing consent needs a fresh page.
   if (wasAllowed && !analyticsAndAds) window.location.reload();
   return state;

@@ -10,7 +10,8 @@ import AdSenseScript from "@/components/AdSenseScript";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import DeferredThirdPartyScripts from "@/components/DeferredThirdPartyScripts";
+import { COOKIE_CONSENT_STORAGE_KEY } from "@/lib/consent";
+import { tagManagerScript } from "@/lib/tag-manager";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 
 const instrumentSerif = Instrument_Serif({
@@ -202,6 +203,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head suppressHydrationWarning>
+        {/* Google Tag Manager with cookies denied until the visitor accepts */}
+        <script
+          id="toolout-tag-manager"
+          dangerouslySetInnerHTML={{ __html: tagManagerScript(COOKIE_CONSENT_STORAGE_KEY) }}
+        />
+
         {/* DNS prefetches for optional deferred scripts */}
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
@@ -226,8 +233,6 @@ export default function RootLayout({
         className="antialiased min-h-screen flex flex-col"
         suppressHydrationWarning
       >
-        {/* Deferred Third-Party Scripts: Loaded on first interaction or idle so LCP & TBT stay clean */}
-        <DeferredThirdPartyScripts />
         <AdSenseScript />
 
         <ThemeProvider>
