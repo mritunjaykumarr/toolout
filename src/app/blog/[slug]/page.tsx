@@ -73,9 +73,10 @@ export default async function BlogPostPage({
       post.toolPaths?.includes(tool.path)
   ).slice(0, 3);
 
-  const otherGuides = getEnrichedBlogPosts()
-    .filter((entry) => entry.slug !== post.slug)
-    .slice(0, 3);
+  // Take the next guides in order, wrapping around, so every guide is linked equally often.
+  const guides = getEnrichedBlogPosts();
+  const position = guides.findIndex((entry) => entry.slug === post.slug);
+  const otherGuides = [1, 2, 3].map((step) => guides[(position + step) % guides.length]);
 
   const articleJsonLd = {
     "@context": "https://schema.org",

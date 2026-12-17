@@ -962,7 +962,7 @@ export default function AiHumanizerPage() {
             'You can upload selectable-text PDF and DOCX documents up to 25 MB. Scanned image-only PDFs require OCR before text can be extracted.',
         },
       ]}
-      relatedToolIds={['word-counter', 'case-converter', 'diff-checker']}
+      relatedToolIds={['word-counter', 'case-converter', 'bulk-mailer']}
     />
   );
 }

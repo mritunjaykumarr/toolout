@@ -626,7 +626,7 @@ export default function DiffCheckerPage() {
             "Split View presents original and revised versions side-by-side in synchronized columns, making it ideal for visual line alignment. Unified View interleaves additions and deletions in a single vertical stream, matching traditional Git patch output.",
         },
       ]}
-      relatedToolIds={["word-counter", "case-converter", "json-formatter"]}
+      relatedToolIds={["playground", "case-converter", "json-formatter"]}
     />
   );
 }

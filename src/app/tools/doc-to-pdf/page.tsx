@@ -767,9 +767,9 @@ export default function DocToPdfPage() {
         },
       ]}
       relatedToolIds={[
+        "pdf-compressor",
         "exam-photo-resizer",
         "passport-photo-maker",
-        "age-calculator",
       ]}
     />
   );

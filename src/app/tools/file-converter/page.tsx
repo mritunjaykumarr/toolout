@@ -618,7 +618,7 @@ export default function FileConverterPage() {
             "JPEG does not support transparency, so transparent pixels are automatically filled with solid white before encoding.",
         },
       ]}
-      relatedToolIds={["image-resizer", "word-to-pdf", "pdf-editor"]}
+      relatedToolIds={["image-resizer", "word-to-pdf", "pdf-to-word"]}
     />
   );
 }

@@ -582,7 +582,7 @@ export default function WordCounterPage() {
             'Reading and speaking speeds are averages, sentence splitting is approximate around abbreviations, each non-empty line counts as a paragraph, languages written without spaces need a dedicated counter, and JavaScript character length can count an emoji as more than one unit.',
         },
       ]}
-      relatedToolIds={['case-converter', 'diff-checker', 'ai-humanizer']}
+      relatedToolIds={['case-converter', 'ai-humanizer', 'quiz-maker']}
     />
   );
 }

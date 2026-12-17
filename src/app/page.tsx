@@ -3,12 +3,15 @@ import type { Metadata } from "next";
 import HomeDirectory from "@/components/HomeDirectory";
 import JsonLdScript from "@/components/JsonLdScript";
 import { TOOLS } from "@/lib/tools";
+import { BLOG_POSTS } from "@/lib/blog-posts";
 
 export const metadata: Metadata = pageMetadata(
   "/",
   "ToolOut — Free Online PDF, Exam Photo, Resume & Dev Tools",
   "33 free browser tools for PDFs, govt exam photos, Aadhaar compression, UPI QR codes, resumes, and developer utilities. Fast, private, zero installation."
 );
+
+const HOME_GUIDES = BLOG_POSTS.map(({ slug, title, category }) => ({ slug, title, category }));
 
 const homeJsonLd = {
   "@context": "https://schema.org",
@@ -81,7 +84,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLdScript data={homeJsonLd} />
-      <HomeDirectory />
+      <HomeDirectory guides={HOME_GUIDES} />
     </>
   );
 }

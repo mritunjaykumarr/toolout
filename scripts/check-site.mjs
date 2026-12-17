@@ -35,7 +35,7 @@ assert.ok(!initialHtml.includes("250K+"), "Unsupported usage claim should be abs
 const sitemap = await fetchText("/sitemap.xml");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap URLs must be unique");
-assert.ok(!sitemap.includes("<lastmod>"), "Do not invent modification dates");
+for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>/g)) assert.ok(new URL(loc).pathname.startsWith("/blog/"), "Only articles have recorded modification dates");
 const paths = new Set(["/", "/blog", ...[...expectedLinks].map(link => link.split("?")[0]), "/about", "/contact", "/privacy", "/terms", "/sitemap"]);
 const titles = new Map();
 const descriptions = new Map();
@@ -101,8 +101,22 @@ for (const path of ["/login", "/account", "/dashboard", "/invoices", "/invoices/
 for (const path of ["/contact", "/privacy", "/terms", "/does-not-exist-seo-check", "/tools/does-not-exist-seo-check"]) {
   assert.doesNotMatch(await (await fetch(`${base}${path}`)).text(), AD_LOADER, `${path} must not load ads`);
 }
-const tabHtml = await fetchText("/tools/pdf-suite?tab=compress");
-assert.ok(tabHtml.includes(`rel="canonical" href="${canonicalOrigin}/tools/pdf-suite"`), "Tab shortcuts must canonicalize to the PDF suite");
+for (const [tab, page] of [["compress", "pdf-compressor"], ["word-to-pdf", "word-to-pdf"], ["pdf-to-word", "pdf-to-word"]]) {
+  const response = await fetch(`${base}/tools/pdf-suite?tab=${tab}`, { redirect: "manual" });
+  assert.equal(response.status, 308, `tab=${tab} must redirect to its own page`);
+  assert.equal(new URL(response.headers.get("location"), base).pathname, `/tools/${page}`);
+}
+const splitHtml = await fetchText("/tools/pdf-suite?tab=split");
+assert.ok(splitHtml.includes(`rel="canonical" href="${canonicalOrigin}/tools/pdf-suite"`), "Other tabs must canonicalize to the PDF suite");
+// Google leaves weakly linked pages uncrawled, so every guide and tool needs several links.
+const inbound = new Map([...paths].map(path => [path, new Set()]));
+for (const from of paths) {
+  const main = (await fetchText(from)).match(/<main[\s\S]*?<\/main>/)?.[0].replace(/<script[\s\S]*?<\/script>/g, "") ?? "";
+  for (const match of main.matchAll(/<a\b[^>]*href="(\/[^"?#]*)/g)) if (match[1] !== from) inbound.get(match[1])?.add(from);
+}
+for (const [path, from] of inbound) {
+  if (/^\/(tools|blog)\/./.test(path)) assert.ok(from.size >= 4, `${path} has only ${from.size} internal links`);
+}
 const og = await fetchResponse("/og-image.png");
 assert.match(og.headers.get("content-type") || "", /image\/png/);
 for (const body of ["{", "null", "{}", '{"domain":42}']) {

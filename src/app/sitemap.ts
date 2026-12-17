@@ -17,5 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOLS.map((tool) => tool.path.split("?")[0]),
     ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
   ]);
-  return [...paths].map((path) => ({ url: canonicalUrl(path) }));
+  // Only articles have a recorded date. Never guess one for other pages.
+  const modified = new Map(
+    BLOG_POSTS.map((post) => [`/blog/${post.slug}`, post.updatedAt ?? post.publishedAt]),
+  );
+  return [...paths].map((path) => ({ url: canonicalUrl(path), lastModified: modified.get(path) }));
 }

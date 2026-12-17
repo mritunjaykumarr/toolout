@@ -2509,7 +2509,7 @@ export default function ResumeBuilderPage() {
             ),
           },
         ]}
-        relatedToolIds={['ats-checker', 'recruiter-matcher', 'biodata-maker']}
+        relatedToolIds={['ats-checker', 'recruiter-matcher', 'pdf-to-word']}
       />
     </div>
   );

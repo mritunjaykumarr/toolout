@@ -502,7 +502,7 @@ export default function LinkShortenerPage() {
         },
       ]}
       faqs={LINK_FAQS.map((f) => ({ question: f.q, answer: f.a }))}
-      relatedToolIds={["qr-code-generator", "og-preview", "domain-checker"]}
+      relatedToolIds={["qr-code-generator", "quiz-maker", "og-preview"]}
     />
   );
 }

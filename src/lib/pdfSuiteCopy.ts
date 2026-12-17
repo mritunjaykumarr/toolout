@@ -73,7 +73,7 @@ export const PDF_PAGE_COPY: Record<PdfGuideKey, PdfPageCopy> = {
         "Yes. Enter individual page numbers or ranges such as 1, 3-5, 8 in the Split / Extract tab to export only those pages into a clean new PDF.",
     },
   ],
-    relatedToolIds: ["pdf-editor", "image-resizer", "file-converter"],
+    relatedToolIds: ["pdf-compressor", "word-to-pdf", "pdf-to-word"],
   },
   "pdf-compressor": {
     whyUseTitle: "How to choose the right compression mode",
@@ -136,7 +136,7 @@ export const PDF_PAGE_COPY: Record<PdfGuideKey, PdfPageCopy> = {
           "No. The file is read and rebuilt inside your browser tab. Very large files depend on your device's memory, so a phone may struggle with a file that a laptop handles easily.",
       },
     ],
-    relatedToolIds: ["doc-to-pdf", "pdf-editor", "image-resizer"],
+    relatedToolIds: ["doc-to-pdf", "word-to-pdf", "pdf-to-word"],
   },
   "word-to-pdf": {
     whyUseTitle: "What this Word to PDF converter keeps",
@@ -199,7 +199,7 @@ export const PDF_PAGE_COPY: Record<PdfGuideKey, PdfPageCopy> = {
           "Yes. Open it in the ToolOut PDF Editor to add text, a signature or a highlight. For larger wording changes, edit the Word file and convert it again.",
       },
     ],
-    relatedToolIds: ["resume-builder", "pdf-editor", "doc-to-pdf"],
+    relatedToolIds: ["pdf-to-word", "pdf-compressor", "resume-builder"],
   },
   "pdf-to-word": {
     whyUseTitle: "What you get in the Word file",
@@ -262,6 +262,6 @@ export const PDF_PAGE_COPY: Record<PdfGuideKey, PdfPageCopy> = {
           "Not with this tool. If you only need small changes and want the page to look the same, use the PDF Editor to add text on top of the original PDF.",
       },
     ],
-    relatedToolIds: ["pdf-editor", "resume-builder", "word-counter"],
+    relatedToolIds: ["word-to-pdf", "pdf-editor", "pdf-compressor"],
   },
 };

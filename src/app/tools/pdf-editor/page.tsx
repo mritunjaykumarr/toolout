@@ -2129,7 +2129,7 @@ export default function PdfEditorPage() {
               "Commercial services run server farms to render PDFs in the cloud and restrict free exports. ToolOut delegates document processing directly to your browser's WebAssembly engine, keeping the tool free with zero watermarks.",
           },
         ]}
-        relatedToolIds={["pdf-suite", "resume-builder", "invoice-generator"]}
+        relatedToolIds={["pdf-suite", "pdf-compressor", "word-to-pdf"]}
         disclaimer="PDF rendering and editing run in your browser. Review the exported document before sharing it. Local processing does not establish GDPR, HIPAA, or NDA compliance; assess your own requirements and device security."
       />
 

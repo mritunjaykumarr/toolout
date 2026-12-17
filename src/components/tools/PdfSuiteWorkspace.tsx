@@ -159,11 +159,12 @@ export default function PdfSuiteWorkspace({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Sync tab from URL query parameter if present (e.g. /tools/pdf-suite?tab=compress)
+  // Open the tab named in the URL. Link with a hash (/tools/pdf-suite#split): query strings
+  // create extra URLs for search engines. ?tab= still works for old links.
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
-      const tabParam = params.get("tab") as ActiveTab;
+      const tabParam = (window.location.hash.slice(1) || params.get("tab")) as ActiveTab;
       if (tabParam && TABS.some((t) => t.id === tabParam)) {
         startTransition(() => setActiveTab(tabParam));
       }

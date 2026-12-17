@@ -172,7 +172,13 @@ const questions = [
   },
 ];
 
-export default function HomeDirectory() {
+interface HomeGuide {
+  slug: string;
+  title: string;
+  category: string;
+}
+
+export default function HomeDirectory({ guides }: { guides: HomeGuide[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("recommended");
@@ -734,6 +740,33 @@ export default function HomeDirectory() {
       {/* ========================================================================= */}
       {/* 7. FAQ (Simple accordion with hairline dividers, serif questions)          */}
       {/* ========================================================================= */}
+      <section className="safe-container py-14 sm:py-20" aria-labelledby="guides-title">
+        <div className="faq-editorial-header">
+          <span className="editorial-section-kicker">GUIDES</span>
+          <h2 id="guides-title" className="faq-serif-title">Help with the tricky parts.</h2>
+          <p className="faq-editorial-subtitle">
+            Short guides on exam uploads, PDFs, resumes, images, QR codes and JSON.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 border-t border-[var(--border-soft)]">
+          {guides.map((guide) => (
+            <li key={guide.slug} className="border-b border-[var(--border-soft)]">
+              <Link
+                href={`/blog/${guide.slug}`}
+                prefetch={false}
+                className="group flex items-center justify-between gap-4 py-4 text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+              >
+                <span className="min-w-0">
+                  <span className="block text-xs text-[var(--text-3)] mb-1">{guide.category}</span>
+                  <span className="block text-base font-semibold leading-snug">{guide.title}</span>
+                </span>
+                <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="safe-container editorial-faq-section" aria-labelledby="faq-title">
         <div className="faq-editorial-header">
           <span className="editorial-section-kicker">QUESTIONS & ANSWERS</span>

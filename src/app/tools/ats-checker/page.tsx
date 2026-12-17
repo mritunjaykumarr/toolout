@@ -1186,7 +1186,7 @@ ${report.improvements.join('\n')}`;
           ),
         },
       ]}
-      relatedToolIds={['resume-builder', 'recruiter-matcher', 'word-counter']}
+      relatedToolIds={['resume-builder', 'recruiter-matcher', 'word-to-pdf']}
     />
   );
 }

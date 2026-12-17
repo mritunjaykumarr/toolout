@@ -660,6 +660,7 @@ export default function InvoiceGeneratorPage() {
           ) : (
             <Link
               href="/login?next=/invoices"
+              rel="nofollow"
               className="mt-2.5 w-full py-2.5 px-4 rounded-xl border border-[var(--border-soft)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--text-2)] flex items-center justify-center gap-2 hover:border-[var(--border)] hover:text-[var(--text)]"
             >
               <Building2 className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
@@ -741,7 +742,7 @@ export default function InvoiceGeneratorPage() {
             'Yes. Open the exported PDF in ToolOut PDF Editor to add a handwritten signature, stamp, or custom annotations in your browser.',
         },
       ]}
-      relatedToolIds={['pdf-editor', 'upi-qr-generator', 'pdf-suite']}
+      relatedToolIds={['upi-qr-generator', 'pdf-compressor', 'pdf-suite']}
     />
   );
 }

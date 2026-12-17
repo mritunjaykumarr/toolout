@@ -794,7 +794,7 @@ export default function ImageResizerPage() {
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/tools/pdf-suite?tab=images-to-pdf"
+                    href="/tools/pdf-suite#images-to-pdf"
                     className="theme-link inline-flex items-center gap-1"
                   >
                     <span>Combine images into a PDF</span>

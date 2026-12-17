@@ -1,6 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const PDF_TAB_PAGES: Record<string, string | undefined> = {
+  compress: "/tools/pdf-compressor",
+  "word-to-pdf": "/tools/word-to-pdf",
+  "pdf-to-word": "/tools/pdf-to-word",
+};
+
 // Session refresh layer. In Next 16 the `middleware` convention is renamed to `proxy`
 // (Node.js runtime by default — do NOT set a `runtime` config here). This keeps Supabase
 // auth cookies fresh so a logged-in user's session doesn't silently expire while browsing.
@@ -11,6 +17,17 @@ export async function proxy(request: NextRequest) {
   if (process.env.NODE_ENV === "production" && rawHost === "toolout.online") {
     const target = new URL(`https://www.toolout.online${request.nextUrl.pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(target, 308);
+  }
+
+  // These tabs have their own pages. Send old tab links there so search engines see one address.
+  if (request.nextUrl.pathname === "/tools/pdf-suite") {
+    const page = PDF_TAB_PAGES[request.nextUrl.searchParams.get("tab") ?? ""];
+    if (page) {
+      const target = request.nextUrl.clone();
+      target.pathname = page;
+      target.searchParams.delete("tab");
+      return NextResponse.redirect(target, 308);
+    }
   }
 
   let response = NextResponse.next({ request });

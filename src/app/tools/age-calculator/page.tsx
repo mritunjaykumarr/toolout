@@ -562,7 +562,7 @@ export default function AgeCalculatorPage() {
             'Government recruitment portals and document verification committees exclusively accept the Date of Birth mentioned on your 10th Class (Matriculation/Secondary School Examination) certificate or marksheet.',
         },
       ]}
-      relatedToolIds={['exam-photo-resizer', 'passport-photo-maker', 'doc-to-pdf']}
+      relatedToolIds={['exam-photo-resizer', 'doc-to-pdf', 'quiz-maker']}
     />
   );
 }
